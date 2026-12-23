@@ -1,6 +1,6 @@
 # Merge Once, Pay Forever?
 
-A benchmark that follows a vector graph index through many merges and measures, after every merge, how much more
+A benchmark that follows a vector graph index through many merges and measures, at checkpoints along the merge history, how much more
 search work it needs than a fresh rebuild of the same data.
 
 This repository holds the code, run commands and result files of the paper
