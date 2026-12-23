@@ -45,7 +45,7 @@ bench/          the benchmark harness
   driver/         Python drivers (lifecycle*.py), histories, metrics, dataset loaders, summaries
   gpu/            cuVS CAGRA driver
   third_party_merge/  patches and wrappers for HNSW-Merger and FGIM (their code is fetched, not included)
-  tests/          parity test against the Python prototype in mvi/
+  tests/          parity test against the Python prototype in mvi/, break-even regression test
 exp/            two small protocols on the harness (E5 lifecycle, entry-vertex check)
 mvi/            the pure-Python prototype the harness is checked against
 data/           dataset download script and checksums (no data)

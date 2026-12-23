@@ -5,7 +5,8 @@
 # OUT/<figure>.{pdf,png,values.json}; repro/check_figures.py (stdlib only) then re-reads the JSONs, recomputes every
 # value in the .values.json sidecars and exits non-zero on any mismatch.
 # Also rewrites results/derived/A_c5_breakeven_{0.9,0.95}.md (the break-even tables that Figure 6 reads); from the
-# shipped results/A these come out byte-identical to the shipped copies.
+# shipped results/A these come out byte-identical to the shipped copies. bench/tests/test_breakeven.py (stdlib)
+# checks the break-even script itself.
 set -euo pipefail
 OUT="${1:-figures}"; mkdir -p "$OUT" results/derived
 PY="${PYTHON:-python3}"

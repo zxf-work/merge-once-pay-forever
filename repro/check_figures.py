@@ -13,6 +13,12 @@ Spec language (file paths are relative to the results root, recall target 0.9):
   ['cumdcs_del', file, op, fam]         sum(op rounds merge_dcs) / sum(fresh['<fam>_r<round>'].build_dcs)
   ['c5', target, section, run, col]     column `col` of row `run` in section `section` of the output of
                                         bench/driver/c5_breakeven.py <target> <results root> (re-run here)
+  ['rho', target, fileA, fileB, key]    break-even queries per inserted vector between the lifecycle records of a
+                                        robust operator A and a cheaper one B, recomputed here without the driver:
+                                        (sum A merge_dcs - sum B merge_dcs) / sum(B round[key] - A round[key]) /
+                                        (n / (n_merges + 1)); every one of the n_merges events must have a finite
+                                        cost on both sides; the unmerged baseline (hnsw_separate) has no merge cost;
+                                        rounded to three significant digits, as the derived table prints it
 
 Usage (from the package root): python3 repro/check_figures.py [results_root=results/A] [figures_dir=figures]"""
 import json
@@ -81,6 +87,20 @@ def ev(spec):
     if op == 'cumdcs_del':
         d = js(spec[1]); rs = d['operators'][spec[2]]['rounds']
         return sum(r['merge_dcs'] for r in rs) / sum(d['fresh'][f"{spec[3]}_r{r['round']}"]['build_dcs'] for r in rs)
+    if op == 'rho':
+        t, A, B, key = spec[1], js(spec[2]), js(spec[3]), spec[4]
+        events = A['n_merges']
+        if B['n_merges'] != events or A['n_segments'] != events + 1 or A['n'] != B['n']:
+            raise ValueError('records describe different histories')
+        ra = {r['round']: r for r in A['rounds']}; rb = {r['round']: r for r in B['rounds']}
+        saving = extra = 0.0
+        for k in range(1, events + 1):
+            qa, qb = ra[k][key][t], rb[k][key][t]
+            if not (finite(qa) and finite(qb)):
+                raise ValueError(f'event {k} has no cost at recall {t}')
+            saving += ra[k]['merge_dcs'] - (0.0 if B['operator'] == 'hnsw_separate' else rb[k]['merge_dcs'])
+            extra += qb - qa
+        return float('%.3g' % (saving / extra / (A['n'] / (events + 1.0))))   # the derived table keeps 3 digits
     if op == 'c5':
         sec = [k for k in c5_table(spec[1]) if k.startswith(spec[2])]
         if len(sec) != 1:

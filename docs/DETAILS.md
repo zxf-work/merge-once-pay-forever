@@ -87,8 +87,6 @@ directory names. Operator names in file names: `insert` = Ins-flat, `hnsw_insert
   (ten merges). The references differ, so these are not one cost axis.
 - **Closure's cross-to-intra found ratio** (`cluster/diag/gist_rerun/`, `cluster/diag/diagD_sift1m_*`): 0.16 (GIST1M),
   0.17 (SIFT1M). For HM-port on GIST1M each edge class recovers about half.
-- **Query-driven links.** The query-link experiment summarised in the paper's Section 5 was run with separate code;
-  neither that code nor its result files are in this repository.
 
 ## Design rules and parameters (paper Sections 6 and 7)
 
@@ -110,12 +108,25 @@ directory names. Operator names in file names: `insert` = Ins-flat, `hnsw_insert
   `cluster/pc64_bigann100m_sequential_R5_closure.json`, `cluster/job_job28/phases.json`): 0.16 W on the two-merge
   history; on the five-merge history the merges take 0.061, 0.087, 0.112, 0.149 and 0.173 W (17–21× faster than
   serial for 2.5–3.5× its CPU-seconds), 964 s for the whole history against 17,548 s serially.
-- **Break-even** (`results/derived/A_c5_breakeven_{0.9,0.95}.md`, written by `bench/driver/c5_breakeven.py`):
-  DEEP-100M 22 / 48, MS MARCO-100M 97; 1M with five merges 16–38; tiered at forty merges 7–20; unmerged 2.4 (ten
-  merges), 0.2–0.65 (forty), 0.16–0.65 (20–30% clustered deletes); GPU at recall 0.95 46–66 and 2.0–3.3. With
-  deletes: Closure vs insertion 5.6–12 (BigANN-10M), 8–23 (SIFT1M); JoinPath dominates hnswlib's delete path on
-  BigANN-10M and pays off above 4–11 on GIST1M. Merge vs search CPU per distance computation is about 70 vs 204 ns at
-  BigANN-100M. The break-even also falls merge by merge (the last merge's value is about half the cumulative one).
+- **Break-even** (`results/derived/A_c5_breakeven_{0.9,0.95}.md`, written by `bench/driver/c5_breakeven.py`; the
+  model and the row statuses are described at the top of that script, and `bench/tests/test_breakeven.py` checks it).
+  Each history is normalised by its mean leaf size, n/(merges+1). A row gives a value only when every merge event has
+  a cost for both operators at the target; otherwise it is `incomplete` (GloVe-100 at recall 0.95). Tiered rows compare
+  each event's output, which holds only part of the arrived vectors, so they are not workload thresholds.
+  Distance-count model, Closure vs Ins-flat at recall 0.9: 9.9 and 6.1 (BigANN-100M, five and ten merges), 8.3
+  (DEEP-100M), 30 (MS MARCO-100M), 12–24 at 1M with five merges (84 on GIST1M), 3.0–5.6 at twenty; at forty merges
+  0.12 on GloVe-100, while on DEEP1M and GIST1M insertion's merges cost less than Closure's. Unmerged vs Ins-hnsw: 1.1–1.4 at 100M with five merges, 0.85
+  with ten, 0.24–0.41 at 1M with forty (DEEP1M at the smallest search width), 0.11–0.75 under 20–30% clustered
+  deletes. GPU at recall 0.95: 46–66 and 2.0–3.3. With deletes, Closure vs insertion: 13–30 (BigANN-10M), 16–48
+  (SIFT1M), 7.5–31 (GIST1M).
+  CPU-time model (merge CPU-seconds against search distance computations times the measured time per computation):
+  Closure vs Ins-flat 3.6 and 2.4 (BigANN-100M, five and ten merges), 4.1 (DEEP-100M), 18 (MS MARCO-100M), 3.0–7.0 at
+  1M with five merges (41 on GIST1M); these are below the distance-count values because a merge distance computation costs less CPU
+  than a search one (about 70 vs 204 ns at BigANN-100M). For unmerged vs Ins-hnsw at 100M with five merges the time model gives the higher
+  value (1.6 vs 1.4 on BigANN, 2.1 vs 1.3 on DEEP, 1.1 vs 1.1 on MS MARCO), so the direction of the difference
+  depends on the pair. In this model JoinPath dominates hnswlib's delete path on
+  BigANN-10M; on GIST1M it costs more merge CPU but less search work and pays off above 4–11 queries per inserted
+  vector. The break-even also falls merge by merge (the last merge's value is about half the cumulative one).
 
 ## Platform
 
