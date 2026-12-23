@@ -84,10 +84,10 @@ for ax, (title, R, ops) in zip(axes, panels):
     ax.set_xlim(first - 0.4, R + 0.4); ax.set_xticks(range(first, R + 1))
     ax.set_title(title, loc='left', fontsize=6.3, pad=2)
 axes[0].set_ylabel(f'$H_r$ at recall {T}')
-fig.text(0.53, 0.025, 'merge round', ha='center', va='bottom', fontsize=7)
+fig.text(0.53, 0.025, 'merges so far', ha='center', va='bottom', fontsize=7)
 order = ['insert', 'hnsw_insert', 'lucene_rule', 'closure', 'hm_es', 'hm_merge', 'hnsw_separate']
 h = [Line2D([], [], **style(op, ms=3.2, lw=0.9)) for op in order]
-l = [NAME[op] + (' (beam 48)' if op == 'lucene_rule' else '') for op in order]
+l = [NAME[op] + (' (width 48)' if op == 'lucene_rule' else '') for op in order]
 # caption note (not in the legend): (a) line = order seed 11, band = min-max of 3 order seeds, filled markers;
 # (b)-(f) one run each, hollow markers
 fig.legend(h, l, loc='upper center', ncol=7, bbox_to_anchor=(0.5, 1.0), fontsize=6.5, columnspacing=1.4,

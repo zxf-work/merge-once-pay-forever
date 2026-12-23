@@ -1,13 +1,13 @@
-"""Paper Figure 2 (internal script number 3): a wide enough search for every incoming vertex removes erosion, and the
-beam it needs (the knee, D_R <= 0.05) grows with the data.
+"""Paper Figure 2 (script number 3): a wide enough search for every incoming vertex removes the overhead, and the
+beam that meets the criterion D_R <= 0.05 depends on the data and the index size.
 (a) SIFT1M, ef_c=100: D_R at recall 0.9 vs JoinPath's seeded-insertion beam, R=5 and R=10; HM-port at its default
     beam 10 and patched 48 (one run each). Beams 16-96 have three order seeds (seed 11 = gpu/del/, seeds 12/13 =
     gpu/r1/e1/): marker = seed 11, bar = min-max. Beams 5 and 10: one run (hollow).
-(b) knee by dataset: GIST1M (M=16, ef_c=200; beams 24-96 three seeds: seed 11 = gpu/sweep/, 12/13 = gpu/e1b/; beams 8
+(b) by dataset: GIST1M (M=16, ef_c=200; beams 24-96 three seeds: seed 11 = gpu/sweep/, 12/13 = gpu/e1b/; beams 8
     and 16 one run), BigANN-10M beam 48 (M=16, ef_c=100; seed 11 = gpu/sweep/bigann10m_M16_e100_del.json, 12/13 =
     gpu/e1b/), BigANN-100M beams 48 and 96 (seed 11 = cluster/big_*_lucene_rule{,_b96}.json, 12/13 = cluster/r1/).
-(c) coverage and candidate source, SIFT1M R=10, 20% seeds (one run each): D_R vs cumulative merge distance
-    computations / cumulative rebuild distance computations (flat references of the same rounds).
+(c) coverage and candidate source, SIFT1M R=10, 20% seeds (one run each): D_R vs the distance computations of the
+    ten merges together / the distance computations of one flat rebuild of the final set.
 D_R = mean over the evaluated rounds of (stored H_r at recall 0.9) - 1 (stored H_r = merged / fresh ev.cost, checked
 by bench/driver/sweep_table.py and check_figures.py). Input files: runs/RUN_MAP.md."""
 import os
@@ -34,8 +34,8 @@ def DR(path, op=None):
 
 def cum_dcs_flat(path):
     d = load(path); op = list(d['operators'])[0]; rs = d['operators'][op]['rounds']
-    num = sum(r['merge_dcs'] for r in rs); den = sum(d['fresh'][f'flat_r{r["round"]}']['build_dcs'] for r in rs)
-    return num / den, ['cumdcs_del', V.rel(path), op, 'flat']
+    num = sum(r['merge_dcs'] for r in rs); last = max(r['round'] for r in rs)
+    return num / d['fresh'][f'flat_r{last}']['build_dcs'], ['cumdcs_del_final', V.rel(path), op, 'flat']
 
 
 def seeded(label, files, op=None):
@@ -83,9 +83,9 @@ for R, ls in ((5, '-'), (10, '--')):
     a.plot([x * dx for x in px], py, ls=ls, lw=0.7, color=COL['hm_es'], marker=MK['hm_es'], ms=3.6, mfc='white', mec=COL['hm_es'],
            mew=0.8, label=f'HM-port R={R}')
 a.axhline(KNEE, **REF); a.axhline(0, color='#bbbbbb', lw=0.4)
-a.text(100, KNEE + 0.012, 'knee 0.05', fontsize=6, va='bottom', ha='right', color='#333333')
+a.text(100, KNEE + 0.012, 'criterion 0.05', fontsize=6, va='bottom', ha='right', color='#333333')
 a.set_xscale('log'); a.set_xticks(beams); a.set_xticklabels([str(x) for x in beams]); a.minorticks_off()
-a.set_xlabel('seeded-insertion beam'); a.set_ylabel(f'$D_R$ at recall {T}')
+a.set_xlabel('merge width $b$ (search width per incoming vertex)'); a.set_ylabel(f'$D_R$ at recall {T}')
 a.legend(loc='upper right', fontsize=6, handlelength=2.4)
 a.set_title('(a) SIFT1M', loc='left', fontsize=6.5, pad=2)
 
@@ -112,7 +112,7 @@ col, mk, ls = JSH['BigANN-100M']; draw(b, [48 * 1.07, 96 * 1.07], p100, col, mk,
 b.annotate('BigANN-100M', (68, 0.0), xytext=(0, -3), textcoords='offset points', ha='right', va='top', fontsize=6.3)
 b.set_ylim(-0.085, 0.49); b.axhline(KNEE, **REF); b.axhline(0, color='#bbbbbb', lw=0.4)
 b.set_xscale('log'); b.set_xticks(gb); b.set_xticklabels([str(x) for x in gb]); b.minorticks_off()
-b.set_xlabel('seeded-insertion beam'); b.set_ylabel(f'$D_R$ at recall {T}')
+b.set_xlabel('merge width $b$ (search width per incoming vertex)'); b.set_ylabel(f'$D_R$ at recall {T}')
 b.set_title('(b) JoinPath by dataset, R=5', loc='left', fontsize=6.5, pad=2)
 
 # (c) coverage and candidate source (Closure family)
@@ -127,10 +127,10 @@ cpts = [('closure, 20% seeds', 'cpu/del/beam_closure_sift1m_R10_sf0.20.json', M_
 for lab, rel, col, m, short, off, ha in cpts:
     p = os.path.join(root, rel)
     y, ys = DR(p); x, xs = cum_dcs_flat(p)
-    V.rec(f'(c) {lab} | D_R', y, ys); V.rec(f'(c) {lab} | cum merge dcs / rebuild', x, xs)
+    V.rec(f'(c) {lab} | D_R', y, ys); V.rec(f'(c) {lab} | cum merge dcs / final rebuild', x, xs)
     c.plot(x, y, marker=m, ms=4, ls='none', mfc='white', mec=col, mew=1.0)
     c.annotate(short, (x, y), xytext=off, textcoords='offset points', fontsize=6.3, ha=ha, va='center')
-c.axhline(0, **REF); c.set_ylim(-0.065, 0.4); c.set_xlim(0.09, 0.18); c.set_xticks([0.10, 0.12, 0.14, 0.16])
-c.set_xlabel('cum. merge dist. comp. / rebuild'); c.set_ylabel(f'$D_R$ at recall {T}')
+c.axhline(0, **REF); c.set_ylim(-0.065, 0.4); c.set_xlim(0.52, 1.02); c.set_xticks([0.6, 0.7, 0.8, 0.9, 1.0])
+c.set_xlabel('dist. comp. of ten merges / one rebuild'); c.set_ylabel(f'$D_R$ at recall {T}')
 c.set_title('(c) coverage, SIFT1M R=10, 20% seeds', loc='left', fontsize=6.5, pad=2)
 save(fig, out, 'fig3_beam_coverage', V)

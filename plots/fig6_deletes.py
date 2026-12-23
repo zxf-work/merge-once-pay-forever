@@ -1,4 +1,4 @@
-"""Paper Figure 5 (internal script number 6): under deletes, merges that search every incoming vertex stay near a
+"""Paper Figure 4 (script number 6): under deletes, merges that search every incoming vertex stay near a
 rebuild, while keeping tombstones instead of merging costs up to two orders of magnitude more search.
 H at recall 0.9 after five merges (round 5), R=5, per operator and delete workload (stored H_r, validated with
 valdel/del_summary: 0 mismatches). Panels (a)-(c): merged operators on a linear axis; panel (d): the unmerged segments
@@ -68,7 +68,7 @@ for ax, (ds, pat, spat, ws) in zip(axes[:3], P):
     ax.set_title(f'({"abc"[P.index((ds, pat, spat, ws))]}) {ds}, merged', loc='left', fontsize=6.5, pad=2)
 for ax in axes[1:3]:
     ax.set_yticklabels([])
-axes[0].set_ylabel(f'$H$ at recall {T}, round 5')
+axes[0].set_ylabel(f'$H$ at recall {T}, after 5 merges')
 
 # (d) unmerged segments, tombstones kept: log axis, the three datasets side by side per workload
 d = axes[3]

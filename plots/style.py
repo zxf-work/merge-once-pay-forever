@@ -56,7 +56,7 @@ COL = {k: v[1] for k, v in OPS.items()}
 MK = {k: v[2] for k, v in OPS.items()}
 LS = {k: v[3] for k, v in OPS.items()}
 
-# shades within one operator family (Figure 2c Closure variants, Figure 3b HM per dataset); darkest = most searching
+# shades within one operator family (Figure 2c Closure variants, Figure 5 HM per dataset); darkest = most searching
 CLOSURE_SHADES = ['#f9a77c', '#f47230', '#c4521b', '#8a3409']
 HM_SHADES = ['#f59a9b', '#ec4647', '#b92b2c', '#7d1718', '#c86f70']
 

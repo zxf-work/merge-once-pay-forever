@@ -1,4 +1,4 @@
-"""Paper Table 4 (tab:datasets; paper source tab2_datasets.tex, not shipped): the d and LID columns.
+"""Paper Table 3 (tab:datasets): the d and LID columns.
 LID = `lid_mle_k20` (MLE, k=20, 10K sample) and d = `dim` (or `d`) of results/A/datasets/*.json.
 n, Type and Metric are dataset facts (not stored in these JSONs) and are printed as text, not checked.
 Usage: python3 tab_datasets_lid.py [results/A]"""

@@ -1,4 +1,4 @@
-"""Paper Table 7 (tab:interventions; paper source tab4_interventions.tex, not shipped): fraction of the excess H-1 removed by repairs
+"""Paper Table 6 (tab:interventions): fraction of the excess H-1 removed by repairs
 after five sequential merges. recovery = (H0 - H_after) / (H0 - 1), H = dcs at matched recall vs a fresh graph.
 Inputs (all under results/A/cluster/diag/):
   Closure SIFT1M : diag_sift1m_seqR5_closure_r5.json (diagnosis D.1).

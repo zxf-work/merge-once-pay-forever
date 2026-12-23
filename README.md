@@ -15,27 +15,32 @@ result of a long chain of merges. Merge algorithms, however, are evaluated on on
 (including HNSW-Merger, FGIM and cuVS CAGRA's fast merge) over up to 40 merges at 1M vectors and up to 10 merges at
 100M (BigANN, DEEP, 1024-d MS MARCO), and compared each merged graph with a rebuild at equal recall.
 
-- **Cheap merges get worse with every merge.** After five merges at BigANN-100M, HNSW-Merger with the fixed setting of
-  its public code needs **1.8×** a rebuild's search work at recall 0.9 (2.0× after ten merges on SIFT1M). Recall
-  targets are still reached; the loss shows up as extra search work, which a single-merge evaluation does not show.
+- **Cheap merges need more search work as merges accumulate.** After five merges at BigANN-100M, HNSW-Merger with
+  the fixed setting of its public code needs **1.8×** a rebuild's search work at recall 0.9, up from 1.4× after two
+  (2.0× after ten merges on SIFT1M). Recall targets are still reached; the loss shows up as extra search work, which
+  a single-merge evaluation does not show.
 - **Not merging is worse.** Searching six unmerged segments independently costs **2.6–5.0×** a rebuild's search work.
-- **The cause is the edges between segments.** Restoring the lost degree with random edges recovers nothing; exact
-  cross-segment neighbours recover half to nearly all of the loss. What a merge needs is a search of its own for
-  every incoming vertex, with a wide enough beam.
-- **A cheap merge can be stable.** Built that way, our reimplementation of Lucene's merge path stays within **2–4%**
-  of a rebuild over ten merges on SIFT1M for about **a tenth** of a rebuild's distance computations. The beam it needs
-  grows with the data: at BigANN-100M Lucene's default of 48 leaves 6–11% extra work and 96 removes it; on GIST1M no
-  beam up to 96 is enough.
-- **Insertion is safe but expensive.** It stays within 8% of a rebuild at 100M (14% on MS MARCO text) and costs
-  0.74–0.85 of a rebuild's CPU over five merges. Our cheap, eroding merge beats it on BigANN-100M only below
-  18–101 queries per inserted vector.
-- **One configuration is not enough to rank merges.** Across 27 build settings insertion stays within ±0.02 of a
-  rebuild and HNSW-Merger always erodes, but the operators in between change order.
+- **The extra work sits in the edges between segments.** Adding random edges up to a rebuild's degree makes search
+  costlier; exact cross-segment neighbours remove 51–95% of the excess. What a merge needs is a search of its own
+  for every incoming vertex, with a wide enough search width (`beam` in the file names).
+- **A merge cheaper than insertion can stay near a rebuild, at a price that depends on the data.** Our
+  reimplementation of Lucene's merge path stays within **2–4%** of a rebuild on average over ten merges on SIFT1M
+  for **0.60** of one rebuild's distance computations (insertion: 0.96). At BigANN-100M Lucene's default width of 48
+  leaves 6–11% extra work and 96 removes it, for 0.84 of a rebuild (insertion: 0.86); on GIST1M no width up to 96 is
+  enough.
+- **Insertion is safe but expensive.** It stays within 8% of a rebuild at 100M on BigANN and DEEP (14% on MS MARCO
+  text), and its five merges use 0.77–0.90 of the distance computations of one rebuild of the final index. In a
+  simple workload model our cheap merge (Closure) costs less in total than insertion on BigANN-100M only below about
+  **10** queries per inserted vector.
+- **One configuration is not enough to rank merges.** Across 27 build settings insertion stays within ±0.03 of a
+  rebuild and HNSW-Merger always needs extra search work, but the operators in between change order.
 
 Two terms are used throughout:
 
 - **H_r**: the merged graph's search cost after merge *r* divided by the rebuild's, at the same recall. 1 means no loss.
-- **D_R**: the mean of H_r − 1 over a history of R merges. 0 means no loss.
+- **D_R**: the mean of H_r − 1 over the measured checkpoints of a history of R merges. 0 means no loss.
+
+Cumulative merge costs are the sum over the merges of a history divided by one rebuild of the final index.
 
 ## Repository layout
 
@@ -68,7 +73,7 @@ python3 repro/tables/check_tables.py results/A     # Python 3 standard library o
 ```
 
 This recomputes every cell of the numeric tables from the result JSONs and compares it with the paper. Expected last
-line: `132/132 cells OK, 0 not OK`.
+line: `138/138 cells OK, 0 not OK`.
 
 ```bash
 pip install numpy matplotlib
@@ -76,7 +81,7 @@ bash repro/make_figures.sh figures
 ```
 
 This redraws Figures 1–6 into `figures/`, prints every plotted value and checks each one against the result JSONs.
-Expected last line: `check_figures: 617 passed, 0 failed`.
+Expected last line: `check_figures: 576 passed, 0 failed`.
 
 To trace one number, open `runs/RUN_MAP.md`: it maps every figure, table and text result to its result files.
 

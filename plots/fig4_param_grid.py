@@ -1,4 +1,4 @@
-"""Paper Figure 4: D_R at recall 0.9 per operator across the build-parameter grid (SIFT1M 14, GIST1M 9,
+"""Paper Figure 3 (script number 4): D_R at recall 0.9 per operator across the build-parameter grid (SIFT1M 14, GIST1M 9,
 BigANN-10M 4 (M, ef_c) points), read and validated through bench/driver/sweep_table.load (same checks as its
 tables). Tick labels: ef_c, grouped under a shared M label. One run per point (seed 11), so no seed bars; markers are
 filled because every point is a single run of the same kind (stated in the caption).

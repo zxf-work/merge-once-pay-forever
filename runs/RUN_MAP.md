@@ -13,21 +13,22 @@ an experiment, take its command from `COMMANDS.tsv`, where `$DATA_ROOT`, `$WORK`
 | Paper | Regenerate | Inputs (under `results/A/`) | Produced by (`runs/`) |
 |---|---|---|---|
 | Figure 1 (trajectories at 100M) | `plots/fig1_trajectories.py` | `cluster/big/big_{bigann100m,deep100m}_*`, `cluster/msmarco100m/`, `cluster/f2ext/f2ext_bigann100m_*`, `cluster/big_bigann100m_sequential_R5_lucene_rule*.json`, seeds 12/13: `cluster/r1/` | `big_submit.sh` + `big_cluster.sbatch` (+ `stage_lib.sh`, see `README_staging.md`) |
-| Figure 2 (beam width; knee by dataset; coverage) | `plots/fig3_beam_coverage.py` | `gpu/del/beam_sift1m_R{5,10}_b*.json` + seeds `gpu/r1/e1/`, `cpu/beam/`, `gpu/sweep/gist1m_M16_e200_lucene_b*.json` + seeds `gpu/e1b/`, `gpu/sweep/bigann10m_M16_e100_del.json` + seeds `gpu/e1b/`, `cluster/big_*_lucene_rule*.json` + seeds `cluster/r1/`, `cpu/del/{beam_closure,cs,cov1}_*` | `beam_gpu.sh`, `e1_gpu.sh`, `e1b_gpu.sh`, `run_beam_cpu.sh`, `closure_search_cpu.sh`, `cover_cpu.sh`, `big_cluster.sbatch` |
-| Figure 3 (cost frontier, BigANN-100M; HM lambda) | `plots/fig2_cost_frontier.py` | `cluster/big/`, `cluster/f2ext/`, `cluster/pc64_*`, `cluster/big_*_lucene_rule*.json`, seeds `cluster/r1/`; (b) `cluster/e3/f2ext/`, `cpu/r1/e3/`, `cpu/r1/dl/` (published rule), `cpu/f2ext/*_hm_merge.json`, `cpu/r1/e1/f2ext_*_hm_merge.json` | `big_cluster.sbatch`, `f2time_cluster.sbatch`, `r1_cluster_submit.sh` |
-| Figure 4 (build-parameter grid) | `plots/fig4_param_grid.py .` | `*/sweep/*.json` | `sweep_cluster.sbatch`, `sweep_del.sh`, `sweep_ext.sh`, `sweep_lists.sh` |
-| Figure 5 (deletes) | `plots/fig6_deletes.py` | `cpu/del/del_sift1m_*`, `cpu/del10m/`, `gpu/del/del_gist1m_*`, seeds `cpu/e1b/del_*`, `gpu/e1b/del_*` | `del_cpu.sh`, `c6_queue.sh`, `gpu_chain_1112.sh`, `gpu_chain_1113.sh` |
-| Figure 6 (break-even) | `bench/driver/c5_breakeven.py` then `plots/fig5_breakeven.py` | lifecycle JSONs of Figures 1, 5 and the 1M matrix; `gpu/cagra/` | (analysis only) |
-| Table 1 (prior work vs ours) | — | summarises numbers of §4–§8 (rows below) | — |
-| Table 2 (operators), Table 3 (notation) | — | no measured values | — |
-| Table 4 (datasets, LID) | `repro/tables/tab_datasets_lid.py` | `datasets/*.json` | `bench/driver/dataset_stats.py` |
-| Table 5 (capped histories) | `repro/tables/tab_capped.py` | `cluster/e8/` | `r1_cluster_submit.sh` (E8 entries) |
-| Table 6 (cuVS CAGRA) | `repro/tables/tab_gpu.py` | `gpu/cagra/` | `gpu_chain_1112.sh`, `gpu_chain_1113.sh` (`bench/gpu/cagra_lifecycle.py`) |
-| Table 7 (interventions) | `repro/tables/tab_interventions.py` | `cluster/diag/`, `cluster/diag/gist_rerun/` | `diag_cluster.sbatch`, `diagD_cluster.sbatch` |
-| Per-operator merge cost table (BigANN-100M) | `repro/tables/tab_cost.py` | same files as Figure 3(a) | as Figure 3 |
+| Figure 2 (merge width; width by dataset and size; coverage) | `plots/fig3_beam_coverage.py` | `gpu/del/beam_sift1m_R{5,10}_b*.json` + seeds `gpu/r1/e1/`, `cpu/beam/`, `gpu/sweep/gist1m_M16_e200_lucene_b*.json` + seeds `gpu/e1b/`, `gpu/sweep/bigann10m_M16_e100_del.json` + seeds `gpu/e1b/`, `cluster/big_*_lucene_rule*.json` + seeds `cluster/r1/`, `cpu/del/{beam_closure,cs,cov1}_*` | `beam_gpu.sh`, `e1_gpu.sh`, `e1b_gpu.sh`, `run_beam_cpu.sh`, `closure_search_cpu.sh`, `cover_cpu.sh`, `big_cluster.sbatch` |
+| Figure 3 (build-parameter grid) | `plots/fig4_param_grid.py .` | `*/sweep/*.json` | `sweep_cluster.sbatch`, `sweep_del.sh`, `sweep_ext.sh`, `sweep_lists.sh` |
+| Figure 4 (deletes) | `plots/fig6_deletes.py` | `cpu/del/del_sift1m_*`, `cpu/del10m/`, `gpu/del/del_gist1m_*`, seeds `cpu/e1b/del_*`, `gpu/e1b/del_*` | `del_cpu.sh`, `c6_queue.sh`, `gpu_chain_1112.sh`, `gpu_chain_1113.sh` |
+| Figure 5 (HM lambda: D_R against cumulative merge CPU) | `plots/fig2_cost_frontier.py` | `cluster/e3/f2ext/`, `cluster/f2ext/`, seeds `cluster/r1/`, `cpu/r1/e3/`, `cpu/r1/dl/` (published rule), `cpu/f2ext/*_hm_merge.json`, `cpu/r1/e1/f2ext_*_hm_merge.json` | `big_cluster.sbatch`, `f2time_cluster.sbatch`, `r1_cluster_submit.sh`, `dl_cpu.sh` |
+| Figure 6 (break-even) | `bench/driver/c5_breakeven.py` then `plots/fig5_breakeven.py` | lifecycle JSONs of Figures 1, 4 and the 1M matrix; `gpu/cagra/` | (analysis only) |
+| Table 1 (published statements vs this study) | — | summarises numbers of §4–§7 (rows below) | — |
+| Table 2 (operators) | — | no measured values | — |
+| Table 3 (datasets, LID) | `repro/tables/tab_datasets_lid.py` | `datasets/*.json` | `bench/driver/dataset_stats.py` |
+| Table 4 (capped histories) | `repro/tables/tab_capped.py` | `cluster/e8/` | `r1_cluster_submit.sh` (E8 entries) |
+| Table 5 (cuVS CAGRA) | `repro/tables/tab_gpu.py` | `gpu/cagra/` | `gpu_chain_1112.sh`, `gpu_chain_1113.sh` (`bench/gpu/cagra_lifecycle.py`) |
+| Table 6 (repairs) | `repro/tables/tab_interventions.py` | `cluster/diag/`, `cluster/diag/gist_rerun/` | `diag_cluster.sbatch`, `diagD_cluster.sbatch` |
+| Table 7 (coverage and candidate source) | values of Figure 2(c) (`plots/fig3_beam_coverage.py`) | `cpu/del/beam_closure_sift1m_R10_sf0.20.json`, `cpu/del/cs_sift1m_R10_sf0.20_b8.json`, `cpu/del/cov1_sift1m_R10_{closure,cs_b8}.json` | `closure_search_cpu.sh`, `cover_cpu.sh` |
+| Table 8 (one merge at BigANN-100M) | `repro/tables/tab_cost.py` | `cluster/big/big_bigann100m_sequential_R5_{insert,hnsw_insert,closure}.json`, `cluster/pc64_bigann100m_sequential_R5_closure.json`, `cluster/big_bigann100m_sequential_R5_lucene_rule{,_b96}.json`, `cluster/f2ext/f2ext_bigann100m_sequential_R5_{hm_merge,hm_es}.json` | `big_cluster.sbatch`, `f2time_cluster.sbatch` |
 
 `bash repro/make_figures.sh` regenerates all six figures; `python3 repro/tables/check_tables.py results/A` recomputes
-Tables 4–7 and the per-operator cost table and compares every cell with the paper (132/132 cells).
+Tables 3–6 and 8 and compares every cell with the paper (138/138 cells).
 
 ## Text results by section
 
@@ -36,25 +37,25 @@ Tables 4–7 and the per-operator cost table and compares every cell with the pa
 | §3 entry-vertex confound (20K) | `cpu/entry_check_sift1m_n20000.json` | `exp/eab_entry_check.py` |
 | §3 interpolation and tail checks | per-query traces (release asset, see README step 5); `cpu/tail/`, `gpu/tail/` | `bench/driver/tail_erosion.py` |
 | §3 tail check: per-query cost-to-reach | per-query traces (release asset); outputs `local_mac/tail/tail_reach.{json,txt}` | `bench/driver/tail_reach.py` |
-| §3 noise, own vs shared medoid (MS MARCO-100M) | `cluster/msmarco100m/` | `big_cluster.sbatch` |
+| §3 noise, own vs common entry vertex (MS MARCO-100M) | `cluster/msmarco100m/` | `big_cluster.sbatch` |
 | §3 dcs vs time, per-computation cost | `cluster/diag/`, `cluster/numa_val/` | `diag_cluster.sbatch`, `numa_validate_cluster.sbatch`, `readback_probe_cluster.sbatch` |
-| §3 / §4 seed spreads and query-bootstrap intervals (E1/E2) | `cluster/r1/`, `cpu/r1/`, `gpu/r1/`, `cpu/e1b/`, `gpu/e1b/` (`ci_*.json`) | `r1_cluster_submit.sh`, `e1_cpu.sh`, `e1_gpu.sh`, `e1b_cpu.sh`, `e1b_gpu.sh`; `bench/driver/ci.py` |
+| §3 / §4 spread over input orders and query-bootstrap intervals (E1/E2) | `cluster/r1/`, `cpu/r1/`, `gpu/r1/`, `cpu/e1b/`, `gpu/e1b/` (`ci_*.json`) | `r1_cluster_submit.sh`, `e1_cpu.sh`, `e1_gpu.sh`, `e1b_cpu.sh`, `e1b_gpu.sh`; `bench/driver/ci.py` |
 | §4 1M operator matrix (sequential / tiered / leveled, R up to 40) | `cluster/f2_*`, `cpu/f2_sift1m_*`, `summary/f2_rounds.csv` | `f2_cluster_submit.sh` + `f2_cluster.sbatch`, `f2_cpu_matrix.sh`; `bench/driver/collect.py` |
 | §4 100M histories (BigANN, DEEP, MS MARCO) | `cluster/big/`, `cluster/msmarco100m/`, `cluster/msmarco10m_diag/` | `big_submit.sh`, `big_cluster.sbatch` |
 | §4 published merges (HM, HM-port, FGIM) | `cpu/f2ext/`, `cluster/f2ext/`, `cluster/f2time/`, `cpu/f1/`, `cluster/f1/` | `f2ext_cpu.sh`, `f2time_cluster.sbatch`, `f1_build_and_100k.sh`, `f1_chain2.sh`, `f1_lowload.sh`, `f1_export.sh`, `big_cluster.sbatch` (100M, 10M); drivers `bench/driver/lifecycle_ext.py`, `bench/driver/oneshot.py` |
 | §4 HM λ schedules (E3) | `cluster/e3/`, `cpu/r1/e3/` | `r1_cluster_submit.sh` (e3), `e1_cpu.sh` |
-| §4 HM published dynamic λ (1M, three seeds) | `cpu/r1/dl/` (`ci_dl.json`) | `dl_cpu.sh`; `bench/driver/ci.py` |
-| §4 unmerged search, shared bound (E4) | `cpu/e4/` | `e4_cpu.sh` |
+| §4 HM published dynamic λ (1M, three input orders) | `cpu/r1/dl/` (`ci_dl.json`) | `dl_cpu.sh`; `bench/driver/ci.py` |
+| §4 unmerged search, shared bound (E4; not used in the paper's text) | `cpu/e4/` | `e4_cpu.sh` |
 | §4 capped histories (E8) | `cluster/e8/` | `r1_cluster_submit.sh` |
 | §4 GPU merging | `gpu/cagra/` | `gpu_chain_1112.sh`, `gpu_chain_1113.sh` |
-| §5 search anatomy and interventions | `cluster/diag/` | `diag_cluster.sbatch`, `diagD_cluster.sbatch`; `bench/driver/diagD_summary.py` |
-| §5 search width (beam sweeps, HM-port beam) | `gpu/del/beam_*`, `cpu/beam/`, `gpu/e1b/` (GIST1M seeds) | `beam_gpu.sh`, `e1_gpu.sh`, `e1b_gpu.sh`, `run_beam_cpu.sh`, `run_beam_gist_cpu.sh` (HM-port beam; its source tree: `third_party/fetch_third_party.sh`) |
+| §5 where the extra work goes, repairs | `cluster/diag/` | `diag_cluster.sbatch`, `diagD_cluster.sbatch`; `bench/driver/diagD_summary.py` |
+| §5 / §6 merge width (`beam` sweeps, HM-port width) | `gpu/del/beam_*`, `cpu/beam/`, `gpu/e1b/` (GIST1M seeds) | `beam_gpu.sh`, `e1_gpu.sh`, `e1b_gpu.sh`, `run_beam_cpu.sh`, `run_beam_gist_cpu.sh` (HM-port beam; its source tree: `third_party/fetch_third_party.sh`) |
 | §5 coverage and candidate source | `cpu/del/{cs,cov1,cov2,gist_R10}_*` | `closure_search_cpu.sh`, `cover_cpu.sh`, `gist_pair_cpu.sh`, `gist_reach_cpu.sh`, `gist_degmatch_cpu.sh` |
-| §6 Rule 5 parallel Closure | `cpu/pc/`, `cluster/pc*_closure.json`, `cluster/job*/phases.json` | `big_cluster.sbatch` (pc runs) |
-| §7 build-parameter grid | `*/sweep/` | `sweep_*`; `bench/driver/sweep_table.py` |
-| §8 merge cost axes | `cluster/big/`, `cluster/f2time/`, `cluster/pc*` | `f2time_cluster.sbatch`, `big_cluster.sbatch` |
-| §8 deletes, updates, tombstones | `cpu/del/`, `cpu/del10m/`, `gpu/del/`, `cpu/e1b/`, `gpu/e1b/` | `del_cpu.sh`, `c6_queue.sh`, `gpu_chain_111{2,3}.sh`, `e1b_*`; `bench/driver/del_summary.py` |
-| §8 break-even | `results/derived/A_c5_breakeven_{0.9,0.95}.md` | `bench/driver/c5_breakeven.py` |
+| §7 parallel Closure | `cpu/pc/`, `cluster/pc*_closure.json`, `cluster/job*/phases.json` | `big_cluster.sbatch` (pc runs) |
+| §6 build-parameter grid | `*/sweep/` | `sweep_*`; `bench/driver/sweep_table.py` |
+| §7 merge cost axes | `cluster/big/`, `cluster/f2time/`, `cluster/pc*` | `f2time_cluster.sbatch`, `big_cluster.sbatch` |
+| §6 deletes, updates, tombstones | `cpu/del/`, `cpu/del10m/`, `gpu/del/`, `cpu/e1b/`, `gpu/e1b/` | `del_cpu.sh`, `c6_queue.sh`, `gpu_chain_111{2,3}.sh`, `e1b_*`; `bench/driver/del_summary.py` |
+| §7 break-even | `results/derived/A_c5_breakeven_{0.9,0.95}.md` | `bench/driver/c5_breakeven.py` |
 
 ## Harness checks (not paper results)
 

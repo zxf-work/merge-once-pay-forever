@@ -11,6 +11,7 @@ Spec language (file paths are relative to the results root, recall target 0.9):
   ['min', [spec, ...]], ['max', [...]]  min / max over the specs (seed ranges)
   ['DR', file, [path to rounds], key]   mean over rounds of (round[key]['0.9'] - 1), rounds without a finite value skipped
   ['cumdcs_del', file, op, fam]         sum(op rounds merge_dcs) / sum(fresh['<fam>_r<round>'].build_dcs)
+  ['cumdcs_del_final', file, op, fam]   sum(op rounds merge_dcs) / fresh['<fam>_r<last round>'].build_dcs
   ['c5', target, section, run, col]     column `col` of row `run` in section `section` of the output of
                                         bench/driver/c5_breakeven.py <target> <results root> (re-run here)
   ['rho', target, fileA, fileB, key]    break-even queries per inserted vector between the lifecycle records of a
@@ -87,6 +88,10 @@ def ev(spec):
     if op == 'cumdcs_del':
         d = js(spec[1]); rs = d['operators'][spec[2]]['rounds']
         return sum(r['merge_dcs'] for r in rs) / sum(d['fresh'][f"{spec[3]}_r{r['round']}"]['build_dcs'] for r in rs)
+    if op == 'cumdcs_del_final':
+        d = js(spec[1]); rs = d['operators'][spec[2]]['rounds']
+        last = max(r['round'] for r in rs)
+        return sum(r['merge_dcs'] for r in rs) / d['fresh'][f"{spec[3]}_r{last}"]['build_dcs']
     if op == 'rho':
         t, A, B, key = spec[1], js(spec[2]), js(spec[3]), spec[4]
         events = A['n_merges']

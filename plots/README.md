@@ -5,10 +5,10 @@ The script numbers do not follow the paper's figure numbers. Map:
 | Paper | Script | Size (in) | Run (from the package root) |
 |---|---|---|---|
 | Figure 1 (H after each merge at 100M, 1 x 6 panels) | `fig1_trajectories.py` | 7.0 x 1.62 | `python3 plots/fig1_trajectories.py results/A figures` |
-| Figure 2 ((a) beam width SIFT1M, (b) knee by dataset, (c) coverage) | `fig3_beam_coverage.py` | 7.0 x 1.85 | `python3 plots/fig3_beam_coverage.py results/A figures` |
-| Figure 3 ((a) merge cost vs H at BigANN-100M, (b) HM lambda vs cost) | `fig2_cost_frontier.py` | 3.33 x 3.0 | `python3 plots/fig2_cost_frontier.py results/A figures [--dynamic=DIR]` |
-| Figure 4 (build-parameter grid) | `fig4_param_grid.py` | 7.0 x 1.45 | `python3 plots/fig4_param_grid.py . figures` (takes the package root) |
-| Figure 5 (deletes: merged operators; unmerged with tombstones) | `fig6_deletes.py` | 7.0 x 1.62 | `python3 plots/fig6_deletes.py results/A figures` |
+| Figure 2 ((a) merge width on SIFT1M, (b) merge width by dataset and size, (c) coverage) | `fig3_beam_coverage.py` | 7.0 x 1.85 | `python3 plots/fig3_beam_coverage.py results/A figures` |
+| Figure 3 (build-parameter grid) | `fig4_param_grid.py` | 7.0 x 1.45 | `python3 plots/fig4_param_grid.py . figures` (takes the package root) |
+| Figure 4 (deletes: merged operators; unmerged with tombstones) | `fig6_deletes.py` | 7.0 x 1.62 | `python3 plots/fig6_deletes.py results/A figures` |
+| Figure 5 (HM lambda: D_R against cumulative merge CPU) | `fig2_cost_frontier.py` | 3.33 x 1.75 | `python3 plots/fig2_cost_frontier.py results/A figures [--dynamic=DIR]` |
 | Figure 6 (break-even rho*, dot plot) | `fig5_breakeven.py` | 3.33 x 2.4 | `python3 plots/fig5_breakeven.py results/derived/A_c5_breakeven_0.9.md figures` |
 
 `bash repro/make_figures.sh [OUT]` runs all six (and regenerates `results/derived/A_c5_breakeven_{0.9,0.95}.md`
@@ -26,5 +26,7 @@ exits non-zero on any mismatch.
 
 Seeds: where three order seeds exist (seed 11 = the base file, seeds 12/13 = `*_s12` / `*_s13` in `r1/`, `e1/`,
 `e1b/`), the marker or line is seed 11 and the bar or band is the min-max over the three; single runs are hollow
-markers. Figure 3(b) accepts `--dynamic=DIR` to add the published dynamic-lambda HM runs (off by default).
+markers. Figure 5 accepts `--dynamic=DIR` to add the published dynamic-lambda HM runs (`make_figures.sh` passes it).
+In Figure 2(c) the x axis is the distance computations of the ten merges over those of one flat rebuild of the final
+index.
 `runs/RUN_MAP.md` lists the input files and launch scripts per figure.

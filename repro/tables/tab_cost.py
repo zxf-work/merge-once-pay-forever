@@ -1,31 +1,31 @@
-"""Paper table tab:cost (paper source tables/tab6_cost.tex): per-operator cost of the round-5 merge (16.7M vectors into
-83.3M) at BigANN-100M, sequential R=5, and H at recall 0.9 after five merges. Same sources as plots/fig2_cost_frontier.py.
+"""Paper table tab:cost: per-operator cost of the fifth merge (16.7M vectors into 83.3M) at BigANN-100M, sequential
+history of five merges, and H at recall 0.9 after five merges.
+Every ratio divides by the 64-thread rebuild of the operator's OWN graph family built in the SAME job (flat:
+fresh_refs['5']; HNSW: fresh_refs['5'] or fresh.hnsw_r5). The same build takes 864-1,903 s of wall-clock in different
+jobs, so a rebuild from another job is not a usable time baseline.
 Columns:
   threads  merge threads: lifecycle runs = args.threads (64), except Closure: rounds[4].closure_threads_used when the
-           harness recorded it (64, job28), else 1 (the closure step of the main F2 job ran serially; its merge CPU-s
-           equals its wall-clock); HM / HM-port: rounds[4].threads; JoinPath: args.threads (concurrent join).
-  wall     round-5 merge_wall_s / W, W = fresh_refs['5'].wall_s of big_bigann100m_sequential_R5_hnsw_insert.json (the
-           64-thread hnswlib 100M rebuild of the main F2 job, 1,656 s). A dagger marks runs from a different node
-           allocation than W (cross-job wall-clock varies about +-25%).
-  dcs      round-5 merge_dcs / the same job's rebuild of the operator's OWN family (flat: fresh_refs['5'].dcs, about
-           1,621 G; HNSW: fresh_refs['5'].dcs or .build_dcs, or fresh.hnsw_r5.build_dcs, about 331 G).
-  CPU      round-5 merge_cpu_s / the same job's own-family rebuild CPU-s (cpu_s / build_cpu_s).
-  H        H at recall 0.9 after five merges (flat: shared medoid H_r_medoid; HNSW family: H_r).
-Usage: python3 tab_cost.py [results/A] [--latex]  (--latex prints the paper's tables/tab6_cost.tex)"""
+           harness recorded it (64), else 1 (the serial Closure run; its merge CPU-s equals its wall-clock);
+           HM / HM-port: rounds[4].threads; JoinPath: args.threads (concurrent join).
+  wall     merge_wall_s of the fifth merge / wall-clock of the same job's own-family rebuild.
+  dcs      merge_dcs / the same rebuild's distance computations (flat about 1,621 G; HNSW about 331 G).
+  CPU      merge_cpu_s / the same rebuild's CPU-seconds.
+  H        H at recall 0.9 after five merges (flat: shared entry vertex, H_r_medoid; HNSW family: H_r).
+Usage: python3 tab_cost.py [results/A] [--latex]  (--latex prints the table as LaTeX)"""
 import sys
 
 from _common import fmt, load, print_table, results_root
 
 B = 'cluster/'
-ROWS = [  # (row label, file, format, family, dagger on wall)
-    ('JoinPath, beam 48', B + 'big_bigann100m_sequential_R5_lucene_rule.json', 'del', 'hnsw', True),
-    ('JoinPath, beam 96', B + 'big_bigann100m_sequential_R5_lucene_rule_b96.json', 'del', 'hnsw', True),
-    ('Ins-hnsw', B + 'big/big_bigann100m_sequential_R5_hnsw_insert.json', 'life', 'hnsw', False),
-    ('Ins-flat', B + 'big/big_bigann100m_sequential_R5_insert.json', 'life', 'flat', False),
-    ('Closure, 64 threads', B + 'pc64_bigann100m_sequential_R5_closure.json', 'life', 'flat', True),
-    ('Closure, serial', B + 'big/big_bigann100m_sequential_R5_closure.json', 'life', 'flat', False),
-    ('HM', B + 'f2ext/f2ext_bigann100m_sequential_R5_hm_merge.json', 'ext', 'hnsw', True),
-    ('HM-port (serial)', B + 'f2ext/f2ext_bigann100m_sequential_R5_hm_es.json', 'ext', 'hnsw', True),
+ROWS = [  # (row label, file, format, family)
+    ('JoinPath, width 48', B + 'big_bigann100m_sequential_R5_lucene_rule.json', 'del', 'hnsw'),
+    ('JoinPath, width 96', B + 'big_bigann100m_sequential_R5_lucene_rule_b96.json', 'del', 'hnsw'),
+    ('Ins-hnsw', B + 'big/big_bigann100m_sequential_R5_hnsw_insert.json', 'life', 'hnsw'),
+    ('Ins-flat', B + 'big/big_bigann100m_sequential_R5_insert.json', 'life', 'flat'),
+    ('Closure', B + 'pc64_bigann100m_sequential_R5_closure.json', 'life', 'flat'),
+    ('Closure, serial', B + 'big/big_bigann100m_sequential_R5_closure.json', 'life', 'flat'),
+    ('HM', B + 'f2ext/f2ext_bigann100m_sequential_R5_hm_merge.json', 'ext', 'hnsw'),
+    ('HM-port (serial)', B + 'f2ext/f2ext_bigann100m_sequential_R5_hm_es.json', 'ext', 'hnsw'),
 ]
 COLS = ['threads', 'wall', 'dcs', 'CPU', 'H']
 T = '0.9'
@@ -39,17 +39,17 @@ def sig2(x):
 
 
 def raw(root):
-    W = load(root, B + 'big/big_bigann100m_sequential_R5_hnsw_insert.json')['fresh_refs']['5']['wall_s']
     out = {}
-    for name, f, kind, fam, dag in ROWS:
+    for name, f, kind, fam in ROWS:
         d = load(root, f)
         if kind == 'del':
             r = d['operators']['lucene_rule']['rounds'][4]; ref = d['fresh']['hnsw_r5']
             thr = d['args']['threads']
-            dcs_ref, cpu_ref, h = ref['build_dcs'], ref['build_cpu_s'], r['H_r'][T]
+            dcs_ref, cpu_ref, wall_ref, h = ref['build_dcs'], ref['build_cpu_s'], ref['build_wall_s'], r['H_r'][T]
         else:
             r = d['rounds'][4]; ref = d['fresh_refs']['5']
             dcs_ref = ref.get('dcs', ref.get('build_dcs')); cpu_ref = ref.get('cpu_s', ref.get('build_cpu_s'))
+            wall_ref = ref.get('wall_s', ref.get('build_wall_s'))
             if kind == 'ext':
                 thr = r['threads']
             elif d['operator'] == 'closure':
@@ -58,8 +58,8 @@ def raw(root):
                 thr = d['args']['threads']
             h = r['H_r_medoid' if fam == 'flat' else 'H_r'][T]
         assert r['round'] == 5
-        out[name] = dict(threads=thr, wall=r['merge_wall_s'] / W, dcs=r['merge_dcs'] / dcs_ref,
-                         CPU=r['merge_cpu_s'] / cpu_ref, H=h, dagger=dag, W=W)
+        out[name] = dict(threads=thr, wall=r['merge_wall_s'] / wall_ref, dcs=r['merge_dcs'] / dcs_ref,
+                         CPU=r['merge_cpu_s'] / cpu_ref, H=h, wall_ref=wall_ref)
     return out
 
 
@@ -75,21 +75,15 @@ def compute(root):
 
 
 def latex(root):
-    v = compute(root); rw = raw(root)
-    W = next(iter(rw.values()))['W']
-    L = [r'% Tab: per-operator merge cost at BigANN-100M, round-5 merge (16.7M into 83.3M). Generated by',
-         r'% repro/tables/tab_cost.py --latex (do not edit by hand).',
-         r'\begin{table}[t]', r'\centering', r'\small',
-         r"\caption{At equal parallelism every 64-thread merge takes 0.14--0.22 of a rebuild's wall-clock, while their "
-         r"distance computations differ about 5$\times$. BigANN-100M, round-5 merge (16.7M into 83.3M vectors). Wall: "
-         r"merge wall-clock over one 64-thread hnswlib rebuild (" + f'{W:,.0f}'.replace(',', '{,}') + r"\,s); "
-         r"$^\dagger$run in a different node allocation ($\pm25\%$). Dist.\ comp.\ and CPU: over the same job's rebuild "
-         r"of the operator's own family (flat or hnswlib). $H$: at recall 0.9 after five merges.}",
+    v = compute(root)
+    L = [r'\begin{table}[t]', r'\centering', r'\small',
+         r"\caption{One merge at BigANN-100M: the fifth merge (16.7M into 83.3M vectors) over the 64-thread rebuild of "
+         r"the same job and graph family, in wall-clock, distance computations and CPU-seconds. $H$: at recall 0.9 "
+         r"after five merges.}",
          r'\label{tab:cost}', r'\begin{tabular}{@{}lrrrrr@{}}', r'\toprule',
-         r'Operator & Thr. & Wall & Dist.\ comp. & CPU & $H$ \\', r'\midrule']
+         r'Operator & Threads & Wall & Dist.\ comp. & CPU & $H$ \\', r'\midrule']
     for name, *_ in ROWS:
-        wall = v[(name, 'wall')] + (r'$^\dagger$' if rw[name]['dagger'] else '')
-        L.append(f"{name} & {v[(name, 'threads')]} & {wall} & {v[(name, 'dcs')]} & {v[(name, 'CPU')]} & "
+        L.append(f"{name} & {v[(name, 'threads')]} & {v[(name, 'wall')]} & {v[(name, 'dcs')]} & {v[(name, 'CPU')]} & "
                  f"{v[(name, 'H')]} \\\\")
     L += [r'\bottomrule', r'\end{tabular}', r'\end{table}']
     return '\n'.join(L)
@@ -102,10 +96,12 @@ def main():
         print(latex(root))
         return
     v = compute(root)
-    rows = [[n] + [v[(n, c)] + ('+' if c == 'wall' and dag else '') for c in COLS] for n, _, _, _, dag in ROWS]
-    print('Table tab:cost (BigANN-100M round-5 merge; wall / 64-thread hnswlib rebuild, + = other node allocation; '
-          'dcs and CPU / same-job own-family rebuild; H at recall 0.9 after five merges)')
+    rows = [[n] + [v[(n, c)] for c in COLS] for n, *_ in ROWS]
+    print('Table tab:cost (BigANN-100M, fifth merge; wall, dcs and CPU / the same job\'s 64-thread rebuild of the '
+          'operator\'s own graph family; H at recall 0.9 after five merges)')
     print_table(['Operator'] + COLS, rows)
+    for n, w in sorted((n, x['wall_ref']) for n, x in raw(root).items()):
+        print(f'  rebuild wall-clock in the job of {n}: {w:,.0f} s')
 
 
 if __name__ == '__main__':

@@ -1,4 +1,4 @@
-"""Paper Table 6 (tab:gpu; paper source tab5_gpu.tex, not shipped): cuVS CAGRA, five sequential merges, degree 64.
+"""Paper Table 5 (tab:gpu): cuVS CAGRA, five sequential merges, degree 64.
 Input: results/A/gpu/cagra/cagra_<set>_R5_deg64.json.
   H      = cost(chain) / cost(fresh CAGRA build of the same live set) at recall 0.9, cost = CPU distance
            computations, from eval[<round>][<chain>]['cpu_curve'] vs eval[<round>]['fresh']['cpu_curve']
