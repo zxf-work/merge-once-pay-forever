@@ -1,0 +1,5 @@
+loaded gist1m n=1000000 d=960 (source float32, harness float32) nq=1000 in 2.2s; sequential R=5 L=6 M=16 efc=100 lambda=4 threads=64 merge_threads=1 fresh_rounds=[] machine=cluster load=[1.02, 2.24, 10.25] harness=56c416019d05a89b
+history: r1:0+1->6(166667+166667) r2:6+2->7(333334+166667) r3:7+3->8(500001+166667) r4:8+4->9(666668+166666) r5:9+5->10(833334+166666)
+input files ready in /tmp/mvi_f2time_job10/run (0.0s)
+rebuild_hnsw: size=1000000 threads=1 build cpu=530.3s wall=532.4s rss=7655MB recall@100=0.7909 -> /tmp/mvi_f2time_job10/out/f2time_gist1m_sequential_R5_t1_rep1_rebuild_hnsw.json
+  [rebuild_hnsw total 533s, rss=7655MB, load=[1.0, 1.2, 6.21]]

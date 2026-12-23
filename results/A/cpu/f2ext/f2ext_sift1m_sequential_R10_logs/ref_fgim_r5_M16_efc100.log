@@ -1,0 +1,41 @@
+$ ${HOME}/mvi_ext/build/fgim/fgim_chain rebuild 16 100 8 ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/ref_fgim_r5_M16_efc100 ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/labelmap.i64 ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_0.fvecs ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_1.fvecs ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_2.fvecs ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_3.fvecs ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_4.fvecs ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_5.fvecs
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_0.fvecs
+[Thread 0] Vector size: 90910
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_1.fvecs
+[Thread 0] Vector size: 90909
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_2.fvecs
+[Thread 0] Vector size: 90909
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_3.fvecs
+[Thread 0] Vector size: 90909
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_4.fvecs
+[Thread 0] Vector size: 90909
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_5.fvecs
+[Thread 0] Vector size: 90909
+[Thread 0] Vector dimension: 128
+[Thread 0] Building HNSW index with parameters:
+[Thread 0] max_neighbors: 16
+[Thread 0] ef_construction: 100
+[Thread 0] dataset size: 545455
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: 
+[Thread 0] Dataset Size: 545455
+[Thread 1] Number of threads: 8
+[Thread 0] HNSW Index Info:
+[Thread 0] Max Neighbors: 16
+[Thread 0] Max Base Neighbors: 32
+[Thread 0] EF Construction: 100
+[Thread 0] Max Level: 4
+[Thread 7] Adding 100000 / 545455
+[Thread 1] Adding 200000 / 545455
+[Thread 6] Adding 300000 / 545455
+[Thread 4] Adding 400000 / 545455
+[Thread 2] Adding 500000 / 545455
+[Thread 0] Indexing time: 27.0504s
+l0csr: n=545455 N=1000000 nnz=9303709 mean_deg=17.06 entry=102182
+hnswlib export: n=545455 maxlevel=4 entry=9427 maxM=16 maxM0=32
+{"mode": "rebuild", "n": 545455, "build_wall_s": 27.0999, "build_cpu_s": 216.3116, "peak_rss_mb": 998.8, "edges_l0": 9303709, "levels": 5, "entry": 9427, "threads": 8, "M": 16, "efc": 100}

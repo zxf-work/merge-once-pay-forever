@@ -1,0 +1,82 @@
+[2026-11-07 02:44:45] job09 on node08 DS=sift1m R=10 REPS=3 THREADS='64 1' OPS='hm_merge hm_es fgim_mgraph hnsw_insert rebuild_hnsw rebuild_fgim'
+CPU(s):                             64
+Model name:                         AMD EPYC 7513 32-Core Processor
+Socket(s):                          2
+CPU(s) scaling MHz:                 71%
+               total        used        free      shared  buff/cache   available
+Mem:             503          13         233           3         264         490
+ 02:44:45 up 8 days, 12:39,  0 users,  load average: 1.34, 22.81, 45.09
+[2026-11-07 02:44:50] staged sift1m in 5s
+501M	/tmp/mvi_f2time_job09/data/sift1m/sift
+94053f84d665d30d997908d087ba2bed  ${HOME}/mvi_ext/tools/lifecycle_ext.py
+0f5b6e4de43107a23bd6843a311e4c2f  ${HOME}/mvi_ext/build/hm/hm_merge
+96aaa3445ca6cd313552ec4130c59daf  ${HOME}/mvi_ext/build/hm/builds
+b458c9725261cd3c95a1def95a807e66  ${HOME}/mvi_ext/build/fgim/fgim_chain
+[2026-11-07 02:44:50] rep=1 t=64 op=hm_merge load=1.32 22.45 44.85
+hm_merge done -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t64_rep1_hm_merge.json cum_merge_cpu=306.8s D_R={} slope=None
+[2026-11-07 02:46:18] rep=1 t=64 op=fgim_mgraph load=31.96 28.59 45.05
+fgim_mgraph done -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t64_rep1_fgim_mgraph.json cum_merge_cpu=5288.7s D_R={} slope=None
+[2026-11-07 02:48:23] rep=1 t=64 op=hnsw_insert load=46.73 36.44 45.92
+hnsw_insert done -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t64_rep1_hnsw_insert.json cum_merge_cpu=2371.7s D_R={} slope=None
+[2026-11-07 02:49:05] rep=1 t=64 op=rebuild_hnsw load=54.27 39.69 46.62
+rebuild_hnsw: size=1000000 threads=64 build cpu=2237.2s wall=35.5s rss=1612MB recall@100=0.9757 -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t64_rep1_rebuild_hnsw.json
+[2026-11-07 02:49:44] rep=1 t=64 op=rebuild_fgim load=56.07 41.77 47.02
+rebuild_fgim: size=1000000 threads=64 build cpu=1874.4s wall=29.9s rss=2008MB recall@100=0.8525 -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t64_rep1_rebuild_fgim.json
+[2026-11-07 02:50:21] rep=1 t=1 op=hm_merge load=54.74 43.47 47.38
+hm_merge done -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t1_rep1_hm_merge.json cum_merge_cpu=22.3s D_R={} slope=None
+[2026-11-07 02:50:59] rep=1 t=1 op=hm_es load=30.96 38.77 45.66
+hm_es done -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t1_rep1_hm_es.json cum_merge_cpu=80.2s D_R={} slope=None
+[2026-11-07 02:52:35] rep=1 t=1 op=fgim_mgraph load=8.26 29.25 41.62
+fgim_mgraph done -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t1_rep1_fgim_mgraph.json cum_merge_cpu=385.5s D_R={} slope=None
+[2026-11-07 02:59:25] rep=1 t=1 op=hnsw_insert load=2.68 9.35 27.65
+hnsw_insert done -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t1_rep1_hnsw_insert.json cum_merge_cpu=220.6s D_R={} slope=None
+[2026-11-07 03:03:09] rep=1 t=1 op=rebuild_hnsw load=1.16 5.43 22.17
+rebuild_hnsw: size=1000000 threads=1 build cpu=184.3s wall=185.0s rss=1466MB recall@100=0.9743 -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t1_rep1_rebuild_hnsw.json
+[2026-11-07 03:06:17] rep=1 t=1 op=rebuild_fgim load=1.23 3.90 18.52
+rebuild_fgim: size=1000000 threads=1 build cpu=158.8s wall=159.5s rss=1791MB recall@100=0.8558 -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t1_rep1_rebuild_fgim.json
+[2026-11-07 03:09:03] rep=2 t=64 op=hm_merge load=1.01 2.66 15.66
+hm_merge done -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t64_rep2_hm_merge.json cum_merge_cpu=286.3s D_R={} slope=None
+[2026-11-07 03:09:36] rep=2 t=64 op=fgim_mgraph load=3.33 3.12 15.34
+fgim_mgraph done -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t64_rep2_fgim_mgraph.json cum_merge_cpu=5165.3s D_R={} slope=None
+[2026-11-07 03:11:38] rep=2 t=64 op=hnsw_insert load=44.26 19.47 19.88
+hnsw_insert done -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t64_rep2_hnsw_insert.json cum_merge_cpu=2355.5s D_R={} slope=None
+[2026-11-07 03:12:19] rep=2 t=64 op=rebuild_hnsw load=53.04 24.82 21.67
+rebuild_hnsw: size=1000000 threads=64 build cpu=2227.0s wall=35.3s rss=1612MB recall@100=0.9753 -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t64_rep2_rebuild_hnsw.json
+[2026-11-07 03:12:57] rep=2 t=64 op=rebuild_fgim load=58.22 29.69 23.44
+rebuild_fgim: size=1000000 threads=64 build cpu=1854.5s wall=29.6s rss=2008MB recall@100=0.8571 -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t64_rep2_rebuild_fgim.json
+[2026-11-07 03:13:34] rep=2 t=1 op=hm_merge load=57.66 32.52 24.61
+hm_merge done -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t1_rep2_hm_merge.json cum_merge_cpu=22.0s D_R={} slope=None
+[2026-11-07 03:14:12] rep=2 t=1 op=hm_es load=32.87 29.50 23.93
+hm_es done -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t1_rep2_hm_es.json cum_merge_cpu=80.0s D_R={} slope=None
+[2026-11-07 03:15:48] rep=2 t=1 op=fgim_mgraph load=7.52 21.73 21.70
+fgim_mgraph done -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t1_rep2_fgim_mgraph.json cum_merge_cpu=386.3s D_R={} slope=None
+[2026-11-07 03:22:38] rep=2 t=1 op=hnsw_insert load=1.60 7.55 15.05
+hnsw_insert done -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t1_rep2_hnsw_insert.json cum_merge_cpu=209.6s D_R={} slope=None
+[2026-11-07 03:26:11] rep=2 t=1 op=rebuild_hnsw load=1.16 4.69 12.40
+rebuild_hnsw: size=1000000 threads=1 build cpu=171.6s wall=172.2s rss=1582MB recall@100=0.9743 -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t1_rep2_rebuild_hnsw.json
+[2026-11-07 03:29:07] rep=2 t=1 op=rebuild_fgim load=1.01 3.05 10.43
+rebuild_fgim: size=1000000 threads=1 build cpu=153.9s wall=154.6s rss=1791MB recall@100=0.8558 -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t1_rep2_rebuild_fgim.json
+[2026-11-07 03:31:48] rep=3 t=64 op=hm_merge load=1.00 2.19 8.93
+hm_merge done -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t64_rep3_hm_merge.json cum_merge_cpu=282.1s D_R={} slope=None
+[2026-11-07 03:32:21] rep=3 t=64 op=fgim_mgraph load=2.99 2.60 8.82
+fgim_mgraph done -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t64_rep3_fgim_mgraph.json cum_merge_cpu=5139.8s D_R={} slope=None
+[2026-11-07 03:34:23] rep=3 t=64 op=hnsw_insert load=42.59 18.43 13.90
+hnsw_insert done -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t64_rep3_hnsw_insert.json cum_merge_cpu=2362.1s D_R={} slope=None
+[2026-11-07 03:35:04] rep=3 t=64 op=rebuild_hnsw load=52.98 24.13 16.01
+rebuild_hnsw: size=1000000 threads=64 build cpu=2215.5s wall=35.1s rss=1615MB recall@100=0.9749 -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t64_rep3_rebuild_hnsw.json
+[2026-11-07 03:35:42] rep=3 t=64 op=rebuild_fgim load=58.09 29.06 18.01
+rebuild_fgim: size=1000000 threads=64 build cpu=1926.0s wall=30.7s rss=2008MB recall@100=0.8557 -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t64_rep3_rebuild_fgim.json
+[2026-11-07 03:36:20] rep=3 t=1 op=hm_merge load=57.60 31.97 19.38
+hm_merge done -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t1_rep3_hm_merge.json cum_merge_cpu=21.9s D_R={} slope=None
+[2026-11-07 03:36:58] rep=3 t=1 op=hm_es load=32.84 29.02 18.93
+hm_es done -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t1_rep3_hm_es.json cum_merge_cpu=82.4s D_R={} slope=None
+[2026-11-07 03:38:37] rep=3 t=1 op=fgim_mgraph load=7.03 21.05 17.10
+fgim_mgraph done -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t1_rep3_fgim_mgraph.json cum_merge_cpu=386.8s D_R={} slope=None
+[2026-11-07 03:45:28] rep=3 t=1 op=hnsw_insert load=1.71 7.86 12.35
+hnsw_insert done -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t1_rep3_hnsw_insert.json cum_merge_cpu=206.7s D_R={} slope=None
+[2026-11-07 03:48:58] rep=3 t=1 op=rebuild_hnsw load=1.02 4.39 10.05
+rebuild_hnsw: size=1000000 threads=1 build cpu=172.4s wall=173.1s rss=1460MB recall@100=0.9743 -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t1_rep3_rebuild_hnsw.json
+[2026-11-07 03:51:54] rep=3 t=1 op=rebuild_fgim load=1.00 2.88 8.49
+rebuild_fgim: size=1000000 threads=1 build cpu=154.7s wall=155.4s rss=1791MB recall@100=0.8558 -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t1_rep3_rebuild_fgim.json
+[2026-11-07 03:54:35] all done, failures=0
+ 03:54:35 up 8 days, 13:49,  0 users,  load average: 1.00, 2.09, 7.29

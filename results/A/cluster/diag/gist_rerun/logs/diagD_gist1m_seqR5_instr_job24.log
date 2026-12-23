@@ -1,0 +1,33 @@
+--perf: perf_event_open available=True 
+loaded gist1m n=1000000 d=960 dtype=float32 nq=1000 in 41.1s; order=random schedule=sequential L=6 R=5; machine=cluster threads=64 openmp=True visit=bitset hnsw_external=False rss=7359MB harness=b8e2c31634a5120a
+history: r1:0+1->6(166667+166667) r2:6+2->7(333334+166667) r3:7+3->8(500001+166667) r4:8+4->9(666668+166666) r5:9+5->10(833334+166666)
+segment builds [flat]: 6 x ~166667 dcs=8,854,914,325 wall=185.8s
+  saved /tmp/mvi_diagD_gist1m_job24/g/closure_r1.npz (52 MB)
+  saved /tmp/mvi_diagD_gist1m_job24/g/fresh_flat_r1.npz (50 MB)
+  fresh[flat]@round1: size=333334 build_dcs=3,044,571,239 wall=71.5s edges=6,653,883 med:dcs@0.9=  3039 med:dcs@0.95=  6499 med:dcs@0.99=   nan rss=8837MB
+  closure round 1: 0+1->6 size=333334 merge_dcs=254,994,594 wall=44.3s avgdeg=20.6 rss=8837MB med:dcs@0.9=  3341 med:dcs@0.95=  6808 med:dcs@0.99=   nan | H_med @0.9=1.099 @0.95=1.048 @0.99=nan
+  saved /tmp/mvi_diagD_gist1m_job24/g/closure_r2.npz (72 MB)
+  closure round 2: 6+2->7 size=500001 merge_dcs=385,572,017 wall=67.7s avgdeg=20.8 rss=10653MB med:dcs@0.9=  4554 med:dcs@0.95=  9228 med:dcs@0.99=   nan
+  saved /tmp/mvi_diagD_gist1m_job24/g/closure_r3.npz (92 MB)
+  saved /tmp/mvi_diagD_gist1m_job24/g/fresh_flat_r3.npz (87 MB)
+  fresh[flat]@round3: size=666668 build_dcs=6,171,757,228 wall=160.6s edges=12,952,373 med:dcs@0.9=  5557 med:dcs@0.95= 13056 med:dcs@0.99=   nan rss=12306MB
+  closure round 3: 7+3->8 size=666668 merge_dcs=502,847,691 wall=87.7s avgdeg=20.9 rss=12306MB med:dcs@0.9=  5263 med:dcs@0.95= 11064 med:dcs@0.99=   nan | H_med @0.9=0.947 @0.95=0.847 @0.99=nan
+  saved /tmp/mvi_diagD_gist1m_job24/g/closure_r4.npz (113 MB)
+  closure round 4: 8+4->9 size=833334 merge_dcs=623,346,064 wall=119.3s avgdeg=21.1 rss=13916MB med:dcs@0.9=  6354 med:dcs@0.95= 12980 med:dcs@0.99=   nan
+  saved /tmp/mvi_diagD_gist1m_job24/g/closure_r5.npz (134 MB)
+  saved /tmp/mvi_diagD_gist1m_job24/g/fresh_flat_r5.npz (122 MB)
+  fresh[flat]@round5: size=1000000 build_dcs=9,304,561,283 wall=276.6s edges=19,094,262 med:dcs@0.9=  7167 med:dcs@0.95= 19257 med:dcs@0.99=   nan rss=15551MB
+  closure round 5: 9+5->10 size=1000000 merge_dcs=736,779,261 wall=122.5s avgdeg=21.2 rss=15551MB med:dcs@0.9=  7401 med:dcs@0.95= 15090 med:dcs@0.99=   nan | H_med @0.9=1.033 @0.95=0.784 @0.99=nan
+closure done -> ${SHARED_ROOT}/results/A/cluster/diag/gist_rerun/diagD_gist1m_seqR5_instr_closure.json  cum_merge_dcs=2,503,539,627 wall=441.4s  D_R={'D_r_medoid': {'0.9': 0.026380554084421675, '0.95': -0.10713195653012449, '0.99': nan}}
+segment builds [flat]: 6 x ~166667 dcs=8,854,818,113 wall=171.9s
+  saved /tmp/mvi_diagD_gist1m_job24/g/insert_r1.npz (50 MB)
+  insert round 1: 0+1->6 size=333334 merge_dcs=1,565,798,438 wall=43.0s avgdeg=19.9 rss=15551MB med:dcs@0.9=  3335 med:dcs@0.95=  7028 med:dcs@0.99=   nan | H_med @0.9=1.098 @0.95=1.081 @0.99=nan
+  saved /tmp/mvi_diagD_gist1m_job24/g/insert_r2.npz (69 MB)
+  insert round 2: 6+2->7 size=500001 merge_dcs=1,572,206,712 wall=45.0s avgdeg=19.6 rss=15551MB med:dcs@0.9=  4337 med:dcs@0.95=  9891 med:dcs@0.99=   nan
+  saved /tmp/mvi_diagD_gist1m_job24/g/insert_r3.npz (86 MB)
+  insert round 3: 7+3->8 size=666668 merge_dcs=1,567,783,760 wall=43.0s avgdeg=19.4 rss=15551MB med:dcs@0.9=  5341 med:dcs@0.95= 12923 med:dcs@0.99=   nan | H_med @0.9=0.961 @0.95=0.990 @0.99=nan
+  saved /tmp/mvi_diagD_gist1m_job24/g/insert_r4.npz (104 MB)
+  insert round 4: 8+4->9 size=833334 merge_dcs=1,568,836,823 wall=43.3s avgdeg=19.2 rss=15551MB med:dcs@0.9=  6427 med:dcs@0.95= 16986 med:dcs@0.99=   nan
+  saved /tmp/mvi_diagD_gist1m_job24/g/insert_r5.npz (122 MB)
+  insert round 5: 9+5->10 size=1000000 merge_dcs=1,567,724,498 wall=43.1s avgdeg=19.1 rss=15551MB med:dcs@0.9=  7008 med:dcs@0.95= 19248 med:dcs@0.99=   nan | H_med @0.9=0.978 @0.95=1.000 @0.99=nan
+insert done -> ${SHARED_ROOT}/results/A/cluster/diag/gist_rerun/diagD_gist1m_seqR5_instr_insert.json  cum_merge_dcs=7,842,350,231 wall=217.5s  D_R={'D_r_medoid': {'0.9': 0.012207200466754978, '0.95': 0.023609169248820578, '0.99': nan}}

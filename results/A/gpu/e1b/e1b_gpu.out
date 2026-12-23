@@ -1,0 +1,41 @@
+2026-11-19 15:34:19 start gist1m_M16_e200_lucene_b24_s12
+2026-11-19 16:12:48 done gist1m_M16_e200_lucene_b24_s12 rc=0
+2026-11-19 16:12:48 start gist1m_M16_e200_lucene_b32_s12
+2026-11-19 16:48:48 done gist1m_M16_e200_lucene_b32_s12 rc=0
+2026-11-19 16:48:48 start gist1m_M16_e200_lucene_b48_s12
+2026-11-19 17:23:08 done gist1m_M16_e200_lucene_b48_s12 rc=0
+2026-11-19 17:23:08 start gist1m_M16_e200_lucene_b64_s12
+2026-11-19 17:57:25 done gist1m_M16_e200_lucene_b64_s12 rc=0
+2026-11-19 17:57:25 start gist1m_M16_e200_lucene_b96_s12
+2026-11-19 18:31:50 done gist1m_M16_e200_lucene_b96_s12 rc=0
+2026-11-19 18:31:50 start gist1m_M16_e200_lucene_b24_s13
+2026-11-19 19:04:12 done gist1m_M16_e200_lucene_b24_s13 rc=0
+2026-11-19 19:04:12 start gist1m_M16_e200_lucene_b32_s13
+2026-11-19 19:37:14 done gist1m_M16_e200_lucene_b32_s13 rc=0
+2026-11-19 19:37:14 start gist1m_M16_e200_lucene_b48_s13
+2026-11-19 20:15:35 done gist1m_M16_e200_lucene_b48_s13 rc=0
+2026-11-19 20:15:35 start gist1m_M16_e200_lucene_b64_s13
+2026-11-19 20:53:30 done gist1m_M16_e200_lucene_b64_s13 rc=0
+2026-11-19 20:53:30 start gist1m_M16_e200_lucene_b96_s13
+2026-11-19 21:34:12 done gist1m_M16_e200_lucene_b96_s13 rc=0
+2026-11-19 21:34:12 start bigann10m_M16_e100_del_s12
+2026-11-20 01:04:11 done bigann10m_M16_e100_del_s12 rc=0
+2026-11-20 01:04:11 start bigann10m_M16_e200_del_s12
+2026-11-20 05:37:55 done bigann10m_M16_e200_del_s12 rc=0
+2026-11-20 05:37:55 start bigann10m_M32_e100_del_s12
+2026-11-20 09:10:02 done bigann10m_M32_e100_del_s12 rc=0
+2026-11-20 09:10:02 start bigann10m_M16_e100_del_s13
+2026-11-20 12:27:14 done bigann10m_M16_e100_del_s13 rc=0
+2026-11-20 12:27:14 start bigann10m_M16_e200_del_s13
+2026-11-20 16:19:56 done bigann10m_M16_e200_del_s13 rc=0
+2026-11-20 16:19:56 start bigann10m_M32_e100_del_s13
+2026-11-20 19:18:28 done bigann10m_M32_e100_del_s13 rc=0
+2026-11-20 19:18:28 start del_gist1m_R5_p20_uniform_s12
+2026-11-20 20:57:57 done del_gist1m_R5_p20_uniform_s12 rc=0
+2026-11-20 20:57:57 start del_gist1m_R5_p20_clustered_s12
+2026-11-20 23:27:20 done del_gist1m_R5_p20_clustered_s12 rc=0
+2026-11-20 23:27:20 start del_gist1m_R5_p20_uniform_s13
+2026-11-21 00:53:38 done del_gist1m_R5_p20_uniform_s13 rc=0
+2026-11-21 00:53:38 start del_gist1m_R5_p20_clustered_s13
+2026-11-21 03:13:32 done del_gist1m_R5_p20_clustered_s13 rc=0
+2026-11-21 03:13:32 e1b_gpu queue done

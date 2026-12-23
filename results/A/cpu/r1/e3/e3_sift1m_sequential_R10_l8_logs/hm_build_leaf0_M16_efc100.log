@@ -1,0 +1,6 @@
+$ ${HOME}/mvi_ext/build/hm/builds_faithful ${HOME}/mvi_r1/runs/e3_sift1m_R10/logs/hm_build_leaf0_M16_efc100.cfg
+fvecs_read: ${HOME}/mvi_r1/runs/e3_sift1m_R10/X_perm.fvecs
+loaded base vectors: 1000000 vectors of dimension 128
+Processed 0 items.
+[6.055 s] build index (dataset size = 0 - 90910)
+distance calls = 138848976

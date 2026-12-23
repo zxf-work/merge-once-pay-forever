@@ -1,0 +1,69 @@
+$ ${HOME}/mvi_ext/build/fgim/fgim_bench fgim ${HOME}/mvi_ext/runs/f1/sift1m_n100000_r1/X_perm.fvecs ${HOME}/mvi_ext/runs/f1/sift1m_n100000_r1/query.fvecs ${HOME}/mvi_ext/runs/f1/sift1m_n100000_r1/gt_perm.ivecs ${HOME}/mvi_ext/runs/f1/sift1m_n100000_r1/A.fvecs ${HOME}/mvi_ext/runs/f1/sift1m_n100000_r1/B.fvecs 16 100 8 8 ${HOME}/mvi_ext/runs/f1/sift1m_n100000_r1/fgim_flat none ${HOME}/mvi_ext/runs/f1/sift1m_n100000_r1/labelmap.i64
+labelmap: 100000 entries
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f1/sift1m_n100000_r1/X_perm.fvecs
+[Thread 0] Vector size: 100000
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f1/sift1m_n100000_r1/query.fvecs
+[Thread 0] Vector size: 1000
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f1/sift1m_n100000_r1/gt_perm.ivecs
+[Thread 0] Vector size: 1000
+[Thread 0] Vector dimension: 100
+full n=100000 dim=128 nq=1000
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f1/sift1m_n100000_r1/A.fvecs
+[Thread 0] Vector size: 50000
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f1/sift1m_n100000_r1/B.fvecs
+[Thread 0] Vector size: 50000
+[Thread 0] Vector dimension: 128
+[Thread 0] Building HNSW index with parameters:
+[Thread 0] max_neighbors: 16
+[Thread 0] ef_construction: 100
+[Thread 0] dataset size: 50000
+[Thread 0] Building HNSW index with parameters:
+[Thread 0] max_neighbors: 16
+[Thread 0] ef_construction: 100
+[Thread 0] dataset size: 50000
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: A
+[Thread 0] Dataset Size: 50000
+[Thread 0] Number of threads: 8
+[Thread 0] HNSW Index Info:
+[Thread 0] Max Neighbors: 16
+[Thread 0] Max Base Neighbors: 32
+[Thread 0] EF Construction: 100
+[Thread 0] Max Level: 4
+[Thread 0] Indexing time: 1.24115s
+build A: 1.246 s (threads=8)
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: B
+[Thread 0] Dataset Size: 50000
+[Thread 0] Number of threads: 8
+[Thread 0] HNSW Index Info:
+[Thread 0] Max Neighbors: 16
+[Thread 0] Max Base Neighbors: 32
+[Thread 0] EF Construction: 100
+[Thread 0] Max Level: 4
+[Thread 0] Indexing time: 1.26965s
+build B: 1.274 s (threads=8)
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: X_perm
+[Thread 0] Dataset Size: 100000
+[Thread 1] Number of threads: 8
+[Thread 0] Max degree: 16
+[Thread 0] Max base degree: 32
+[Thread 0] Sample rate: 0.3
+[Thread 0] Start merging index from scratch.
+[Thread 0] Cross query time: 1.06194s
+[Thread 0] Iteration 0 with 14793 new edges
+[Thread 0] Connect 509 nodes
+[Thread 0] Iteration 1 with 1001 new edges
+[Thread 0] Connect 2 nodes
+[Thread 0] Iterative update time: 0.273426s
+[Thread 0] Pruning time: 0.204991s
+[Thread 0] Adding reverse edge time: 0.0549149s
+[Thread 0] Merging time: 1.59563s
+MERGE fgim-flat: 1.613 s (threads=8)
+{"mode": "fgim", "merge_wall_s": 1.6135, "merge_cpu_s": 12.5612, "peak_rss_mb": 357.9, "merge_threads": 8, "build_threads": 8, "M": 16, "efc": 100}
+l0csr: n=100000 nnz=1162140 mean_deg=11.62 entry=-1
+search (their search path, single thread), recall@10:

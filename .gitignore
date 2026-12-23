@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.pyc
+build/
+*.so
+*.npz
+third_party/src/
+bench/third_party/
+figures/
+smoke/
+rerun/
+per_query_traces.zip

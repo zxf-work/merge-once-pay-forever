@@ -1,0 +1,1 @@
+loaded gist1m n0=1000000 n_ext=1000000 d=960 dtype=float32 nq=1000 R=5 p=0.0 pattern=uniform update=none consolidate=fresh threads=16 machine=gpu load+simulate 7.5s

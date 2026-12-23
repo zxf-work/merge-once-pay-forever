@@ -1,0 +1,15 @@
+loaded sift1m n=1000000 d=128 (source float32, harness float32) nq=1000 in 2.3s; sequential R=10 L=11 M=16 efc=100 lambda=4 threads=64 merge_threads=1 fresh_rounds=[] machine=cluster load=[32.84, 29.02, 18.93] harness=56c416019d05a89b
+history: r1:0+1->11(90910+90909) r2:11+2->12(181819+90909) r3:12+3->13(272728+90909) r4:13+4->14(363637+90909) r5:14+5->15(454546+90909) r6:15+6->16(545455+90909) r7:16+7->17(636364+90909) r8:17+8->18(727273+90909) r9:18+9->19(818182+90909) r10:19+10->20(909091+90909)
+input files ready in /tmp/mvi_f2time_job09/run (0.0s)
+  hm_es round 1: 0+1->11 size=181819 merge cpu=7.5s wall=7.6s rss=1016MB avgdeg=18.27  load=[32.84, 29.02, 18.93]
+  hm_es round 2: 11+2->12 size=272728 merge cpu=7.7s wall=7.8s rss=1016MB avgdeg=18.11  load=[27.94, 28.09, 18.74]
+  hm_es round 3: 12+3->13 size=363637 merge cpu=9.8s wall=9.8s rss=1016MB avgdeg=17.99  load=[23.8, 27.2, 18.55]
+  hm_es round 4: 13+4->14 size=454546 merge cpu=8.0s wall=8.0s rss=1016MB avgdeg=17.88  load=[20.29, 26.34, 18.36]
+  hm_es round 5: 14+5->15 size=545455 merge cpu=8.1s wall=8.1s rss=1016MB avgdeg=17.78  load=[17.33, 25.5, 18.17]
+  hm_es round 6: 15+6->16 size=636364 merge cpu=8.1s wall=8.1s rss=1099MB avgdeg=17.69  load=[14.9, 24.71, 18.0]
+  hm_es round 7: 16+7->17 size=727273 merge cpu=8.2s wall=8.2s rss=1253MB avgdeg=17.61  load=[13.78, 24.32, 17.9]
+  hm_es round 8: 17+8->18 size=818182 merge cpu=8.3s wall=8.3s rss=1413MB avgdeg=17.54  load=[11.82, 23.55, 17.72]
+  hm_es round 9: 18+9->19 size=909091 merge cpu=8.3s wall=8.3s rss=1567MB avgdeg=17.48  load=[10.15, 22.81, 17.54]
+  hm_es round 10: 19+10->20 size=1000000 merge cpu=8.4s wall=8.4s rss=1721MB avgdeg=17.41 dcs@0.9=  1660 dcs@0.95=   nan dcs@0.99=   nan R@100=0.9341 load=[8.75, 22.09, 17.37]
+hm_es done -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t1_rep3_hm_es.json cum_merge_cpu=82.4s D_R={} slope=None
+  [hm_es total 96s, rss=1465MB, load=[7.03, 21.05, 17.1]]

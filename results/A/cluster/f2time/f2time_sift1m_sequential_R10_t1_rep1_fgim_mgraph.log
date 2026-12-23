@@ -1,0 +1,15 @@
+loaded sift1m n=1000000 d=128 (source float32, harness float32) nq=1000 in 2.3s; sequential R=10 L=11 M=16 efc=100 lambda=4 threads=64 merge_threads=1 fresh_rounds=[] machine=cluster load=[7.67, 28.78, 41.4] harness=56c416019d05a89b
+history: r1:0+1->11(90910+90909) r2:11+2->12(181819+90909) r3:12+3->13(272728+90909) r4:13+4->14(363637+90909) r5:14+5->15(454546+90909) r6:15+6->16(545455+90909) r7:16+7->17(636364+90909) r8:17+8->18(727273+90909) r9:18+9->19(818182+90909) r10:19+10->20(909091+90909)
+input files ready in /tmp/mvi_f2time_job09/run (0.0s)
+  fgim_mgraph round 1: 0+1->11 size=181819 merge cpu=13.4s wall=13.1s rss=1015MB avgdeg=14.46  load=[7.67, 28.78, 41.4]
+  fgim_mgraph round 2: 11+2->12 size=272728 merge cpu=17.4s wall=17.1s rss=1160MB avgdeg=14.84  load=[7.67, 28.78, 41.4]
+  fgim_mgraph round 3: 12+3->13 size=363637 merge cpu=23.6s wall=23.3s rss=1557MB avgdeg=15.24  load=[7.67, 28.78, 41.4]
+  fgim_mgraph round 4: 13+4->14 size=454546 merge cpu=29.6s wall=29.3s rss=1953MB avgdeg=15.61  load=[7.67, 28.78, 41.4]
+  fgim_mgraph round 5: 14+5->15 size=545455 merge cpu=35.7s wall=35.4s rss=2361MB avgdeg=15.93  load=[7.67, 28.78, 41.4]
+  fgim_mgraph round 6: 15+6->16 size=636364 merge cpu=41.9s wall=41.7s rss=2756MB avgdeg=16.23  load=[7.67, 28.78, 41.4]
+  fgim_mgraph round 7: 16+7->17 size=727273 merge cpu=46.6s wall=46.4s rss=3158MB avgdeg=16.49  load=[7.67, 28.78, 41.4]
+  fgim_mgraph round 8: 17+8->18 size=818182 merge cpu=53.7s wall=53.5s rss=3563MB avgdeg=16.73  load=[7.67, 28.78, 41.4]
+  fgim_mgraph round 9: 18+9->19 size=909091 merge cpu=58.6s wall=58.4s rss=3973MB avgdeg=16.94  load=[7.67, 28.78, 41.4]
+  fgim_mgraph round 10: 19+10->20 size=1000000 merge cpu=65.0s wall=64.9s rss=4382MB avgdeg=17.13 dcs@0.9=  1668 dcs@0.95=  1668 dcs@0.99=   nan R@100=0.9782 load=[7.67, 28.78, 41.4]
+fgim_mgraph done -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t1_rep1_fgim_mgraph.json cum_merge_cpu=385.5s D_R={} slope=None
+  [fgim_mgraph total 407s, rss=1459MB, load=[2.68, 9.35, 27.65]]

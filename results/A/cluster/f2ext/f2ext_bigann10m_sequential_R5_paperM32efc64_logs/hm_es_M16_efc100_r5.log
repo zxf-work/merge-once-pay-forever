@@ -1,0 +1,17 @@
+$ ${HOME}/mvi_ext/build/hm/hm_merge es /tmp/mvi_job06/f2run/hm_M16_efc100/hm_es_r4.theirs.hnsw /tmp/mvi_job06/f2run/hm_M16_efc100/leaf_5.hnsw 128 /tmp/mvi_job06/f2run/hm_M16_efc100/hm_es_r5 --lambda 4 --labelmap /tmp/mvi_job06/f2run/labelmap.i64
+loaded A n=8333334 maxlevel=5, B n=1666666 maxlevel=5, M=16 efc=100 threads=64
+time for new layer: 1.274581
+Join set size: 329949
+time for computeJoinSet: 3.621435
+Processing node 200000, time: 16.504017
+time for addPoint in join set: 27.265717
+Processing node 200000(123411), time: 12.421203
+Processing node 400000(253713), time: 27.130331
+Processing node 600000(389615), time: 43.784527
+Processing node 800000(534080), time: 62.502279
+Processing node 1000000(694703), time: 84.208899
+Processing node 1200000(875857), time: 109.195957
+Processing node 1400000(1070647), time: 136.796333
+Processing node 1600000(1270060), time: 165.634552
+time for addPoint in non-join set: 175.259761
+{"method": "es", "lambda": 4, "alpha": 1.050, "threads": 64, "merge_wall_s": 207.5849, "merge_cpu_s": 206.7804, "merge_dcs": 1741459894, "peak_rss_mb": 17136.0, "n": 10000000, "edges_l0": 207115575, "maxlevel": 5, "entry": 3421513, "n_a": 8333334, "n_b": 1666666}

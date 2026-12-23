@@ -1,0 +1,122 @@
+loaded gist1m n0=1000000 n_ext=1000000 d=960 dtype=float32 nq=1000 R=10 p=0.0 pattern=uniform update=none consolidate=fresh threads=16 machine=cpu load+simulate 1.9s
+  fresh[flat] r1 live=181819 build 40.5s dcs@0.9=1590 @0.95=2501
+  fresh[flat_d64_e100] r1 live=181819 build 51.7s dcs@0.9=1562 @0.95=2317
+  fresh[flat_d48_e200] r1 live=181819 build 73.0s dcs@0.9=1585 @0.95=2403
+  fresh[flat_d64_e200] r1 live=181819 build 100.7s dcs@0.9=1525 @0.95=2189
+  closure r1 vs d64_e100: H@0.9=1.129 H@0.95=1.181
+  closure r1 vs d48_e200: H@0.9=1.112 H@0.95=1.139
+  closure r1 vs d64_e200: H@0.9=1.156 H@0.95=1.250
+  closure r1 matched to base (truncate) deg 26.9 (target 26.9, repruned 28.0, raw 29.3): H@0.9=1.123 H@0.95=1.130 unr=2895
+  closure r1 matched to d64_e100 (topup) deg 29.3 (target 31.2, repruned 28.0, raw 29.3): H@0.9=1.129 H@0.95=1.180 unr=2454
+  closure r1 matched to d48_e200 (topup) deg 29.3 (target 33.2, repruned 28.0, raw 29.3): H@0.9=1.113 H@0.95=1.138 unr=2454
+  closure r1 matched to d64_e200 (topup) deg 29.3 (target 39.9, repruned 28.0, raw 29.3): H@0.9=1.156 H@0.95=1.249 unr=2454
+closure r1: live=181819 merge 7.4s cpu/fresh=0.18 H@0.9=1.109 H@0.95=1.094 rss=7363MB
+  fresh[flat] r2 live=272728 build 64.5s dcs@0.9=2037 @0.95=3398
+  fresh[flat_d64_e100] r2 live=272728 build 83.3s dcs@0.9=1891 @0.95=2918
+  fresh[flat_d48_e200] r2 live=272728 build 116.3s dcs@0.9=1949 @0.95=3247
+  fresh[flat_d64_e200] r2 live=272728 build 162.8s dcs@0.9=1898 @0.95=2835
+  closure r2 vs d64_e100: H@0.9=1.234 H@0.95=1.243
+  closure r2 vs d48_e200: H@0.9=1.197 H@0.95=1.117
+  closure r2 vs d64_e200: H@0.9=1.229 H@0.95=1.279
+  closure r2 matched to base (truncate) deg 26.7 (target 26.7, repruned 29.6, raw 30.8): H@0.9=1.146 H@0.95=1.100 unr=5294
+  closure r2 matched to d64_e100 (topup) deg 30.8 (target 31.1, repruned 29.6, raw 30.8): H@0.9=1.234 H@0.95=1.243 unr=3797
+  closure r2 matched to d48_e200 (topup) deg 30.8 (target 33.1, repruned 29.6, raw 30.8): H@0.9=1.197 H@0.95=1.117 unr=3797
+  closure r2 matched to d64_e200 (topup) deg 30.8 (target 40.0, repruned 29.6, raw 30.8): H@0.9=1.229 H@0.95=1.279 unr=3797
+closure r2: live=272728 merge 12.4s cpu/fresh=0.19 H@0.9=1.145 H@0.95=1.067 rss=7363MB
+  fresh[flat] r3 live=363637 build 91.0s dcs@0.9=2429 @0.95=4030
+  fresh[flat_d64_e100] r3 live=363637 build 116.8s dcs@0.9=2147 @0.95=3486
+  fresh[flat_d48_e200] r3 live=363637 build 163.5s dcs@0.9=2324 @0.95=3845
+  fresh[flat_d64_e200] r3 live=363637 build 229.3s dcs@0.9=2142 @0.95=3353
+  closure r3 vs d64_e100: H@0.9=1.248 H@0.95=1.205
+  closure r3 vs d48_e200: H@0.9=1.153 H@0.95=1.093
+  closure r3 vs d64_e200: H@0.9=1.251 H@0.95=1.253
+  closure r3 matched to base (truncate) deg 26.6 (target 26.6, repruned 30.9, raw 31.9): H@0.9=1.190 H@0.95=1.228 unr=8253
+  closure r3 matched to d64_e100 (topup) deg 31.2 (target 31.2, repruned 30.9, raw 31.9): H@0.9=1.247 H@0.95=1.200 unr=5486
+  closure r3 matched to d48_e200 (topup) deg 31.9 (target 33.0, repruned 30.9, raw 31.9): H@0.9=1.153 H@0.95=1.093 unr=5420
+  closure r3 matched to d64_e200 (topup) deg 31.9 (target 40.1, repruned 30.9, raw 31.9): H@0.9=1.251 H@0.95=1.253 unr=5420
+closure r3: live=363637 merge 17.3s cpu/fresh=0.19 H@0.9=1.103 H@0.95=1.042 rss=8201MB
+  fresh[flat] r4 live=454546 build 117.5s dcs@0.9=2675 @0.95=4802
+  fresh[flat_d64_e100] r4 live=454546 build 151.1s dcs@0.9=2403 @0.95=3937
+  fresh[flat_d48_e200] r4 live=454546 build 209.8s dcs@0.9=2560 @0.95=4397
+  fresh[flat_d64_e200] r4 live=454546 build 295.2s dcs@0.9=2302 @0.95=3764
+  closure r4 vs d64_e100: H@0.9=1.237 H@0.95=1.240
+  closure r4 vs d48_e200: H@0.9=1.161 H@0.95=1.111
+  closure r4 vs d64_e200: H@0.9=1.291 H@0.95=1.297
+  closure r4 matched to base (truncate) deg 26.4 (target 26.4, repruned 32.0, raw 32.8): H@0.9=1.234 H@0.95=1.177 unr=11297
+  closure r4 matched to d64_e100 (truncate) deg 31.1 (target 31.1, repruned 32.0, raw 32.8): H@0.9=1.251 H@0.95=1.254 unr=7780
+  closure r4 matched to d48_e200 (topup) deg 32.8 (target 32.9, repruned 32.0, raw 32.8): H@0.9=1.161 H@0.95=1.111 unr=7097
+  closure r4 matched to d64_e200 (topup) deg 32.8 (target 40.1, repruned 32.0, raw 32.8): H@0.9=1.291 H@0.95=1.297 unr=7097
+closure r4: live=454546 merge 22.4s cpu/fresh=0.19 H@0.9=1.111 H@0.95=1.017 rss=9186MB
+  fresh[flat] r5 live=545455 build 143.2s dcs@0.9=3135 @0.95=5362
+  fresh[flat_d64_e100] r5 live=545455 build 186.3s dcs@0.9=2619 @0.95=4443
+  fresh[flat_d48_e200] r5 live=545455 build 256.1s dcs@0.9=2880 @0.95=5297
+  fresh[flat_d64_e200] r5 live=545455 build 362.0s dcs@0.9=2610 @0.95=4405
+  closure r5 vs d64_e100: H@0.9=1.209 H@0.95=1.237
+  closure r5 vs d48_e200: H@0.9=1.100 H@0.95=1.038
+  closure r5 vs d64_e200: H@0.9=1.213 H@0.95=1.248
+  closure r5 matched to base (truncate) deg 26.3 (target 26.3, repruned 32.9, raw 33.5): H@0.9=1.193 H@0.95=1.242 unr=14838
+  closure r5 matched to d64_e100 (truncate) deg 31.0 (target 31.0, repruned 32.9, raw 33.5): H@0.9=1.243 H@0.95=1.308 unr=10338
+  closure r5 matched to d48_e200 (repruned) deg 32.9 (target 32.8, repruned 32.9, raw 33.5): H@0.9=1.099 H@0.95=1.045 unr=9125
+  closure r5 matched to d64_e200 (topup) deg 33.5 (target 40.1, repruned 32.9, raw 33.5): H@0.9=1.214 H@0.95=1.250 unr=8927
+closure r5: live=545455 merge 27.3s cpu/fresh=0.19 H@0.9=1.010 H@0.95=1.025 rss=10231MB
+  fresh[flat] r6 live=636364 build 169.5s dcs@0.9=3273 @0.95=6041
+  fresh[flat_d64_e100] r6 live=636364 build 223.6s dcs@0.9=2764 @0.95=4648
+  fresh[flat_d48_e200] r6 live=636364 build 304.7s dcs@0.9=3119 @0.95=5737
+  fresh[flat_d64_e200] r6 live=636364 build 431.6s dcs@0.9=2810 @0.95=4625
+  closure r6 vs d64_e100: H@0.9=1.247 H@0.95=1.311
+  closure r6 vs d48_e200: H@0.9=1.105 H@0.95=1.062
+  closure r6 vs d64_e200: H@0.9=1.226 H@0.95=1.318
+  closure r6 matched to base (truncate) deg 26.2 (target 26.2, repruned 33.6, raw 34.1): H@0.9=1.249 H@0.95=1.219 unr=18225
+  closure r6 matched to d64_e100 (truncate) deg 31.0 (target 31.0, repruned 33.6, raw 34.1): H@0.9=1.330 H@0.95=1.402 unr=12998
+  closure r6 matched to d48_e200 (truncate) deg 32.8 (target 32.8, repruned 33.6, raw 34.1): H@0.9=1.133 H@0.95=1.091 unr=11594
+  closure r6 matched to d64_e200 (topup) deg 34.1 (target 40.0, repruned 33.6, raw 34.1): H@0.9=1.226 H@0.95=1.316 unr=10732
+closure r6: live=636364 merge 32.2s cpu/fresh=0.19 H@0.9=1.053 H@0.95=1.009 rss=11276MB
+  fresh[flat] r7 live=727273 build 196.4s dcs@0.9=3402 @0.95=6187
+  fresh[flat_d64_e100] r7 live=727273 build 259.8s dcs@0.9=2871 @0.95=4824
+  fresh[flat_d48_e200] r7 live=727273 build 352.8s dcs@0.9=3367 @0.95=6290
+  fresh[flat_d64_e200] r7 live=727273 build 500.0s dcs@0.9=2882 @0.95=4792
+  closure r7 vs d64_e100: H@0.9=1.266 H@0.95=1.288
+  closure r7 vs d48_e200: H@0.9=1.079 H@0.95=0.988
+  closure r7 vs d64_e200: H@0.9=1.261 H@0.95=1.296
+  closure r7 matched to base (truncate) deg 26.1 (target 26.1, repruned 34.3, raw 34.7): H@0.9=1.283 H@0.95=1.262 unr=21827
+  closure r7 matched to d64_e100 (truncate) deg 30.9 (target 30.9, repruned 34.3, raw 34.7): H@0.9=1.349 H@0.95=1.389 unr=15779
+  closure r7 matched to d48_e200 (truncate) deg 32.6 (target 32.6, repruned 34.3, raw 34.7): H@0.9=1.118 H@0.95=1.033 unr=14103
+  closure r7 matched to d64_e200 (topup) deg 34.7 (target 40.0, repruned 34.3, raw 34.7): H@0.9=1.262 H@0.95=1.295 unr=12628
+closure r7: live=727273 merge 36.7s cpu/fresh=0.19 H@0.9=1.068 H@0.95=1.004 rss=12320MB
+  fresh[flat] r8 live=818182 build 222.8s dcs@0.9=3715 @0.95=6709
+  fresh[flat_d64_e100] r8 live=818182 build 294.4s dcs@0.9=3063 @0.95=5330
+  fresh[flat_d48_e200] r8 live=818182 build 400.2s dcs@0.9=3677 @0.95=6652
+  fresh[flat_d64_e200] r8 live=818182 build 572.5s dcs@0.9=3111 @0.95=5170
+  closure r8 vs d64_e100: H@0.9=1.301 H@0.95=1.311
+  closure r8 vs d48_e200: H@0.9=1.084 H@0.95=1.050
+  closure r8 vs d64_e200: H@0.9=1.281 H@0.95=1.351
+  closure r8 matched to base (truncate) deg 26.1 (target 26.1, repruned 34.8, raw 35.1): H@0.9=1.290 H@0.95=1.293 unr=25207
+  closure r8 matched to d64_e100 (truncate) deg 30.9 (target 30.9, repruned 34.8, raw 35.1): H@0.9=1.355 H@0.95=1.386 unr=18472
+  closure r8 matched to d48_e200 (truncate) deg 32.7 (target 32.7, repruned 34.8, raw 35.1): H@0.9=1.118 H@0.95=1.076 unr=16550
+  closure r8 matched to d64_e200 (topup) deg 35.1 (target 40.0, repruned 34.8, raw 35.1): H@0.9=1.280 H@0.95=1.352 unr=14439
+closure r8: live=818182 merge 41.4s cpu/fresh=0.19 H@0.9=1.073 H@0.95=1.041 rss=13354MB
+  fresh[flat] r9 live=909091 build 250.4s dcs@0.9=3854 @0.95=7214
+  fresh[flat_d64_e100] r9 live=909091 build 330.1s dcs@0.9=3118 @0.95=5493
+  fresh[flat_d48_e200] r9 live=909091 build 451.9s dcs@0.9=3698 @0.95=7028
+  fresh[flat_d64_e200] r9 live=909091 build 642.8s dcs@0.9=3179 @0.95=5402
+  closure r9 vs d64_e100: H@0.9=1.323 H@0.95=1.312
+  closure r9 vs d48_e200: H@0.9=1.115 H@0.95=1.026
+  closure r9 vs d64_e200: H@0.9=1.297 H@0.95=1.334
+  closure r9 matched to base (truncate) deg 26.0 (target 26.0, repruned 35.3, raw 35.6): H@0.9=1.311 H@0.95=1.283 unr=28976
+  closure r9 matched to d64_e100 (truncate) deg 30.8 (target 30.8, repruned 35.3, raw 35.6): H@0.9=1.390 H@0.95=1.437 unr=21138
+  closure r9 matched to d48_e200 (truncate) deg 32.5 (target 32.5, repruned 35.3, raw 35.6): H@0.9=1.130 H@0.95=1.068 unr=19123
+  closure r9 matched to d64_e200 (topup) deg 35.6 (target 39.9, repruned 35.3, raw 35.6): H@0.9=1.298 H@0.95=1.334 unr=16093
+closure r9: live=909091 merge 45.6s cpu/fresh=0.18 H@0.9=1.070 H@0.95=0.999 rss=14403MB
+  fresh[flat] r10 live=1000000 build 276.7s dcs@0.9=4005 @0.95=7820
+  fresh[flat_d64_e100] r10 live=1000000 build 368.3s dcs@0.9=3394 @0.95=5694
+  fresh[flat_d48_e200] r10 live=1000000 build 500.7s dcs@0.9=4035 @0.95=7482
+  fresh[flat_d64_e200] r10 live=1000000 build 715.4s dcs@0.9=3339 @0.95=5810
+  closure r10 vs d64_e100: H@0.9=1.254 H@0.95=1.311
+  closure r10 vs d48_e200: H@0.9=1.055 H@0.95=0.997
+  closure r10 vs d64_e200: H@0.9=1.275 H@0.95=1.284
+  closure r10 matched to base (truncate) deg 25.9 (target 25.9, repruned 35.7, raw 36.0): H@0.9=1.324 H@0.95=1.304 unr=32696
+  closure r10 matched to d64_e100 (truncate) deg 30.8 (target 30.8, repruned 35.7, raw 36.0): H@0.9=1.347 H@0.95=1.432 unr=23858
+  closure r10 matched to d48_e200 (truncate) deg 32.5 (target 32.5, repruned 35.7, raw 36.0): H@0.9=1.095 H@0.95=1.069 unr=21536
+  closure r10 matched to d64_e200 (topup) deg 36.0 (target 39.9, repruned 35.7, raw 36.0): H@0.9=1.275 H@0.95=1.283 unr=17912
+closure r10: live=1000000 merge 50.1s cpu/fresh=0.18 H@0.9=1.063 H@0.95=0.954 rss=15437MB
+wrote results/A/cpu/del/gist_R10_dm_closure_cov0.json

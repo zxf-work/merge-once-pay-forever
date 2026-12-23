@@ -1,0 +1,12 @@
+loaded sift1m n0=1000000 n_ext=1000000 d=128 dtype=float32 nq=1000 R=5 p=0.0 pattern=uniform update=none consolidate=fresh threads=32 machine=gpu load+simulate 0.6s
+  fresh[hnsw] r1 live=333334 build 15.2s dcs@0.9=755 @0.95=1015
+lucene_rule r1: live=333334 merge 4.9s cpu/fresh=0.28 H@0.9=1.085 H@0.95=1.111 rss=1639MB
+  fresh[hnsw] r2 live=500001 build 26.3s dcs@0.9=812 @0.95=1193
+lucene_rule r2: live=500001 merge 6.2s cpu/fresh=0.20 H@0.9=1.139 H@0.95=1.122 rss=2102MB
+  fresh[hnsw] r3 live=666668 build 36.7s dcs@0.9=872 @0.95=1234
+lucene_rule r3: live=666668 merge 6.8s cpu/fresh=0.16 H@0.9=1.076 H@0.95=1.132 rss=2536MB
+  fresh[hnsw] r4 live=833334 build 48.7s dcs@0.9=925 @0.95=1339
+lucene_rule r4: live=833334 merge 7.3s cpu/fresh=0.12 H@0.9=1.062 H@0.95=1.085 rss=3003MB
+  fresh[hnsw] r5 live=1000000 build 59.6s dcs@0.9=935 @0.95=1367
+lucene_rule r5: live=1000000 merge 7.6s cpu/fresh=0.10 H@0.9=1.070 H@0.95=1.070 rss=3449MB
+wrote results/A/gpu/sweep/sift1m_M48_e200_lucene_b32.json

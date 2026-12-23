@@ -1,0 +1,12 @@
+$ ${HOME}/mvi_ext/build/hm/builds_faithful ${HOME}/mvi_sweep_run/bigann10m_M16_e100_ext/logs/hm_build_leaf5_M16_efc100.cfg
+loaded base vectors: 10000000 vectors of dimension 128
+Processed 8400000 items.
+Processed 8600000 items.
+Processed 8800000 items.
+Processed 9000000 items.
+Processed 9200000 items.
+Processed 9400000 items.
+Processed 9600000 items.
+Processed 9800000 items.
+[116.030 s] build index (dataset size = 8333334 - 10000000)
+distance calls = 3935099857

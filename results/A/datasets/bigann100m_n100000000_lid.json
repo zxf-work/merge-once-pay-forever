@@ -1,0 +1,30 @@
+{
+ "lid_mle_k20": 18.93147383910286,
+ "lid_mle_k20_macKay": 16.098984727056543,
+ "mean_pairwise_dist": 525.7606201171875,
+ "median_pairwise_dist": 530.9717407226562,
+ "mean_10nn_dist": 322.1586537055969,
+ "conc_mean10nn_over_mean_pair": 0.6127477817448377,
+ "conc_mean10nn_over_median_pair": 0.6067340858237328,
+ "knn10_quantiles": {
+  "0.01": 166.31386917114258,
+  "0.1": 254.54802856445315,
+  "0.25": 301.4747009277344,
+  "0.5": 334.6498107910156,
+  "0.75": 354.62902069091797,
+  "0.9": 369.65065307617186,
+  "0.99": 392.60984649658207
+ },
+ "norm_mean": 508.68060302734375,
+ "norm_std": 0.6954306960105896,
+ "relative_contrast_median": 1.818038627538594,
+ "duplicate_nn_frac": 0.0,
+ "dataset": "bigann100m",
+ "n": 100000000,
+ "dim": 128,
+ "metric": "l2",
+ "sample": 10000,
+ "k": 20,
+ "seed": 1,
+ "source": "cluster /shared bigann_base.100M.u8bin, 10K uniform rows of 100M"
+}

@@ -1,0 +1,22 @@
+loaded sift1m n0=1000000 n_ext=1000000 d=128 dtype=float32 nq=1000 R=10 p=0.0 pattern=uniform update=none consolidate=fresh threads=16 machine=gpu load+simulate 0.6s
+  fresh[hnsw] r1 live=181819 build 4.2s dcs@0.9=579 @0.95=811
+lucene_rule r1: live=181819 merge 1.5s cpu/fresh=0.32 H@0.9=1.128 H@0.95=1.159 rss=1067MB
+  fresh[hnsw] r2 live=272728 build 7.3s dcs@0.9=640 @0.95=910
+lucene_rule r2: live=272728 merge 1.7s cpu/fresh=0.20 H@0.9=1.154 H@0.95=1.168 rss=1264MB
+  fresh[hnsw] r3 live=363637 build 10.2s dcs@0.9=714 @0.95=1016
+lucene_rule r3: live=363637 merge 1.9s cpu/fresh=0.15 H@0.9=1.093 H@0.95=1.151 rss=1464MB
+  fresh[hnsw] r4 live=454546 build 13.1s dcs@0.9=732 @0.95=1082
+lucene_rule r4: live=454546 merge 2.0s cpu/fresh=0.12 H@0.9=1.150 H@0.95=1.175 rss=1659MB
+  fresh[hnsw] r5 live=545455 build 16.2s dcs@0.9=762 @0.95=1088
+lucene_rule r5: live=545455 merge 2.1s cpu/fresh=0.10 H@0.9=1.168 H@0.95=1.219 rss=1853MB
+  fresh[hnsw] r6 live=636364 build 19.4s dcs@0.9=799 @0.95=1135
+lucene_rule r6: live=636364 merge 2.2s cpu/fresh=0.08 H@0.9=1.147 H@0.95=1.227 rss=2023MB
+  fresh[hnsw] r7 live=727273 build 22.5s dcs@0.9=824 @0.95=1182
+lucene_rule r7: live=727273 merge 2.5s cpu/fresh=0.07 H@0.9=1.140 H@0.95=1.270 rss=2227MB
+  fresh[hnsw] r8 live=818182 build 25.6s dcs@0.9=838 @0.95=1231
+lucene_rule r8: live=818182 merge 2.5s cpu/fresh=0.07 H@0.9=1.116 H@0.95=1.218 rss=2437MB
+  fresh[hnsw] r9 live=909091 build 28.8s dcs@0.9=843 @0.95=1240
+lucene_rule r9: live=909091 merge 2.5s cpu/fresh=0.06 H@0.9=1.147 H@0.95=1.250 rss=2637MB
+  fresh[hnsw] r10 live=1000000 build 31.8s dcs@0.9=859 @0.95=1265
+lucene_rule r10: live=1000000 merge 2.6s cpu/fresh=0.05 H@0.9=1.166 H@0.95=1.302 rss=2824MB
+wrote results/A/gpu/del/beam_sift1m_R10_b24.json

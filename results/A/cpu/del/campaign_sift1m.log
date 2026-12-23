@@ -1,0 +1,15 @@
+=== 2026-11-07 15:04:08 R5_p0_control
+=== 2026-11-07 15:13:30 R5_p0_control exit=0 wrote results/A/cpu/del/del_sift1m_R5_p0_control.json
+=== 2026-11-07 15:13:30 R5_p10_uniform
+=== 2026-11-07 15:23:29 R5_p10_uniform exit=0 wrote results/A/cpu/del/del_sift1m_R5_p10_uniform.json
+=== 2026-11-07 15:23:29 R5_p10_clustered
+=== 2026-11-07 15:33:37 R5_p10_clustered exit=0 wrote results/A/cpu/del/del_sift1m_R5_p10_clustered.json
+=== 2026-11-07 15:33:37 R5_p20_uniform
+=== 2026-11-07 15:42:51 R5_p20_uniform exit=0 wrote results/A/cpu/del/del_sift1m_R5_p20_uniform.json
+=== 2026-11-07 15:42:51 R5_p20_clustered
+=== 2026-11-07 15:54:44 R5_p20_clustered exit=0 wrote results/A/cpu/del/del_sift1m_R5_p20_clustered.json
+=== 2026-11-07 15:54:44 R5_p30_uniform
+=== 2026-11-07 16:03:21 R5_p30_uniform exit=0 wrote results/A/cpu/del/del_sift1m_R5_p30_uniform.json
+=== 2026-11-07 16:03:21 R5_p30_clustered
+=== 2026-11-07 16:19:39 R5_p30_clustered exit=0 wrote results/A/cpu/del/del_sift1m_R5_p30_clustered.json
+=== 2026-11-07 16:19:39 R5_p20_uniform_upd_same

@@ -1,0 +1,8 @@
+{"params": {"mode": "rebuild", "graph_degree": 64, "intermediate_graph_degree": 128, "build_algo": "auto", "merge_levels": 2, "root_fanout": 2, "lower_fanout": 3, "leader_fraction": 0.02, "max_leaders": 1024, "leaf_size": 256, "leaf_degree": 4, "n": 100000, "d": 128}}
+{"round": 0, "n": 25000, "build_s": 1.288208}
+{"verify": "rebuild", "round": 1, "ok": true, "size": 50000, "expect": 50000, "dims": 128, "graph_shape": [50000, 64], "dataset_shape": [50000, 128], "dataset_row_stride": 128, "dataset_on_device": true, "rows_checked": 10, "rows_mismatch": 0}
+{"round": 1, "n": 50000, "deg": 64, "build_B_s": 0.930401, "merge_s": 1.013048, "merged_dataset_on_device": true, "gpu_mem_used_mb": 531.8}
+{"verify": "rebuild", "round": 2, "ok": true, "size": 75000, "expect": 75000, "dims": 128, "graph_shape": [75000, 64], "dataset_shape": [75000, 128], "dataset_row_stride": 128, "dataset_on_device": true, "rows_checked": 10, "rows_mismatch": 0}
+{"round": 2, "n": 75000, "deg": 64, "build_B_s": 0.905094, "merge_s": 1.131048, "merged_dataset_on_device": true, "gpu_mem_used_mb": 577.8}
+{"verify": "rebuild", "round": 3, "ok": true, "size": 100000, "expect": 100000, "dims": 128, "graph_shape": [100000, 64], "dataset_shape": [100000, 128], "dataset_row_stride": 128, "dataset_on_device": true, "rows_checked": 10, "rows_mismatch": 0}
+{"round": 3, "n": 100000, "deg": 64, "build_B_s": 0.886546, "merge_s": 2.336935, "merged_dataset_on_device": true, "gpu_mem_used_mb": 919.8}

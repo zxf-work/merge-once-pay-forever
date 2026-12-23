@@ -1,0 +1,10 @@
+loaded sift1m n=1000000 d=128 (source float32, harness float32) nq=1000 in 2.6s; sequential R=5 L=6 M=16 efc=100 lambda=4 threads=64 merge_threads=1 fresh_rounds=[] machine=cluster load=[23.53, 12.86, 9.35] harness=b8e2c31634a5120a
+history: r1:0+1->6(166667+166667) r2:6+2->7(333334+166667) r3:7+3->8(500001+166667) r4:8+4->9(666668+166666) r5:9+5->10(833334+166666)
+input files ready in /tmp/mvi_diagD_sift1m_job12/ext_t (0.6s)
+  fgim_mgraph round 1: 0+1->6 size=333334 merge cpu=23.5s wall=23.1s rss=1385MB avgdeg=14.77  load=[21.73, 12.67, 9.3]
+  fgim_mgraph round 2: 6+2->7 size=500001 merge cpu=35.0s wall=34.7s rss=2134MB avgdeg=15.10  load=[21.73, 12.67, 9.3]
+  fgim_mgraph round 3: 7+3->8 size=666668 merge cpu=46.7s wall=46.6s rss=2856MB avgdeg=15.39  load=[21.73, 12.67, 9.3]
+  fgim_mgraph round 4: 8+4->9 size=833334 merge cpu=58.2s wall=58.1s rss=3584MB avgdeg=15.68  load=[21.73, 12.67, 9.3]
+  fgim_mgraph round 5: 9+5->10 size=1000000 merge cpu=70.0s wall=69.9s rss=4311MB avgdeg=15.95 dcs@0.9=  1581 dcs@0.95=  1581 dcs@0.99=   nan R@100=0.9758 load=[21.73, 12.67, 9.3]
+fgim_mgraph done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_timing_ext_t1_fgim_mgraph.json cum_merge_cpu=233.4s D_R={} slope=None
+  [fgim_mgraph total 253s, rss=1563MB, load=[2.99, 7.37, 7.91]]

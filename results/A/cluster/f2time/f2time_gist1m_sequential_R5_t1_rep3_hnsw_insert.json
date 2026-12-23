@@ -1,0 +1,488 @@
+{
+ "n": 1000000,
+ "S": 6,
+ "n_segments": 6,
+ "n_merges": 5,
+ "src": "gist1m",
+ "nq": 1000,
+ "k": 10,
+ "efs": [
+  10,
+  20,
+  30,
+  50,
+  75,
+  100,
+  150,
+  200,
+  300,
+  400
+ ],
+ "recall_ceiling": 0.995,
+ "ef_max": 3000,
+ "targets": [
+  "0.9",
+  "0.95",
+  "0.99"
+ ],
+ "order": "random",
+ "schedule": "sequential",
+ "operator": "hnsw_insert",
+ "label": "faithful",
+ "operator_description": "hnswlib 0.8.0 add_items of the incoming leaf into the accumulated index (lifecycle.py hnsw_insert)",
+ "hnsw": {
+  "version": "0.8.0",
+  "M": 16,
+  "ef_construction": 100,
+  "kernel": "hnswlib"
+ },
+ "hm_lambda": null,
+ "source_dtype": "float32",
+ "space_dtype": "float32",
+ "history": [
+  {
+   "round": 1,
+   "inputs": [
+    0,
+    1
+   ],
+   "output_id": 6,
+   "input_sizes": [
+    166667,
+    166667
+   ],
+   "output_size": 333334,
+   "output_leaves": [
+    0,
+    1
+   ],
+   "live_leaves": [
+    0,
+    1
+   ]
+  },
+  {
+   "round": 2,
+   "inputs": [
+    6,
+    2
+   ],
+   "output_id": 7,
+   "input_sizes": [
+    333334,
+    166667
+   ],
+   "output_size": 500001,
+   "output_leaves": [
+    0,
+    1,
+    2
+   ],
+   "live_leaves": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "round": 3,
+   "inputs": [
+    7,
+    3
+   ],
+   "output_id": 8,
+   "input_sizes": [
+    500001,
+    166667
+   ],
+   "output_size": 666668,
+   "output_leaves": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "live_leaves": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "round": 4,
+   "inputs": [
+    8,
+    4
+   ],
+   "output_id": 9,
+   "input_sizes": [
+    666668,
+    166666
+   ],
+   "output_size": 833334,
+   "output_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "live_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "round": 5,
+   "inputs": [
+    9,
+    5
+   ],
+   "output_id": 10,
+   "input_sizes": [
+    833334,
+    166666
+   ],
+   "output_size": 1000000,
+   "output_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "live_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "segment_sizes": [
+  166667,
+  166667,
+  166667,
+  166667,
+  166666,
+  166666
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "size": 333334,
+   "inputs": [
+    0,
+    1
+   ],
+   "output_id": 6,
+   "input_sizes": [
+    166667,
+    166667
+   ],
+   "merge_dcs": 370827565,
+   "merge_cpu_s": 119.33544800000004,
+   "merge_wall_s": 119.38903045654297,
+   "peak_rss_mb": 7363.1015625,
+   "peak_rss_note": "process-wide peak (harness + references)",
+   "threads": 1,
+   "load_avg": [
+    2.24,
+    9.44,
+    18.62
+   ],
+   "load_avg_after_eval": [
+    4.01,
+    9.57,
+    17.54
+   ],
+   "cum_cpu_s": 119.33544800000004,
+   "cum_wall_s": 119.38903045654297,
+   "cum_dcs": 370827565,
+   "edges": 3347919,
+   "avg_degree": 10.043736912526175
+  },
+  {
+   "round": 2,
+   "size": 500001,
+   "inputs": [
+    6,
+    2
+   ],
+   "output_id": 7,
+   "input_sizes": [
+    333334,
+    166667
+   ],
+   "merge_dcs": 391623348,
+   "merge_cpu_s": 126.206545,
+   "merge_wall_s": 126.64674878120422,
+   "peak_rss_mb": 7363.1015625,
+   "peak_rss_note": "process-wide peak (harness + references)",
+   "threads": 1,
+   "load_avg": [
+    4.01,
+    9.57,
+    17.54
+   ],
+   "load_avg_after_eval": [
+    1.37,
+    6.64,
+    15.45
+   ],
+   "cum_cpu_s": 245.54199300000005,
+   "cum_wall_s": 246.0357792377472,
+   "cum_dcs": 762450913,
+   "edges": 5002311,
+   "avg_degree": 10.004601990796019
+  },
+  {
+   "round": 3,
+   "size": 666668,
+   "inputs": [
+    7,
+    3
+   ],
+   "output_id": 8,
+   "input_sizes": [
+    500001,
+    166667
+   ],
+   "merge_dcs": 403979037,
+   "merge_cpu_s": 126.04547699999989,
+   "merge_wall_s": 126.48699378967285,
+   "peak_rss_mb": 7363.1015625,
+   "peak_rss_note": "process-wide peak (harness + references)",
+   "threads": 1,
+   "load_avg": [
+    1.37,
+    6.64,
+    15.45
+   ],
+   "load_avg_after_eval": [
+    1.04,
+    4.64,
+    13.55
+   ],
+   "cum_cpu_s": 371.58746999999994,
+   "cum_wall_s": 372.52277302742004,
+   "cum_dcs": 1166429950,
+   "edges": 6640503,
+   "avg_degree": 9.960734578530843
+  },
+  {
+   "round": 4,
+   "size": 833334,
+   "inputs": [
+    8,
+    4
+   ],
+   "output_id": 9,
+   "input_sizes": [
+    666668,
+    166666
+   ],
+   "merge_dcs": 413422606,
+   "merge_cpu_s": 148.20989700000018,
+   "merge_wall_s": 148.7420310974121,
+   "peak_rss_mb": 7363.1015625,
+   "peak_rss_note": "process-wide peak (harness + references)",
+   "threads": 1,
+   "load_avg": [
+    1.04,
+    4.64,
+    13.55
+   ],
+   "load_avg_after_eval": [
+    1.0,
+    3.24,
+    11.73
+   ],
+   "cum_cpu_s": 519.7973670000001,
+   "cum_wall_s": 521.2648041248322,
+   "cum_dcs": 1579852556,
+   "edges": 8270175,
+   "avg_degree": 9.924202060638352
+  },
+  {
+   "round": 5,
+   "size": 1000000,
+   "inputs": [
+    9,
+    5
+   ],
+   "output_id": 10,
+   "input_sizes": [
+    833334,
+    166666
+   ],
+   "merge_dcs": 419956764,
+   "merge_cpu_s": 150.96995099999958,
+   "merge_wall_s": 151.51065802574158,
+   "peak_rss_mb": 7676.3671875,
+   "peak_rss_note": "process-wide peak (harness + references)",
+   "threads": 1,
+   "load_avg": [
+    1.0,
+    3.24,
+    11.73
+   ],
+   "load_avg_after_eval": [
+    1.0,
+    2.32,
+    10.08
+   ],
+   "cum_cpu_s": 670.7673179999997,
+   "cum_wall_s": 672.7754621505737,
+   "cum_dcs": 1999809320,
+   "curve": [
+    [
+     100,
+     0.7872,
+     1936.169,
+     807.476762
+    ]
+   ],
+   "cost": {
+    "0.9": NaN,
+    "0.95": NaN,
+    "0.99": NaN
+   },
+   "cost_us": {
+    "0.9": NaN,
+    "0.95": NaN,
+    "0.99": NaN
+   },
+   "efs_used": [
+    100
+   ],
+   "recall_max": 0.7872,
+   "ef_at_recall_max": 100,
+   "recall_at_last_ef": 0.7872,
+   "last_ef": 100,
+   "edges": 9899450,
+   "avg_degree": 9.89945,
+   "recall_check": 0.7872
+  }
+ ],
+ "configs": {
+  "hnsw_insert_final": {
+   "merge_cpu_s": 670.7673179999997,
+   "merge_wall_s": 672.7754621505737,
+   "merge_dcs": 1999809320,
+   "curve": [
+    [
+     100,
+     0.7872,
+     1936.169,
+     807.476762
+    ]
+   ],
+   "cost_at_recall": {
+    "0.9": NaN,
+    "0.95": NaN,
+    "0.99": NaN
+   },
+   "cost_at_recall_us": {
+    "0.9": NaN,
+    "0.95": NaN,
+    "0.99": NaN
+   },
+   "avg_degree": 9.89945,
+   "size": 1000000
+  }
+ },
+ "fresh_refs": {},
+ "fresh_refs_fgim": {},
+ "wall_s": {
+  "operator_total": 698.6196269989014
+ },
+ "eval_entries": "own",
+ "eval_policy": "hnswlib hierarchy search from the exported entry point (HNSW-family outputs, A_results.md M3.0)",
+ "reference": "hnsw",
+ "fresh_rounds": [],
+ "machine": "cluster",
+ "threads": 64,
+ "merge_threads": 1,
+ "harness_version": "56c416019d05a89b",
+ "openmp": true,
+ "platform": "Linux-5.14.0-427.31.1.el9_4.x86_64-x86_64-with-glibc2.34",
+ "tools": {
+  "hm_builds": "${HOME}/mvi_ext/build/hm/builds",
+  "hm_merge": "${HOME}/mvi_ext/build/hm/hm_merge",
+  "fgim_chain": "${HOME}/mvi_ext/build/fgim/fgim_chain"
+ },
+ "run_dir": "/tmp/mvi_f2time_job10/run",
+ "args": {
+  "src": "gist1m",
+  "n": 1000000,
+  "nq": 1000,
+  "data_root": "/tmp/mvi_f2time_job10/data",
+  "order": "random",
+  "R": 5,
+  "operators": "hnsw_insert",
+  "hnsw_M": 16,
+  "hnsw_efc": 100,
+  "hnsw_kernel": "hnswlib",
+  "hm_lambda": 4,
+  "threads": 64,
+  "merge_threads": 1,
+  "fresh_every": "all",
+  "k": 10,
+  "efs": "10,20,30,50,75,100,150,200,300,400",
+  "repeats": 1,
+  "recall_ceiling": 0.995,
+  "ef_max": 3000,
+  "run_dir": "/tmp/mvi_f2time_job10/run",
+  "out": "/tmp/mvi_f2time_job10/out/f2time_gist1m_sequential_R5_t1_rep3",
+  "log_dir": "/tmp/mvi_f2time_job10/out/f2time_gist1m_sequential_R5_t1_rep3_hnsw_insert_logs",
+  "keep_exports": false,
+  "machine": "cluster",
+  "hm_builds": "${HOME}/mvi_ext/build/hm/builds",
+  "hm_merge": "${HOME}/mvi_ext/build/hm/hm_merge",
+  "fgim_chain": "${HOME}/mvi_ext/build/fgim/fgim_chain",
+  "time_bin": "/usr/bin/time",
+  "ref_threads": 1,
+  "timing_only": true,
+  "check_ef": 100
+ },
+ "command": "${HOME}/mvi_ext/tools/lifecycle_ext.py --src gist1m --n 1000000 --nq 1000 --R 5 --threads 64 --data_root /tmp/mvi_f2time_job10/data --run_dir /tmp/mvi_f2time_job10/run --timing_only --check_ef 100 --machine cluster --operators hnsw_insert --merge_threads 1 --ref_threads 1 --out /tmp/mvi_f2time_job10/out/f2time_gist1m_sequential_R5_t1_rep3 --log_dir /tmp/mvi_f2time_job10/out/f2time_gist1m_sequential_R5_t1_rep3_hnsw_insert_logs",
+ "started": "2026-11-07 06:19:51",
+ "load_avg_start": [
+  2.24,
+  9.44,
+  18.62
+ ],
+ "timing_only": true,
+ "check_ef": 100,
+ "peak_rss_before_chain_mb": 7363.1015625,
+ "finished": "2026-11-07 06:31:30",
+ "recall_check": {
+  "ef": 100,
+  "round": 5,
+  "recall": 0.7872,
+  "dcs": 1936.169
+ },
+ "segment_builds": {
+  "tool": "mergebench HnswIndex (hnswlib 0.8.0 add_items), seeds 100+i",
+  "build_dcs_each": {
+   "0": 305739789
+  }
+ },
+ "D_R": {},
+ "cum_merge_cpu_s": 670.7673179999997,
+ "cum_merge_wall_s": 672.7754621505737,
+ "max_peak_rss_mb": 7676.3671875,
+ "load_avg_end": [
+  1.0,
+  2.32,
+  10.08
+ ]
+}

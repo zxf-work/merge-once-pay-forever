@@ -1,0 +1,8 @@
+$ ${HOME}/mvi_ext/build/hm/hm_merge two_merge ${HOME}/mvi_sweep_run/sift1m_M8_e64_ext/hm_M8_efc64/hm_merge_r4.theirs.hnsw ${HOME}/mvi_sweep_run/sift1m_M8_e64_ext/hm_M8_efc64/leaf_5.hnsw 128 ${HOME}/mvi_sweep_run/sift1m_M8_e64_ext/hm_M8_efc64/hm_merge_r5 --lambda 4 --labelmap ${HOME}/mvi_sweep_run/sift1m_M8_e64_ext/labelmap.i64
+loaded A n=833334 maxlevel=6, B n=166666 maxlevel=5, M=8 efc=64 threads=16
+Swap index with more current element count to index1.
+time for new layer: 0.433755
+mergeIndex1BasedOnIndex2Connection sum0: 1.137987
+mergeIndex1BasedOnIndex2Connection sum1: 0.510539
+mergeIndex1BasedOnIndex2Connection sum2: 1.648531
+{"method": "two_merge", "lambda": 4, "alpha": 1.050, "threads": 16, "merge_wall_s": 2.1213, "merge_cpu_s": 22.1680, "merge_dcs": 51425101, "peak_rss_mb": 1568.2, "n": 1000000, "edges_l0": 13129445, "maxlevel": 6, "entry": 547280, "n_a": 833334, "n_b": 166666}

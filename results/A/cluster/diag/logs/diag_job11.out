@@ -1,0 +1,32 @@
+[2026-11-07 06:48:15] job11 on node08; steps=parity,instr,control,diag,ext; perf_event_paranoid=2
+Model name:                         AMD EPYC 7513 32-Core Processor
+[2026-11-07 06:48:15] parity python
+seed-0 adjacency sha256 (indptr+indices+entries): 09f8019a5d240919b96edad00120cd815b7deaf24524e92099cb706da3d9fb8d
+
+PARITY OK
+[2026-11-07 06:48:23] parity python_phases
+seed-0 adjacency sha256 (indptr+indices+entries): 09f8019a5d240919b96edad00120cd815b7deaf24524e92099cb706da3d9fb8d
+
+PARITY OK
+[2026-11-07 06:48:32] instrumented lifecycle
+[2026-11-07 06:54:50] instr rc=0
+  insert round 5: 9+5->10 size=1000000 merge_dcs=2,142,363,571 wall=9.7s avgdeg=29.1 rss=2934MB med:dcs@0.9=   828 med:dcs@0.95=  1246 med:dcs@0.99=  3036 | H_med @0.9=0.986 @0.95=1.015 @0.99=1.008
+insert done -> ${SHARED_ROOT}/results/A/cluster/diag/diag_sift1m_seqR5_instr_insert.json  cum_merge_dcs=10,589,003,821 wall=44.3s  D_R={'D_r_medoid': {'0.9': -0.012864871477519246, '0.95': 0.006498569604526716, '0.99': -0.014246965323979954}}
+[2026-11-07 06:54:50] control lifecycle (timers compiled out, no counters)
+[2026-11-07 07:00:58] control rc=0
+  insert round 5: 9+5->10 size=1000000 merge_dcs=2,142,349,251 wall=11.4s avgdeg=29.1 rss=2451MB med:dcs@0.9=   828 med:dcs@0.95=  1249 med:dcs@0.99=  3018 | H_med @0.9=0.988 @0.95=1.016 @0.99=0.999
+insert done -> ${SHARED_ROOT}/results/A/cluster/diag/diag_sift1m_seqR5_control_insert.json  cum_merge_dcs=10,589,075,398 wall=52.8s  D_R={'D_r_medoid': {'0.9': -0.011849825050093576, '0.95': 0.006657256447181736, '0.99': -0.01641619602462424}}
+[2026-11-07 07:00:58] diag closure (interventions: a,c,d)
+[2026-11-07 07:24:53] diag closure rc=0
+  intervention d_last: H={'0.9': 1.487, '0.95': 1.514, '0.99': 1.603} recovery={'0.9': 0.489, '0.95': 0.428, '0.99': 0.243} (171s) {'n': 166666, 'wall_s': 88.2735288143158, 'edges_after': 29500702}
+  intervention d_oldest: H={'0.9': 1.533, '0.95': 1.569, '0.99': 1.592} recovery={'0.9': 0.441, '0.95': 0.368, '0.99': 0.257} (174s) {'n': 166666, 'wall_s': 79.68188834190369, 'edges_after': 29581041}
+-> ${SHARED_ROOT}/results/A/cluster/diag/diag_sift1m_seqR5_closure_r5.json
+[2026-11-07 07:24:53] diag insert (interventions: none)
+[2026-11-07 07:25:11] diag insert rc=0
+  anatomy merged_at_fresh_ef: ef=75 hops=80 dcs=1675 nav_dcs=192 local_dcs=1483 reached=1.00 kernel/queue/visit/other=0.68/0.15/0.15/0.02
+  paths enrichment: {'build': 1.1166327438766035, 'search': 0.8305192275077709, 'reverse': 1.2709537409119702}
+-> ${SHARED_ROOT}/results/A/cluster/diag/diag_sift1m_seqR5_insert_r5.json
+[2026-11-07 07:25:11] external wrappers under perfwrap (50K, R=2)
+[2026-11-07 07:25:24] ext rc=0
+634K	${SHARED_ROOT}/results/A/cluster/diag
+[2026-11-07 07:25:24] done

@@ -1,0 +1,21 @@
+loaded sift1m n=1000000 d=128 dtype=float32 nq=1000 in 2.7s; order=random order_seed=11 seed_all=11 schedule=sequential L=6 R=5; machine=cpu threads=8 openmp=True visit=bitset hnsw_external=False rss=1013MB harness=3b7414d7d045d32a
+history: r1:0+1->6(166667+166667) r2:6+2->7(333334+166667) r3:7+3->8(500001+166667) r4:8+4->9(666668+166666) r5:9+5->10(833334+166666)
+segment builds [hnsw]: 6 x ~166667 dcs=1,671,536,010 wall=43.8s
+  fresh[hnsw]@round1: size=333334 build_dcs=607,441,668 wall=15.9s edges=6,394,785 dcs@0.9=   658 dcs@0.95=   946 dcs@0.99=  1895 rss=1824MB
+  hnsw_separate round 1: 0+1->6 size=333334 merge_dcs=0 wall=0.0s avgdeg=18.9 rss=1498MB dcs@0.9=   959 dcs@0.95=  1413 dcs@0.99=  2644 | H_own @0.9=1.458 @0.95=1.493 @0.99=1.395
+  fresh[hnsw]@round2: size=500001 build_dcs=949,465,343 wall=22.4s edges=9,630,847 dcs@0.9=   736 dcs@0.95=  1061 dcs@0.99=  2156 rss=2105MB
+  hnsw_separate round 2: 6+2->7 size=500001 merge_dcs=0 wall=0.0s avgdeg=18.9 rss=1824MB dcs@0.9=  1391 dcs@0.95=  1903 dcs@0.99=  3700 | H_own @0.9=1.890 @0.95=1.793 @0.99=1.717
+  fresh[hnsw]@round3: size=666668 build_dcs=1,295,884,561 wall=30.8s edges=12,855,422 dcs@0.9=   774 dcs@0.95=  1125 dcs@0.99=  2421 rss=2373MB
+  hnsw_separate round 3: 7+3->8 size=666668 merge_dcs=0 wall=0.0s avgdeg=18.9 rss=2105MB dcs@0.9=  1810 dcs@0.95=  2426 dcs@0.99=  4667 | H_own @0.9=2.339 @0.95=2.156 @0.99=1.928
+  fresh[hnsw]@round4: size=833334 build_dcs=1,647,543,297 wall=39.4s edges=16,063,903 dcs@0.9=   827 dcs@0.95=  1198 dcs@0.99=  2377 rss=2624MB
+  hnsw_separate round 4: 8+4->9 size=833334 merge_dcs=0 wall=0.0s avgdeg=18.9 rss=2373MB dcs@0.9=  2208 dcs@0.95=  2945 dcs@0.99=  5630 | H_own @0.9=2.669 @0.95=2.458 @0.99=2.368
+  fresh[hnsw]@round5: size=1000000 build_dcs=1,999,338,773 wall=48.8s edges=19,235,892 dcs@0.9=   855 dcs@0.95=  1236 dcs@0.99=  2684 rss=2888MB
+  hnsw_separate round 5: 9+5->10 size=1000000 merge_dcs=0 wall=0.0s avgdeg=18.9 rss=2624MB dcs@0.9=  2569 dcs@0.95=  3421 dcs@0.99=  6589 | H_own @0.9=3.005 @0.95=2.768 @0.99=2.455
+hnsw_separate done -> ${HOME}/mvi_e4/res1m/e4_sift1m_R5_s11_hnsw_separate.json  cum_merge_dcs=0 wall=0.0s  D_R={'D_r': {'0.9': 1.2722552545317496, '0.95': 1.1336380538670223, '0.99': 0.9726303262285445}}
+segment builds [hnsw]: 6 x ~166667 dcs=1,671,048,985 wall=35.3s
+  hnsw_separate_shared round 1: 0+1->6 size=333334 merge_dcs=0 wall=0.0s avgdeg=18.9 rss=2888MB dcs@0.9=  3133 dcs@0.95=  5028 dcs@0.99= 11692 | H_own @0.9=4.763 @0.95=5.313 @0.99=6.171
+  hnsw_separate_shared round 2: 6+2->7 size=500001 merge_dcs=0 wall=0.0s avgdeg=18.9 rss=2888MB dcs@0.9=  6134 dcs@0.95= 10525 dcs@0.99= 25212 | H_own @0.9=8.331 @0.95=9.918 @0.99=11.696
+  hnsw_separate_shared round 3: 7+3->8 size=666668 merge_dcs=0 wall=0.0s avgdeg=18.9 rss=2888MB dcs@0.9=  9997 dcs@0.95= 17651 dcs@0.99=   nan | H_own @0.9=12.917 @0.95=15.689 @0.99=nan
+  hnsw_separate_shared round 4: 8+4->9 size=833334 merge_dcs=0 wall=0.0s avgdeg=18.9 rss=2888MB dcs@0.9= 14182 dcs@0.95= 24721 dcs@0.99=   nan | H_own @0.9=17.144 @0.95=20.631 @0.99=nan
+  hnsw_separate_shared round 5: 9+5->10 size=1000000 merge_dcs=0 wall=0.0s avgdeg=18.9 rss=2888MB dcs@0.9= 19019 dcs@0.95= 31017 dcs@0.99=   nan | H_own @0.9=22.253 @0.95=25.097 @0.99=nan
+hnsw_separate_shared done -> ${HOME}/mvi_e4/res1m/e4_sift1m_R5_s11_hnsw_separate_shared.json  cum_merge_dcs=0 wall=0.0s  D_R={'D_r': {'0.9': 12.081445683866864, '0.95': 14.329809244413047, '0.99': nan}}

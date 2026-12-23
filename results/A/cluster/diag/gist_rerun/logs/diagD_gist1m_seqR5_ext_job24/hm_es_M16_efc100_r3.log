@@ -1,0 +1,8 @@
+$ ${HOME}/mvi4/ext_build/hm_merge es /tmp/mvi_diagD_gist1m_job24/ext/hm_M16_efc100/hm_es_r2.theirs.hnsw /tmp/mvi_diagD_gist1m_job24/ext/hm_M16_efc100/leaf_3.hnsw 960 /tmp/mvi_diagD_gist1m_job24/ext/hm_M16_efc100/hm_es_r3 --lambda 4 --labelmap /tmp/mvi_diagD_gist1m_job24/ext/labelmap.i64 --save_theirs /tmp/mvi_diagD_gist1m_job24/ext/hm_M16_efc100/hm_es_r3.theirs.hnsw
+loaded A n=500001 maxlevel=4, B n=166667 maxlevel=4, M=16 efc=100 threads=64
+time for new layer: 0.255826
+Join set size: 25597
+time for computeJoinSet: 0.116186
+time for addPoint in join set: 4.600216
+time for addPoint in non-join set: 21.533499
+{"phases": {"insert_join_set_s": 4.6002, "insert_non_join_s": 21.5335, "join_set_s": 0.1162, "new_layer_s": 0.2558, "wrapper_load_s": 0.8504, "wrapper_merge_s": 26.5157, "wrapper_save_theirs_s": 1.1575, "wrapper_export_s": 2.3613}, "phases_source": "their printf timers (captured) + wrapper timers; merge internals not separable from outside", "method": "es", "lambda": 4, "alpha": 1.050, "threads": 64, "merge_wall_s": 26.5157, "merge_cpu_s": 26.5154, "merge_dcs": 113584369, "peak_rss_mb": 11093.5, "n": 666668, "edges_l0": 6384843, "maxlevel": 4, "entry": 490384, "n_a": 500001, "n_b": 166667}

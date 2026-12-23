@@ -1,0 +1,12 @@
+[2026-11-08 12:39:52] job19 on node03; DS=gist1m steps=instr target=0.9 W=/tmp/mvi_diagD_gist1m_job19; perf_event_paranoid=2
+Model name:                         AMD EPYC 7513 32-Core Processor
+/dev/nvme0n1p1   14T  100G   14T   1% /tmp
+               total        used        free      shared  buff/cache   available
+Mem:             503          13         312           3         185         490
+[2026-11-08 12:39:52] start instr
+[2026-11-08 13:15:34] end instr rc=0 (2142s)
+  saved /tmp/mvi_diagD_gist1m_job19/g/insert_r5.npz (122 MB)
+  insert round 5: 9+5->10 size=1000000 merge_dcs=1,567,715,933 wall=43.7s avgdeg=19.1 rss=15556MB med:dcs@0.9=  6965 med:dcs@0.95= 18895 med:dcs@0.99=   nan | H_med @0.9=0.953 @0.95=0.981 @0.99=nan
+insert done -> ${SHARED_ROOT}/results/A/cluster/diag/gist_rerun/diagD_gist1m_seqR5_instr_insert.json  cum_merge_dcs=7,842,610,137 wall=213.8s  D_R={'D_r_medoid': {'0.9': 0.005003664731323965, '0.95': 0.01735733384448231, '0.99': nan}}
+131K	${SHARED_ROOT}/results/A/cluster/diag/gist_rerun
+[2026-11-08 13:15:34] done

@@ -1,0 +1,45 @@
+$ ${HOME}/mvi_ext/build/fgim/fgim_chain rebuild 16 100 8 ${HOME}/mvi_ext/runs/f2ext/gist1m_R5/ref_fgim_r5_M16_efc100 ${HOME}/mvi_ext/runs/f2ext/gist1m_R5/labelmap.i64 ${HOME}/mvi_ext/runs/f2ext/gist1m_R5/leaf_0.fvecs ${HOME}/mvi_ext/runs/f2ext/gist1m_R5/leaf_1.fvecs ${HOME}/mvi_ext/runs/f2ext/gist1m_R5/leaf_2.fvecs ${HOME}/mvi_ext/runs/f2ext/gist1m_R5/leaf_3.fvecs ${HOME}/mvi_ext/runs/f2ext/gist1m_R5/leaf_4.fvecs ${HOME}/mvi_ext/runs/f2ext/gist1m_R5/leaf_5.fvecs
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f2ext/gist1m_R5/leaf_0.fvecs
+[Thread 0] Vector size: 166667
+[Thread 0] Vector dimension: 960
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f2ext/gist1m_R5/leaf_1.fvecs
+[Thread 0] Vector size: 166667
+[Thread 0] Vector dimension: 960
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f2ext/gist1m_R5/leaf_2.fvecs
+[Thread 0] Vector size: 166667
+[Thread 0] Vector dimension: 960
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f2ext/gist1m_R5/leaf_3.fvecs
+[Thread 0] Vector size: 166667
+[Thread 0] Vector dimension: 960
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f2ext/gist1m_R5/leaf_4.fvecs
+[Thread 0] Vector size: 166666
+[Thread 0] Vector dimension: 960
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f2ext/gist1m_R5/leaf_5.fvecs
+[Thread 0] Vector size: 166666
+[Thread 0] Vector dimension: 960
+[Thread 0] Building HNSW index with parameters:
+[Thread 0] max_neighbors: 16
+[Thread 0] ef_construction: 100
+[Thread 0] dataset size: 1000000
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: 
+[Thread 0] Dataset Size: 1000000
+[Thread 1] Number of threads: 8
+[Thread 0] HNSW Index Info:
+[Thread 0] Max Neighbors: 16
+[Thread 0] Max Base Neighbors: 32
+[Thread 0] EF Construction: 100
+[Thread 0] Max Level: 4
+[Thread 7] Adding 100000 / 1000000
+[Thread 4] Adding 200000 / 1000000
+[Thread 3] Adding 300000 / 1000000
+[Thread 1] Adding 400000 / 1000000
+[Thread 1] Adding 500000 / 1000000
+[Thread 5] Adding 600000 / 1000000
+[Thread 5] Adding 700000 / 1000000
+[Thread 3] Adding 800000 / 1000000
+[Thread 0] Adding 900000 / 1000000
+[Thread 0] Indexing time: 219.951s
+l0csr: n=1000000 N=1000000 nnz=7105578 mean_deg=7.11 entry=55888
+hnswlib export: n=1000000 maxlevel=4 entry=9427 maxM=16 maxM0=32
+{"mode": "rebuild", "n": 1000000, "build_wall_s": 220.0280, "build_cpu_s": 1757.1458, "peak_rss_mb": 7335.7, "edges_l0": 7105578, "levels": 5, "entry": 9427, "threads": 8, "M": 16, "efc": 100}

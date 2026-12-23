@@ -1,0 +1,8 @@
+$ ${HOME}/mvi4/ext_build/hm_merge two_merge /tmp/mvi_diagD_gist1m_job24/ext/hm_M16_efc100/hm_merge_r2.theirs.hnsw /tmp/mvi_diagD_gist1m_job24/ext/hm_M16_efc100/leaf_3.hnsw 960 /tmp/mvi_diagD_gist1m_job24/ext/hm_M16_efc100/hm_merge_r3 --lambda 4 --labelmap /tmp/mvi_diagD_gist1m_job24/ext/labelmap.i64 --save_theirs /tmp/mvi_diagD_gist1m_job24/ext/hm_M16_efc100/hm_merge_r3.theirs.hnsw
+loaded A n=500001 maxlevel=4, B n=166667 maxlevel=4, M=16 efc=100 threads=64
+Swap index with more current element count to index1.
+time for new layer: 0.343286
+mergeIndex1BasedOnIndex2Connection sum0: 5.415297
+mergeIndex1BasedOnIndex2Connection sum1: 0.766663
+mergeIndex1BasedOnIndex2Connection sum2: 6.181975
+{"phases": {"backward_connect_s": 0.7667, "forward_search_s": 5.4153, "new_layer_s": 0.3433, "shared_levels_s": 6.1820, "wrapper_load_s": 0.9079, "wrapper_merge_s": 6.5425, "wrapper_save_theirs_s": 1.3205, "wrapper_export_s": 2.5954}, "phases_source": "their printf timers (captured) + wrapper timers; merge internals not separable from outside", "method": "two_merge", "lambda": 4, "alpha": 1.050, "threads": 64, "merge_wall_s": 6.5425, "merge_cpu_s": 210.9041, "merge_dcs": 66530340, "peak_rss_mb": 11093.5, "n": 666668, "edges_l0": 9306610, "maxlevel": 4, "entry": 490045, "n_a": 500001, "n_b": 166667}

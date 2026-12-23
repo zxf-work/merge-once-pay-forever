@@ -1,0 +1,12 @@
+loaded glove100 n=1183514 d=100 nq=1000 in 4.0s; ratio 1:1 -> |A|=591757 |B|=591757; machine=cpu threads=8 load=[4.22, 6.42, 6.25] harness=56c416019d05a89b medoid=879042
+segment files written to ${HOME}/mvi_ext/runs/f1/glove100_n1183514_r1 in 4.0s
+  hm build A: size=591757 wall=85.352s dcs=2,164,718,339 rss=913MB
+  hm build B: size=591757 wall=85.626s dcs=2,171,444,493 rss=913MB
+  reference[hnsw_fresh]: build_dcs=4,390,362,557 wall=54.0s cpu=431.2s edges=24,506,499 dcs@0.9=  6922 dcs@0.95= 17120 dcs@0.99=   nan
+  exported ref_hnsw_fresh.l0csr (n=1183514 nnz=24,506,499 entry=572135)
+  hm_two_merge: merge_dcs=284146664 wall=11.7507s cpu=83.8248s rss=1854.7MB avgdeg=23.3 dcs@0.9=  7809 dcs@0.95= 20077 dcs@0.99=   nan | H_1 @0.9=1.128 @0.95=1.173 @0.99=nan | H_med @0.9=1.123 @0.95=1.171 @0.99=nan
+  [hm_two_merge total 327s, rss=2378MB, load=[5.99, 7.38, 6.86]]
+  hm_es: merge_dcs=851039972 wall=104.0237s cpu=104.0168s rss=1801.9MB avgdeg=21.2 dcs@0.9=  7706 dcs@0.95= 19044 dcs@0.99=   nan | H_1 @0.9=1.113 @0.95=1.112 @0.99=nan | H_med @0.9=1.092 @0.95=1.115 @0.99=nan
+  [hm_es total 150s, rss=2378MB, load=[3.46, 5.79, 6.34]]
+  hm_ngm: merge_dcs=1758411632 wall=213.8444s cpu=213.8318s rss=1836.4MB avgdeg=19.4 dcs@0.9=  7282 dcs@0.95= 18653 dcs@0.99=   nan | H_1 @0.9=1.052 @0.95=1.090 @0.99=nan | H_med @0.9=1.031 @0.95=1.088 @0.99=nan
+  [hm_ngm total 257s, rss=2378MB, load=[3.73, 4.5, 5.66]]

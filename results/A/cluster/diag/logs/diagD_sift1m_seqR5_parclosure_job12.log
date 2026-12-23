@@ -1,0 +1,12 @@
+[00:06:25]   seed search t=1: {'wall_s': 4.399210635107011, 'dcs': 18555881}
+[00:06:26]   seed search t=8: {'wall_s': 0.55773287685588, 'dcs': 18555881}
+[00:06:27]   seed search t=64: {'wall_s': 0.7720174919813871, 'dcs': 18555881}
+[00:06:33]   prune t=1: {'wall_s': 1.9972838030662388, 'dcs': 42312372, 'vertices': 50000}
+[00:06:33]   prune t=8: {'wall_s': 0.16401038691401482, 'dcs': 42312372, 'vertices': 50000}
+[00:06:33]   prune t=64: {'wall_s': 0.12972867581993341, 'dcs': 42312372, 'vertices': 50000}
+[00:06:33]   est r1: {'round': 1, 'merge_wall_s': 16.740725994110107, 'phase_sum_s': 16.713686203, 'est_wall_t8_serial_rest': 5.28205891304782, 'est_wall_t8_all_parallel': 1.6226853203714278, 'serial_rest_s_t8': 3.986752626, 'est_wall_t64_serial_rest': 5.432648463741189, 'est_wall_t64_all_parallel': 1.7048455864942809, 'serial_rest_s_t64': 3.986752626, 'insert_wall_s': 7.366311311721802}
+[00:06:33]   est r2: {'round': 2, 'merge_wall_s': 23.12265181541443, 'phase_sum_s': 23.092992312, 'est_wall_t8_serial_rest': 7.055246411859589, 'est_wall_t8_all_parallel': 2.2441721724879606, 'serial_rest_s_t8': 5.241488023, 'est_wall_t64_serial_rest': 7.26188447981332, 'est_wall_t64_all_parallel': 2.3608444690116555, 'serial_rest_s_t64': 5.241488023, 'insert_wall_s': 8.647758960723877}
+[00:06:33]   est r3: {'round': 3, 'merge_wall_s': 26.680432319641113, 'phase_sum_s': 26.654652085, 'est_wall_t8_serial_rest': 7.5343987857550365, 'est_wall_t8_all_parallel': 2.577751180088231, 'serial_rest_s_t8': 5.400084839000001, 'est_wall_t64_serial_rest': 7.74325490603626, 'est_wall_t64_all_parallel': 2.6939193468347966, 'serial_rest_s_t64': 5.400084839000001, 'insert_wall_s': 9.54565978050232}
+[00:06:33]   est r4: {'round': 4, 'merge_wall_s': 34.50758695602417, 'phase_sum_s': 34.480159989, 'est_wall_t8_serial_rest': 8.571259720402434, 'est_wall_t8_all_parallel': 3.455544034824901, 'serial_rest_s_t8': 5.573383648, 'est_wall_t64_serial_rest': 8.995649323065035, 'est_wall_t64_all_parallel': 3.7842711543972727, 'serial_rest_s_t64': 5.573383648, 'insert_wall_s': 9.875503540039062}
+[00:06:33]   est r5: {'round': 5, 'merge_wall_s': 36.24832105636597, 'phase_sum_s': 36.226151125, 'est_wall_t8_serial_rest': 9.065900225076245, 'est_wall_t8_all_parallel': 3.526032354626555, 'serial_rest_s_t8': 6.035481817, 'est_wall_t64_serial_rest': 9.360752621733807, 'est_wall_t64_all_parallel': 3.7172907384320975, 'serial_rest_s_t64': 6.035481817, 'insert_wall_s': 10.724047899246216}
+[00:06:33] -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_parclosure.json

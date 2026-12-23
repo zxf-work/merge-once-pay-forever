@@ -1,0 +1,36 @@
+loaded sift1m n=1000000 d=128 (source float32, harness float32) nq=1000 in 1.2s; sequential R=10 L=11 order_seed=11 seed_all=None M=16 efc=100 lambda=4 threads=8 merge_threads=8 fresh_rounds=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10] machine=cpu load=[4.79, 5.62, 4.89] harness=ce0e54900089d0df
+history: r1:0+1->11(90910+90909) r2:11+2->12(181819+90909) r3:12+3->13(272728+90909) r4:13+4->14(363637+90909) r5:14+5->15(454546+90909) r6:15+6->16(545455+90909) r7:16+7->17(636364+90909) r8:17+8->18(727273+90909) r9:18+9->19(818182+90909) r10:19+10->20(909091+90909)
+input files ready in ${HOME}/mvi_r1/runs/e3_sift1m_R10 (0.5s)
+  hm leaf 0: size=90910 wall=5.947s cpu=47.660000000000004s
+  hm leaf 1: size=90909 wall=5.919s cpu=47.48s
+  hm leaf 2: size=90909 wall=6.076s cpu=48.67s
+  hm leaf 3: size=90909 wall=6.017s cpu=48.23s
+  hm leaf 4: size=90909 wall=5.864s cpu=47.010000000000005s
+  hm leaf 5: size=90909 wall=6.012s cpu=48.18s
+  hm leaf 6: size=90909 wall=5.902s cpu=47.31s
+  hm leaf 7: size=90909 wall=6.008s cpu=48.16s
+  hm leaf 8: size=90909 wall=5.898s cpu=47.3s
+  hm leaf 9: size=90909 wall=5.826s cpu=46.690000000000005s
+  hm leaf 10: size=90909 wall=5.915s cpu=47.39s
+  ref[hnsw]@round1: size=181819 build wall=3.9s cpu=31.1s avgdeg=19.0 dcs@0.9=   593 dcs@0.95=   845 dcs@0.99=  1632 R@400=0.9995 load=[7.04, 6.25, 5.17]
+  hm_merge round 1: 0+1->11 size=181819 merge cpu=7.8s wall=1.2s rss=334MB avgdeg=20.83 dcs@0.9=   662 dcs@0.95=   941 dcs@0.99=  1881 R@400=0.9995 | H @0.9=1.116 @0.95=1.114 @0.99=1.152 load=[7.86, 6.37, 5.2]
+  ref[hnsw]@round2: size=272728 build wall=6.5s cpu=51.7s avgdeg=19.1 dcs@0.9=   636 dcs@0.95=   907 dcs@0.99=  1897 R@400=0.9997 load=[5.86, 6.04, 5.14]
+  hm_merge round 2: 11+2->12 size=272728 merge cpu=8.9s wall=1.4s rss=497MB avgdeg=21.41 dcs@0.9=   861 dcs@0.95=  1194 dcs@0.99=  2333 R@400=0.9991 | H @0.9=1.354 @0.95=1.316 @0.99=1.230 load=[6.47, 6.17, 5.16]
+  ref[hnsw]@round3: size=363637 build wall=9.3s cpu=73.7s avgdeg=19.2 dcs@0.9=   701 dcs@0.95=  1009 dcs@0.99=  2034 R@400=0.9991 load=[5.33, 5.91, 5.12]
+  hm_merge round 3: 12+3->13 size=363637 merge cpu=11.8s wall=1.8s rss=661MB avgdeg=22.01 dcs@0.9=   966 dcs@0.95=  1372 dcs@0.99=  2768 R@400=0.9985 | H @0.9=1.378 @0.95=1.360 @0.99=1.361 load=[5.48, 5.96, 5.12]
+  ref[hnsw]@round4: size=454546 build wall=12.1s cpu=96.4s avgdeg=19.3 dcs@0.9=   735 dcs@0.95=  1058 dcs@0.99=  2166 R@400=0.9992 load=[5.04, 5.8, 5.11]
+  hm_merge round 4: 13+4->14 size=454546 merge cpu=14.9s wall=2.3s rss=828MB avgdeg=22.49 dcs@0.9=  1052 dcs@0.95=  1546 dcs@0.99=  3124 R@400=0.9981 | H @0.9=1.433 @0.95=1.462 @0.99=1.442 load=[5.3, 5.88, 5.13]
+  ref[hnsw]@round5: size=545455 build wall=15.0s cpu=119.3s avgdeg=19.3 dcs@0.9=   754 dcs@0.95=  1084 dcs@0.99=  2134 R@400=0.9985 load=[4.86, 5.7, 5.11]
+  hm_merge round 5: 14+5->15 size=545455 merge cpu=16.8s wall=2.6s rss=991MB avgdeg=22.77 dcs@0.9=  1120 dcs@0.95=  1637 dcs@0.99=  3602 R@400=0.9970 | H @0.9=1.485 @0.95=1.510 @0.99=1.688 load=[5.24, 5.81, 5.13]
+  ref[hnsw]@round6: size=636364 build wall=17.9s cpu=142.6s avgdeg=19.3 dcs@0.9=   777 dcs@0.95=  1094 dcs@0.99=  2277 R@400=0.9980 load=[4.98, 5.68, 5.13]
+  hm_merge round 6: 15+6->16 size=636364 merge cpu=18.3s wall=2.9s rss=1153MB avgdeg=22.95 dcs@0.9=  1148 dcs@0.95=  1731 dcs@0.99=  3973 R@400=0.9962 | H @0.9=1.477 @0.95=1.582 @0.99=1.745 load=[5.47, 5.8, 5.16]
+  ref[hnsw]@round7: size=727273 build wall=21.0s cpu=167.2s avgdeg=19.3 dcs@0.9=   801 dcs@0.95=  1193 dcs@0.99=  2457 R@400=0.9977 load=[4.83, 5.6, 5.14]
+  hm_merge round 7: 16+7->17 size=727273 merge cpu=20.5s wall=3.3s rss=1316MB avgdeg=23.07 dcs@0.9=  1202 dcs@0.95=  1793 dcs@0.99=  4015 R@400=0.9959 | H @0.9=1.501 @0.95=1.503 @0.99=1.634 load=[5.35, 5.73, 5.17]
+  ref[hnsw]@round8: size=818182 build wall=24.0s cpu=191.6s avgdeg=19.3 dcs@0.9=   818 dcs@0.95=  1219 dcs@0.99=  2470 R@400=0.9985 load=[5.13, 5.64, 5.18]
+  hm_merge round 8: 17+8->18 size=818182 merge cpu=21.8s wall=3.5s rss=1484MB avgdeg=23.13 dcs@0.9=  1264 dcs@0.95=  1858 dcs@0.99=  4240 R@400=0.9960 | H @0.9=1.545 @0.95=1.524 @0.99=1.717 load=[5.67, 5.76, 5.21]
+  ref[hnsw]@round9: size=909091 build wall=27.0s cpu=215.4s avgdeg=19.3 dcs@0.9=   832 dcs@0.95=  1192 dcs@0.99=  2558 R@400=0.9980 load=[4.85, 5.57, 5.18]
+  hm_merge round 9: 18+9->19 size=909091 merge cpu=23.4s wall=3.8s rss=1647MB avgdeg=23.13 dcs@0.9=  1247 dcs@0.95=  1831 dcs@0.99=  4212 R@400=0.9961 | H @0.9=1.499 @0.95=1.536 @0.99=1.646 load=[5.76, 5.78, 5.24]
+  ref[hnsw]@round10: size=1000000 build wall=30.1s cpu=240.0s avgdeg=19.2 dcs@0.9=   870 dcs@0.95=  1262 dcs@0.99=  2686 R@400=0.9974 load=[5.3, 5.68, 5.25]
+  hm_merge round 10: 19+10->20 size=1000000 merge cpu=24.2s wall=4.0s rss=1809MB avgdeg=23.13 dcs@0.9=  1242 dcs@0.95=  1868 dcs@0.99=  4257 R@400=0.9953 | H @0.9=1.428 @0.95=1.480 @0.99=1.585 load=[5.96, 5.82, 5.29]
+hm_merge done -> ${HOME}/mvi_r1/res/e3/e3_sift1m_sequential_R10_size_hm_merge.json cum_merge_cpu=168.5s D_R={'D_r': {'0.9': 0.42159080555927453, '0.95': 0.43881881920917243, '0.99': 0.5199947452839301}} slope={'0.9': {'all': 0.02938373027820104, 'last_half': -0.0050249229469781645}, '0.95': {'all': 0.03544154188197759, 'last_half': -0.007702128857596325}, '0.99': {'all': 0.05585311886818563, 'last_half': -0.020839732930375467}}
+  [hm_merge total 493s, rss=1808MB, load=[6.21, 5.91, 5.35]]

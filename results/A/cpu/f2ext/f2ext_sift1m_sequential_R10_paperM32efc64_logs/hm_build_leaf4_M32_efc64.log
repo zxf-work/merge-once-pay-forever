@@ -1,0 +1,6 @@
+$ ${HOME}/mvi_ext/build/hm/builds_faithful ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/logs/hm_build_leaf4_M32_efc64.cfg
+fvecs_read: ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/X_perm.fvecs
+loaded base vectors: 1000000 vectors of dimension 128
+Processed 400000 items.
+[4.254 s] build index (dataset size = 363637 - 454546)
+distance calls = 100754746

@@ -1,0 +1,33 @@
+--perf: perf_event_open available=True 
+loaded gist1m n=1000000 d=960 dtype=float32 nq=1000 in 33.7s; order=random schedule=sequential L=6 R=5; machine=cluster threads=64 openmp=True visit=bitset hnsw_external=False rss=7360MB harness=b8e2c31634a5120a
+history: r1:0+1->6(166667+166667) r2:6+2->7(333334+166667) r3:7+3->8(500001+166667) r4:8+4->9(666668+166666) r5:9+5->10(833334+166666)
+segment builds [flat]: 6 x ~166667 dcs=8,854,821,770 wall=218.8s
+  saved /tmp/mvi_diagD_gist1m_job13/g/closure_r1.npz (52 MB)
+  saved /tmp/mvi_diagD_gist1m_job13/g/fresh_flat_r1.npz (50 MB)
+  fresh[flat]@round1: size=333334 build_dcs=3,044,618,702 wall=76.8s edges=6,653,360 med:dcs@0.9=  3040 med:dcs@0.95=  6489 med:dcs@0.99=   nan rss=8835MB
+  closure round 1: 0+1->6 size=333334 merge_dcs=255,046,988 wall=51.7s avgdeg=20.6 rss=8835MB med:dcs@0.9=  3338 med:dcs@0.95=  6773 med:dcs@0.99=   nan | H_med @0.9=1.098 @0.95=1.044 @0.99=nan
+  saved /tmp/mvi_diagD_gist1m_job13/g/closure_r2.npz (72 MB)
+  closure round 2: 6+2->7 size=500001 merge_dcs=385,580,943 wall=67.8s avgdeg=20.8 rss=10659MB med:dcs@0.9=  4530 med:dcs@0.95=  9296 med:dcs@0.99=   nan
+  saved /tmp/mvi_diagD_gist1m_job13/g/closure_r3.npz (92 MB)
+  saved /tmp/mvi_diagD_gist1m_job13/g/fresh_flat_r3.npz (87 MB)
+  fresh[flat]@round3: size=666668 build_dcs=6,172,107,377 wall=165.6s edges=12,952,391 med:dcs@0.9=  5561 med:dcs@0.95= 13253 med:dcs@0.99=   nan rss=12312MB
+  closure round 3: 7+3->8 size=666668 merge_dcs=502,797,961 wall=85.1s avgdeg=20.9 rss=12312MB med:dcs@0.9=  5248 med:dcs@0.95= 10934 med:dcs@0.99=   nan | H_med @0.9=0.944 @0.95=0.825 @0.99=nan
+  saved /tmp/mvi_diagD_gist1m_job13/g/closure_r4.npz (113 MB)
+  closure round 4: 8+4->9 size=833334 merge_dcs=623,410,782 wall=113.7s avgdeg=21.1 rss=13922MB med:dcs@0.9=  6375 med:dcs@0.95= 12954 med:dcs@0.99=   nan
+  saved /tmp/mvi_diagD_gist1m_job13/g/closure_r5.npz (134 MB)
+  saved /tmp/mvi_diagD_gist1m_job13/g/fresh_flat_r5.npz (122 MB)
+  fresh[flat]@round5: size=1000000 build_dcs=9,304,898,307 wall=278.5s edges=19,093,216 med:dcs@0.9=  7224 med:dcs@0.95= 19299 med:dcs@0.99=   nan rss=15555MB
+  closure round 5: 9+5->10 size=1000000 merge_dcs=736,877,600 wall=127.7s avgdeg=21.2 rss=15555MB med:dcs@0.9=  7386 med:dcs@0.95= 15190 med:dcs@0.99=   nan | H_med @0.9=1.022 @0.95=0.787 @0.99=nan
+closure done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_gist1m_seqR5_instr_closure.json  cum_merge_dcs=2,503,714,274 wall=446.0s  D_R={'D_r_medoid': {'0.9': 0.0213270737420036, '0.95': -0.114708210222547, '0.99': nan}}
+segment builds [flat]: 6 x ~166667 dcs=8,855,129,669 wall=173.3s
+  saved /tmp/mvi_diagD_gist1m_job13/g/insert_r1.npz (50 MB)
+  insert round 1: 0+1->6 size=333334 merge_dcs=1,565,774,214 wall=40.9s avgdeg=19.9 rss=15555MB med:dcs@0.9=  3287 med:dcs@0.95=  6887 med:dcs@0.99=   nan | H_med @0.9=1.081 @0.95=1.061 @0.99=nan
+  saved /tmp/mvi_diagD_gist1m_job13/g/insert_r2.npz (69 MB)
+  insert round 2: 6+2->7 size=500001 merge_dcs=1,572,238,977 wall=42.8s avgdeg=19.6 rss=15555MB med:dcs@0.9=  4341 med:dcs@0.95=  9775 med:dcs@0.99=   nan
+  saved /tmp/mvi_diagD_gist1m_job13/g/insert_r3.npz (86 MB)
+  insert round 3: 7+3->8 size=666668 merge_dcs=1,567,667,717 wall=44.5s avgdeg=19.4 rss=15555MB med:dcs@0.9=  5407 med:dcs@0.95= 12923 med:dcs@0.99=   nan | H_med @0.9=0.972 @0.95=0.975 @0.99=nan
+  saved /tmp/mvi_diagD_gist1m_job13/g/insert_r4.npz (104 MB)
+  insert round 4: 8+4->9 size=833334 merge_dcs=1,568,703,325 wall=47.2s avgdeg=19.2 rss=15555MB med:dcs@0.9=  6392 med:dcs@0.95= 16774 med:dcs@0.99=   nan
+  saved /tmp/mvi_diagD_gist1m_job13/g/insert_r5.npz (122 MB)
+  insert round 5: 9+5->10 size=1000000 merge_dcs=1,567,591,140 wall=47.3s avgdeg=19.1 rss=15555MB med:dcs@0.9=  6954 med:dcs@0.95= 19090 med:dcs@0.99=   nan | H_med @0.9=0.963 @0.95=0.989 @0.99=nan
+insert done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_gist1m_seqR5_instr_insert.json  cum_merge_dcs=7,841,975,373 wall=222.7s  D_R={'D_r_medoid': {'0.9': 0.005397322181779314, '0.95': 0.00850769066975754, '0.99': nan}}

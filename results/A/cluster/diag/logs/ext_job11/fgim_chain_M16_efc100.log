@@ -1,0 +1,111 @@
+$ ${HOME}/mvi4/ext_build/fgim_chain chain 16 100 16 16 /tmp/mvi_diag_job11/ext/fgim_M16_efc100 /tmp/mvi_diag_job11/ext/labelmap.i64 /tmp/mvi_diag_job11/ext/leaf_0.fvecs /tmp/mvi_diag_job11/ext/leaf_1.fvecs /tmp/mvi_diag_job11/ext/leaf_2.fvecs
+[Thread 0] Loading data from /tmp/mvi_diag_job11/ext/leaf_0.fvecs
+[Thread 0] Vector size: 16667
+[Thread 0] Vector dimension: 128
+[Thread 0] Building HNSW index with parameters:
+[Thread 0] max_neighbors: 16
+[Thread 0] ef_construction: 100
+[Thread 0] dataset size: 16667
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: leaf_0
+[Thread 0] Dataset Size: 16667
+[Thread 0] Number of threads: 16
+[Thread 0] HNSW Index Info:
+[Thread 0] Max Neighbors: 16
+[Thread 0] Max Base Neighbors: 32
+[Thread 0] EF Construction: 100
+[Thread 0] Max Level: 4
+[Thread 0] Indexing time: 0.224882s
+{"leaf": 0, "build_wall_s": 0.2286, "build_cpu_s": 3.1463, "n": 16667}
+[Thread 0] Loading data from /tmp/mvi_diag_job11/ext/leaf_1.fvecs
+[Thread 0] Vector size: 16667
+[Thread 0] Vector dimension: 128
+[Thread 0] Building HNSW index with parameters:
+[Thread 0] max_neighbors: 16
+[Thread 0] ef_construction: 100
+[Thread 0] dataset size: 16667
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: leaf_1
+[Thread 0] Dataset Size: 16667
+[Thread 14] Number of threads: 16
+[Thread 0] HNSW Index Info:
+[Thread 0] Max Neighbors: 16
+[Thread 0] Max Base Neighbors: 32
+[Thread 0] EF Construction: 100
+[Thread 0] Max Level: 4
+[Thread 0] Indexing time: 0.144033s
+{"leaf": 1, "build_wall_s": 0.1457, "build_cpu_s": 2.0418, "n": 16667}
+[Thread 0] No dataset found, merging data from indexes
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: 
+[Thread 0] Dataset Size: 33334
+[Thread 8] Number of threads: 16
+[Thread 0] Max degree: 16
+[Thread 0] Max base degree: 32
+[Thread 0] Sample rate: 0.3
+[Thread 0] MGraph Info:
+[Thread 0] Ef Construction: 100
+[Thread 0] Start merging index from scratch.
+[Thread 0] Performing Cross Query
+[Thread 0] ef_construction: 16
+[Thread 0] Cross query time: 0.299033s
+[Thread 0] Max Index Size 16667
+[Thread 0] Offsets: 16667 33334
+[Thread 0] Iteration 0 with 179816 new edges
+[Thread 0] Connect 133 nodes
+[Thread 0] Iteration 1 with 449 new edges
+[Thread 0] Connect 14 nodes
+[Thread 0] Iterative update time: 0.054017s
+[Thread 0] Pruning time: 0.0451286s
+[Thread 0] Adding reverse edge time: 0.0236057s
+[Thread 0] Reconstruct time: 0.0178272s
+[Thread 0] Merging time: 0.439705s
+l0csr: n=33334 N=50000 nnz=394091 mean_deg=11.82 entry=28220
+hnswlib export: n=33334 maxlevel=3 entry=9427 maxM=16 maxM0=32
+{"phases": {"cross_query_s": 0.2990, "iterative_update_s": 0.0540, "merging_s": 0.4397, "pruning_s": 0.0451, "reconstruct_s": 0.0178, "reverse_edge_s": 0.0236, "wrapper_combine_s": 0.4586, "wrapper_export_s": 0.0300}, "phases_source": "their logger timers (captured) + wrapper timers; CrossQuery/Refinement/ReconstructHGraph are private", "round": 1, "n_a": 16667, "n_b": 16667, "n": 33334, "merge_wall_s": 0.4586, "merge_cpu_s": 6.3027, "cum_merge_wall_s": 0.4586, "cum_merge_cpu_s": 6.3027, "peak_rss_mb": 141.9, "rss_after_merge_mb": 139.0, "rss_before_merge_mb": 57.4, "edges_l0": 394091, "levels": 5, "entry": 9427, "entry_global": 28220, "merge_threads": 16, "build_threads": 16, "M": 16, "efc": 100, "export_wall_s": 0.03, "prefix": "/tmp/mvi_diag_job11/ext/fgim_M16_efc100/fgim_r1"}
+[Thread 0] Loading data from /tmp/mvi_diag_job11/ext/leaf_2.fvecs
+[Thread 0] Vector size: 16666
+[Thread 0] Vector dimension: 128
+[Thread 0] Building HNSW index with parameters:
+[Thread 0] max_neighbors: 16
+[Thread 0] ef_construction: 100
+[Thread 0] dataset size: 16666
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: leaf_2
+[Thread 0] Dataset Size: 16666
+[Thread 11] Number of threads: 16
+[Thread 0] HNSW Index Info:
+[Thread 0] Max Neighbors: 16
+[Thread 0] Max Base Neighbors: 32
+[Thread 0] EF Construction: 100
+[Thread 0] Max Level: 4
+[Thread 0] Indexing time: 0.188638s
+{"leaf": 2, "build_wall_s": 0.1913, "build_cpu_s": 2.6813, "n": 16666}
+[Thread 0] No dataset found, merging data from indexes
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: 
+[Thread 0] Dataset Size: 50000
+[Thread 8] Number of threads: 16
+[Thread 0] Max degree: 16
+[Thread 0] Max base degree: 32
+[Thread 0] Sample rate: 0.3
+[Thread 0] MGraph Info:
+[Thread 0] Ef Construction: 100
+[Thread 0] Start merging index from scratch.
+[Thread 0] Performing Cross Query
+[Thread 0] ef_construction: 16
+[Thread 0] Cross query time: 0.473555s
+[Thread 0] Max Index Size 33334
+[Thread 0] Offsets: 33334 50000
+[Thread 0] Iteration 0 with 266656 new edges
+[Thread 0] Connect 70 nodes
+[Thread 0] Iteration 1 with 557 new edges
+[Thread 0] Connect 5 nodes
+[Thread 0] Iterative update time: 0.0717985s
+[Thread 0] Pruning time: 0.0691147s
+[Thread 0] Adding reverse edge time: 0.0367375s
+[Thread 0] Reconstruct time: 0.0286293s
+[Thread 0] Merging time: 0.679927s
+l0csr: n=50000 N=50000 nnz=599101 mean_deg=11.98 entry=28220
+hnswlib export: n=50000 maxlevel=3 entry=9427 maxM=16 maxM0=32
+{"phases": {"cross_query_s": 0.4736, "iterative_update_s": 0.0718, "merging_s": 0.6799, "pruning_s": 0.0691, "reconstruct_s": 0.0286, "reverse_edge_s": 0.0367, "wrapper_combine_s": 0.7063, "wrapper_export_s": 0.0559}, "phases_source": "their logger timers (captured) + wrapper timers; CrossQuery/Refinement/ReconstructHGraph are private", "round": 2, "n_a": 33334, "n_b": 16666, "n": 50000, "merge_wall_s": 0.7063, "merge_cpu_s": 9.8809, "cum_merge_wall_s": 1.1649, "cum_merge_cpu_s": 16.1836, "peak_rss_mb": 218.3, "rss_after_merge_mb": 218.3, "rss_before_merge_mb": 116.9, "edges_l0": 599101, "levels": 5, "entry": 9427, "entry_global": 28220, "merge_threads": 16, "build_threads": 16, "M": 16, "efc": 100, "export_wall_s": 0.06, "prefix": "/tmp/mvi_diag_job11/ext/fgim_M16_efc100/fgim_r2"}

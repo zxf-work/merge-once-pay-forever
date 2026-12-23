@@ -1,0 +1,18 @@
+loaded bigann10m n=10000000 d=128 (source uint8, harness float32) nq=1000 in 2.1s; sequential R=5 L=6 M=32 efc=64 lambda=4 threads=64 merge_threads=64 fresh_rounds=[2, 5] machine=cluster load=[50.37, 54.58, 50.89] harness=56c416019d05a89b
+history: r1:0+1->6(1666667+1666667) r2:6+2->7(3333334+1666667) r3:7+3->8(5000001+1666667) r4:8+4->9(6666668+1666666) r5:9+5->10(8333334+1666666)
+input files ready in /tmp/mvi_job06/f2run (0.0s)
+  hm leaf 0: size=1666667 wall=92.025s cpu=Nones
+  hm leaf 1: size=1666667 wall=91.585s cpu=Nones
+  hm leaf 2: size=1666667 wall=91.324s cpu=Nones
+  hm leaf 3: size=1666667 wall=92.25s cpu=Nones
+  hm leaf 4: size=1666666 wall=91.707s cpu=Nones
+  hm leaf 5: size=1666666 wall=91.493s cpu=Nones
+  hm_merge round 1: 0+1->6 size=3333334 merge cpu=1050.5s wall=19.0s rss=7700MB avgdeg=28.68 dcs@0.9=  1422 dcs@0.95=  2212 dcs@0.99=  5224 R@400=0.9953 load=[60.11, 58.8, 54.86]
+  ref[hnsw]@round2: size=5000001 build wall=151.1s cpu=9530.9s avgdeg=25.7 dcs@0.9=  1295 dcs@0.95=  1905 dcs@0.99=  4516 R@400=0.9968 load=[36.4, 51.56, 52.69]
+  hm_merge round 2: 6+2->7 size=5000001 merge cpu=1192.3s wall=22.1s rss=11655MB avgdeg=29.77 dcs@0.9=  1793 dcs@0.95=  2720 dcs@0.99=  6314 R@600=0.9975 | H @0.9=1.384 @0.95=1.428 @0.99=1.398 load=[44.73, 55.12, 53.81]
+  hm_merge round 3: 7+3->8 size=6666668 merge cpu=1272.1s wall=23.7s rss=15600MB avgdeg=30.29 dcs@0.9=  2122 dcs@0.95=  3396 dcs@0.99=  7605 R@600=0.9969 load=[56.97, 55.63, 54.12]
+  hm_merge round 4: 8+4->9 size=8333334 merge cpu=1307.5s wall=24.9s rss=19581MB avgdeg=30.60 dcs@0.9=  2361 dcs@0.95=  3751 dcs@0.99=  8921 R@600=0.9955 load=[40.33, 50.25, 52.34]
+  ref[hnsw]@round5: size=10000000 build wall=232.4s cpu=14705.8s avgdeg=25.9 dcs@0.9=  1499 dcs@0.95=  2355 dcs@0.99=  5722 R@600=0.9975 load=[24.93, 41.54, 48.73]
+  hm_merge round 5: 9+5->10 size=10000000 merge cpu=1350.1s wall=25.9s rss=23526MB avgdeg=30.80 dcs@0.9=  2714 dcs@0.95=  4244 dcs@0.99= 10531 R@900=0.9973 | H @0.9=1.810 @0.95=1.802 @0.99=1.840 load=[41.29, 46.82, 50.81]
+hm_merge done -> /tmp/mvi_job06/out/f2ext/f2ext_bigann10m_sequential_R5_paperM32efc64_hm_merge.json cum_merge_cpu=6172.6s D_R={'D_r': {'0.9': 0.5971121839249888, '0.95': 0.6148291135056089, '0.99': 0.6192300640262528}} slope={'0.9': {'all': 0.1419939989572392, 'last_half': 0.1419939989572392}, '0.95': {'all': 0.12484931660168078, 'last_half': 0.12484931660168078}, '0.99': {'all': 0.1473775444967059, 'last_half': 0.1473775444967059}}
+  [hm_merge total 1328s, rss=16149MB, load=[53.78, 51.92, 51.56]]

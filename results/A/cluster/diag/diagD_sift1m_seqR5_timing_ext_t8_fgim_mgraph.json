@@ -1,0 +1,776 @@
+{
+ "n": 1000000,
+ "S": 6,
+ "n_segments": 6,
+ "n_merges": 5,
+ "src": "sift1m",
+ "nq": 1000,
+ "k": 10,
+ "efs": [
+  10,
+  20,
+  30,
+  50,
+  75,
+  100,
+  150,
+  200,
+  300,
+  400
+ ],
+ "recall_ceiling": 0.995,
+ "ef_max": 3000,
+ "targets": [
+  "0.9",
+  "0.95",
+  "0.99"
+ ],
+ "order": "random",
+ "schedule": "sequential",
+ "operator": "fgim_mgraph",
+ "label": "faithful",
+ "operator_description": "FGIM MGraph (their tool): cross-query + NN-descent refinement + prune + reverse edges + rebuilt upper layers",
+ "hnsw": {
+  "version": "0.8.0",
+  "M": 16,
+  "ef_construction": 100,
+  "kernel": "hnswlib"
+ },
+ "hm_lambda": null,
+ "source_dtype": "float32",
+ "space_dtype": "float32",
+ "history": [
+  {
+   "round": 1,
+   "inputs": [
+    0,
+    1
+   ],
+   "output_id": 6,
+   "input_sizes": [
+    166667,
+    166667
+   ],
+   "output_size": 333334,
+   "output_leaves": [
+    0,
+    1
+   ],
+   "live_leaves": [
+    0,
+    1
+   ]
+  },
+  {
+   "round": 2,
+   "inputs": [
+    6,
+    2
+   ],
+   "output_id": 7,
+   "input_sizes": [
+    333334,
+    166667
+   ],
+   "output_size": 500001,
+   "output_leaves": [
+    0,
+    1,
+    2
+   ],
+   "live_leaves": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "round": 3,
+   "inputs": [
+    7,
+    3
+   ],
+   "output_id": 8,
+   "input_sizes": [
+    500001,
+    166667
+   ],
+   "output_size": 666668,
+   "output_leaves": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "live_leaves": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "round": 4,
+   "inputs": [
+    8,
+    4
+   ],
+   "output_id": 9,
+   "input_sizes": [
+    666668,
+    166666
+   ],
+   "output_size": 833334,
+   "output_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "live_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "round": 5,
+   "inputs": [
+    9,
+    5
+   ],
+   "output_id": 10,
+   "input_sizes": [
+    833334,
+    166666
+   ],
+   "output_size": 1000000,
+   "output_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "live_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "segment_sizes": [
+  166667,
+  166667,
+  166667,
+  166667,
+  166666,
+  166666
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "size": 333334,
+   "inputs": [
+    0,
+    1
+   ],
+   "output_id": 6,
+   "input_sizes": [
+    166667,
+    166667
+   ],
+   "merge_dcs": null,
+   "merge_cpu_s": 43.8116,
+   "merge_wall_s": 6.1762,
+   "peak_rss_mb": 1483.5,
+   "rss_after_merge_mb": 1456.3,
+   "threads": 8,
+   "tool_meta": {
+    "phases": {
+     "cross_query_s": 3.4629,
+     "iterative_update_s": 1.1964,
+     "merging_s": 6.0219,
+     "pruning_s": 0.5907,
+     "reconstruct_s": 0.3655,
+     "reverse_edge_s": 0.4061,
+     "wrapper_combine_s": 6.1762,
+     "wrapper_export_s": 0.4014
+    },
+    "phases_source": "their logger timers (captured) + wrapper timers; CrossQuery/Refinement/ReconstructHGraph are private",
+    "round": 1,
+    "n_a": 166667,
+    "n_b": 166667,
+    "n": 333334,
+    "merge_wall_s": 6.1762,
+    "merge_cpu_s": 43.8116,
+    "cum_merge_wall_s": 6.1762,
+    "cum_merge_cpu_s": 43.8116,
+    "peak_rss_mb": 1483.5,
+    "rss_after_merge_mb": 1456.3,
+    "rss_before_merge_mb": 637.1,
+    "edges_l0": 4923192,
+    "levels": 5,
+    "entry": 9427,
+    "entry_global": 55888,
+    "merge_threads": 8,
+    "build_threads": 64,
+    "M": 16,
+    "efc": 100,
+    "export_wall_s": 0.4,
+    "prefix": "/tmp/mvi_diagD_sift1m_job12/ext_t/fgim_M16_efc100/fgim_r1"
+   },
+   "phases": {
+    "cross_query_s": 3.4629,
+    "iterative_update_s": 1.1964,
+    "merging_s": 6.0219,
+    "pruning_s": 0.5907,
+    "reconstruct_s": 0.3655,
+    "reverse_edge_s": 0.4061,
+    "wrapper_combine_s": 6.1762,
+    "wrapper_export_s": 0.4014
+   },
+   "load_avg": [
+    3.8,
+    6.36,
+    7.49
+   ],
+   "load_avg_after_eval": [
+    13.48,
+    9.55,
+    8.56
+   ],
+   "cum_cpu_s": 43.8116,
+   "cum_wall_s": 6.1762,
+   "cum_dcs": null,
+   "edges": 4923192,
+   "avg_degree": 14.769546460907078,
+   "n_present": 333334,
+   "maxlevel": 4,
+   "entry": 55888,
+   "max_degree": 32
+  },
+  {
+   "round": 2,
+   "size": 500001,
+   "inputs": [
+    6,
+    2
+   ],
+   "output_id": 7,
+   "input_sizes": [
+    333334,
+    166667
+   ],
+   "merge_dcs": null,
+   "merge_cpu_s": 66.2599,
+   "merge_wall_s": 9.2719,
+   "peak_rss_mb": 2257.0,
+   "rss_after_merge_mb": 2215.1,
+   "threads": 8,
+   "tool_meta": {
+    "phases": {
+     "cross_query_s": 5.1929,
+     "iterative_update_s": 1.6862,
+     "merging_s": 9.0136,
+     "pruning_s": 0.8876,
+     "reconstruct_s": 0.5847,
+     "reverse_edge_s": 0.66,
+     "wrapper_combine_s": 9.2719,
+     "wrapper_export_s": 0.5993
+    },
+    "phases_source": "their logger timers (captured) + wrapper timers; CrossQuery/Refinement/ReconstructHGraph are private",
+    "round": 2,
+    "n_a": 333334,
+    "n_b": 166667,
+    "n": 500001,
+    "merge_wall_s": 9.2719,
+    "merge_cpu_s": 66.2599,
+    "cum_merge_wall_s": 15.4481,
+    "cum_merge_cpu_s": 110.0715,
+    "peak_rss_mb": 2257.0,
+    "rss_after_merge_mb": 2215.1,
+    "rss_before_merge_mb": 1154.8,
+    "edges_l0": 7547011,
+    "levels": 5,
+    "entry": 9427,
+    "entry_global": 55888,
+    "merge_threads": 8,
+    "build_threads": 64,
+    "M": 16,
+    "efc": 100,
+    "export_wall_s": 0.6,
+    "prefix": "/tmp/mvi_diagD_sift1m_job12/ext_t/fgim_M16_efc100/fgim_r2"
+   },
+   "phases": {
+    "cross_query_s": 5.1929,
+    "iterative_update_s": 1.6862,
+    "merging_s": 9.0136,
+    "pruning_s": 0.8876,
+    "reconstruct_s": 0.5847,
+    "reverse_edge_s": 0.66,
+    "wrapper_combine_s": 9.2719,
+    "wrapper_export_s": 0.5993
+   },
+   "load_avg": [
+    3.8,
+    6.36,
+    7.49
+   ],
+   "load_avg_after_eval": [
+    13.48,
+    9.55,
+    8.56
+   ],
+   "cum_cpu_s": 110.0715,
+   "cum_wall_s": 15.4481,
+   "cum_dcs": null,
+   "edges": 7547011,
+   "avg_degree": 15.093991812016377,
+   "n_present": 500001,
+   "maxlevel": 4,
+   "entry": 55888,
+   "max_degree": 32
+  },
+  {
+   "round": 3,
+   "size": 666668,
+   "inputs": [
+    7,
+    3
+   ],
+   "output_id": 8,
+   "input_sizes": [
+    500001,
+    166667
+   ],
+   "merge_dcs": null,
+   "merge_cpu_s": 93.0038,
+   "merge_wall_s": 13.0776,
+   "peak_rss_mb": 3032.6,
+   "rss_after_merge_mb": 2977.3,
+   "threads": 8,
+   "tool_meta": {
+    "phases": {
+     "cross_query_s": 7.8413,
+     "iterative_update_s": 2.1429,
+     "merging_s": 12.7908,
+     "pruning_s": 1.2905,
+     "reconstruct_s": 0.7337,
+     "reverse_edge_s": 0.7805,
+     "wrapper_combine_s": 13.0776,
+     "wrapper_export_s": 0.7771
+    },
+    "phases_source": "their logger timers (captured) + wrapper timers; CrossQuery/Refinement/ReconstructHGraph are private",
+    "round": 3,
+    "n_a": 500001,
+    "n_b": 166667,
+    "n": 666668,
+    "merge_wall_s": 13.0776,
+    "merge_cpu_s": 93.0038,
+    "cum_merge_wall_s": 28.5257,
+    "cum_merge_cpu_s": 203.0753,
+    "peak_rss_mb": 3032.6,
+    "rss_after_merge_mb": 2977.3,
+    "rss_before_merge_mb": 1761.8,
+    "edges_l0": 10260346,
+    "levels": 5,
+    "entry": 9427,
+    "entry_global": 55888,
+    "merge_threads": 8,
+    "build_threads": 64,
+    "M": 16,
+    "efc": 100,
+    "export_wall_s": 0.78,
+    "prefix": "/tmp/mvi_diagD_sift1m_job12/ext_t/fgim_M16_efc100/fgim_r3"
+   },
+   "phases": {
+    "cross_query_s": 7.8413,
+    "iterative_update_s": 2.1429,
+    "merging_s": 12.7908,
+    "pruning_s": 1.2905,
+    "reconstruct_s": 0.7337,
+    "reverse_edge_s": 0.7805,
+    "wrapper_combine_s": 13.0776,
+    "wrapper_export_s": 0.7771
+   },
+   "load_avg": [
+    3.8,
+    6.36,
+    7.49
+   ],
+   "load_avg_after_eval": [
+    13.48,
+    9.55,
+    8.56
+   ],
+   "cum_cpu_s": 203.0753,
+   "cum_wall_s": 28.5257,
+   "cum_dcs": null,
+   "edges": 10260346,
+   "avg_degree": 15.390488219023561,
+   "n_present": 666668,
+   "maxlevel": 4,
+   "entry": 55888,
+   "max_degree": 32
+  },
+  {
+   "round": 4,
+   "size": 833334,
+   "inputs": [
+    8,
+    4
+   ],
+   "output_id": 9,
+   "input_sizes": [
+    666668,
+    166666
+   ],
+   "merge_dcs": null,
+   "merge_cpu_s": 118.6334,
+   "merge_wall_s": 16.7316,
+   "peak_rss_mb": 3804.4,
+   "rss_after_merge_mb": 3736.2,
+   "threads": 8,
+   "tool_meta": {
+    "phases": {
+     "cross_query_s": 9.8147,
+     "iterative_update_s": 2.6629,
+     "merging_s": 16.4166,
+     "pruning_s": 1.7018,
+     "reconstruct_s": 1.0134,
+     "reverse_edge_s": 1.2213,
+     "wrapper_combine_s": 16.7316,
+     "wrapper_export_s": 0.9185
+    },
+    "phases_source": "their logger timers (captured) + wrapper timers; CrossQuery/Refinement/ReconstructHGraph are private",
+    "round": 4,
+    "n_a": 666668,
+    "n_b": 166666,
+    "n": 833334,
+    "merge_wall_s": 16.7316,
+    "merge_cpu_s": 118.6334,
+    "cum_merge_wall_s": 45.2573,
+    "cum_merge_cpu_s": 321.7087,
+    "peak_rss_mb": 3804.4,
+    "rss_after_merge_mb": 3736.2,
+    "rss_before_merge_mb": 2322.1,
+    "edges_l0": 13068916,
+    "levels": 5,
+    "entry": 9427,
+    "entry_global": 55888,
+    "merge_threads": 8,
+    "build_threads": 64,
+    "M": 16,
+    "efc": 100,
+    "export_wall_s": 0.92,
+    "prefix": "/tmp/mvi_diagD_sift1m_job12/ext_t/fgim_M16_efc100/fgim_r4"
+   },
+   "phases": {
+    "cross_query_s": 9.8147,
+    "iterative_update_s": 2.6629,
+    "merging_s": 16.4166,
+    "pruning_s": 1.7018,
+    "reconstruct_s": 1.0134,
+    "reverse_edge_s": 1.2213,
+    "wrapper_combine_s": 16.7316,
+    "wrapper_export_s": 0.9185
+   },
+   "load_avg": [
+    3.8,
+    6.36,
+    7.49
+   ],
+   "load_avg_after_eval": [
+    13.48,
+    9.55,
+    8.56
+   ],
+   "cum_cpu_s": 321.7087,
+   "cum_wall_s": 45.2573,
+   "cum_dcs": null,
+   "edges": 13068916,
+   "avg_degree": 15.682686653850677,
+   "n_present": 833334,
+   "maxlevel": 4,
+   "entry": 55888,
+   "max_degree": 32
+  },
+  {
+   "round": 5,
+   "size": 1000000,
+   "inputs": [
+    9,
+    5
+   ],
+   "output_id": 10,
+   "input_sizes": [
+    833334,
+    166666
+   ],
+   "merge_dcs": null,
+   "merge_cpu_s": 141.3596,
+   "merge_wall_s": 20.366,
+   "peak_rss_mb": 4583.2,
+   "rss_after_merge_mb": 4502.2,
+   "threads": 8,
+   "tool_meta": {
+    "phases": {
+     "cross_query_s": 11.6299,
+     "iterative_update_s": 3.4585,
+     "merging_s": 19.4891,
+     "pruning_s": 1.8038,
+     "reconstruct_s": 1.4042,
+     "reverse_edge_s": 1.1901,
+     "wrapper_combine_s": 20.366,
+     "wrapper_export_s": 1.1282
+    },
+    "phases_source": "their logger timers (captured) + wrapper timers; CrossQuery/Refinement/ReconstructHGraph are private",
+    "round": 5,
+    "n_a": 833334,
+    "n_b": 166666,
+    "n": 1000000,
+    "merge_wall_s": 20.366,
+    "merge_cpu_s": 141.3596,
+    "cum_merge_wall_s": 65.6233,
+    "cum_merge_cpu_s": 463.0683,
+    "peak_rss_mb": 4583.2,
+    "rss_after_merge_mb": 4502.2,
+    "rss_before_merge_mb": 2899.9,
+    "edges_l0": 15949864,
+    "levels": 5,
+    "entry": 9427,
+    "entry_global": 55888,
+    "merge_threads": 8,
+    "build_threads": 64,
+    "M": 16,
+    "efc": 100,
+    "export_wall_s": 1.13,
+    "prefix": "/tmp/mvi_diagD_sift1m_job12/ext_t/fgim_M16_efc100/fgim_r5"
+   },
+   "phases": {
+    "cross_query_s": 11.6299,
+    "iterative_update_s": 3.4585,
+    "merging_s": 19.4891,
+    "pruning_s": 1.8038,
+    "reconstruct_s": 1.4042,
+    "reverse_edge_s": 1.1901,
+    "wrapper_combine_s": 20.366,
+    "wrapper_export_s": 1.1282
+   },
+   "load_avg": [
+    3.8,
+    6.36,
+    7.49
+   ],
+   "load_avg_after_eval": [
+    13.48,
+    9.55,
+    8.56
+   ],
+   "cum_cpu_s": 463.0683,
+   "cum_wall_s": 65.6233,
+   "cum_dcs": null,
+   "curve": [
+    [
+     100,
+     0.9727,
+     1580.707,
+     157.89695
+    ]
+   ],
+   "cost": {
+    "0.9": 1580.707,
+    "0.95": 1580.707,
+    "0.99": NaN
+   },
+   "cost_us": {
+    "0.9": 157.89695,
+    "0.95": 157.89695,
+    "0.99": NaN
+   },
+   "efs_used": [
+    100
+   ],
+   "recall_max": 0.9727,
+   "ef_at_recall_max": 100,
+   "recall_at_last_ef": 0.9727,
+   "last_ef": 100,
+   "edges": 15949864,
+   "avg_degree": 15.949864,
+   "n_present": 1000000,
+   "maxlevel": 4,
+   "entry": 55888,
+   "max_degree": 32,
+   "recall_check": 0.9727
+  }
+ ],
+ "configs": {
+  "fgim_mgraph_final": {
+   "merge_cpu_s": 463.0683,
+   "merge_wall_s": 65.6233,
+   "merge_dcs": null,
+   "curve": [
+    [
+     100,
+     0.9727,
+     1580.707,
+     157.89695
+    ]
+   ],
+   "cost_at_recall": {
+    "0.9": 1580.707,
+    "0.95": 1580.707,
+    "0.99": NaN
+   },
+   "cost_at_recall_us": {
+    "0.9": 157.89695,
+    "0.95": 157.89695,
+    "0.99": NaN
+   },
+   "avg_degree": 15.949864,
+   "size": 1000000
+  }
+ },
+ "fresh_refs": {},
+ "fresh_refs_fgim": {},
+ "wall_s": {
+  "operator_total": 88.86812973022461
+ },
+ "eval_entries": "own",
+ "eval_policy": "hnswlib hierarchy search from the exported entry point (HNSW-family outputs, A_results.md M3.0)",
+ "reference": "fgim",
+ "fresh_rounds": [],
+ "machine": "cluster",
+ "threads": 64,
+ "merge_threads": 8,
+ "harness_version": "b8e2c31634a5120a",
+ "openmp": true,
+ "platform": "Linux-5.14.0-427.31.1.el9_4.x86_64-x86_64-with-glibc2.34",
+ "tools": {
+  "hm_builds": "${HOME}/mvi_ext/build/hm/builds",
+  "hm_merge": "${HOME}/mvi4/ext_build/hm_merge",
+  "fgim_chain": "${HOME}/mvi4/ext_build/fgim_chain"
+ },
+ "run_dir": "/tmp/mvi_diagD_sift1m_job12/ext_t",
+ "args": {
+  "src": "sift1m",
+  "n": 1000000,
+  "nq": 1000,
+  "data_root": "${HOME}/mvi4/data",
+  "order": "random",
+  "R": 5,
+  "operators": "fgim_mgraph",
+  "hnsw_M": 16,
+  "hnsw_efc": 100,
+  "hnsw_kernel": "hnswlib",
+  "hm_lambda": 4,
+  "threads": 64,
+  "merge_threads": 8,
+  "fresh_every": "all",
+  "k": 10,
+  "efs": "10,20,30,50,75,100,150,200,300,400",
+  "repeats": 1,
+  "recall_ceiling": 0.995,
+  "ef_max": 3000,
+  "run_dir": "/tmp/mvi_diagD_sift1m_job12/ext_t",
+  "out": "${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_timing_ext_t8",
+  "log_dir": "${SHARED_ROOT}/results/A/cluster/diag/logs/diagD_sift1m_seqR5_timing_ext_t8_job12",
+  "keep_exports": false,
+  "machine": "cluster",
+  "hm_builds": "${HOME}/mvi_ext/build/hm/builds",
+  "hm_merge": "${HOME}/mvi4/ext_build/hm_merge",
+  "fgim_chain": "${HOME}/mvi4/ext_build/fgim_chain",
+  "time_bin": "/usr/bin/time",
+  "perfwrap": null,
+  "ref_threads": 64,
+  "timing_only": true,
+  "check_ef": 100
+ },
+ "command": "bench/driver/lifecycle_ext.py --src sift1m --n 1000000 --nq 1000 --R 5 --threads 64 --merge_threads 8 --ref_threads 64 --data_root ${HOME}/mvi4/data --operators fgim_mgraph --hm_merge ${HOME}/mvi4/ext_build/hm_merge --fgim_chain ${HOME}/mvi4/ext_build/fgim_chain --timing_only --check_ef 100 --run_dir /tmp/mvi_diagD_sift1m_job12/ext_t --log_dir ${SHARED_ROOT}/results/A/cluster/diag/logs/diagD_sift1m_seqR5_timing_ext_t8_job12 --out ${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_timing_ext_t8 --machine cluster",
+ "started": "2026-11-08 01:28:07",
+ "load_avg_start": [
+  3.8,
+  6.36,
+  7.49
+ ],
+ "timing_only": true,
+ "check_ef": 100,
+ "segment_builds": {
+  "tool": "FGIM's hnsw::HNSW (inside fgim_chain)",
+  "leaves": [
+   {
+    "leaf": 0,
+    "build_wall_s": 1.9761,
+    "build_cpu_s": 121.201,
+    "n": 166667
+   },
+   {
+    "leaf": 1,
+    "build_wall_s": 1.8622,
+    "build_cpu_s": 113.9402,
+    "n": 166667
+   },
+   {
+    "leaf": 2,
+    "build_wall_s": 1.8939,
+    "build_cpu_s": 113.217,
+    "n": 166667
+   },
+   {
+    "leaf": 3,
+    "build_wall_s": 2.3315,
+    "build_cpu_s": 141.4518,
+    "n": 166667
+   },
+   {
+    "leaf": 4,
+    "build_wall_s": 2.3073,
+    "build_cpu_s": 139.3904,
+    "n": 166666
+   },
+   {
+    "leaf": 5,
+    "build_wall_s": 2.0917,
+    "build_cpu_s": 124.7135,
+    "n": 166666
+   }
+  ]
+ },
+ "chain_child": {
+  "child_wall_s": 87.45781803131104,
+  "load_avg_start": [
+   3.8,
+   6.36,
+   7.49
+  ],
+  "load_avg_end": [
+   13.48,
+   9.55,
+   8.56
+  ]
+ },
+ "finished": "2026-11-08 01:29:36",
+ "recall_check": {
+  "ef": 100,
+  "round": 5,
+  "recall": 0.9727,
+  "dcs": 1580.707
+ },
+ "D_R": {},
+ "cum_merge_cpu_s": 463.0683,
+ "cum_merge_wall_s": 65.6233,
+ "max_peak_rss_mb": 4583.2,
+ "load_avg_end": [
+  13.48,
+  9.55,
+  8.56
+ ]
+}

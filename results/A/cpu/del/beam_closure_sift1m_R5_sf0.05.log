@@ -1,0 +1,12 @@
+loaded sift1m n0=1000000 n_ext=1000000 d=128 dtype=float32 nq=1000 R=5 p=0.0 pattern=uniform update=none consolidate=fresh threads=16 machine=cpu load+simulate 0.3s
+  fresh[flat] r1 live=333334 build 14.9s dcs@0.9=652 @0.95=965
+closure r1: live=333334 merge 1.7s cpu/fresh=0.11 H@0.9=1.312 H@0.95=1.274 rss=1394MB
+  fresh[flat] r2 live=500001 build 24.9s dcs@0.9=757 @0.95=1104
+closure r2: live=500001 merge 2.7s cpu/fresh=0.10 H@0.9=1.521 H@0.95=1.500 rss=1709MB
+  fresh[flat] r3 live=666668 build 34.2s dcs@0.9=780 @0.95=1162
+closure r3: live=666668 merge 3.6s cpu/fresh=0.10 H@0.9=1.678 H@0.95=1.690 rss=1980MB
+  fresh[flat] r4 live=833334 build 43.7s dcs@0.9=825 @0.95=1204
+closure r4: live=833334 merge 4.1s cpu/fresh=0.09 H@0.9=1.789 H@0.95=1.818 rss=2239MB
+  fresh[flat] r5 live=1000000 build 52.7s dcs@0.9=837 @0.95=1233
+closure r5: live=1000000 merge 4.8s cpu/fresh=0.09 H@0.9=1.923 H@0.95=1.900 rss=2486MB
+wrote results/A/cpu/del/beam_closure_sift1m_R5_sf0.05.json

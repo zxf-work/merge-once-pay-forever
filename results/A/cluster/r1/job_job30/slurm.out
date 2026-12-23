@@ -1,0 +1,122 @@
+[03:43:48] job30 on node011; datasets: bigann100m
+Filesystem                 Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1              14T  100G   14T   1% /tmp
+shared-storage:/shared  900T   75T  826T   9% /shared
+[03:43:48] progress guard: CMD must start within 7200s
+[03:43:48] == stage bigann100m -> /tmp/mvi_job30/data/bigann100m  (n=100000000)
+[03:44:17] local copy ok: bigann100m/base.u8bin <- ${SHARED_ROOT}/data/bigann/bigann_base.100M.u8bin (12800000008 bytes, md5 de32f00be4c35f890aacb8fcc7736f2f)
+[03:44:17] local copy ok: bigann100m/query.public.10K.u8bin <- ${SHARED_ROOT}/data/bigann/query.public.10K.u8bin (1280008 bytes, md5 21575e95e90b03110e1f2307fed90aba)
+[03:44:17] local copy ok: bigann100m/GT_100M_bigann-100M <- ${SHARED_ROOT}/data/bigann/GT_100M_bigann-100M (8000008 bytes, md5 79478dc157ac2193f588fa83cf23865d)
+[03:44:17] staged bigann100m from local copy ${SHARED_ROOT}/data
+[03:44:17] phase stage_bigann100m: 29s
+base header [100000000, 128] (n ignored, reading 100000000 rows)
+queries (10000, 128) gt (10000, 100) k 100
+  2,000,000/100,000,000 rows  29s
+  4,000,000/100,000,000 rows  57s
+  6,000,000/100,000,000 rows  83s
+  8,000,000/100,000,000 rows  108s
+  10,000,000/100,000,000 rows  137s
+  12,000,000/100,000,000 rows  164s
+  14,000,000/100,000,000 rows  195s
+  16,000,000/100,000,000 rows  222s
+  18,000,000/100,000,000 rows  249s
+  20,000,000/100,000,000 rows  276s
+  22,000,000/100,000,000 rows  304s
+  24,000,000/100,000,000 rows  330s
+  26,000,000/100,000,000 rows  361s
+  28,000,000/100,000,000 rows  387s
+  30,000,000/100,000,000 rows  416s
+  32,000,000/100,000,000 rows  444s
+  34,000,000/100,000,000 rows  471s
+  36,000,000/100,000,000 rows  497s
+  38,000,000/100,000,000 rows  527s
+  40,000,000/100,000,000 rows  554s
+  42,000,000/100,000,000 rows  581s
+  44,000,000/100,000,000 rows  608s
+  46,000,000/100,000,000 rows  636s
+  48,000,000/100,000,000 rows  662s
+  50,000,000/100,000,000 rows  692s
+  52,000,000/100,000,000 rows  719s
+  54,000,000/100,000,000 rows  746s
+  56,000,000/100,000,000 rows  775s
+  58,000,000/100,000,000 rows  801s
+  60,000,000/100,000,000 rows  829s
+  62,000,000/100,000,000 rows  856s
+  64,000,000/100,000,000 rows  883s
+  66,000,000/100,000,000 rows  911s
+  68,000,000/100,000,000 rows  939s
+  70,000,000/100,000,000 rows  966s
+  72,000,000/100,000,000 rows  992s
+  74,000,000/100,000,000 rows  1022s
+  76,000,000/100,000,000 rows  1047s
+  78,000,000/100,000,000 rows  1075s
+  80,000,000/100,000,000 rows  1102s
+  82,000,000/100,000,000 rows  1128s
+  84,000,000/100,000,000 rows  1157s
+  86,000,000/100,000,000 rows  1191s
+  88,000,000/100,000,000 rows  1221s
+  90,000,000/100,000,000 rows  1249s
+  92,000,000/100,000,000 rows  1277s
+  94,000,000/100,000,000 rows  1304s
+  96,000,000/100,000,000 rows  1330s
+  98,000,000/100,000,000 rows  1358s
+  100,000,000/100,000,000 rows  1386s
+GT id overlap: top-k 0.999930  top-10 0.999880  max rel dist diff 0.00e+00
+VERDICT PASS
+[04:08:00] phase gate_bigann100m: 1423s
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   14T  112G   14T   1% /tmp
+0	/tmp/mvi_job30/data/bigann
+12G	/tmp/mvi_job30/data/bigann100m
+[04:08:00] CMD: python bench/driver/lifecycle_ext.py --src bigann100m --n 100000000 --R 5 --threads 64 --merge_threads 64 --operators hm_merge,hm_es --fresh_every proto --order_seed 12 --seed_all 12 --nq 1000 --data_root $WORK/data --machine cluster --per_query $WORK/out/pq --time_curve --time_reps 3 --qps_threads 64 --run_dir $WORK/f2run --out $WORK/out/f2ext/f2ext_bigann100m_sequential_R5_s12
+loaded bigann100m n=100000000 d=128 (source uint8, harness float32) nq=1000 in 28.3s; sequential R=5 L=6 order_seed=12 seed_all=12 M=16 efc=100 lambda=4 threads=64 merge_threads=64 fresh_rounds=[2, 5] machine=cluster load=[18.29, 28.43, 31.68] harness=ce0e54900089d0df
+history: r1:0+1->6(16666667+16666667) r2:6+2->7(33333334+16666667) r3:7+3->8(50000001+16666667) r4:8+4->9(66666668+16666666) r5:9+5->10(83333334+16666666)
+input files ready in /tmp/mvi_job30/f2run (21.3s)
+  hm leaf 0: size=16666667 wall=1465.536s cpu=Nones
+[2026-11-15 04:38:00] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job30
+  hm leaf 1: size=16666667 wall=1469.418s cpu=Nones
+[2026-11-15 05:08:00] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job30
+  hm leaf 2: size=16666667 wall=1467.693s cpu=Nones
+[2026-11-15 05:38:01] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job30
+  hm leaf 3: size=16666667 wall=1468.899s cpu=Nones
+[2026-11-15 06:08:01] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job30
+  hm leaf 4: size=16666666 wall=1466.535s cpu=Nones
+[2026-11-15 06:38:01] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job30
+  hm leaf 5: size=16666666 wall=1462.569s cpu=Nones
+  hm_merge round 1: 0+1->6 size=33333334 merge cpu=13732.7s wall=279.3s rss=61072MB avgdeg=23.62 dcs@0.9=  2222 dcs@0.95=  3681 dcs@0.99= 10118 R@1350=0.9970 load=[54.29, 61.83, 62.74]
+[2026-11-15 07:08:01] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job30
+  ref[hnsw]@round2: size=50000001 build wall=1008.7s cpu=63027.3s avgdeg=21.7 dcs@0.9=  2025 dcs@0.95=  3361 dcs@0.99=  9511 R@900=0.9953 load=[19.19, 28.51, 40.48]
+  hm_merge round 2: 6+2->7 size=50000001 merge cpu=15465.6s wall=300.5s rss=92553MB avgdeg=24.17 dcs@0.9=  2873 dcs@0.95=  4749 dcs@0.99= 13943 R@1350=0.9950 | H @0.9=1.419 @0.95=1.413 @0.99=1.466 load=[18.87, 35.12, 49.75]
+  hm_merge round 3: 7+3->8 size=66666668 merge cpu=16308.8s wall=380.9s rss=124331MB avgdeg=24.41 dcs@0.9=  3336 dcs@0.95=  5702 dcs@0.99= 16238 R@2025=0.9961 load=[35.29, 55.08, 53.61]
+[2026-11-15 07:38:01] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job30
+  hm_merge round 4: 8+4->9 size=83333334 merge cpu=16904.3s wall=399.4s rss=155724MB avgdeg=24.54 dcs@0.9=  4006 dcs@0.95=  6741 dcs@0.99= 20828 R@2025=0.9952 load=[9.87, 25.01, 36.21]
+[2026-11-15 08:08:01] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job30
+  ref[hnsw]@round5: size=100000000 build wall=1651.0s cpu=104566.1s avgdeg=21.8 dcs@0.9=  2430 dcs@0.95=  4181 dcs@0.99= 12605 R@1350=0.9959 load=[5.1, 12.29, 20.85]
+  hm_merge round 5: 9+5->10 size=100000000 merge cpu=17469.0s wall=446.8s rss=187084MB avgdeg=24.62 dcs@0.9=  4419 dcs@0.95=  7521 dcs@0.99= 22651 R@3000=0.9959 | H @0.9=1.818 @0.95=1.799 @0.99=1.797 load=[6.37, 18.8, 26.53]
+hm_merge done -> /tmp/mvi_job30/out/f2ext/f2ext_bigann100m_sequential_R5_s12_hm_merge.json cum_merge_cpu=79880.3s D_R={'D_r': {'0.9': 0.6185590437753647, '0.95': 0.6059397532379986, '0.99': 0.6314837256281148}} slope={'0.9': {'all': 0.13303790031640073, 'last_half': 0.13303790031640073}, '0.95': {'all': 0.12868515888546547, 'last_half': 0.12868515888546547}, '0.99': {'all': 0.11036456063619336, 'last_half': 0.11036456063619336}}
+  [hm_merge total 15833s, rss=140675MB, load=[22.32, 51.48, 52.87]]
+[2026-11-15 08:38:01] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job30
+[2026-11-15 09:08:01] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job30
+  hm_es round 1: 0+1->6 size=33333334 merge cpu=2417.3s wall=2427.0s rss=140675MB avgdeg=21.57 dcs@0.9=  2220 dcs@0.95=  3672 dcs@0.99=  9823 R@1350=0.9972 load=[22.32, 51.48, 52.87]
+[2026-11-15 09:38:01] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job30
+  hm_es round 2: 6+2->7 size=50000001 merge cpu=2809.5s wall=2820.0s rss=140675MB avgdeg=21.51 dcs@0.9=  2837 dcs@0.95=  4944 dcs@0.99= 13531 R@2025=0.9975 | H @0.9=1.401 @0.95=1.471 @0.99=1.423 load=[1.07, 1.06, 4.09]
+[2026-11-15 10:08:01] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job30
+[2026-11-15 10:38:02] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job30
+  hm_es round 3: 7+3->8 size=66666668 merge cpu=2927.6s wall=2938.5s rss=140675MB avgdeg=21.45 dcs@0.9=  3306 dcs@0.95=  5693 dcs@0.99= 16715 R@2025=0.9959 load=[1.03, 1.06, 1.1]
+[2026-11-15 11:08:02] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job30
+[2026-11-15 11:38:02] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job30
+  hm_es round 4: 8+4->9 size=83333334 merge cpu=2955.4s wall=2966.4s rss=142875MB avgdeg=21.38 dcs@0.9=  3679 dcs@0.95=  6650 dcs@0.99= 20040 R@2025=0.9950 load=[1.02, 1.1, 1.05]
+[2026-11-15 12:08:02] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job30
+[2026-11-15 12:38:02] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job30
+[2026-11-15 13:08:02] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job30
+  hm_es round 5: 9+5->10 size=100000000 merge cpu=5022.8s wall=5045.7s rss=171073MB avgdeg=21.32 dcs@0.9=  4106 dcs@0.95=  7218 dcs@0.99= 21367 R@3000=0.9960 | H @0.9=1.690 @0.95=1.726 @0.99=1.695 load=[4.97, 2.16, 1.42]
+hm_es done -> /tmp/mvi_job30/out/f2ext/f2ext_bigann100m_sequential_R5_s12_hm_es.json cum_merge_cpu=16132.5s D_R={'D_r': {'0.9': 0.5454457251607728, '0.95': 0.5987948396369615, '0.99': 0.5589003794775347}} slope={'0.9': {'all': 0.09610038781822361, 'last_half': 0.09610038781822361}, '0.95': {'all': 0.08512147182463488, 'last_half': 0.08512147182463488}, '0.99': {'all': 0.09082429172464737, 'last_half': 0.09082429172464737}}
+  [hm_es total 17890s, rss=141205MB, load=[1.01, 1.08, 1.05]]
+[13:30:54] phase run: 33774s
+[13:30:54] CMD exit 0
+[13:30:54] cleanup (rc=0): du of everything
+12G	/tmp/mvi_job30/data
+156G	/tmp/mvi_job30/f2run
+1.2M	/tmp/mvi_job30/out
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   14T  267G   14T   2% /tmp

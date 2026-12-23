@@ -1,0 +1,157 @@
+{
+ "mode": "parclosure",
+ "args": {
+  "mode": "parclosure",
+  "src": "bigann10m",
+  "n": 10000000,
+  "nq": 1000,
+  "data_root": "${HOME}/mvi4/data",
+  "dtype": "uint8",
+  "order": "random",
+  "R": 5,
+  "op": "closure",
+  "graph_dir": "/tmp/mvi_diagD_bigann10m_job17/g",
+  "run_dir": null,
+  "hm_export": "${HOME}/mvi_ext/build/hm/hm_export",
+  "M": 16,
+  "efc": 100,
+  "rounds": "all",
+  "iv_rounds": "1,3,5",
+  "interventions": "a,a=,topup,b:all,c,d",
+  "a_mode": "fromknn",
+  "K": 100,
+  "K_exact_a": 64,
+  "knn_cache": "/tmp/mvi_diagD_bigann10m_job17/knn",
+  "knn_approx_ef": 0,
+  "sample": 20000,
+  "efs": "10,20,30,50,75,100,150,200,300,400",
+  "target": 0.95,
+  "common_ef": 100,
+  "perf_reps": 3,
+  "anatomy_frac": 0.1,
+  "counters": "final",
+  "ef_c": 100,
+  "threads": 64,
+  "seed": 11,
+  "tmp": "/tmp/mvi_diagD_bigann10m_job17",
+  "phase_json": "${SHARED_ROOT}/results/A/cluster/diag/diagD_bigann10m_seqR5_instr_closure.json",
+  "insert_json": "${SHARED_ROOT}/results/A/cluster/diag/diagD_bigann10m_seqR5_instr_insert.json",
+  "out": "${SHARED_ROOT}/results/A/cluster/diag/diagD_bigann10m_seqR5_parclosure.json",
+  "machine": "cluster"
+ },
+ "machine": "cluster",
+ "harness_version": "b8e2c31634a5120a",
+ "platform": "Linux-5.14.0-427.31.1.el9_4.x86_64-x86_64-with-glibc2.34",
+ "module": "${HOME}/mvi4/bench/python_phases/mergebench",
+ "started": "2026-11-08 10:34:51",
+ "perf_available": [
+  true,
+  ""
+ ],
+ "targets": [
+  "0.9",
+  "0.95",
+  "0.99"
+ ],
+ "primary_target": "0.95",
+ "measured": {
+  "seed_search": {
+   "1": {
+    "wall_s": 26.409556325001176,
+    "dcs": 212190482,
+    "speedup": 1.0
+   },
+   "8": {
+    "wall_s": 4.920164501003455,
+    "dcs": 212190482,
+    "speedup": 5.367616533881136
+   },
+   "64": {
+    "wall_s": 2.744827048998559,
+    "dcs": 212190482,
+    "speedup": 9.621573911054474
+   }
+  },
+  "prune": {
+   "1": {
+    "wall_s": 1.9062456539832056,
+    "dcs": 43037024,
+    "vertices": 50000,
+    "speedup": 1.0
+   },
+   "8": {
+    "wall_s": 0.1941409519931767,
+    "dcs": 43037024,
+    "vertices": 50000,
+    "speedup": 9.818874556926055
+   },
+   "64": {
+    "wall_s": 0.10011539602419361,
+    "dcs": 43037024,
+    "vertices": 50000,
+    "speedup": 19.040484577642257
+   }
+  },
+  "n_seeds": 83333,
+  "acc_size": 8333334
+ },
+ "estimate": [
+  {
+   "round": 1,
+   "merge_wall_s": 195.9489824771881,
+   "phase_sum_s": 195.729019283,
+   "est_wall_t8_serial_rest": 69.46566736817957,
+   "est_wall_t8_all_parallel": 25.618995554819204,
+   "serial_rest_s_t8": 48.818584218999995,
+   "est_wall_t64_serial_rest": 59.99502365516997,
+   "est_wall_t64_all_parallel": 13.740375454706182,
+   "serial_rest_s_t64": 48.818584218999995
+  },
+  {
+   "round": 2,
+   "merge_wall_s": 231.9654700756073,
+   "phase_sum_s": 231.729119893,
+   "est_wall_t8_serial_rest": 85.36766395057991,
+   "est_wall_t8_all_parallel": 29.335138645773696,
+   "serial_rest_s_t8": 62.38623007100001,
+   "est_wall_t64_serial_rest": 74.77108454201479,
+   "est_wall_t64_all_parallel": 15.661358796133447,
+   "serial_rest_s_t64": 62.38623007100001
+  },
+  {
+   "round": 3,
+   "merge_wall_s": 316.83240938186646,
+   "phase_sum_s": 316.506767222,
+   "est_wall_t8_serial_rest": 109.8737379564153,
+   "est_wall_t8_all_parallel": 40.60441291454962,
+   "serial_rest_s_t8": 77.123992278,
+   "est_wall_t64_serial_rest": 94.79144235772361,
+   "est_wall_t64_all_parallel": 21.717976838299947,
+   "serial_rest_s_t64": 77.123992278
+  },
+  {
+   "round": 4,
+   "merge_wall_s": 378.384938955307,
+   "phase_sum_s": 378.141829126,
+   "est_wall_t8_serial_rest": 121.74635520762098,
+   "est_wall_t8_all_parallel": 49.071918394890396,
+   "serial_rest_s_t8": 80.915220412,
+   "est_wall_t64_serial_rest": 102.95395061014207,
+   "est_wall_t64_all_parallel": 26.28837101384969,
+   "serial_rest_s_t64": 80.915220412
+  },
+  {
+   "round": 5,
+   "merge_wall_s": 439.1545398235321,
+   "phase_sum_s": 438.906242098,
+   "est_wall_t8_serial_rest": 135.8330306828624,
+   "est_wall_t8_all_parallel": 56.376622675642814,
+   "serial_rest_s_t8": 88.46622071,
+   "est_wall_t64_serial_rest": 113.97916903630419,
+   "est_wall_t64_all_parallel": 30.159165199055355,
+   "serial_rest_s_t64": 88.46622071
+  }
+ ],
+ "estimate_note": "phase thread-seconds of the serial closure / measured speedup of the matching primitive; serial_rest = reverse delivery, reverse-adjacency rebuild, union kept serial; all_parallel assumes they scale like the prune (needs per-receiver locks or a two-pass bucket scheme)",
+ "finished": "2026-11-08 10:35:33"
+}

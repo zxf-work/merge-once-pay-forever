@@ -1,0 +1,10 @@
+=== 2026-11-07 15:15:51 sift1m n=1000000 R=5
+=== 2026-11-07 15:21:38 sift1m R5 exit=0 wrote results/A/gpu/cagra/cagra_sift1m_n1000000_R5_deg64.json
+=== 2026-11-07 15:21:38 sift1m n=1000000 R=10
+=== 2026-11-07 15:32:33 sift1m R10 exit=0 wrote results/A/gpu/cagra/cagra_sift1m_n1000000_R10_deg64.json
+=== 2026-11-07 15:32:33 gist1m n=1000000 R=5
+=== 2026-11-07 15:32:33 gist1m R5 exit=0 FileNotFoundError: [Errno 2] No such file or directory: 'data/gist1m/gist/gist_base.fvecs'
+=== 2026-11-07 15:32:33 gist1m n=1000000 R=10
+=== 2026-11-07 15:32:33 gist1m R10 exit=0 FileNotFoundError: [Errno 2] No such file or directory: 'data/gist1m/gist/gist_base.fvecs'
+=== 2026-11-07 15:32:33 campaign done
+verify done exit=0

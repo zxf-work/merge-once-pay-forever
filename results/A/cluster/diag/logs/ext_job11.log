@@ -1,0 +1,22 @@
+loaded sift1m n=50000 d=128 (source float32, harness float32) nq=200 in 0.3s; sequential R=2 L=3 M=16 efc=100 lambda=4 threads=16 merge_threads=16 fresh_rounds=[1, 2] machine=cluster load=[3.06, 32.35, 41.69] harness=b8e2c31634a5120a
+history: r1:0+1->3(16667+16667) r2:3+2->4(33334+16666)
+input files ready in /tmp/mvi_diag_job11/ext (0.0s)
+  hm leaf 0: size=16667 wall=0.96s cpu=Nones
+  hm leaf 1: size=16667 wall=0.971s cpu=Nones
+  hm leaf 2: size=16666 wall=0.96s cpu=Nones
+  ref[hnsw]@round1: size=33334 build wall=0.4s cpu=5.7s avgdeg=16.7 dcs@0.9=   309 dcs@0.95=   372 dcs@0.99=   709 R@400=0.9990 load=[4.09, 32.08, 41.56]
+  hm_merge round 1: 0+1->3 size=33334 merge cpu=0.9s wall=0.1s rss=69MB avgdeg=18.90 dcs@0.9=   372 dcs@0.95=   476 dcs@0.99=   793 R@400=1.0000 | H @0.9=1.203 @0.95=1.281 @0.99=1.118 load=[4.09, 32.08, 41.56]
+  ref[hnsw]@round2: size=50000 build wall=0.5s cpu=8.2s avgdeg=16.8 dcs@0.9=   350 dcs@0.95=   462 dcs@0.99=   779 R@400=1.0000 load=[4.09, 32.08, 41.56]
+  hm_merge round 2: 3+2->4 size=50000 merge cpu=1.1s wall=0.2s rss=99MB avgdeg=19.57 dcs@0.9=   422 dcs@0.95=   551 dcs@0.99=   942 R@400=1.0000 | H @0.9=1.206 @0.95=1.193 @0.99=1.209 load=[4.09, 32.08, 41.56]
+hm_merge done -> ${SHARED_ROOT}/results/A/cluster/diag/diag_ext_sift50k_R2_hm_merge.json cum_merge_cpu=1.9s D_R={'D_r': {'0.9': 0.2040942009868968, '0.95': 0.23719331544574718, '0.99': 0.1634879195664315}} slope={'0.9': {'all': 0.002879521531191786, 'last_half': 0.002879521531191786}, '0.95': {'all': -0.08771139717528871, 'last_half': -0.08771139717528871}, '0.99': {'all': 0.09104080125473775, 'last_half': 0.09104080125473775}}
+  [hm_merge total 5s, rss=552MB, load=[4.09, 32.08, 41.56]]
+  hm_es round 1: 0+1->3 size=33334 merge cpu=0.8s wall=0.8s rss=68MB avgdeg=16.05 dcs@0.9=   343 dcs@0.95=   437 dcs@0.99=   755 R@400=1.0000 | H @0.9=1.111 @0.95=1.176 @0.99=1.065 load=[4.09, 32.08, 41.56]
+  hm_es round 2: 3+2->4 size=50000 merge cpu=0.8s wall=0.8s rss=97MB avgdeg=15.97 dcs@0.9=   372 dcs@0.95=   491 dcs@0.99=   842 R@400=1.0000 | H @0.9=1.062 @0.95=1.064 @0.99=1.081 load=[4.09, 32.08, 41.56]
+hm_es done -> ${SHARED_ROOT}/results/A/cluster/diag/diag_ext_sift50k_R2_hm_es.json cum_merge_cpu=1.6s D_R={'D_r': {'0.9': 0.08652073642498093, '0.95': 0.1201475031013598, '0.99': 0.07293596460036611}} slope={'0.9': {'all': -0.04807801782713301, 'last_half': -0.04807801782713301}, '0.95': {'all': -0.11180410502721819, 'last_half': -0.11180410502721819}, '0.99': {'all': 0.016436981214839608, 'last_half': 0.016436981214839608}}
+  [hm_es total 2s, rss=552MB, load=[3.84, 31.56, 41.34]]
+  ref[fgim]@round1: size=33334 build wall=0.4s cpu=6.1s avgdeg=15.1 dcs@0.9=   311 dcs@0.95=   387 dcs@0.99=   638 R@400=0.9990 load=[3.84, 31.56, 41.34]
+  fgim_mgraph round 1: 0+1->3 size=33334 merge cpu=6.3s wall=0.5s rss=142MB avgdeg=11.82 dcs@0.9=   298 dcs@0.95=   378 dcs@0.99=   611 R@400=1.0000 | H @0.9=0.957 @0.95=0.978 @0.99=0.958 | H_hnswlib @0.9=0.962 @0.95=1.017 @0.99=0.861 load=[3.84, 31.56, 41.34]
+  ref[fgim]@round2: size=50000 build wall=0.6s cpu=9.4s avgdeg=15.2 dcs@0.9=   331 dcs@0.95=   415 dcs@0.99=   646 R@400=1.0000 load=[3.84, 31.56, 41.34]
+  fgim_mgraph round 2: 3+2->4 size=50000 merge cpu=9.9s wall=0.7s rss=218MB avgdeg=11.98 dcs@0.9=   309 dcs@0.95=   391 dcs@0.99=   738 R@400=1.0000 | H @0.9=0.935 @0.95=0.941 @0.99=1.141 | H_hnswlib @0.9=0.884 @0.95=0.846 @0.99=0.947 load=[3.84, 31.56, 41.34]
+fgim_mgraph done -> ${SHARED_ROOT}/results/A/cluster/diag/diag_ext_sift50k_R2_fgim_mgraph.json cum_merge_cpu=16.2s D_R={'D_r': {'0.9': -0.05395278716956753, '0.95': -0.040198770628396, '0.99': 0.04936957651371543}, 'D_r_hnswlib': {'0.9': -0.0771905709445257, '0.95': -0.06805962244086672, '0.99': -0.09591033428666923}} slope={'0.9': {'all': -0.022099514338839662, 'last_half': -0.022099514338839662}, '0.95': {'all': -0.03676677385252274, 'last_half': -0.03676677385252274}, '0.99': {'all': 0.18344040093279193, 'last_half': 0.18344040093279193}}
+  [fgim_mgraph total 4s, rss=552MB, load=[3.62, 31.05, 41.12]]

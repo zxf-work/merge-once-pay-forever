@@ -1,0 +1,112 @@
+{
+ "n": 1000000,
+ "n_merges": 10,
+ "src": "sift1m",
+ "nq": 1000,
+ "k": 10,
+ "order": "random",
+ "schedule": "sequential",
+ "operator": "rebuild_hnsw",
+ "timing_only": true,
+ "check_ef": 100,
+ "round": 10,
+ "size": 1000000,
+ "hnsw": {
+  "version": "0.8.0",
+  "M": 16,
+  "ef_construction": 100,
+  "kernel": "hnswlib"
+ },
+ "machine": "cluster",
+ "threads": 1,
+ "harness_version": "56c416019d05a89b",
+ "platform": "Linux-5.14.0-427.31.1.el9_4.x86_64-x86_64-with-glibc2.34",
+ "args": {
+  "src": "sift1m",
+  "n": 1000000,
+  "nq": 1000,
+  "data_root": "/tmp/mvi_f2time_job09/data",
+  "order": "random",
+  "R": 10,
+  "operators": "rebuild_hnsw",
+  "hnsw_M": 16,
+  "hnsw_efc": 100,
+  "hnsw_kernel": "hnswlib",
+  "hm_lambda": 4,
+  "threads": 64,
+  "merge_threads": 1,
+  "fresh_every": "all",
+  "k": 10,
+  "efs": "10,20,30,50,75,100,150,200,300,400",
+  "repeats": 1,
+  "recall_ceiling": 0.995,
+  "ef_max": 3000,
+  "run_dir": "/tmp/mvi_f2time_job09/run",
+  "out": "/tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t1_rep3",
+  "log_dir": "/tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t1_rep3_rebuild_hnsw_logs",
+  "keep_exports": false,
+  "machine": "cluster",
+  "hm_builds": "${HOME}/mvi_ext/build/hm/builds",
+  "hm_merge": "${HOME}/mvi_ext/build/hm/hm_merge",
+  "fgim_chain": "${HOME}/mvi_ext/build/fgim/fgim_chain",
+  "time_bin": "/usr/bin/time",
+  "ref_threads": 1,
+  "timing_only": true,
+  "check_ef": 100
+ },
+ "command": "${HOME}/mvi_ext/tools/lifecycle_ext.py --src sift1m --n 1000000 --nq 1000 --R 10 --threads 64 --data_root /tmp/mvi_f2time_job09/data --run_dir /tmp/mvi_f2time_job09/run --timing_only --check_ef 100 --machine cluster --operators rebuild_hnsw --merge_threads 1 --ref_threads 1 --out /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t1_rep3 --log_dir /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t1_rep3_rebuild_hnsw_logs",
+ "started": "2026-11-07 03:49:01",
+ "load_avg_start": [
+  1.02,
+  4.39,
+  10.05
+ ],
+ "tool": "mergebench HnswIndex (hnswlib 0.8.0), seed 100, add_items",
+ "build_dcs": 1996244760,
+ "build_wall_s": 173.08825039863586,
+ "build_cpu_s": 172.42949199999998,
+ "cpu_source": "getrusage(RUSAGE_SELF) delta of the driver process around add_items",
+ "peak_rss_mb": 1460.03515625,
+ "peak_rss_before_mb": 1015.73828125,
+ "peak_rss_note": "process-wide peak (harness X/Q/GT + index)",
+ "load_avg_end_build": [
+  1.0,
+  2.88,
+  8.49
+ ],
+ "recall_check": 0.9743,
+ "check_dcs": 1714.569,
+ "curve": [
+  [
+   100,
+   0.9743,
+   1714.569,
+   174.38882800000002
+  ]
+ ],
+ "cost": {
+  "0.9": 1714.569,
+  "0.95": 1714.569,
+  "0.99": NaN
+ },
+ "cost_us": {
+  "0.9": 174.38882800000002,
+  "0.95": 174.38882800000002,
+  "0.99": NaN
+ },
+ "efs_used": [
+  100
+ ],
+ "recall_max": 0.9743,
+ "ef_at_recall_max": 100,
+ "recall_at_last_ef": 0.9743,
+ "last_ef": 100,
+ "edges": 19225555,
+ "avg_degree": 19.225555,
+ "load_avg_end": [
+  1.0,
+  2.88,
+  8.49
+ ],
+ "finished": "2026-11-07 03:51:54"
+}

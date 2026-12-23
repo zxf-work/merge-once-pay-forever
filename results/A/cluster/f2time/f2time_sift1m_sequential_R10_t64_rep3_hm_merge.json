@@ -1,0 +1,1176 @@
+{
+ "n": 1000000,
+ "S": 11,
+ "n_segments": 11,
+ "n_merges": 10,
+ "src": "sift1m",
+ "nq": 1000,
+ "k": 10,
+ "efs": [
+  10,
+  20,
+  30,
+  50,
+  75,
+  100,
+  150,
+  200,
+  300,
+  400
+ ],
+ "recall_ceiling": 0.995,
+ "ef_max": 3000,
+ "targets": [
+  "0.9",
+  "0.95",
+  "0.99"
+ ],
+ "order": "random",
+ "schedule": "sequential",
+ "operator": "hm_merge",
+ "label": "faithful",
+ "operator_description": "HNSW-Merger two-index merge (their tool on their index files; lambda forward search + lazy backward direct-connect)",
+ "hnsw": {
+  "version": "0.8.0",
+  "M": 16,
+  "ef_construction": 100,
+  "kernel": "hnswlib"
+ },
+ "hm_lambda": 4,
+ "source_dtype": "float32",
+ "space_dtype": "float32",
+ "history": [
+  {
+   "round": 1,
+   "inputs": [
+    0,
+    1
+   ],
+   "output_id": 11,
+   "input_sizes": [
+    90910,
+    90909
+   ],
+   "output_size": 181819,
+   "output_leaves": [
+    0,
+    1
+   ],
+   "live_leaves": [
+    0,
+    1
+   ]
+  },
+  {
+   "round": 2,
+   "inputs": [
+    11,
+    2
+   ],
+   "output_id": 12,
+   "input_sizes": [
+    181819,
+    90909
+   ],
+   "output_size": 272728,
+   "output_leaves": [
+    0,
+    1,
+    2
+   ],
+   "live_leaves": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "round": 3,
+   "inputs": [
+    12,
+    3
+   ],
+   "output_id": 13,
+   "input_sizes": [
+    272728,
+    90909
+   ],
+   "output_size": 363637,
+   "output_leaves": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "live_leaves": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "round": 4,
+   "inputs": [
+    13,
+    4
+   ],
+   "output_id": 14,
+   "input_sizes": [
+    363637,
+    90909
+   ],
+   "output_size": 454546,
+   "output_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "live_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "round": 5,
+   "inputs": [
+    14,
+    5
+   ],
+   "output_id": 15,
+   "input_sizes": [
+    454546,
+    90909
+   ],
+   "output_size": 545455,
+   "output_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "live_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "round": 6,
+   "inputs": [
+    15,
+    6
+   ],
+   "output_id": 16,
+   "input_sizes": [
+    545455,
+    90909
+   ],
+   "output_size": 636364,
+   "output_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "live_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "round": 7,
+   "inputs": [
+    16,
+    7
+   ],
+   "output_id": 17,
+   "input_sizes": [
+    636364,
+    90909
+   ],
+   "output_size": 727273,
+   "output_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "live_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "round": 8,
+   "inputs": [
+    17,
+    8
+   ],
+   "output_id": 18,
+   "input_sizes": [
+    727273,
+    90909
+   ],
+   "output_size": 818182,
+   "output_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "live_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "round": 9,
+   "inputs": [
+    18,
+    9
+   ],
+   "output_id": 19,
+   "input_sizes": [
+    818182,
+    90909
+   ],
+   "output_size": 909091,
+   "output_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "live_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "round": 10,
+   "inputs": [
+    19,
+    10
+   ],
+   "output_id": 20,
+   "input_sizes": [
+    909091,
+    90909
+   ],
+   "output_size": 1000000,
+   "output_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "live_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ ],
+ "segment_sizes": [
+  90910,
+  90909,
+  90909,
+  90909,
+  90909,
+  90909,
+  90909,
+  90909,
+  90909,
+  90909,
+  90909
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "size": 181819,
+   "inputs": [
+    0,
+    1
+   ],
+   "output_id": 11,
+   "input_sizes": [
+    90910,
+    90909
+   ],
+   "merge_dcs": 26380381,
+   "merge_cpu_s": 20.2353,
+   "merge_wall_s": 0.9254,
+   "peak_rss_mb": 1015.8,
+   "child_peak_rss_mb": null,
+   "threads": 64,
+   "tool_meta": {
+    "method": "two_merge",
+    "lambda": 4,
+    "alpha": 1.05,
+    "threads": 64,
+    "merge_wall_s": 0.9254,
+    "merge_cpu_s": 20.2353,
+    "merge_dcs": 26380381,
+    "peak_rss_mb": 1015.8,
+    "n": 181819,
+    "edges_l0": 3784670,
+    "maxlevel": 4,
+    "entry": 898469,
+    "n_a": 90910,
+    "n_b": 90909,
+    "child_wall_s": 1.438478946685791
+   },
+   "load_avg": [
+    1.0,
+    2.19,
+    8.93
+   ],
+   "load_avg_after_eval": [
+    2.12,
+    2.4,
+    8.96
+   ],
+   "cum_cpu_s": 20.2353,
+   "cum_wall_s": 0.9254,
+   "cum_dcs": 26380381,
+   "edges": 3784670,
+   "avg_degree": 20.815591329839016,
+   "n_present": 181819,
+   "maxlevel": 4,
+   "entry": 898469,
+   "max_degree": 32
+  },
+  {
+   "round": 2,
+   "size": 272728,
+   "inputs": [
+    11,
+    2
+   ],
+   "output_id": 12,
+   "input_sizes": [
+    181819,
+    90909
+   ],
+   "merge_dcs": 28694228,
+   "merge_cpu_s": 24.3241,
+   "merge_wall_s": 1.0576,
+   "peak_rss_mb": 1015.8,
+   "child_peak_rss_mb": null,
+   "threads": 64,
+   "tool_meta": {
+    "method": "two_merge",
+    "lambda": 4,
+    "alpha": 1.05,
+    "threads": 64,
+    "merge_wall_s": 1.0576,
+    "merge_cpu_s": 24.3241,
+    "merge_dcs": 28694228,
+    "peak_rss_mb": 1015.8,
+    "n": 272728,
+    "edges_l0": 5837543,
+    "maxlevel": 4,
+    "entry": 898469,
+    "n_a": 181819,
+    "n_b": 90909,
+    "child_wall_s": 1.8184621334075928
+   },
+   "load_avg": [
+    2.12,
+    2.4,
+    8.96
+   ],
+   "load_avg_after_eval": [
+    2.12,
+    2.4,
+    8.96
+   ],
+   "cum_cpu_s": 44.5594,
+   "cum_wall_s": 1.983,
+   "cum_dcs": 55074609,
+   "edges": 5837543,
+   "avg_degree": 21.40426725528732,
+   "n_present": 272728,
+   "maxlevel": 4,
+   "entry": 898469,
+   "max_degree": 32
+  },
+  {
+   "round": 3,
+   "size": 363637,
+   "inputs": [
+    12,
+    3
+   ],
+   "output_id": 13,
+   "input_sizes": [
+    272728,
+    90909
+   ],
+   "merge_dcs": 29916100,
+   "merge_cpu_s": 26.6271,
+   "merge_wall_s": 1.1418,
+   "peak_rss_mb": 1015.8,
+   "child_peak_rss_mb": null,
+   "threads": 64,
+   "tool_meta": {
+    "method": "two_merge",
+    "lambda": 4,
+    "alpha": 1.05,
+    "threads": 64,
+    "merge_wall_s": 1.1418,
+    "merge_cpu_s": 26.6271,
+    "merge_dcs": 29916100,
+    "peak_rss_mb": 1015.8,
+    "n": 363637,
+    "edges_l0": 7877090,
+    "maxlevel": 4,
+    "entry": 898469,
+    "n_a": 272728,
+    "n_b": 90909,
+    "child_wall_s": 2.1504311561584473
+   },
+   "load_avg": [
+    2.12,
+    2.4,
+    8.96
+   ],
+   "load_avg_after_eval": [
+    2.12,
+    2.4,
+    8.96
+   ],
+   "cum_cpu_s": 71.1865,
+   "cum_wall_s": 3.1248,
+   "cum_dcs": 84990709,
+   "edges": 7877090,
+   "avg_degree": 21.661959591570714,
+   "n_present": 363637,
+   "maxlevel": 4,
+   "entry": 898469,
+   "max_degree": 32
+  },
+  {
+   "round": 4,
+   "size": 454546,
+   "inputs": [
+    13,
+    4
+   ],
+   "output_id": 14,
+   "input_sizes": [
+    363637,
+    90909
+   ],
+   "merge_dcs": 31174109,
+   "merge_cpu_s": 27.5672,
+   "merge_wall_s": 1.2172,
+   "peak_rss_mb": 1015.8,
+   "child_peak_rss_mb": null,
+   "threads": 64,
+   "tool_meta": {
+    "method": "two_merge",
+    "lambda": 4,
+    "alpha": 1.05,
+    "threads": 64,
+    "merge_wall_s": 1.2172,
+    "merge_cpu_s": 27.5672,
+    "merge_dcs": 31174109,
+    "peak_rss_mb": 1015.8,
+    "n": 454546,
+    "edges_l0": 9915691,
+    "maxlevel": 4,
+    "entry": 898469,
+    "n_a": 363637,
+    "n_b": 90909,
+    "child_wall_s": 2.474623918533325
+   },
+   "load_avg": [
+    2.12,
+    2.4,
+    8.96
+   ],
+   "load_avg_after_eval": [
+    2.03,
+    2.38,
+    8.92
+   ],
+   "cum_cpu_s": 98.7537,
+   "cum_wall_s": 4.3420000000000005,
+   "cum_dcs": 116164818,
+   "edges": 9915691,
+   "avg_degree": 21.814494022607175,
+   "n_present": 454546,
+   "maxlevel": 4,
+   "entry": 898469,
+   "max_degree": 32
+  },
+  {
+   "round": 5,
+   "size": 545455,
+   "inputs": [
+    14,
+    5
+   ],
+   "output_id": 15,
+   "input_sizes": [
+    454546,
+    90909
+   ],
+   "merge_dcs": 31896397,
+   "merge_cpu_s": 28.1224,
+   "merge_wall_s": 1.2879,
+   "peak_rss_mb": 1015.8,
+   "child_peak_rss_mb": null,
+   "threads": 64,
+   "tool_meta": {
+    "method": "two_merge",
+    "lambda": 4,
+    "alpha": 1.05,
+    "threads": 64,
+    "merge_wall_s": 1.2879,
+    "merge_cpu_s": 28.1224,
+    "merge_dcs": 31896397,
+    "peak_rss_mb": 1015.8,
+    "n": 545455,
+    "edges_l0": 11941481,
+    "maxlevel": 4,
+    "entry": 898469,
+    "n_a": 454546,
+    "n_b": 90909,
+    "child_wall_s": 2.8004722595214844
+   },
+   "load_avg": [
+    2.03,
+    2.38,
+    8.92
+   ],
+   "load_avg_after_eval": [
+    1.95,
+    2.36,
+    8.88
+   ],
+   "cum_cpu_s": 126.8761,
+   "cum_wall_s": 5.629900000000001,
+   "cum_dcs": 148061215,
+   "edges": 11941481,
+   "avg_degree": 21.892696922752563,
+   "n_present": 545455,
+   "maxlevel": 4,
+   "entry": 898469,
+   "max_degree": 32
+  },
+  {
+   "round": 6,
+   "size": 636364,
+   "inputs": [
+    15,
+    6
+   ],
+   "output_id": 16,
+   "input_sizes": [
+    545455,
+    90909
+   ],
+   "merge_dcs": 32637774,
+   "merge_cpu_s": 28.5705,
+   "merge_wall_s": 1.4676,
+   "peak_rss_mb": 1154.9,
+   "child_peak_rss_mb": null,
+   "threads": 64,
+   "tool_meta": {
+    "method": "two_merge",
+    "lambda": 4,
+    "alpha": 1.05,
+    "threads": 64,
+    "merge_wall_s": 1.4676,
+    "merge_cpu_s": 28.5705,
+    "merge_dcs": 32637774,
+    "peak_rss_mb": 1154.9,
+    "n": 636364,
+    "edges_l0": 13968670,
+    "maxlevel": 4,
+    "entry": 898469,
+    "n_a": 545455,
+    "n_b": 90909,
+    "child_wall_s": 3.2139999866485596
+   },
+   "load_avg": [
+    1.95,
+    2.36,
+    8.88
+   ],
+   "load_avg_after_eval": [
+    1.95,
+    2.36,
+    8.88
+   ],
+   "cum_cpu_s": 155.4466,
+   "cum_wall_s": 7.097500000000001,
+   "cum_dcs": 180698989,
+   "edges": 13968670,
+   "avg_degree": 21.9507545995688,
+   "n_present": 636364,
+   "maxlevel": 4,
+   "entry": 898469,
+   "max_degree": 32
+  },
+  {
+   "round": 7,
+   "size": 727273,
+   "inputs": [
+    16,
+    7
+   ],
+   "output_id": 17,
+   "input_sizes": [
+    636364,
+    90909
+   ],
+   "merge_dcs": 33126255,
+   "merge_cpu_s": 29.8999,
+   "merge_wall_s": 1.4183,
+   "peak_rss_mb": 1322.5,
+   "child_peak_rss_mb": null,
+   "threads": 64,
+   "tool_meta": {
+    "method": "two_merge",
+    "lambda": 4,
+    "alpha": 1.05,
+    "threads": 64,
+    "merge_wall_s": 1.4183,
+    "merge_cpu_s": 29.8999,
+    "merge_dcs": 33126255,
+    "peak_rss_mb": 1322.5,
+    "n": 727273,
+    "edges_l0": 15993126,
+    "maxlevel": 4,
+    "entry": 898469,
+    "n_a": 636364,
+    "n_b": 90909,
+    "child_wall_s": 3.4321279525756836
+   },
+   "load_avg": [
+    1.95,
+    2.36,
+    8.88
+   ],
+   "load_avg_after_eval": [
+    3.55,
+    2.68,
+    8.95
+   ],
+   "cum_cpu_s": 185.3465,
+   "cum_wall_s": 8.5158,
+   "cum_dcs": 213825244,
+   "edges": 15993126,
+   "avg_degree": 21.990540003547498,
+   "n_present": 727273,
+   "maxlevel": 4,
+   "entry": 898469,
+   "max_degree": 32
+  },
+  {
+   "round": 8,
+   "size": 818182,
+   "inputs": [
+    17,
+    8
+   ],
+   "output_id": 18,
+   "input_sizes": [
+    727273,
+    90909
+   ],
+   "merge_dcs": 33510753,
+   "merge_cpu_s": 31.3884,
+   "merge_wall_s": 1.4481,
+   "peak_rss_mb": 1487.8,
+   "child_peak_rss_mb": null,
+   "threads": 64,
+   "tool_meta": {
+    "method": "two_merge",
+    "lambda": 4,
+    "alpha": 1.05,
+    "threads": 64,
+    "merge_wall_s": 1.4481,
+    "merge_cpu_s": 31.3884,
+    "merge_dcs": 33510753,
+    "peak_rss_mb": 1487.8,
+    "n": 818182,
+    "edges_l0": 18019567,
+    "maxlevel": 4,
+    "entry": 898469,
+    "n_a": 727273,
+    "n_b": 90909,
+    "child_wall_s": 3.71787428855896
+   },
+   "load_avg": [
+    3.55,
+    2.68,
+    8.95
+   ],
+   "load_avg_after_eval": [
+    3.35,
+    2.66,
+    8.91
+   ],
+   "cum_cpu_s": 216.73489999999998,
+   "cum_wall_s": 9.9639,
+   "cum_dcs": 247335997,
+   "edges": 18019567,
+   "avg_degree": 22.023910328019927,
+   "n_present": 818182,
+   "maxlevel": 4,
+   "entry": 898469,
+   "max_degree": 32
+  },
+  {
+   "round": 9,
+   "size": 909091,
+   "inputs": [
+    18,
+    9
+   ],
+   "output_id": 19,
+   "input_sizes": [
+    818182,
+    90909
+   ],
+   "merge_dcs": 33748205,
+   "merge_cpu_s": 32.8272,
+   "merge_wall_s": 1.5502,
+   "peak_rss_mb": 1650.0,
+   "child_peak_rss_mb": null,
+   "threads": 64,
+   "tool_meta": {
+    "method": "two_merge",
+    "lambda": 4,
+    "alpha": 1.05,
+    "threads": 64,
+    "merge_wall_s": 1.5502,
+    "merge_cpu_s": 32.8272,
+    "merge_dcs": 33748205,
+    "peak_rss_mb": 1650.0,
+    "n": 909091,
+    "edges_l0": 20044201,
+    "maxlevel": 4,
+    "entry": 898469,
+    "n_a": 818182,
+    "n_b": 90909,
+    "child_wall_s": 4.076225519180298
+   },
+   "load_avg": [
+    3.35,
+    2.66,
+    8.91
+   ],
+   "load_avg_after_eval": [
+    3.16,
+    2.63,
+    8.86
+   ],
+   "cum_cpu_s": 249.5621,
+   "cum_wall_s": 11.514100000000001,
+   "cum_dcs": 281084202,
+   "edges": 20044201,
+   "avg_degree": 22.04861889513811,
+   "n_present": 909091,
+   "maxlevel": 4,
+   "entry": 898469,
+   "max_degree": 32
+  },
+  {
+   "round": 10,
+   "size": 1000000,
+   "inputs": [
+    19,
+    10
+   ],
+   "output_id": 20,
+   "input_sizes": [
+    909091,
+    90909
+   ],
+   "merge_dcs": 34027213,
+   "merge_cpu_s": 32.552,
+   "merge_wall_s": 1.5695,
+   "peak_rss_mb": 1815.7,
+   "child_peak_rss_mb": null,
+   "threads": 64,
+   "tool_meta": {
+    "method": "two_merge",
+    "lambda": 4,
+    "alpha": 1.05,
+    "threads": 64,
+    "merge_wall_s": 1.5695,
+    "merge_cpu_s": 32.552,
+    "merge_dcs": 34027213,
+    "peak_rss_mb": 1815.7,
+    "n": 1000000,
+    "edges_l0": 22062212,
+    "maxlevel": 4,
+    "entry": 898469,
+    "n_a": 909091,
+    "n_b": 90909,
+    "child_wall_s": 3.709332227706909
+   },
+   "load_avg": [
+    3.16,
+    2.63,
+    8.86
+   ],
+   "load_avg_after_eval": [
+    2.99,
+    2.6,
+    8.82
+   ],
+   "cum_cpu_s": 282.1141,
+   "cum_wall_s": 13.0836,
+   "cum_dcs": 315111415,
+   "curve": [
+    [
+     100,
+     0.9163,
+     2010.399,
+     198.972087
+    ]
+   ],
+   "cost": {
+    "0.9": 2010.399,
+    "0.95": NaN,
+    "0.99": NaN
+   },
+   "cost_us": {
+    "0.9": 198.972087,
+    "0.95": NaN,
+    "0.99": NaN
+   },
+   "efs_used": [
+    100
+   ],
+   "recall_max": 0.9163,
+   "ef_at_recall_max": 100,
+   "recall_at_last_ef": 0.9163,
+   "last_ef": 100,
+   "edges": 22062212,
+   "avg_degree": 22.062212,
+   "n_present": 1000000,
+   "maxlevel": 4,
+   "entry": 898469,
+   "max_degree": 32,
+   "recall_check": 0.9163
+  }
+ ],
+ "configs": {
+  "hm_merge_final": {
+   "merge_cpu_s": 282.1141,
+   "merge_wall_s": 13.0836,
+   "merge_dcs": 315111415,
+   "curve": [
+    [
+     100,
+     0.9163,
+     2010.399,
+     198.972087
+    ]
+   ],
+   "cost_at_recall": {
+    "0.9": 2010.399,
+    "0.95": NaN,
+    "0.99": NaN
+   },
+   "cost_at_recall_us": {
+    "0.9": 198.972087,
+    "0.95": NaN,
+    "0.99": NaN
+   },
+   "avg_degree": 22.062212,
+   "size": 1000000
+  }
+ },
+ "fresh_refs": {},
+ "fresh_refs_fgim": {},
+ "wall_s": {
+  "operator_total": 31.05981159210205
+ },
+ "eval_entries": "own",
+ "eval_policy": "hnswlib hierarchy search from the exported entry point (HNSW-family outputs, A_results.md M3.0)",
+ "reference": "hnsw",
+ "fresh_rounds": [],
+ "machine": "cluster",
+ "threads": 64,
+ "merge_threads": 64,
+ "harness_version": "56c416019d05a89b",
+ "openmp": true,
+ "platform": "Linux-5.14.0-427.31.1.el9_4.x86_64-x86_64-with-glibc2.34",
+ "tools": {
+  "hm_builds": "${HOME}/mvi_ext/build/hm/builds",
+  "hm_merge": "${HOME}/mvi_ext/build/hm/hm_merge",
+  "fgim_chain": "${HOME}/mvi_ext/build/fgim/fgim_chain"
+ },
+ "run_dir": "/tmp/mvi_f2time_job09/run",
+ "args": {
+  "src": "sift1m",
+  "n": 1000000,
+  "nq": 1000,
+  "data_root": "/tmp/mvi_f2time_job09/data",
+  "order": "random",
+  "R": 10,
+  "operators": "hm_merge",
+  "hnsw_M": 16,
+  "hnsw_efc": 100,
+  "hnsw_kernel": "hnswlib",
+  "hm_lambda": 4,
+  "threads": 64,
+  "merge_threads": 64,
+  "fresh_every": "all",
+  "k": 10,
+  "efs": "10,20,30,50,75,100,150,200,300,400",
+  "repeats": 1,
+  "recall_ceiling": 0.995,
+  "ef_max": 3000,
+  "run_dir": "/tmp/mvi_f2time_job09/run",
+  "out": "/tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t64_rep3",
+  "log_dir": "/tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t64_rep3_hm_merge_logs",
+  "keep_exports": false,
+  "machine": "cluster",
+  "hm_builds": "${HOME}/mvi_ext/build/hm/builds",
+  "hm_merge": "${HOME}/mvi_ext/build/hm/hm_merge",
+  "fgim_chain": "${HOME}/mvi_ext/build/fgim/fgim_chain",
+  "time_bin": "/usr/bin/time",
+  "ref_threads": 64,
+  "timing_only": true,
+  "check_ef": 100
+ },
+ "command": "${HOME}/mvi_ext/tools/lifecycle_ext.py --src sift1m --n 1000000 --nq 1000 --R 10 --threads 64 --data_root /tmp/mvi_f2time_job09/data --run_dir /tmp/mvi_f2time_job09/run --timing_only --check_ef 100 --machine cluster --operators hm_merge --merge_threads 64 --ref_threads 64 --out /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t64_rep3 --log_dir /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t64_rep3_hm_merge_logs",
+ "started": "2026-11-07 03:31:50",
+ "load_avg_start": [
+  1.0,
+  2.19,
+  8.93
+ ],
+ "timing_only": true,
+ "check_ef": 100,
+ "segment_builds": {
+  "tool": "HNSW-Merger builds (their hnswlib 0.8.0 fork addPoint)",
+  "0": {
+   "size": 90910,
+   "build_wall_s": 4.598,
+   "build_dcs": 138805968,
+   "threads": 64,
+   "load_avg": [
+    6.34,
+    23.14,
+    44.96
+   ],
+   "child_wall_s": 4.915336608886719
+  },
+  "1": {
+   "size": 90909,
+   "build_wall_s": 4.543,
+   "build_dcs": 138686993,
+   "threads": 64,
+   "load_avg": [
+    10.87,
+    23.8,
+    45.05
+   ],
+   "child_wall_s": 4.868269681930542
+  },
+  "2": {
+   "size": 90909,
+   "build_wall_s": 4.609,
+   "build_dcs": 138030894,
+   "threads": 64,
+   "load_avg": [
+    15.05,
+    24.45,
+    45.15
+   ],
+   "child_wall_s": 4.928217887878418
+  },
+  "3": {
+   "size": 90909,
+   "build_wall_s": 4.588,
+   "build_dcs": 138116524,
+   "threads": 64,
+   "load_avg": [
+    18.81,
+    25.07,
+    45.24
+   ],
+   "child_wall_s": 4.906907320022583
+  },
+  "4": {
+   "size": 90909,
+   "build_wall_s": 4.604,
+   "build_dcs": 138375863,
+   "threads": 64,
+   "load_avg": [
+    22.27,
+    25.69,
+    45.33
+   ],
+   "child_wall_s": 4.927489519119263
+  },
+  "5": {
+   "size": 90909,
+   "build_wall_s": 4.612,
+   "build_dcs": 138296365,
+   "threads": 64,
+   "load_avg": [
+    25.05,
+    26.21,
+    45.39
+   ],
+   "child_wall_s": 4.931871652603149
+  },
+  "6": {
+   "size": 90909,
+   "build_wall_s": 4.589,
+   "build_dcs": 138302381,
+   "threads": 64,
+   "load_avg": [
+    28.01,
+    26.8,
+    45.48
+   ],
+   "child_wall_s": 4.905923843383789
+  },
+  "7": {
+   "size": 90909,
+   "build_wall_s": 4.565,
+   "build_dcs": 138440132,
+   "threads": 64,
+   "load_avg": [
+    30.89,
+    27.42,
+    45.58
+   ],
+   "child_wall_s": 4.88469123840332
+  },
+  "8": {
+   "size": 90909,
+   "build_wall_s": 4.588,
+   "build_dcs": 138632987,
+   "threads": 64,
+   "load_avg": [
+    33.54,
+    28.03,
+    45.68
+   ],
+   "child_wall_s": 4.901635408401489
+  },
+  "9": {
+   "size": 90909,
+   "build_wall_s": 4.605,
+   "build_dcs": 138381434,
+   "threads": 64,
+   "load_avg": [
+    35.98,
+    28.62,
+    45.78
+   ],
+   "child_wall_s": 4.920671224594116
+  },
+  "10": {
+   "size": 90909,
+   "build_wall_s": 4.578,
+   "build_dcs": 138219311,
+   "threads": 64,
+   "load_avg": [
+    38.15,
+    29.19,
+    45.87
+   ],
+   "child_wall_s": 4.897356271743774
+  }
+ },
+ "finished": "2026-11-07 03:32:21",
+ "recall_check": {
+  "ef": 100,
+  "round": 10,
+  "recall": 0.9163,
+  "dcs": 2010.399
+ },
+ "D_R": {},
+ "cum_merge_cpu_s": 282.1141,
+ "cum_merge_wall_s": 13.0836,
+ "max_peak_rss_mb": 1815.7,
+ "load_avg_end": [
+  2.99,
+  2.6,
+  8.82
+ ]
+}

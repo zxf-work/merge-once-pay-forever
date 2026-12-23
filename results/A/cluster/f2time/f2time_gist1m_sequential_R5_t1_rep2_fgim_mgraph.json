@@ -1,0 +1,670 @@
+{
+ "n": 1000000,
+ "S": 6,
+ "n_segments": 6,
+ "n_merges": 5,
+ "src": "gist1m",
+ "nq": 1000,
+ "k": 10,
+ "efs": [
+  10,
+  20,
+  30,
+  50,
+  75,
+  100,
+  150,
+  200,
+  300,
+  400
+ ],
+ "recall_ceiling": 0.995,
+ "ef_max": 3000,
+ "targets": [
+  "0.9",
+  "0.95",
+  "0.99"
+ ],
+ "order": "random",
+ "schedule": "sequential",
+ "operator": "fgim_mgraph",
+ "label": "faithful",
+ "operator_description": "FGIM MGraph (their tool): cross-query + NN-descent refinement + prune + reverse edges + rebuilt upper layers",
+ "hnsw": {
+  "version": "0.8.0",
+  "M": 16,
+  "ef_construction": 100,
+  "kernel": "hnswlib"
+ },
+ "hm_lambda": null,
+ "source_dtype": "float32",
+ "space_dtype": "float32",
+ "history": [
+  {
+   "round": 1,
+   "inputs": [
+    0,
+    1
+   ],
+   "output_id": 6,
+   "input_sizes": [
+    166667,
+    166667
+   ],
+   "output_size": 333334,
+   "output_leaves": [
+    0,
+    1
+   ],
+   "live_leaves": [
+    0,
+    1
+   ]
+  },
+  {
+   "round": 2,
+   "inputs": [
+    6,
+    2
+   ],
+   "output_id": 7,
+   "input_sizes": [
+    333334,
+    166667
+   ],
+   "output_size": 500001,
+   "output_leaves": [
+    0,
+    1,
+    2
+   ],
+   "live_leaves": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "round": 3,
+   "inputs": [
+    7,
+    3
+   ],
+   "output_id": 8,
+   "input_sizes": [
+    500001,
+    166667
+   ],
+   "output_size": 666668,
+   "output_leaves": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "live_leaves": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "round": 4,
+   "inputs": [
+    8,
+    4
+   ],
+   "output_id": 9,
+   "input_sizes": [
+    666668,
+    166666
+   ],
+   "output_size": 833334,
+   "output_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "live_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "round": 5,
+   "inputs": [
+    9,
+    5
+   ],
+   "output_id": 10,
+   "input_sizes": [
+    833334,
+    166666
+   ],
+   "output_size": 1000000,
+   "output_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "live_leaves": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "segment_sizes": [
+  166667,
+  166667,
+  166667,
+  166667,
+  166666,
+  166666
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "size": 333334,
+   "inputs": [
+    0,
+    1
+   ],
+   "output_id": 6,
+   "input_sizes": [
+    166667,
+    166667
+   ],
+   "merge_dcs": null,
+   "merge_cpu_s": 51.0589,
+   "merge_wall_s": 50.834,
+   "peak_rss_mb": 7367.5,
+   "rss_after_merge_mb": 3343.4,
+   "threads": 1,
+   "tool_meta": {
+    "round": 1,
+    "n_a": 166667,
+    "n_b": 166667,
+    "n": 333334,
+    "merge_wall_s": 50.834,
+    "merge_cpu_s": 51.0589,
+    "cum_merge_wall_s": 50.834,
+    "cum_merge_cpu_s": 51.0589,
+    "peak_rss_mb": 7367.5,
+    "rss_after_merge_mb": 3343.4,
+    "rss_before_merge_mb": 1631.9,
+    "edges_l0": 2572396,
+    "levels": 5,
+    "entry": 9427,
+    "entry_global": 55888,
+    "merge_threads": 1,
+    "build_threads": 64,
+    "M": 16,
+    "efc": 100,
+    "export_wall_s": 1.29,
+    "prefix": "/tmp/mvi_f2time_job10/run/fgim_M16_efc100/fgim_r1"
+   },
+   "load_avg": [
+    1.73,
+    23.6,
+    26.55
+   ],
+   "load_avg_after_eval": [
+    2.34,
+    9.65,
+    18.35
+   ],
+   "cum_cpu_s": 51.0589,
+   "cum_wall_s": 50.834,
+   "cum_dcs": null,
+   "edges": 2572396,
+   "avg_degree": 7.717172565654868,
+   "n_present": 333334,
+   "maxlevel": 4,
+   "entry": 55888,
+   "max_degree": 32
+  },
+  {
+   "round": 2,
+   "size": 500001,
+   "inputs": [
+    6,
+    2
+   ],
+   "output_id": 7,
+   "input_sizes": [
+    333334,
+    166667
+   ],
+   "merge_dcs": null,
+   "merge_cpu_s": 76.3806,
+   "merge_wall_s": 76.2805,
+   "peak_rss_mb": 7367.5,
+   "rss_after_merge_mb": 5036.3,
+   "threads": 1,
+   "tool_meta": {
+    "round": 2,
+    "n_a": 333334,
+    "n_b": 166667,
+    "n": 500001,
+    "merge_wall_s": 76.2805,
+    "merge_cpu_s": 76.3806,
+    "cum_merge_wall_s": 127.1144,
+    "cum_merge_cpu_s": 127.4395,
+    "peak_rss_mb": 7367.5,
+    "rss_after_merge_mb": 5036.3,
+    "rss_before_merge_mb": 2551.1,
+    "edges_l0": 3926164,
+    "levels": 5,
+    "entry": 9427,
+    "entry_global": 55888,
+    "merge_threads": 1,
+    "build_threads": 64,
+    "M": 16,
+    "efc": 100,
+    "export_wall_s": 1.88,
+    "prefix": "/tmp/mvi_f2time_job10/run/fgim_M16_efc100/fgim_r2"
+   },
+   "load_avg": [
+    1.73,
+    23.6,
+    26.55
+   ],
+   "load_avg_after_eval": [
+    2.34,
+    9.65,
+    18.35
+   ],
+   "cum_cpu_s": 127.43950000000001,
+   "cum_wall_s": 127.1145,
+   "cum_dcs": null,
+   "edges": 3926164,
+   "avg_degree": 7.852312295375409,
+   "n_present": 500001,
+   "maxlevel": 4,
+   "entry": 55888,
+   "max_degree": 32
+  },
+  {
+   "round": 3,
+   "size": 666668,
+   "inputs": [
+    7,
+    3
+   ],
+   "output_id": 8,
+   "input_sizes": [
+    500001,
+    166667
+   ],
+   "merge_dcs": null,
+   "merge_cpu_s": 104.0144,
+   "merge_wall_s": 104.0049,
+   "peak_rss_mb": 7367.5,
+   "rss_after_merge_mb": 6716.4,
+   "threads": 1,
+   "tool_meta": {
+    "round": 3,
+    "n_a": 500001,
+    "n_b": 166667,
+    "n": 666668,
+    "merge_wall_s": 104.0049,
+    "merge_cpu_s": 104.0144,
+    "cum_merge_wall_s": 231.1193,
+    "cum_merge_cpu_s": 231.4539,
+    "peak_rss_mb": 7367.5,
+    "rss_after_merge_mb": 6716.4,
+    "rss_before_merge_mb": 3527.5,
+    "edges_l0": 5324204,
+    "levels": 5,
+    "entry": 9427,
+    "entry_global": 55888,
+    "merge_threads": 1,
+    "build_threads": 64,
+    "M": 16,
+    "efc": 100,
+    "export_wall_s": 2.56,
+    "prefix": "/tmp/mvi_f2time_job10/run/fgim_M16_efc100/fgim_r3"
+   },
+   "load_avg": [
+    1.73,
+    23.6,
+    26.55
+   ],
+   "load_avg_after_eval": [
+    2.34,
+    9.65,
+    18.35
+   ],
+   "cum_cpu_s": 231.4539,
+   "cum_wall_s": 231.1194,
+   "cum_dcs": null,
+   "edges": 5324204,
+   "avg_degree": 7.986290027419945,
+   "n_present": 666668,
+   "maxlevel": 4,
+   "entry": 55888,
+   "max_degree": 32
+  },
+  {
+   "round": 4,
+   "size": 833334,
+   "inputs": [
+    8,
+    4
+   ],
+   "output_id": 9,
+   "input_sizes": [
+    666668,
+    166666
+   ],
+   "merge_dcs": null,
+   "merge_cpu_s": 124.8986,
+   "merge_wall_s": 125.001,
+   "peak_rss_mb": 8494.3,
+   "rss_after_merge_mb": 8399.0,
+   "threads": 1,
+   "tool_meta": {
+    "round": 4,
+    "n_a": 666668,
+    "n_b": 166666,
+    "n": 833334,
+    "merge_wall_s": 125.001,
+    "merge_cpu_s": 124.8986,
+    "cum_merge_wall_s": 356.1203,
+    "cum_merge_cpu_s": 356.3525,
+    "peak_rss_mb": 8494.3,
+    "rss_after_merge_mb": 8399.0,
+    "rss_before_merge_mb": 4530.0,
+    "edges_l0": 6766770,
+    "levels": 5,
+    "entry": 9427,
+    "entry_global": 55888,
+    "merge_threads": 1,
+    "build_threads": 64,
+    "M": 16,
+    "efc": 100,
+    "export_wall_s": 3.19,
+    "prefix": "/tmp/mvi_f2time_job10/run/fgim_M16_efc100/fgim_r4"
+   },
+   "load_avg": [
+    1.73,
+    23.6,
+    26.55
+   ],
+   "load_avg_after_eval": [
+    2.34,
+    9.65,
+    18.35
+   ],
+   "cum_cpu_s": 356.3525,
+   "cum_wall_s": 356.1204,
+   "cum_dcs": null,
+   "edges": 6766770,
+   "avg_degree": 8.120117503905997,
+   "n_present": 833334,
+   "maxlevel": 4,
+   "entry": 55888,
+   "max_degree": 32
+  },
+  {
+   "round": 5,
+   "size": 1000000,
+   "inputs": [
+    9,
+    5
+   ],
+   "output_id": 10,
+   "input_sizes": [
+    833334,
+    166666
+   ],
+   "merge_dcs": null,
+   "merge_cpu_s": 154.3588,
+   "merge_wall_s": 154.6005,
+   "peak_rss_mb": 10227.5,
+   "rss_after_merge_mb": 10098.7,
+   "threads": 1,
+   "tool_meta": {
+    "round": 5,
+    "n_a": 833334,
+    "n_b": 166666,
+    "n": 1000000,
+    "merge_wall_s": 154.6005,
+    "merge_cpu_s": 154.3588,
+    "cum_merge_wall_s": 510.7208,
+    "cum_merge_cpu_s": 510.7113,
+    "peak_rss_mb": 10227.5,
+    "rss_after_merge_mb": 10098.7,
+    "rss_before_merge_mb": 5603.1,
+    "edges_l0": 8241257,
+    "levels": 5,
+    "entry": 9427,
+    "entry_global": 55888,
+    "merge_threads": 1,
+    "build_threads": 64,
+    "M": 16,
+    "efc": 100,
+    "export_wall_s": 3.81,
+    "prefix": "/tmp/mvi_f2time_job10/run/fgim_M16_efc100/fgim_r5"
+   },
+   "load_avg": [
+    1.73,
+    23.6,
+    26.55
+   ],
+   "load_avg_after_eval": [
+    2.23,
+    9.51,
+    18.26
+   ],
+   "cum_cpu_s": 510.71130000000005,
+   "cum_wall_s": 510.72090000000003,
+   "cum_dcs": null,
+   "curve": [
+    [
+     100,
+     0.7864,
+     1934.128,
+     512.699103
+    ]
+   ],
+   "cost": {
+    "0.9": NaN,
+    "0.95": NaN,
+    "0.99": NaN
+   },
+   "cost_us": {
+    "0.9": NaN,
+    "0.95": NaN,
+    "0.99": NaN
+   },
+   "efs_used": [
+    100
+   ],
+   "recall_max": 0.7864,
+   "ef_at_recall_max": 100,
+   "recall_at_last_ef": 0.7864,
+   "last_ef": 100,
+   "edges": 8241257,
+   "avg_degree": 8.241257,
+   "n_present": 1000000,
+   "maxlevel": 4,
+   "entry": 55888,
+   "max_degree": 32,
+   "recall_check": 0.7864
+  }
+ ],
+ "configs": {
+  "fgim_mgraph_final": {
+   "merge_cpu_s": 510.71130000000005,
+   "merge_wall_s": 510.72090000000003,
+   "merge_dcs": null,
+   "curve": [
+    [
+     100,
+     0.7864,
+     1934.128,
+     512.699103
+    ]
+   ],
+   "cost_at_recall": {
+    "0.9": NaN,
+    "0.95": NaN,
+    "0.99": NaN
+   },
+   "cost_at_recall_us": {
+    "0.9": NaN,
+    "0.95": NaN,
+    "0.99": NaN
+   },
+   "avg_degree": 8.241257,
+   "size": 1000000
+  }
+ },
+ "fresh_refs": {},
+ "fresh_refs_fgim": {},
+ "wall_s": {
+  "operator_total": 637.2295994758606
+ },
+ "eval_entries": "own",
+ "eval_policy": "hnswlib hierarchy search from the exported entry point (HNSW-family outputs, A_results.md M3.0)",
+ "reference": "fgim",
+ "fresh_rounds": [],
+ "machine": "cluster",
+ "threads": 64,
+ "merge_threads": 1,
+ "harness_version": "56c416019d05a89b",
+ "openmp": true,
+ "platform": "Linux-5.14.0-427.31.1.el9_4.x86_64-x86_64-with-glibc2.34",
+ "tools": {
+  "hm_builds": "${HOME}/mvi_ext/build/hm/builds",
+  "hm_merge": "${HOME}/mvi_ext/build/hm/hm_merge",
+  "fgim_chain": "${HOME}/mvi_ext/build/fgim/fgim_chain"
+ },
+ "run_dir": "/tmp/mvi_f2time_job10/run",
+ "args": {
+  "src": "gist1m",
+  "n": 1000000,
+  "nq": 1000,
+  "data_root": "/tmp/mvi_f2time_job10/data",
+  "order": "random",
+  "R": 5,
+  "operators": "fgim_mgraph",
+  "hnsw_M": 16,
+  "hnsw_efc": 100,
+  "hnsw_kernel": "hnswlib",
+  "hm_lambda": 4,
+  "threads": 64,
+  "merge_threads": 1,
+  "fresh_every": "all",
+  "k": 10,
+  "efs": "10,20,30,50,75,100,150,200,300,400",
+  "repeats": 1,
+  "recall_ceiling": 0.995,
+  "ef_max": 3000,
+  "run_dir": "/tmp/mvi_f2time_job10/run",
+  "out": "/tmp/mvi_f2time_job10/out/f2time_gist1m_sequential_R5_t1_rep2",
+  "log_dir": "/tmp/mvi_f2time_job10/out/f2time_gist1m_sequential_R5_t1_rep2_fgim_mgraph_logs",
+  "keep_exports": false,
+  "machine": "cluster",
+  "hm_builds": "${HOME}/mvi_ext/build/hm/builds",
+  "hm_merge": "${HOME}/mvi_ext/build/hm/hm_merge",
+  "fgim_chain": "${HOME}/mvi_ext/build/fgim/fgim_chain",
+  "time_bin": "/usr/bin/time",
+  "ref_threads": 1,
+  "timing_only": true,
+  "check_ef": 100
+ },
+ "command": "${HOME}/mvi_ext/tools/lifecycle_ext.py --src gist1m --n 1000000 --nq 1000 --R 5 --threads 64 --data_root /tmp/mvi_f2time_job10/data --run_dir /tmp/mvi_f2time_job10/run --timing_only --check_ef 100 --machine cluster --operators fgim_mgraph --merge_threads 1 --ref_threads 1 --out /tmp/mvi_f2time_job10/out/f2time_gist1m_sequential_R5_t1_rep2 --log_dir /tmp/mvi_f2time_job10/out/f2time_gist1m_sequential_R5_t1_rep2_fgim_mgraph_logs",
+ "started": "2026-11-07 05:12:20",
+ "load_avg_start": [
+  1.73,
+  23.6,
+  26.55
+ ],
+ "timing_only": true,
+ "check_ef": 100,
+ "segment_builds": {
+  "tool": "FGIM's hnsw::HNSW (inside fgim_chain)",
+  "leaves": [
+   {
+    "leaf": 0,
+    "build_wall_s": 16.7207,
+    "build_cpu_s": 1042.1491,
+    "n": 166667
+   },
+   {
+    "leaf": 1,
+    "build_wall_s": 17.33,
+    "build_cpu_s": 1085.9653,
+    "n": 166667
+   },
+   {
+    "leaf": 2,
+    "build_wall_s": 17.9691,
+    "build_cpu_s": 1121.002,
+    "n": 166667
+   },
+   {
+    "leaf": 3,
+    "build_wall_s": 17.4826,
+    "build_cpu_s": 1087.1518,
+    "n": 166667
+   },
+   {
+    "leaf": 4,
+    "build_wall_s": 18.764,
+    "build_cpu_s": 1170.1332,
+    "n": 166666
+   },
+   {
+    "leaf": 5,
+    "build_wall_s": 18.0332,
+    "build_cpu_s": 1127.1131,
+    "n": 166666
+   }
+  ]
+ },
+ "chain_child": {
+  "child_wall_s": 634.1698036193848,
+  "load_avg_start": [
+   1.73,
+   23.6,
+   26.55
+  ],
+  "load_avg_end": [
+   2.34,
+   9.65,
+   18.35
+  ]
+ },
+ "finished": "2026-11-07 05:22:57",
+ "recall_check": {
+  "ef": 100,
+  "round": 5,
+  "recall": 0.7864,
+  "dcs": 1934.128
+ },
+ "D_R": {},
+ "cum_merge_cpu_s": 510.71130000000005,
+ "cum_merge_wall_s": 510.72090000000003,
+ "max_peak_rss_mb": 10227.5,
+ "load_avg_end": [
+  2.23,
+  9.51,
+  18.26
+ ]
+}

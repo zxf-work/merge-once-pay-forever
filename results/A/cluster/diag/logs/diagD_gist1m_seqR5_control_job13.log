@@ -1,0 +1,17 @@
+loaded gist1m n=1000000 d=960 dtype=float32 nq=1000 in 2.5s; order=random schedule=sequential L=6 R=5; machine=cluster threads=64 openmp=True visit=bitset hnsw_external=False rss=7360MB harness=b8e2c31634a5120a
+history: r1:0+1->6(166667+166667) r2:6+2->7(333334+166667) r3:7+3->8(500001+166667) r4:8+4->9(666668+166666) r5:9+5->10(833334+166666)
+segment builds [flat]: 6 x ~166667 dcs=8,855,181,744 wall=165.9s
+  closure round 1: 0+1->6 size=333334 merge_dcs=254,984,908 wall=41.7s avgdeg=20.6 rss=8327MB med:dcs@0.9=  3355 med:dcs@0.95=  6812 med:dcs@0.99=   nan
+  closure round 2: 6+2->7 size=500001 merge_dcs=385,661,542 wall=70.8s avgdeg=20.8 rss=10049MB med:dcs@0.9=  4541 med:dcs@0.95=  9297 med:dcs@0.99=   nan
+  closure round 3: 7+3->8 size=666668 merge_dcs=502,802,121 wall=81.9s avgdeg=20.9 rss=11715MB med:dcs@0.9=  5263 med:dcs@0.95= 11024 med:dcs@0.99=   nan
+  closure round 4: 8+4->9 size=833334 merge_dcs=623,296,640 wall=105.4s avgdeg=21.1 rss=13435MB med:dcs@0.9=  6433 med:dcs@0.95= 13121 med:dcs@0.99=   nan
+  fresh[flat]@round5: size=1000000 build_dcs=9,304,526,431 wall=334.8s edges=19,093,829 med:dcs@0.9=  7184 med:dcs@0.95= 19163 med:dcs@0.99=   nan rss=15129MB
+  closure round 5: 9+5->10 size=1000000 merge_dcs=736,824,497 wall=106.6s avgdeg=21.2 rss=15129MB med:dcs@0.9=  7405 med:dcs@0.95= 15201 med:dcs@0.99=   nan | H_med @0.9=1.031 @0.95=0.793 @0.99=nan
+closure done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_gist1m_seqR5_control_closure.json  cum_merge_dcs=2,503,569,708 wall=406.4s  D_R={'D_r_medoid': {'0.9': 0.03074855200536275, '0.95': -0.20673731902713832, '0.99': nan}}
+segment builds [flat]: 6 x ~166667 dcs=8,855,283,084 wall=196.1s
+  insert round 1: 0+1->6 size=333334 merge_dcs=1,565,877,933 wall=39.2s avgdeg=19.9 rss=15129MB med:dcs@0.9=  3327 med:dcs@0.95=  6952 med:dcs@0.99=   nan
+  insert round 2: 6+2->7 size=500001 merge_dcs=1,572,350,419 wall=50.1s avgdeg=19.6 rss=15129MB med:dcs@0.9=  4362 med:dcs@0.95=  9743 med:dcs@0.99=   nan
+  insert round 3: 7+3->8 size=666668 merge_dcs=1,567,884,734 wall=51.4s avgdeg=19.4 rss=15129MB med:dcs@0.9=  5430 med:dcs@0.95= 12965 med:dcs@0.99=   nan
+  insert round 4: 8+4->9 size=833334 merge_dcs=1,568,838,228 wall=55.1s avgdeg=19.2 rss=15129MB med:dcs@0.9=  6503 med:dcs@0.95= 16912 med:dcs@0.99=   nan
+  insert round 5: 9+5->10 size=1000000 merge_dcs=1,567,957,762 wall=53.9s avgdeg=19.1 rss=15129MB med:dcs@0.9=  7089 med:dcs@0.95= 19103 med:dcs@0.99=   nan | H_med @0.9=0.987 @0.95=0.997 @0.99=nan
+insert done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_gist1m_seqR5_control_insert.json  cum_merge_dcs=7,842,909,076 wall=249.7s  D_R={'D_r_medoid': {'0.9': -0.013231054292490607, '0.95': -0.003123943074871738, '0.99': nan}}

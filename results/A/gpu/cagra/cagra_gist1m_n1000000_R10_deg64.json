@@ -1,0 +1,5090 @@
+{
+ "tag": "gist1m_n1000000_R10_deg64",
+ "src": "gist1m",
+ "n": 1000000,
+ "d": 960,
+ "R_merges": 10,
+ "leaves": [
+  90910,
+  90909,
+  90909,
+  90909,
+  90909,
+  90909,
+  90909,
+  90909,
+  90909,
+  90909,
+  90909
+ ],
+ "graph_degree": 64,
+ "intermediate_graph_degree": 128,
+ "build_algo": "auto",
+ "cuvs": "26.10.00",
+ "nq_gpu": 1000,
+ "nq_cpu": 1000,
+ "efs": [
+  10,
+  20,
+  30,
+  50,
+  75,
+  100,
+  150,
+  200,
+  300,
+  400
+ ],
+ "itopk": [
+  16,
+  32,
+  48,
+  64,
+  96,
+  128,
+  192,
+  256,
+  384,
+  512
+ ],
+ "targets": [
+  "0.9",
+  "0.95",
+  "0.99"
+ ],
+ "machine": "gpu",
+ "command": "bench/gpu/cagra_lifecycle.py --src gist1m --n 1000000 --R 10 --out results/A/gpu/cagra/cagra_gist1m_n1000000_R10_deg64.json",
+ "started": "2026-11-13 02:16:13",
+ "chains": {
+  "fastener": {
+   "lines": [
+    {
+     "params": {
+      "mode": "fastener",
+      "graph_degree": 64,
+      "intermediate_graph_degree": 128,
+      "build_algo": "auto",
+      "merge_levels": 2,
+      "root_fanout": 2,
+      "lower_fanout": 3,
+      "leader_fraction": 0.02,
+      "max_leaders": 1024,
+      "leaf_size": 256,
+      "leaf_degree": 4,
+      "n": 1000000,
+      "d": 960
+     }
+    },
+    {
+     "round": 0,
+     "n": 90910,
+     "build_s": 2.338986
+    },
+    {
+     "verify": "fastener",
+     "round": 1,
+     "ok": true,
+     "size": 181819,
+     "expect": 181819,
+     "dims": 960,
+     "graph_shape": [
+      181819,
+      64
+     ],
+     "dataset_shape": [
+      181819,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 1,
+     "n": 181819,
+     "deg": 64,
+     "build_B_s": 2.084092,
+     "merge_s": 0.583892,
+     "merged_dataset_on_device": true,
+     "gpu_mem_used_mb": 4733.8
+    },
+    {
+     "verify": "fastener",
+     "round": 2,
+     "ok": true,
+     "size": 272728,
+     "expect": 272728,
+     "dims": 960,
+     "graph_shape": [
+      272728,
+      64
+     ],
+     "dataset_shape": [
+      272728,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 2,
+     "n": 272728,
+     "deg": 64,
+     "build_B_s": 2.034485,
+     "merge_s": 0.84273,
+     "merged_dataset_on_device": true,
+     "gpu_mem_used_mb": 5775.8
+    },
+    {
+     "verify": "fastener",
+     "round": 3,
+     "ok": true,
+     "size": 363637,
+     "expect": 363637,
+     "dims": 960,
+     "graph_shape": [
+      363637,
+      64
+     ],
+     "dataset_shape": [
+      363637,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 3,
+     "n": 363637,
+     "deg": 64,
+     "build_B_s": 1.625767,
+     "merge_s": 1.105733,
+     "merged_dataset_on_device": true,
+     "gpu_mem_used_mb": 6483.8
+    },
+    {
+     "verify": "fastener",
+     "round": 4,
+     "ok": true,
+     "size": 454546,
+     "expect": 454546,
+     "dims": 960,
+     "graph_shape": [
+      454546,
+      64
+     ],
+     "dataset_shape": [
+      454546,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 4,
+     "n": 454546,
+     "deg": 64,
+     "build_B_s": 2.188979,
+     "merge_s": 1.37159,
+     "merged_dataset_on_device": true,
+     "gpu_mem_used_mb": 7191.8
+    },
+    {
+     "verify": "fastener",
+     "round": 5,
+     "ok": true,
+     "size": 545455,
+     "expect": 545455,
+     "dims": 960,
+     "graph_shape": [
+      545455,
+      64
+     ],
+     "dataset_shape": [
+      545455,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 5,
+     "n": 545455,
+     "deg": 64,
+     "build_B_s": 2.30951,
+     "merge_s": 1.641382,
+     "merged_dataset_on_device": true,
+     "gpu_mem_used_mb": 7899.8
+    },
+    {
+     "verify": "fastener",
+     "round": 6,
+     "ok": true,
+     "size": 636364,
+     "expect": 636364,
+     "dims": 960,
+     "graph_shape": [
+      636364,
+      64
+     ],
+     "dataset_shape": [
+      636364,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 6,
+     "n": 636364,
+     "deg": 64,
+     "build_B_s": 2.132238,
+     "merge_s": 1.892414,
+     "merged_dataset_on_device": true,
+     "gpu_mem_used_mb": 8607.8
+    },
+    {
+     "verify": "fastener",
+     "round": 7,
+     "ok": true,
+     "size": 727273,
+     "expect": 727273,
+     "dims": 960,
+     "graph_shape": [
+      727273,
+      64
+     ],
+     "dataset_shape": [
+      727273,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 7,
+     "n": 727273,
+     "deg": 64,
+     "build_B_s": 2.28866,
+     "merge_s": 2.170465,
+     "merged_dataset_on_device": true,
+     "gpu_mem_used_mb": 9315.8
+    },
+    {
+     "verify": "fastener",
+     "round": 8,
+     "ok": true,
+     "size": 818182,
+     "expect": 818182,
+     "dims": 960,
+     "graph_shape": [
+      818182,
+      64
+     ],
+     "dataset_shape": [
+      818182,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 8,
+     "n": 818182,
+     "deg": 64,
+     "build_B_s": 2.305501,
+     "merge_s": 2.510485,
+     "merged_dataset_on_device": true,
+     "gpu_mem_used_mb": 10023.8
+    },
+    {
+     "verify": "fastener",
+     "round": 9,
+     "ok": true,
+     "size": 909091,
+     "expect": 909091,
+     "dims": 960,
+     "graph_shape": [
+      909091,
+      64
+     ],
+     "dataset_shape": [
+      909091,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 9,
+     "n": 909091,
+     "deg": 64,
+     "build_B_s": 2.300608,
+     "merge_s": 2.794986,
+     "merged_dataset_on_device": true,
+     "gpu_mem_used_mb": 10731.8
+    },
+    {
+     "verify": "fastener",
+     "round": 10,
+     "ok": true,
+     "size": 1000000,
+     "expect": 1000000,
+     "dims": 960,
+     "graph_shape": [
+      1000000,
+      64
+     ],
+     "dataset_shape": [
+      1000000,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 10,
+     "n": 1000000,
+     "deg": 64,
+     "build_B_s": 2.669835,
+     "merge_s": 3.011625,
+     "merged_dataset_on_device": true,
+     "gpu_mem_used_mb": 11441.8
+    }
+   ],
+   "wall_s": 49.37980842590332,
+   "stderr_tail": "cagra_chain] merge round 4\n[3589748][02:16:32:357831][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 4 done\n[cagra_chain] build B round 5\n[3589748][02:16:34:848166][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 5\n[3589748][02:16:36:488462][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 5 done\n[cagra_chain] build B round 6\n[3589748][02:16:38:840690][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 6\n[3589748][02:16:40:732000][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 6 done\n[cagra_chain] build B round 7\n[3589748][02:16:43:284386][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 7\n[3589748][02:16:45:452690][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 7 done\n[cagra_chain] build B round 8\n[3589748][02:16:48:055458][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 8\n[3589748][02:16:50:563794][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 8 done\n[cagra_chain] build B round 9\n[3589748][02:16:53:204368][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 9\n[3589748][02:16:55:998217][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 9 done\n[cagra_chain] build B round 10\n[3589748][02:16:59:081554][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 10\n[3589748][02:17:02:091840][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 10 done\n"
+  },
+  "rebuild": {
+   "lines": [
+    {
+     "params": {
+      "mode": "rebuild",
+      "graph_degree": 64,
+      "intermediate_graph_degree": 128,
+      "build_algo": "auto",
+      "merge_levels": 2,
+      "root_fanout": 2,
+      "lower_fanout": 3,
+      "leader_fraction": 0.02,
+      "max_leaders": 1024,
+      "leaf_size": 256,
+      "leaf_degree": 4,
+      "n": 1000000,
+      "d": 960
+     }
+    },
+    {
+     "round": 0,
+     "n": 90910,
+     "build_s": 2.347663
+    },
+    {
+     "verify": "rebuild",
+     "round": 1,
+     "ok": true,
+     "size": 181819,
+     "expect": 181819,
+     "dims": 960,
+     "graph_shape": [
+      181819,
+      64
+     ],
+     "dataset_shape": [
+      181819,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 1,
+     "n": 181819,
+     "deg": 64,
+     "build_B_s": 2.062779,
+     "merge_s": 2.763906,
+     "merged_dataset_on_device": true,
+     "gpu_mem_used_mb": 4709.8
+    },
+    {
+     "verify": "rebuild",
+     "round": 2,
+     "ok": true,
+     "size": 272728,
+     "expect": 272728,
+     "dims": 960,
+     "graph_shape": [
+      272728,
+      64
+     ],
+     "dataset_shape": [
+      272728,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 2,
+     "n": 272728,
+     "deg": 64,
+     "build_B_s": 2.170409,
+     "merge_s": 3.926599,
+     "merged_dataset_on_device": true,
+     "gpu_mem_used_mb": 5749.8
+    },
+    {
+     "verify": "rebuild",
+     "round": 3,
+     "ok": true,
+     "size": 363637,
+     "expect": 363637,
+     "dims": 960,
+     "graph_shape": [
+      363637,
+      64
+     ],
+     "dataset_shape": [
+      363637,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 3,
+     "n": 363637,
+     "deg": 64,
+     "build_B_s": 2.322196,
+     "merge_s": 4.561322,
+     "merged_dataset_on_device": true,
+     "gpu_mem_used_mb": 6455.8
+    },
+    {
+     "verify": "rebuild",
+     "round": 4,
+     "ok": true,
+     "size": 454546,
+     "expect": 454546,
+     "dims": 960,
+     "graph_shape": [
+      454546,
+      64
+     ],
+     "dataset_shape": [
+      454546,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 4,
+     "n": 454546,
+     "deg": 64,
+     "build_B_s": 2.083677,
+     "merge_s": 4.962647,
+     "merged_dataset_on_device": true,
+     "gpu_mem_used_mb": 7161.8
+    },
+    {
+     "verify": "rebuild",
+     "round": 5,
+     "ok": true,
+     "size": 545455,
+     "expect": 545455,
+     "dims": 960,
+     "graph_shape": [
+      545455,
+      64
+     ],
+     "dataset_shape": [
+      545455,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 5,
+     "n": 545455,
+     "deg": 64,
+     "build_B_s": 2.057456,
+     "merge_s": 5.867937,
+     "merged_dataset_on_device": true,
+     "gpu_mem_used_mb": 7867.8
+    },
+    {
+     "verify": "rebuild",
+     "round": 6,
+     "ok": true,
+     "size": 636364,
+     "expect": 636364,
+     "dims": 960,
+     "graph_shape": [
+      636364,
+      64
+     ],
+     "dataset_shape": [
+      636364,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 6,
+     "n": 636364,
+     "deg": 64,
+     "build_B_s": 2.309718,
+     "merge_s": 6.682429,
+     "merged_dataset_on_device": true,
+     "gpu_mem_used_mb": 8573.8
+    },
+    {
+     "verify": "rebuild",
+     "round": 7,
+     "ok": true,
+     "size": 727273,
+     "expect": 727273,
+     "dims": 960,
+     "graph_shape": [
+      727273,
+      64
+     ],
+     "dataset_shape": [
+      727273,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 7,
+     "n": 727273,
+     "deg": 64,
+     "build_B_s": 2.19031,
+     "merge_s": 7.617589,
+     "merged_dataset_on_device": true,
+     "gpu_mem_used_mb": 9279.8
+    },
+    {
+     "verify": "rebuild",
+     "round": 8,
+     "ok": true,
+     "size": 818182,
+     "expect": 818182,
+     "dims": 960,
+     "graph_shape": [
+      818182,
+      64
+     ],
+     "dataset_shape": [
+      818182,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 8,
+     "n": 818182,
+     "deg": 64,
+     "build_B_s": 2.186482,
+     "merge_s": 8.264625,
+     "merged_dataset_on_device": true,
+     "gpu_mem_used_mb": 9985.8
+    },
+    {
+     "verify": "rebuild",
+     "round": 9,
+     "ok": true,
+     "size": 909091,
+     "expect": 909091,
+     "dims": 960,
+     "graph_shape": [
+      909091,
+      64
+     ],
+     "dataset_shape": [
+      909091,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 9,
+     "n": 909091,
+     "deg": 64,
+     "build_B_s": 2.652889,
+     "merge_s": 9.448168,
+     "merged_dataset_on_device": true,
+     "gpu_mem_used_mb": 10691.8
+    },
+    {
+     "verify": "rebuild",
+     "round": 10,
+     "ok": true,
+     "size": 1000000,
+     "expect": 1000000,
+     "dims": 960,
+     "graph_shape": [
+      1000000,
+      64
+     ],
+     "dataset_shape": [
+      1000000,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 10,
+     "n": 1000000,
+     "deg": 64,
+     "build_B_s": 2.644573,
+     "merge_s": 9.570005,
+     "merged_dataset_on_device": true,
+     "gpu_mem_used_mb": 11399.8
+    }
+   ],
+   "wall_s": 96.38910269737244,
+   "stderr_tail": "cagra_chain] merge round 4\n[3590687][02:17:35:512586][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 4 done\n[cagra_chain] build B round 5\n[3590687][02:17:37:737581][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 5\n[3590687][02:17:43:605492][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 5 done\n[cagra_chain] build B round 6\n[3590687][02:17:46:126362][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 6\n[3590687][02:17:52:808801][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 6 done\n[cagra_chain] build B round 7\n[3590687][02:17:55:232686][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 7\n[3590687][02:18:02:850259][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 7 done\n[cagra_chain] build B round 8\n[3590687][02:18:05:305162][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 8\n[3590687][02:18:13:569767][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 8 done\n[cagra_chain] build B round 9\n[3590687][02:18:16:551223][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 9\n[3590687][02:18:25:999398][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 9 done\n[cagra_chain] build B round 10\n[3590687][02:18:29:049627][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 10\n[3590687][02:18:38:619593][warning] The new dataset dimension (960) does not match the index dimension (0)\n[cagra_chain] merge round 10 done\n"
+  },
+  "fresh": {
+   "lines": [
+    {
+     "params": {
+      "mode": "fresh",
+      "graph_degree": 64,
+      "intermediate_graph_degree": 128,
+      "build_algo": "auto",
+      "merge_levels": 2,
+      "root_fanout": 2,
+      "lower_fanout": 3,
+      "leader_fraction": 0.02,
+      "max_leaders": 1024,
+      "leaf_size": 256,
+      "leaf_degree": 4,
+      "n": 1000000,
+      "d": 960
+     }
+    },
+    {
+     "verify": "fresh",
+     "round": 1,
+     "ok": true,
+     "size": 181819,
+     "expect": 181819,
+     "dims": 960,
+     "graph_shape": [
+      181819,
+      64
+     ],
+     "dataset_shape": [
+      181819,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 1,
+     "n": 181819,
+     "deg": 64,
+     "build_s": 3.330962,
+     "gpu_mem_used_mb": 3959.8
+    },
+    {
+     "verify": "fresh",
+     "round": 2,
+     "ok": true,
+     "size": 272728,
+     "expect": 272728,
+     "dims": 960,
+     "graph_shape": [
+      272728,
+      64
+     ],
+     "dataset_shape": [
+      272728,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 2,
+     "n": 272728,
+     "deg": 64,
+     "build_s": 3.762784,
+     "gpu_mem_used_mb": 3979.8
+    },
+    {
+     "verify": "fresh",
+     "round": 3,
+     "ok": true,
+     "size": 363637,
+     "expect": 363637,
+     "dims": 960,
+     "graph_shape": [
+      363637,
+      64
+     ],
+     "dataset_shape": [
+      363637,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 3,
+     "n": 363637,
+     "deg": 64,
+     "build_s": 4.42234,
+     "gpu_mem_used_mb": 3999.8
+    },
+    {
+     "verify": "fresh",
+     "round": 4,
+     "ok": true,
+     "size": 454546,
+     "expect": 454546,
+     "dims": 960,
+     "graph_shape": [
+      454546,
+      64
+     ],
+     "dataset_shape": [
+      454546,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 4,
+     "n": 454546,
+     "deg": 64,
+     "build_s": 4.847656,
+     "gpu_mem_used_mb": 4019.8
+    },
+    {
+     "verify": "fresh",
+     "round": 5,
+     "ok": true,
+     "size": 545455,
+     "expect": 545455,
+     "dims": 960,
+     "graph_shape": [
+      545455,
+      64
+     ],
+     "dataset_shape": [
+      545455,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 5,
+     "n": 545455,
+     "deg": 64,
+     "build_s": 5.673258,
+     "gpu_mem_used_mb": 4039.8
+    },
+    {
+     "verify": "fresh",
+     "round": 6,
+     "ok": true,
+     "size": 636364,
+     "expect": 636364,
+     "dims": 960,
+     "graph_shape": [
+      636364,
+      64
+     ],
+     "dataset_shape": [
+      636364,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 6,
+     "n": 636364,
+     "deg": 64,
+     "build_s": 6.751128,
+     "gpu_mem_used_mb": 4059.8
+    },
+    {
+     "verify": "fresh",
+     "round": 7,
+     "ok": true,
+     "size": 727273,
+     "expect": 727273,
+     "dims": 960,
+     "graph_shape": [
+      727273,
+      64
+     ],
+     "dataset_shape": [
+      727273,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 7,
+     "n": 727273,
+     "deg": 64,
+     "build_s": 7.593155,
+     "gpu_mem_used_mb": 4079.8
+    },
+    {
+     "verify": "fresh",
+     "round": 8,
+     "ok": true,
+     "size": 818182,
+     "expect": 818182,
+     "dims": 960,
+     "graph_shape": [
+      818182,
+      64
+     ],
+     "dataset_shape": [
+      818182,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 8,
+     "n": 818182,
+     "deg": 64,
+     "build_s": 8.26531,
+     "gpu_mem_used_mb": 4099.8
+    },
+    {
+     "verify": "fresh",
+     "round": 9,
+     "ok": true,
+     "size": 909091,
+     "expect": 909091,
+     "dims": 960,
+     "graph_shape": [
+      909091,
+      64
+     ],
+     "dataset_shape": [
+      909091,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 9,
+     "n": 909091,
+     "deg": 64,
+     "build_s": 8.959471,
+     "gpu_mem_used_mb": 4119.8
+    },
+    {
+     "verify": "fresh",
+     "round": 10,
+     "ok": true,
+     "size": 1000000,
+     "expect": 1000000,
+     "dims": 960,
+     "graph_shape": [
+      1000000,
+      64
+     ],
+     "dataset_shape": [
+      1000000,
+      960
+     ],
+     "dataset_row_stride": 960,
+     "dataset_on_device": true,
+     "rows_checked": 10,
+     "rows_mismatch": 0
+    },
+    {
+     "round": 10,
+     "n": 1000000,
+     "deg": 64,
+     "build_s": 10.120402,
+     "gpu_mem_used_mb": 4141.8
+    }
+   ],
+   "wall_s": 70.51704216003418,
+   "stderr_tail": "[3592215][02:18:46:787116][warning] The new dataset dimension (960) does not match the index dimension (0)\n[3592215][02:18:50:619843][warning] The new dataset dimension (960) does not match the index dimension (0)\n[3592215][02:18:55:143688][warning] The new dataset dimension (960) does not match the index dimension (0)\n[3592215][02:19:00:115862][warning] The new dataset dimension (960) does not match the index dimension (0)\n[3592215][02:19:05:944586][warning] The new dataset dimension (960) does not match the index dimension (0)\n[3592215][02:19:12:882220][warning] The new dataset dimension (960) does not match the index dimension (0)\n[3592215][02:19:20:718855][warning] The new dataset dimension (960) does not match the index dimension (0)\n[3592215][02:19:29:313167][warning] The new dataset dimension (960) does not match the index dimension (0)\n[3592215][02:19:38:592172][warning] The new dataset dimension (960) does not match the index dimension (0)\n[3592215][02:19:49:079508][warning] The new dataset dimension (960) does not match the index dimension (0)\n"
+  }
+ },
+ "eval": {
+  "1": {
+   "live": 181819,
+   "medoid": 492015,
+   "fastener": {
+    "cpu_curve": [
+     [
+      10,
+      0.6705,
+      905.183,
+      555.1472389999999
+     ],
+     [
+      20,
+      0.8116,
+      1379.067,
+      876.783471
+     ],
+     [
+      30,
+      0.8773,
+      1808.065,
+      1186.7298759999999
+     ],
+     [
+      50,
+      0.9397,
+      2630.184,
+      1735.70875
+     ],
+     [
+      75,
+      0.9668,
+      3591.501,
+      2354.579319
+     ],
+     [
+      100,
+      0.9823,
+      4483.503,
+      2383.7206699999997
+     ],
+     [
+      150,
+      0.9927,
+      6116.589,
+      3220.3312140000003
+     ],
+     [
+      200,
+      0.9965,
+      7595.948,
+      4169.178336
+     ],
+     [
+      300,
+      0.999,
+      10226.084,
+      6388.012716
+     ],
+     [
+      400,
+      0.9996,
+      12551.189,
+      7159.453229000001
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 2107.1371362179493,
+     "0.95": 2995.5554059040583,
+     "0.99": 5692.614749999997
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.7531,
+      0.010445343796163797
+     ],
+     [
+      32,
+      0.8822,
+      0.01729299034923315
+     ],
+     [
+      48,
+      0.937,
+      0.024586386047303677
+     ],
+     [
+      64,
+      0.9575,
+      0.0313199320808053
+     ],
+     [
+      96,
+      0.9803,
+      0.04417108464986086
+     ],
+     [
+      128,
+      0.9894,
+      0.05759937595576048
+     ],
+     [
+      192,
+      0.9959,
+      0.08573222812265158
+     ],
+     [
+      256,
+      0.9982,
+      0.11072946526110172
+     ],
+     [
+      384,
+      0.9992,
+      0.17049311893060803
+     ],
+     [
+      512,
+      0.9997,
+      0.2213087249547243
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.01966201303948234,
+     "0.95": 0.028856439629524194,
+     "0.99": 0.060196254617319825
+    },
+    "dup_rows_frac_sample": 0.0,
+    "H_r": {
+     "0.9": 1.2230406371890234,
+     "0.95": 1.2111546745679849,
+     "0.99": 1.1777070480615697
+    },
+    "H_r_gpu": {
+     "0.9": 1.146583751744578,
+     "0.95": 1.155457195996125,
+     "0.99": 1.1476148965502115
+    }
+   },
+   "rebuild": {
+    "cpu_curve": [
+     [
+      10,
+      0.7175,
+      883.089,
+      429.739755
+     ],
+     [
+      20,
+      0.8443,
+      1325.874,
+      672.749164
+     ],
+     [
+      30,
+      0.8971,
+      1726.786,
+      913.630819
+     ],
+     [
+      50,
+      0.9537,
+      2489.524,
+      1295.7486999999999
+     ],
+     [
+      75,
+      0.9767,
+      3373.058,
+      1861.9163500000002
+     ],
+     [
+      100,
+      0.9872,
+      4189.85,
+      2475.7676290000004
+     ],
+     [
+      150,
+      0.9954,
+      5671.182,
+      3409.0238480000003
+     ],
+     [
+      200,
+      0.9975,
+      7004.104,
+      4126.135534
+     ],
+     [
+      300,
+      0.9993,
+      9369.268,
+      5996.6591100000005
+     ],
+     [
+      400,
+      0.9997,
+      11452.236,
+      7460.57909
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 1765.8662155477034,
+     "0.95": 2439.6630353356886,
+     "0.99": 4695.670682926835
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.7926,
+      0.0107137281447649
+     ],
+     [
+      32,
+      0.9013,
+      0.017551337834447622
+     ],
+     [
+      48,
+      0.9509,
+      0.02487900387495756
+     ],
+     [
+      64,
+      0.9693,
+      0.031034439336508512
+     ],
+     [
+      96,
+      0.9858,
+      0.043892513029277325
+     ],
+     [
+      128,
+      0.9929,
+      0.05726484628394246
+     ],
+     [
+      192,
+      0.9967,
+      0.08489324199035764
+     ],
+     [
+      256,
+      0.9983,
+      0.10870894603431225
+     ],
+     [
+      384,
+      0.9994,
+      0.16746237827464938
+     ],
+     [
+      512,
+      0.9996,
+      0.21570642478764057
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.017469563293540654,
+     "0.95": 0.024746042192770885,
+     "0.99": 0.05180290734893836
+    },
+    "dup_rows_frac_sample": 0.0,
+    "H_r": {
+     "0.9": 1.0249575617705045,
+     "0.95": 0.9863978091654684,
+     "0.99": 0.9714559480173888
+    },
+    "H_r_gpu": {
+     "0.9": 1.0187317739147712,
+     "0.95": 0.9908704223790034,
+     "0.99": 0.9875994534242507
+    }
+   },
+   "fresh": {
+    "cpu_curve": [
+     [
+      10,
+      0.7187,
+      885.42,
+      508.69820799999997
+     ],
+     [
+      20,
+      0.8403,
+      1321.015,
+      822.129367
+     ],
+     [
+      30,
+      0.9003,
+      1724.887,
+      1037.235037
+     ],
+     [
+      50,
+      0.9511,
+      2489.87,
+      1512.627074
+     ],
+     [
+      75,
+      0.9762,
+      3370.379,
+      2098.277473
+     ],
+     [
+      100,
+      0.9863,
+      4187.04,
+      2697.941166
+     ],
+     [
+      150,
+      0.9948,
+      5672.478,
+      3725.788952
+     ],
+     [
+      200,
+      0.9982,
+      7009.958,
+      4633.521849000001
+     ],
+     [
+      300,
+      0.9993,
+      9376.231,
+      6512.487096
+     ],
+     [
+      400,
+      0.9997,
+      11461.921,
+      8057.020514999999
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 1722.8676400000002,
+     "0.95": 2473.305407480315,
+     "0.99": 4833.6424235294135
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.7934,
+      0.010417330078780651
+     ],
+     [
+      32,
+      0.9045,
+      0.01743248663842678
+     ],
+     [
+      48,
+      0.9476,
+      0.024167597759515047
+     ],
+     [
+      64,
+      0.9675,
+      0.030854386743158102
+     ],
+     [
+      96,
+      0.9858,
+      0.04362930590286851
+     ],
+     [
+      128,
+      0.9922,
+      0.05707547999918461
+     ],
+     [
+      192,
+      0.9978,
+      0.08448857488110662
+     ],
+     [
+      256,
+      0.999,
+      0.10848639905452728
+     ],
+     [
+      384,
+      0.9995,
+      0.16713639488443732
+     ],
+     [
+      512,
+      0.9998,
+      0.21891084779053926
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.017148344383535626,
+     "0.95": 0.024974044672115198,
+     "0.99": 0.05245335765357596
+    },
+    "dup_rows_frac_sample": 0.0
+   }
+  },
+  "2": {
+   "live": 272728,
+   "medoid": 492015,
+   "fastener": {
+    "cpu_curve": [
+     [
+      10,
+      0.6329,
+      957.485,
+      466.479039
+     ],
+     [
+      20,
+      0.766,
+      1442.718,
+      722.1102169999999
+     ],
+     [
+      30,
+      0.8347,
+      1897.304,
+      964.18705
+     ],
+     [
+      50,
+      0.9082,
+      2771.402,
+      1508.198245
+     ],
+     [
+      75,
+      0.9488,
+      3802.345,
+      2227.536334
+     ],
+     [
+      100,
+      0.969,
+      4775.119,
+      2808.4841469999997
+     ],
+     [
+      150,
+      0.9872,
+      6573.101,
+      3950.8293620000004
+     ],
+     [
+      200,
+      0.993,
+      8221.409,
+      4997.018569
+     ],
+     [
+      300,
+      0.9976,
+      11192.943,
+      6666.289183
+     ],
+     [
+      400,
+      0.999,
+      13847.662,
+      8993.264687
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 2673.8835836734697,
+     "0.95": 3860.1335544554445,
+     "0.99": 7368.835896551727
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.7063,
+      0.010596951935440302
+     ],
+     [
+      32,
+      0.8403,
+      0.017629334703087807
+     ],
+     [
+      48,
+      0.9039,
+      0.02464123209938407
+     ],
+     [
+      64,
+      0.9358,
+      0.03168901335448027
+     ],
+     [
+      96,
+      0.9662,
+      0.045188270043581724
+     ],
+     [
+      128,
+      0.9822,
+      0.059189890045672655
+     ],
+     [
+      192,
+      0.9925,
+      0.08769333828240633
+     ],
+     [
+      256,
+      0.9964,
+      0.11351532489061356
+     ],
+     [
+      384,
+      0.9988,
+      0.17513105180114508
+     ],
+     [
+      512,
+      0.9996,
+      0.2272021253593266
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.024211257259045146,
+     "0.95": 0.037994587202678974,
+     "0.99": 0.08077502560358737
+    },
+    "dup_rows_frac_sample": 0.0,
+    "H_r": {
+     "0.9": 1.2894673659719469,
+     "0.95": 1.3185965705549438,
+     "0.99": 1.344008471489437
+    },
+    "H_r_gpu": {
+     "0.9": 1.2208062395830792,
+     "0.95": 1.331114938198269,
+     "0.99": 1.4321014740728273
+    }
+   },
+   "rebuild": {
+    "cpu_curve": [
+     [
+      10,
+      0.6912,
+      905.523,
+      439.144833
+     ],
+     [
+      20,
+      0.8197,
+      1358.6,
+      678.494341
+     ],
+     [
+      30,
+      0.8828,
+      1786.663,
+      898.143909
+     ],
+     [
+      50,
+      0.9402,
+      2589.322,
+      1331.195608
+     ],
+     [
+      75,
+      0.9688,
+      3521.571,
+      1878.301311
+     ],
+     [
+      100,
+      0.9824,
+      4398.247,
+      2320.0746179999996
+     ],
+     [
+      150,
+      0.9925,
+      6007.603,
+      3678.6196349999996
+     ],
+     [
+      200,
+      0.9953,
+      7474.722,
+      4661.184598
+     ],
+     [
+      300,
+      0.9987,
+      10107.0,
+      6366.97599
+     ],
+     [
+      400,
+      0.9994,
+      12446.316,
+      8146.634231999999
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 2027.1810278745643,
+     "0.95": 2908.763965034963,
+     "0.99": 5609.247554455436
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.7609,
+      0.01073863822966814
+     ],
+     [
+      32,
+      0.8861,
+      0.017686146777123213
+     ],
+     [
+      48,
+      0.9367,
+      0.02462485386058688
+     ],
+     [
+      64,
+      0.9591,
+      0.031342830043286085
+     ],
+     [
+      96,
+      0.9813,
+      0.044591893907636404
+     ],
+     [
+      128,
+      0.9892,
+      0.05806064372882247
+     ],
+     [
+      192,
+      0.9951,
+      0.08615114726126194
+     ],
+     [
+      256,
+      0.9978,
+      0.11055244272574782
+     ],
+     [
+      384,
+      0.9994,
+      0.17087647831067443
+     ],
+     [
+      512,
+      0.9997,
+      0.22029202105477452
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.019592234296098413,
+     "0.95": 0.028613652219064534,
+     "0.99": 0.06186952556372961
+    },
+    "dup_rows_frac_sample": 0.0,
+    "H_r": {
+     "0.9": 0.9775982007303926,
+     "0.95": 0.9936148930448033,
+     "0.99": 1.0230756034881108
+    },
+    "H_r_gpu": {
+     "0.9": 0.9879008603369754,
+     "0.95": 1.002460158391227,
+     "0.99": 1.0969162571960682
+    }
+   },
+   "fresh": {
+    "cpu_curve": [
+     [
+      10,
+      0.6913,
+      919.209,
+      540.832851
+     ],
+     [
+      20,
+      0.8171,
+      1366.349,
+      819.233201
+     ],
+     [
+      30,
+      0.8788,
+      1792.731,
+      1120.2057960000002
+     ],
+     [
+      50,
+      0.9391,
+      2591.715,
+      1695.072899
+     ],
+     [
+      75,
+      0.9696,
+      3531.174,
+      2336.527805
+     ],
+     [
+      100,
+      0.9829,
+      4403.478,
+      2961.0639619999997
+     ],
+     [
+      150,
+      0.9935,
+      6014.756,
+      4051.232804
+     ],
+     [
+      200,
+      0.9966,
+      7482.204,
+      3998.978654
+     ],
+     [
+      300,
+      0.9982,
+      10113.895,
+      5466.888602
+     ],
+     [
+      400,
+      0.9991,
+      12455.961,
+      7687.321453
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 2073.6341641791046,
+     "0.95": 2927.4560852458994,
+     "0.99": 5482.730245283013
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.7688,
+      0.010699566919356585
+     ],
+     [
+      32,
+      0.8851,
+      0.017730803228914738
+     ],
+     [
+      48,
+      0.9368,
+      0.025022180750966072
+     ],
+     [
+      64,
+      0.9602,
+      0.03126439685001969
+     ],
+     [
+      96,
+      0.9817,
+      0.04452513065189123
+     ],
+     [
+      128,
+      0.991,
+      0.0578342298977077
+     ],
+     [
+      192,
+      0.9966,
+      0.08603211492300034
+     ],
+     [
+      256,
+      0.9978,
+      0.11060948064550757
+     ],
+     [
+      384,
+      0.9991,
+      0.17045927792787552
+     ],
+     [
+      512,
+      0.9996,
+      0.22038984298706055
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.01983218669271677,
+     "0.95": 0.02854343085812451,
+     "0.99": 0.05640314395729732
+    },
+    "dup_rows_frac_sample": 0.0
+   }
+  },
+  "3": {
+   "live": 363637,
+   "medoid": 492015,
+   "fastener": {
+    "cpu_curve": [
+     [
+      10,
+      0.5834,
+      980.412,
+      558.6304080000001
+     ],
+     [
+      20,
+      0.7289,
+      1495.763,
+      897.1668510000001
+     ],
+     [
+      30,
+      0.8043,
+      1968.279,
+      1192.7381189999999
+     ],
+     [
+      50,
+      0.886,
+      2863.264,
+      1760.0094820000002
+     ],
+     [
+      75,
+      0.934,
+      3932.754,
+      2370.72852
+     ],
+     [
+      100,
+      0.9598,
+      4948.092,
+      3270.856134
+     ],
+     [
+      150,
+      0.9828,
+      6843.23,
+      4637.79952
+     ],
+     [
+      200,
+      0.9899,
+      8597.433,
+      5782.350311
+     ],
+     [
+      300,
+      0.9961,
+      11787.97,
+      6802.577872999999
+     ],
+     [
+      400,
+      0.9982,
+      14669.059,
+      8298.434444
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 3175.1985833333333,
+     "0.95": 4562.4209767441835,
+     "0.99": 8648.893274193544
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.6562,
+      0.010596874170005322
+     ],
+     [
+      32,
+      0.806,
+      0.017657904885709286
+     ],
+     [
+      48,
+      0.8795,
+      0.02523081609979272
+     ],
+     [
+      64,
+      0.9165,
+      0.031628754921257496
+     ],
+     [
+      96,
+      0.9574,
+      0.0456665949895978
+     ],
+     [
+      128,
+      0.9747,
+      0.05972330365329981
+     ],
+     [
+      192,
+      0.9895,
+      0.08888359414413571
+     ],
+     [
+      256,
+      0.9949,
+      0.11499679274857044
+     ],
+     [
+      384,
+      0.998,
+      0.1771654449403286
+     ],
+     [
+      512,
+      0.999,
+      0.23100618785247207
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.028775620041415106,
+     "0.95": 0.04312674128530149,
+     "0.99": 0.09130148290380535
+    },
+    "dup_rows_frac_sample": 0.0,
+    "H_r": {
+     "0.9": 1.3500768551431446,
+     "0.95": 1.335398842755687,
+     "0.99": 1.3254017839719634
+    },
+    "H_r_gpu": {
+     "0.9": 1.2592397933672643,
+     "0.95": 1.2759053519016148,
+     "0.99": 1.2260032338564892
+    }
+   },
+   "rebuild": {
+    "cpu_curve": [
+     [
+      10,
+      0.667,
+      936.677,
+      527.764788
+     ],
+     [
+      20,
+      0.8015,
+      1406.949,
+      854.434555
+     ],
+     [
+      30,
+      0.862,
+      1837.312,
+      1091.656152
+     ],
+     [
+      50,
+      0.9237,
+      2659.787,
+      1599.691918
+     ],
+     [
+      75,
+      0.9592,
+      3627.126,
+      2077.210314
+     ],
+     [
+      100,
+      0.9759,
+      4536.367,
+      2699.777318
+     ],
+     [
+      150,
+      0.9887,
+      6222.616,
+      3928.946589
+     ],
+     [
+      200,
+      0.9936,
+      7771.349,
+      4876.708634
+     ],
+     [
+      300,
+      0.9977,
+      10574.195,
+      6766.134065
+     ],
+     [
+      400,
+      0.9989,
+      13088.886,
+      8588.226649
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 2343.860622366289,
+     "0.95": 3376.4353295774627,
+     "0.99": 6633.504346938764
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.7321,
+      0.010470810811966658
+     ],
+     [
+      32,
+      0.8625,
+      0.0176175469532609
+     ],
+     [
+      48,
+      0.9187,
+      0.024493947625160217
+     ],
+     [
+      64,
+      0.9454,
+      0.03127383207902312
+     ],
+     [
+      96,
+      0.9743,
+      0.044562970753759146
+     ],
+     [
+      128,
+      0.9848,
+      0.05807526269927621
+     ],
+     [
+      192,
+      0.9935,
+      0.08647522516548634
+     ],
+     [
+      256,
+      0.9967,
+      0.11139054922387004
+     ],
+     [
+      384,
+      0.9986,
+      0.1723556937649846
+     ],
+     [
+      512,
+      0.9994,
+      0.22251577535644174
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.022205892597321836,
+     "0.95": 0.03338905830406758,
+     "0.99": 0.07504995290896488
+    },
+    "dup_rows_frac_sample": 0.0,
+    "H_r": {
+     "0.9": 0.9965965576288915,
+     "0.95": 0.9882665047219679,
+     "0.99": 1.01655301050506
+    },
+    "H_r_gpu": {
+     "0.9": 0.9717442600903933,
+     "0.95": 0.9878158403689616,
+     "0.99": 1.0077764570824208
+    }
+   },
+   "fresh": {
+    "cpu_curve": [
+     [
+      10,
+      0.6643,
+      938.955,
+      586.0597610000001
+     ],
+     [
+      20,
+      0.7922,
+      1402.169,
+      891.374597
+     ],
+     [
+      30,
+      0.8599,
+      1832.203,
+      1200.591144
+     ],
+     [
+      50,
+      0.9237,
+      2658.997,
+      1729.194116
+     ],
+     [
+      75,
+      0.957,
+      3618.146,
+      2368.285528
+     ],
+     [
+      100,
+      0.9745,
+      4530.501,
+      2995.788094
+     ],
+     [
+      150,
+      0.989,
+      6209.904,
+      4161.040014
+     ],
+     [
+      200,
+      0.9939,
+      7756.265,
+      4266.9532039999995
+     ],
+     [
+      300,
+      0.9973,
+      10556.966,
+      5734.154739
+     ],
+     [
+      400,
+      0.9985,
+      13070.431,
+      7609.356386
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 2351.865059561129,
+     "0.95": 3416.523087087087,
+     "0.99": 6525.487877551021
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.732,
+      0.010704152286052704
+     ],
+     [
+      32,
+      0.8609,
+      0.017796357162296772
+     ],
+     [
+      48,
+      0.9177,
+      0.02514000702649355
+     ],
+     [
+      64,
+      0.9454,
+      0.03156426269561052
+     ],
+     [
+      96,
+      0.9725,
+      0.04474093718454242
+     ],
+     [
+      128,
+      0.9852,
+      0.058400774374604225
+     ],
+     [
+      192,
+      0.9937,
+      0.0868581710383296
+     ],
+     [
+      256,
+      0.9966,
+      0.11174656404182315
+     ],
+     [
+      384,
+      0.9983,
+      0.17235306883230805
+     ],
+     [
+      512,
+      0.9991,
+      0.22278766799718142
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.02285158092444632,
+     "0.95": 0.03380089378967273,
+     "0.99": 0.07447083366706088
+    },
+    "dup_rows_frac_sample": 0.0
+   }
+  },
+  "4": {
+   "live": 454546,
+   "medoid": 5281,
+   "fastener": {
+    "cpu_curve": [
+     [
+      10,
+      0.5539,
+      988.281,
+      561.930328
+     ],
+     [
+      20,
+      0.6991,
+      1510.553,
+      897.568986
+     ],
+     [
+      30,
+      0.7772,
+      1992.848,
+      1169.883242
+     ],
+     [
+      50,
+      0.8632,
+      2918.77,
+      1792.127888
+     ],
+     [
+      75,
+      0.9136,
+      4010.112,
+      2472.7208539999997
+     ],
+     [
+      100,
+      0.9454,
+      5056.621,
+      3177.846806
+     ],
+     [
+      150,
+      0.974,
+      7024.193,
+      4440.912332999999
+     ],
+     [
+      200,
+      0.986,
+      8856.195,
+      5719.163688
+     ],
+     [
+      300,
+      0.9946,
+      12204.046,
+      8402.224815
+     ],
+     [
+      400,
+      0.9965,
+      15245.934,
+      10381.104915999998
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 3715.62288888889,
+     "0.95": 5373.083629370625,
+     "0.99": 10413.334999999992
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.6263,
+      0.010653947945684195
+     ],
+     [
+      32,
+      0.7769,
+      0.017863932996988297
+     ],
+     [
+      48,
+      0.8534,
+      0.024781806860119104
+     ],
+     [
+      64,
+      0.8943,
+      0.03180157719179988
+     ],
+     [
+      96,
+      0.9398,
+      0.04561967169865966
+     ],
+     [
+      128,
+      0.9638,
+      0.05967371724545956
+     ],
+     [
+      192,
+      0.9845,
+      0.08886129595339298
+     ],
+     [
+      256,
+      0.9913,
+      0.115545020904392
+     ],
+     [
+      384,
+      0.9968,
+      0.17838347516953945
+     ],
+     [
+      512,
+      0.9981,
+      0.23265370074659586
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.03353263518496694,
+     "0.95": 0.051592641056049604,
+     "0.99": 0.11044372054611284
+    },
+    "dup_rows_frac_sample": 0.0,
+    "H_r": {
+     "0.9": 1.4668418865405932,
+     "0.95": 1.4430126686022473,
+     "0.99": 1.337386316378533
+    },
+    "H_r_gpu": {
+     "0.9": 1.4124126405525508,
+     "0.95": 1.3650087190593279,
+     "0.99": 1.2985814056956975
+    }
+   },
+   "rebuild": {
+    "cpu_curve": [
+     [
+      10,
+      0.6444,
+      945.767,
+      458.773186
+     ],
+     [
+      20,
+      0.7757,
+      1419.184,
+      706.251746
+     ],
+     [
+      30,
+      0.8425,
+      1855.557,
+      939.762741
+     ],
+     [
+      50,
+      0.9076,
+      2692.65,
+      1373.2168459999998
+     ],
+     [
+      75,
+      0.9477,
+      3684.191,
+      1909.354143
+     ],
+     [
+      100,
+      0.9683,
+      4619.61,
+      2483.236132
+     ],
+     [
+      150,
+      0.9846,
+      6358.659,
+      3772.0894240000002
+     ],
+     [
+      200,
+      0.9911,
+      7966.34,
+      4880.0673480000005
+     ],
+     [
+      300,
+      0.9959,
+      10891.036,
+      6476.732768
+     ],
+     [
+      400,
+      0.9973,
+      13534.754,
+      7422.585623
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 2594.924857142858,
+     "0.95": 3788.6309854368915,
+     "0.99": 7694.270907692308
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.7066,
+      0.010479037649929523
+     ],
+     [
+      32,
+      0.8408,
+      0.01754044508561492
+     ],
+     [
+      48,
+      0.9027,
+      0.024585209786891937
+     ],
+     [
+      64,
+      0.9332,
+      0.0312304412946105
+     ],
+     [
+      96,
+      0.9662,
+      0.04457686701789498
+     ],
+     [
+      128,
+      0.9787,
+      0.05818101717159152
+     ],
+     [
+      192,
+      0.9902,
+      0.08682493399828672
+     ],
+     [
+      256,
+      0.995,
+      0.111912343185395
+     ],
+     [
+      384,
+      0.9977,
+      0.17299096193164587
+     ],
+     [
+      512,
+      0.9985,
+      0.2243967722170055
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.02427792602770862,
+     "0.95": 0.038024985299191676,
+     "0.99": 0.0863267789230399
+    },
+    "dup_rows_frac_sample": 0.0,
+    "H_r": {
+     "0.9": 1.0244162517851074,
+     "0.95": 1.0174869564211177,
+     "0.99": 0.9881764705022105
+    },
+    "H_r_gpu": {
+     "0.9": 1.0225993101582493,
+     "0.95": 1.0060434087704693,
+     "0.99": 1.0150178694519578
+    }
+   },
+   "fresh": {
+    "cpu_curve": [
+     [
+      10,
+      0.6452,
+      952.227,
+      517.566767
+     ],
+     [
+      20,
+      0.7847,
+      1424.332,
+      733.179862
+     ],
+     [
+      30,
+      0.8479,
+      1864.58,
+      1041.447461
+     ],
+     [
+      50,
+      0.913,
+      2699.88,
+      1608.068882
+     ],
+     [
+      75,
+      0.9493,
+      3686.388,
+      2217.75144
+     ],
+     [
+      100,
+      0.9669,
+      4619.942,
+      2801.739822
+     ],
+     [
+      150,
+      0.9843,
+      6355.485,
+      4080.4420210000003
+     ],
+     [
+      200,
+      0.9907,
+      7962.051,
+      5292.61629
+     ],
+     [
+      300,
+      0.9952,
+      10885.649,
+      5928.081517
+     ],
+     [
+      400,
+      0.9972,
+      13533.244,
+      8633.371001
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 2533.076620583717,
+     "0.95": 3723.5179886363594,
+     "0.99": 7786.332843749994
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.7169,
+      0.010437001939862967
+     ],
+     [
+      32,
+      0.8504,
+      0.017579483333975077
+     ],
+     [
+      48,
+      0.9082,
+      0.02476008888334036
+     ],
+     [
+      64,
+      0.9357,
+      0.03133576223626733
+     ],
+     [
+      96,
+      0.9649,
+      0.044528450816869736
+     ],
+     [
+      128,
+      0.9798,
+      0.05820580059662461
+     ],
+     [
+      192,
+      0.9907,
+      0.08689173217862844
+     ],
+     [
+      256,
+      0.9941,
+      0.1117223990149796
+     ],
+     [
+      384,
+      0.9973,
+      0.17301015835255384
+     ],
+     [
+      512,
+      0.9988,
+      0.22449644096195698
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.02374138705799788,
+     "0.95": 0.037796565205534934,
+     "0.99": 0.08504951638895838
+    },
+    "dup_rows_frac_sample": 0.0
+   }
+  },
+  "5": {
+   "live": 545455,
+   "medoid": 5281,
+   "fastener": {
+    "cpu_curve": [
+     [
+      10,
+      0.5331,
+      1006.972,
+      586.520894
+     ],
+     [
+      20,
+      0.6769,
+      1541.633,
+      913.0210579999999
+     ],
+     [
+      30,
+      0.7618,
+      2033.217,
+      1219.111776
+     ],
+     [
+      50,
+      0.8497,
+      2963.742,
+      1800.967766
+     ],
+     [
+      75,
+      0.907,
+      4084.403,
+      2580.059791
+     ],
+     [
+      100,
+      0.9374,
+      5157.551,
+      3243.431678
+     ],
+     [
+      150,
+      0.9691,
+      7174.353,
+      4688.228442
+     ],
+     [
+      200,
+      0.9823,
+      9063.567,
+      6042.803346
+     ],
+     [
+      300,
+      0.9925,
+      12541.508,
+      6914.666230000001
+     ],
+     [
+      400,
+      0.996,
+      15709.89,
+      9393.430918
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 3947.4985148342057,
+     "0.95": 5959.182078864351,
+     "0.99": 11689.071480392146
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.6049,
+      0.010571542661637068
+     ],
+     [
+      32,
+      0.7564,
+      0.01786738121882081
+     ],
+     [
+      48,
+      0.8384,
+      0.02530153514817357
+     ],
+     [
+      64,
+      0.8831,
+      0.03188438294455409
+     ],
+     [
+      96,
+      0.932,
+      0.04585496615618467
+     ],
+     [
+      128,
+      0.9594,
+      0.05994924623519182
+     ],
+     [
+      192,
+      0.9809,
+      0.08935918007045984
+     ],
+     [
+      256,
+      0.9905,
+      0.11622827919200063
+     ],
+     [
+      384,
+      0.9955,
+      0.1793435411527753
+     ],
+     [
+      512,
+      0.9973,
+      0.2346920520067215
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.036712662214013335,
+     "0.95": 0.0551139822664813,
+     "0.99": 0.11482884694608689
+    },
+    "dup_rows_frac_sample": 0.0,
+    "H_r": {
+     "0.9": 1.4456183077308367,
+     "0.95": 1.424260950740531,
+     "0.99": 1.3865487234491085
+    },
+    "H_r_gpu": {
+     "0.9": 1.400894792775007,
+     "0.95": 1.3437621663845698,
+     "0.99": 1.1983782449058566
+    }
+   },
+   "rebuild": {
+    "cpu_curve": [
+     [
+      10,
+      0.63,
+      973.726,
+      483.171883
+     ],
+     [
+      20,
+      0.7689,
+      1458.957,
+      735.770294
+     ],
+     [
+      30,
+      0.832,
+      1898.887,
+      1017.097772
+     ],
+     [
+      50,
+      0.8989,
+      2742.79,
+      1444.395353
+     ],
+     [
+      75,
+      0.9394,
+      3746.109,
+      1992.6073600000002
+     ],
+     [
+      100,
+      0.9616,
+      4701.551,
+      2489.990376
+     ],
+     [
+      150,
+      0.9809,
+      6487.335,
+      3870.6520419999997
+     ],
+     [
+      200,
+      0.9901,
+      8137.476,
+      5214.862352
+     ],
+     [
+      300,
+      0.9951,
+      11166.897,
+      7274.4225
+     ],
+     [
+      400,
+      0.9969,
+      13911.767,
+      9019.988025
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 2770.0406395061727,
+     "0.95": 4202.311036036033,
+     "0.99": 8119.5396847826105
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.6918,
+      0.010581042151898146
+     ],
+     [
+      32,
+      0.8292,
+      0.017708986066281796
+     ],
+     [
+      48,
+      0.8929,
+      0.02523438399657607
+     ],
+     [
+      64,
+      0.9235,
+      0.03154780529439449
+     ],
+     [
+      96,
+      0.9589,
+      0.044901418033987284
+     ],
+     [
+      128,
+      0.9744,
+      0.05857037287205458
+     ],
+     [
+      192,
+      0.9893,
+      0.08742589596658945
+     ],
+     [
+      256,
+      0.9935,
+      0.11255739815533161
+     ],
+     [
+      384,
+      0.9967,
+      0.17407856415957212
+     ],
+     [
+      512,
+      0.9981,
+      0.225762696005404
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.0266992627944359,
+     "0.95": 0.041544153814146154,
+     "0.99": 0.09161447966471326
+    },
+    "dup_rows_frac_sample": 0.0,
+    "H_r": {
+     "0.9": 1.0144200046131602,
+     "0.95": 1.004363926505953,
+     "0.99": 0.9631335905349444
+    },
+    "H_r_gpu": {
+     "0.9": 1.0187999443249296,
+     "0.95": 1.012909244336391,
+     "0.99": 0.9561081755014846
+    }
+   },
+   "fresh": {
+    "cpu_curve": [
+     [
+      10,
+      0.6307,
+      958.291,
+      594.898719
+     ],
+     [
+      20,
+      0.7706,
+      1447.933,
+      931.2222419999999
+     ],
+     [
+      30,
+      0.833,
+      1888.773,
+      1192.3455490000001
+     ],
+     [
+      50,
+      0.9001,
+      2731.921,
+      1751.844501
+     ],
+     [
+      75,
+      0.9406,
+      3734.28,
+      2498.01477
+     ],
+     [
+      100,
+      0.9606,
+      4691.242,
+      2770.1662880000003
+     ],
+     [
+      150,
+      0.9819,
+      6474.772,
+      3501.257066
+     ],
+     [
+      200,
+      0.9895,
+      8128.041,
+      4338.95867
+     ],
+     [
+      300,
+      0.9945,
+      11150.99,
+      6713.707257
+     ],
+     [
+      400,
+      0.9967,
+      13893.613,
+      8010.125317
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 2730.6644456035765,
+     "0.95": 4184.052139999998,
+     "0.99": 8430.335899999967
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.6994,
+      0.010543545708060265
+     ],
+     [
+      32,
+      0.8341,
+      0.017616915050894022
+     ],
+     [
+      48,
+      0.8932,
+      0.024886880069971085
+     ],
+     [
+      64,
+      0.9263,
+      0.031310716178268194
+     ],
+     [
+      96,
+      0.9589,
+      0.04465879173949361
+     ],
+     [
+      128,
+      0.9743,
+      0.058248134795576334
+     ],
+     [
+      192,
+      0.9881,
+      0.08732856204733253
+     ],
+     [
+      256,
+      0.9937,
+      0.11235655704513192
+     ],
+     [
+      384,
+      0.9965,
+      0.17396012879908085
+     ],
+     [
+      512,
+      0.9981,
+      0.22561362478882074
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.026206580539349347,
+     "0.95": 0.04101468522124494,
+     "0.99": 0.09582020320730016
+    },
+    "dup_rows_frac_sample": 0.0
+   }
+  },
+  "6": {
+   "live": 636364,
+   "medoid": 5281,
+   "fastener": {
+    "cpu_curve": [
+     [
+      10,
+      0.5328,
+      1025.717,
+      589.650089
+     ],
+     [
+      20,
+      0.6666,
+      1558.707,
+      919.963668
+     ],
+     [
+      30,
+      0.753,
+      2058.859,
+      1218.1258529999998
+     ],
+     [
+      50,
+      0.8417,
+      3003.786,
+      1830.725607
+     ],
+     [
+      75,
+      0.9036,
+      4140.155,
+      2557.785422
+     ],
+     [
+      100,
+      0.9324,
+      5228.104,
+      3539.891877
+     ],
+     [
+      150,
+      0.9652,
+      7291.216,
+      4790.069829
+     ],
+     [
+      200,
+      0.9801,
+      9230.709,
+      6107.814399
+     ],
+     [
+      300,
+      0.9914,
+      12807.799,
+      7825.278591
+     ],
+     [
+      400,
+      0.9957,
+      16083.462,
+      9367.782377
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 4074.065688206786,
+     "0.95": 6335.139707317072,
+     "0.99": 12364.619707964615
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.5867,
+      0.010998652782291174
+     ],
+     [
+      32,
+      0.7484,
+      0.018323509953916073
+     ],
+     [
+      48,
+      0.8311,
+      0.025545702781528234
+     ],
+     [
+      64,
+      0.8772,
+      0.0324149071238935
+     ],
+     [
+      96,
+      0.9273,
+      0.04644075082615018
+     ],
+     [
+      128,
+      0.9532,
+      0.060654376167804
+     ],
+     [
+      192,
+      0.9786,
+      0.09019791800528765
+     ],
+     [
+      256,
+      0.9877,
+      0.11676712287589908
+     ],
+     [
+      384,
+      0.9944,
+      0.18016631668433547
+     ],
+     [
+      512,
+      0.9968,
+      0.2359457677230239
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.038797925814740855,
+     "0.95": 0.05889825257346835,
+     "0.99": 0.13853102522804883
+    },
+    "dup_rows_frac_sample": 0.0,
+    "H_r": {
+     "0.9": 1.4245124715366113,
+     "0.95": 1.4622303432265518,
+     "0.99": 1.2523671148309314
+    },
+    "H_r_gpu": {
+     "0.9": 1.446417739261673,
+     "0.95": 1.3793734472881316,
+     "0.99": 1.2787634157261194
+    }
+   },
+   "rebuild": {
+    "cpu_curve": [
+     [
+      10,
+      0.6225,
+      971.396,
+      480.305316
+     ],
+     [
+      20,
+      0.7544,
+      1452.563,
+      736.767063
+     ],
+     [
+      30,
+      0.8182,
+      1897.684,
+      1015.8828249999999
+     ],
+     [
+      50,
+      0.8942,
+      2754.693,
+      1422.235359
+     ],
+     [
+      75,
+      0.9351,
+      3772.954,
+      1961.7700849999999
+     ],
+     [
+      100,
+      0.9562,
+      4738.501,
+      2471.217235
+     ],
+     [
+      150,
+      0.9765,
+      6557.511,
+      3546.190675
+     ],
+     [
+      200,
+      0.9861,
+      8249.094,
+      4848.600203
+     ],
+     [
+      300,
+      0.9952,
+      11347.827,
+      7253.987994
+     ],
+     [
+      400,
+      0.9973,
+      14171.984,
+      9137.80735
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 2899.091870415649,
+     "0.95": 4454.785767772508,
+     "0.99": 9577.122428571432
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.6789,
+      0.01079327566549182
+     ],
+     [
+      32,
+      0.8171,
+      0.01807006122544408
+     ],
+     [
+      48,
+      0.8861,
+      0.025272611994296312
+     ],
+     [
+      64,
+      0.9183,
+      0.031918357126414776
+     ],
+     [
+      96,
+      0.9538,
+      0.04533012490719557
+     ],
+     [
+      128,
+      0.9699,
+      0.05878310231491923
+     ],
+     [
+      192,
+      0.9856,
+      0.08807785110548139
+     ],
+     [
+      256,
+      0.9926,
+      0.11323017021641135
+     ],
+     [
+      384,
+      0.9974,
+      0.1751357070170343
+     ],
+     [
+      512,
+      0.9984,
+      0.22723381081596017
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.028141427439527578,
+     "0.95": 0.04389449906023874,
+     "0.99": 0.10388788026092292
+    },
+    "dup_rows_frac_sample": 0.0,
+    "H_r": {
+     "0.9": 1.0136784336816218,
+     "0.95": 1.0282208795943657,
+     "0.99": 0.9700317088221224
+    },
+    "H_r_gpu": {
+     "0.9": 1.0491349473433125,
+     "0.95": 1.0279915590056314,
+     "0.99": 0.9589766653088028
+    }
+   },
+   "fresh": {
+    "cpu_curve": [
+     [
+      10,
+      0.6248,
+      976.359,
+      575.514906
+     ],
+     [
+      20,
+      0.755,
+      1457.315,
+      916.361726
+     ],
+     [
+      30,
+      0.8224,
+      1910.151,
+      1170.104519
+     ],
+     [
+      50,
+      0.8962,
+      2765.773,
+      1718.3096070000001
+     ],
+     [
+      75,
+      0.9371,
+      3779.651,
+      2327.924132
+     ],
+     [
+      100,
+      0.9598,
+      4752.526,
+      3100.800686
+     ],
+     [
+      150,
+      0.9793,
+      6565.676,
+      4360.295515
+     ],
+     [
+      200,
+      0.9864,
+      8255.667,
+      5515.792473
+     ],
+     [
+      300,
+      0.9933,
+      11355.554,
+      7751.297603
+     ],
+     [
+      400,
+      0.9961,
+      14179.059,
+      8398.222974
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 2859.971933985331,
+     "0.95": 4332.518290748896,
+     "0.99": 9872.99934782608
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.685,
+      0.010408402886241674
+     ],
+     [
+      32,
+      0.8222,
+      0.01755603076890111
+     ],
+     [
+      48,
+      0.8893,
+      0.024347232189029455
+     ],
+     [
+      64,
+      0.9203,
+      0.031521345023065805
+     ],
+     [
+      96,
+      0.9557,
+      0.04484453983604908
+     ],
+     [
+      128,
+      0.9729,
+      0.05859476188197732
+     ],
+     [
+      192,
+      0.985,
+      0.08751275716349483
+     ],
+     [
+      256,
+      0.9911,
+      0.11291225906461477
+     ],
+     [
+      384,
+      0.9959,
+      0.1747906869277358
+     ],
+     [
+      512,
+      0.9975,
+      0.22693051816895604
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.026823458231745236,
+     "0.95": 0.04269927965429752,
+     "0.99": 0.10833202101687187
+    },
+    "dup_rows_frac_sample": 0.0
+   }
+  },
+  "7": {
+   "live": 727273,
+   "medoid": 356422,
+   "fastener": {
+    "cpu_curve": [
+     [
+      10,
+      0.5121,
+      1042.328,
+      504.488996
+     ],
+     [
+      20,
+      0.6545,
+      1590.071,
+      785.673019
+     ],
+     [
+      30,
+      0.733,
+      2089.152,
+      1053.9742620000002
+     ],
+     [
+      50,
+      0.8336,
+      3052.163,
+      2365.7467149999998
+     ],
+     [
+      75,
+      0.8945,
+      4194.856,
+      2999.3585040000003
+     ],
+     [
+      100,
+      0.9251,
+      5303.044,
+      3136.540232
+     ],
+     [
+      150,
+      0.9601,
+      7399.741,
+      4463.689081
+     ],
+     [
+      200,
+      0.9767,
+      9376.523,
+      6020.803441
+     ],
+     [
+      300,
+      0.9906,
+      13036.018,
+      8354.047779
+     ],
+     [
+      400,
+      0.9948,
+      16406.423,
+      10893.055153000001
+     ],
+     [
+      600,
+      0.9978,
+      22510.219,
+      12750.997446000001
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 4394.0401176470605,
+     "0.95": 6794.69415142857,
+     "0.99": 12878.054187050348
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.5627,
+      0.01057133311405778
+     ],
+     [
+      32,
+      0.7241,
+      0.017922366969287395
+     ],
+     [
+      48,
+      0.8163,
+      0.024957651272416115
+     ],
+     [
+      64,
+      0.8665,
+      0.03228084230795503
+     ],
+     [
+      96,
+      0.9199,
+      0.04646273097023368
+     ],
+     [
+      128,
+      0.9472,
+      0.06068211095407605
+     ],
+     [
+      192,
+      0.9734,
+      0.09030852001160383
+     ],
+     [
+      256,
+      0.9871,
+      0.11760724475607276
+     ],
+     [
+      384,
+      0.994,
+      0.18173772282898426
+     ],
+     [
+      512,
+      0.9973,
+      0.23760985909029841
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.041177720026800244,
+     "0.95": 0.06384829207472778,
+     "0.99": 0.14456063409106462
+    },
+    "dup_rows_frac_sample": 0.0,
+    "H_r": {
+     "0.9": 1.4677152744031527,
+     "0.95": 1.4735974991802425,
+     "0.99": 1.2582146468933981
+    },
+    "H_r_gpu": {
+     "0.9": 1.4253190504897422,
+     "0.95": 1.429596281814157,
+     "0.99": 1.2960496636870942
+    }
+   },
+   "rebuild": {
+    "cpu_curve": [
+     [
+      10,
+      0.6029,
+      984.257,
+      582.8215849999999
+     ],
+     [
+      20,
+      0.7479,
+      1478.92,
+      900.33848
+     ],
+     [
+      30,
+      0.8129,
+      1932.37,
+      1246.5655160000001
+     ],
+     [
+      50,
+      0.8891,
+      2791.959,
+      1772.9372420000002
+     ],
+     [
+      75,
+      0.9319,
+      3816.276,
+      2409.52985
+     ],
+     [
+      100,
+      0.953,
+      4798.148,
+      3040.9473199999998
+     ],
+     [
+      150,
+      0.9737,
+      6646.078,
+      4223.946894999999
+     ],
+     [
+      200,
+      0.9832,
+      8367.49,
+      5411.4588779999995
+     ],
+     [
+      300,
+      0.9935,
+      11527.63,
+      7808.829554
+     ],
+     [
+      400,
+      0.9962,
+      14427.492,
+      9043.896005
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 3052.824778037384,
+     "0.95": 4658.5453459715645,
+     "0.99": 10453.796019417467
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.6695,
+      0.010418720077723265
+     ],
+     [
+      32,
+      0.8084,
+      0.017605419736355543
+     ],
+     [
+      48,
+      0.8774,
+      0.024828572757542133
+     ],
+     [
+      64,
+      0.9143,
+      0.031500610057264566
+     ],
+     [
+      96,
+      0.9498,
+      0.04489061702042818
+     ],
+     [
+      128,
+      0.9675,
+      0.05858244001865387
+     ],
+     [
+      192,
+      0.9819,
+      0.087779032997787
+     ],
+     [
+      256,
+      0.9898,
+      0.11341078439727426
+     ],
+     [
+      384,
+      0.9963,
+      0.17564755864441395
+     ],
+     [
+      512,
+      0.9976,
+      0.22773335920646787
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.028914969586098425,
+     "0.95": 0.04504532688481489,
+     "0.99": 0.11532576206641681
+    },
+    "dup_rows_frac_sample": 0.0,
+    "H_r": {
+     "0.9": 1.0197170341724635,
+     "0.95": 1.0103207912895007,
+     "0.99": 1.0213592112769028
+    },
+    "H_r_gpu": {
+     "0.9": 1.0008581574835698,
+     "0.95": 1.0085881663406924,
+     "0.99": 1.0339461782277564
+    }
+   },
+   "fresh": {
+    "cpu_curve": [
+     [
+      10,
+      0.6115,
+      982.8,
+      583.572258
+     ],
+     [
+      20,
+      0.7498,
+      1475.369,
+      799.45747
+     ],
+     [
+      30,
+      0.8161,
+      1921.088,
+      1044.361114
+     ],
+     [
+      50,
+      0.8918,
+      2790.928,
+      1638.456764
+     ],
+     [
+      75,
+      0.9331,
+      3812.69,
+      2181.09873
+     ],
+     [
+      100,
+      0.9539,
+      4795.172,
+      3025.228532
+     ],
+     [
+      150,
+      0.9749,
+      6640.304,
+      4190.500772
+     ],
+     [
+      200,
+      0.9858,
+      8363.537,
+      5352.285999
+     ],
+     [
+      300,
+      0.9929,
+      11527.506,
+      7447.4357580000005
+     ],
+     [
+      400,
+      0.996,
+      14430.526,
+      9362.298496
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 2993.7959999999994,
+     "0.95": 4610.956624999999,
+     "0.99": 10235.18063380281
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.6682,
+      0.010523938108235598
+     ],
+     [
+      32,
+      0.8137,
+      0.017816674895584583
+     ],
+     [
+      48,
+      0.8802,
+      0.025202323216944933
+     ],
+     [
+      64,
+      0.9152,
+      0.031721257138997316
+     ],
+     [
+      96,
+      0.951,
+      0.04503361787647009
+     ],
+     [
+      128,
+      0.9683,
+      0.05881062429398298
+     ],
+     [
+      192,
+      0.9843,
+      0.08795079402625561
+     ],
+     [
+      256,
+      0.9904,
+      0.1131947673857212
+     ],
+     [
+      384,
+      0.9963,
+      0.1754312082193792
+     ],
+     [
+      512,
+      0.9978,
+      0.2276108362711966
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.02889017726427743,
+     "0.95": 0.04466176422458537,
+     "0.99": 0.1115394248703466
+    },
+    "dup_rows_frac_sample": 0.0
+   }
+  },
+  "8": {
+   "live": 818182,
+   "medoid": 356422,
+   "fastener": {
+    "cpu_curve": [
+     [
+      10,
+      0.4955,
+      1041.641,
+      622.391585
+     ],
+     [
+      20,
+      0.6517,
+      1611.71,
+      971.668542
+     ],
+     [
+      30,
+      0.7247,
+      2110.59,
+      1292.657119
+     ],
+     [
+      50,
+      0.8209,
+      3078.621,
+      1963.172473
+     ],
+     [
+      75,
+      0.8823,
+      4233.632,
+      2641.908753
+     ],
+     [
+      100,
+      0.9189,
+      5349.553,
+      3396.620431
+     ],
+     [
+      150,
+      0.9558,
+      7480.87,
+      4813.912138000001
+     ],
+     [
+      200,
+      0.9736,
+      9487.325,
+      6016.845862
+     ],
+     [
+      300,
+      0.9888,
+      13223.583,
+      8541.43984
+     ],
+     [
+      400,
+      0.9936,
+      16670.754,
+      11390.924627
+     ],
+     [
+      600,
+      0.9976,
+      22935.688,
+      14806.74483
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 4773.298713114754,
+     "0.95": 7145.8662439024365,
+     "0.99": 14085.375749999981
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.56,
+      0.010546306613832712
+     ],
+     [
+      32,
+      0.7185,
+      0.017751505132764578
+     ],
+     [
+      48,
+      0.8046,
+      0.02484432002529502
+     ],
+     [
+      64,
+      0.8537,
+      0.03203207207843661
+     ],
+     [
+      96,
+      0.9109,
+      0.04615998826920986
+     ],
+     [
+      128,
+      0.9412,
+      0.06042568804696202
+     ],
+     [
+      192,
+      0.9708,
+      0.09008260210976005
+     ],
+     [
+      256,
+      0.9832,
+      0.11740008182823658
+     ],
+     [
+      384,
+      0.993,
+      0.1813644520007074
+     ],
+     [
+      512,
+      0.9962,
+      0.23833296913653612
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.04346778046362545,
+     "0.95": 0.06924260844401,
+     "0.99": 0.16178352235607352
+    },
+    "dup_rows_frac_sample": 0.0,
+    "H_r": {
+     "0.9": 1.4561906211607416,
+     "0.95": 1.439825500491579,
+     "0.99": 1.2732532415363047
+    },
+    "H_r_gpu": {
+     "0.9": 1.4003590838812308,
+     "0.95": 1.4086520626588743,
+     "0.99": 1.2817143288916324
+    }
+   },
+   "rebuild": {
+    "cpu_curve": [
+     [
+      10,
+      0.6023,
+      992.205,
+      645.728282
+     ],
+     [
+      20,
+      0.7419,
+      1489.13,
+      1126.18759
+     ],
+     [
+      30,
+      0.8044,
+      1940.25,
+      1543.092437
+     ],
+     [
+      50,
+      0.8792,
+      2806.987,
+      2332.969581
+     ],
+     [
+      75,
+      0.9247,
+      3846.244,
+      2307.885541
+     ],
+     [
+      100,
+      0.9504,
+      4834.535,
+      2979.898963
+     ],
+     [
+      150,
+      0.971,
+      6701.002,
+      4195.162389
+     ],
+     [
+      200,
+      0.9837,
+      8448.08,
+      5435.660826
+     ],
+     [
+      300,
+      0.9912,
+      11670.91,
+      7524.474346
+     ],
+     [
+      400,
+      0.9957,
+      14629.826,
+      8366.469718999999
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 3282.0759142857155,
+     "0.95": 4819.153038910503,
+     "0.99": 11155.257200000005
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.6586,
+      0.010823918040841818
+     ],
+     [
+      32,
+      0.8007,
+      0.018076073843985796
+     ],
+     [
+      48,
+      0.869,
+      0.024879986885935068
+     ],
+     [
+      64,
+      0.9069,
+      0.03195826429873705
+     ],
+     [
+      96,
+      0.9465,
+      0.045460138004273176
+     ],
+     [
+      128,
+      0.9632,
+      0.05932716000825167
+     ],
+     [
+      192,
+      0.9823,
+      0.08848949521780014
+     ],
+     [
+      256,
+      0.9897,
+      0.1133804339915514
+     ],
+     [
+      384,
+      0.9953,
+      0.17548013664782047
+     ],
+     [
+      512,
+      0.9973,
+      0.2280935482122004
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.03066960693334566,
+     "0.95": 0.04836640010091534,
+     "0.99": 0.11670720377670835
+    },
+    "dup_rows_frac_sample": 0.0,
+    "H_r": {
+     "0.9": 1.001263162347059,
+     "0.95": 0.9710144577804897,
+     "0.99": 1.008383989335267
+    },
+    "H_r_gpu": {
+     "0.9": 0.9880528108426734,
+     "0.95": 0.9839523784062854,
+     "0.99": 0.9246015489529064
+    }
+   },
+   "fresh": {
+    "cpu_curve": [
+     [
+      10,
+      0.6078,
+      996.86,
+      602.679816
+     ],
+     [
+      20,
+      0.7439,
+      1503.067,
+      930.37486
+     ],
+     [
+      30,
+      0.8078,
+      1950.484,
+      1220.223613
+     ],
+     [
+      50,
+      0.8799,
+      2812.788,
+      1791.907577
+     ],
+     [
+      75,
+      0.9245,
+      3844.906,
+      2487.772787
+     ],
+     [
+      100,
+      0.9483,
+      4835.001,
+      3100.441195
+     ],
+     [
+      150,
+      0.9731,
+      6702.405,
+      4341.405287
+     ],
+     [
+      200,
+      0.9836,
+      8450.538,
+      5772.484007
+     ],
+     [
+      300,
+      0.9915,
+      11674.69,
+      7989.775782
+     ],
+     [
+      400,
+      0.9946,
+      14634.389,
+      10904.662618
+     ],
+     [
+      600,
+      0.9983,
+      19987.933,
+      14626.882201999999
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 3277.935349775785,
+     "0.95": 4963.008532258059,
+     "0.99": 11062.509240506308
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.6639,
+      0.010883694980293512
+     ],
+     [
+      32,
+      0.8042,
+      0.018173936754465103
+     ],
+     [
+      48,
+      0.8679,
+      0.025515215937048197
+     ],
+     [
+      64,
+      0.9064,
+      0.03214205801486969
+     ],
+     [
+      96,
+      0.9449,
+      0.04543924191966653
+     ],
+     [
+      128,
+      0.964,
+      0.05935596115887165
+     ],
+     [
+      192,
+      0.9821,
+      0.08853556402027607
+     ],
+     [
+      256,
+      0.9889,
+      0.11365055991336703
+     ],
+     [
+      384,
+      0.9944,
+      0.17651937110349536
+     ],
+     [
+      512,
+      0.9965,
+      0.2286061099730432
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.031040453098037032,
+     "0.95": 0.049155224543747475,
+     "0.99": 0.1262243221513927
+    },
+    "dup_rows_frac_sample": 0.0
+   }
+  },
+  "9": {
+   "live": 909091,
+   "medoid": 356422,
+   "fastener": {
+    "cpu_curve": [
+     [
+      10,
+      0.4882,
+      1052.65,
+      614.850042
+     ],
+     [
+      20,
+      0.6356,
+      1614.301,
+      961.176246
+     ],
+     [
+      30,
+      0.7141,
+      2129.649,
+      1290.6962520000002
+     ],
+     [
+      50,
+      0.8076,
+      3101.843,
+      1945.939249
+     ],
+     [
+      75,
+      0.8768,
+      4274.592,
+      2694.2470040000003
+     ],
+     [
+      100,
+      0.9141,
+      5401.761,
+      3360.179863
+     ],
+     [
+      150,
+      0.9512,
+      7557.049,
+      4814.312357
+     ],
+     [
+      200,
+      0.9688,
+      9591.318,
+      6045.806872
+     ],
+     [
+      300,
+      0.985,
+      13386.709,
+      8779.158995
+     ],
+     [
+      400,
+      0.9921,
+      16900.784,
+      11440.310214
+     ],
+     [
+      600,
+      0.997,
+      23301.828,
+      13394.229434
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 4975.672986595175,
+     "0.95": 7487.336180592987,
+     "0.99": 15861.409704225356
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.5365,
+      0.010932756122201681
+     ],
+     [
+      32,
+      0.7,
+      0.018305871170014143
+     ],
+     [
+      48,
+      0.792,
+      0.025383116211742163
+     ],
+     [
+      64,
+      0.8446,
+      0.03211107896640897
+     ],
+     [
+      96,
+      0.9052,
+      0.04629075014963746
+     ],
+     [
+      128,
+      0.9384,
+      0.060562632977962494
+     ],
+     [
+      192,
+      0.9662,
+      0.09037731820717454
+     ],
+     [
+      256,
+      0.9799,
+      0.1181878438219428
+     ],
+     [
+      384,
+      0.9913,
+      0.18254823423922062
+     ],
+     [
+      512,
+      0.9953,
+      0.2389921178109944
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.04507401268837033,
+     "0.95": 0.07300329300166244,
+     "0.99": 0.17520889147233823
+    },
+    "dup_rows_frac_sample": 0.0,
+    "H_r": {
+     "0.9": 1.4682072523296414,
+     "0.95": 1.4767353397341598,
+     "0.99": 1.3574561069351776
+    },
+    "H_r_gpu": {
+     "0.9": 1.441961062663153,
+     "0.95": 1.425025637399944,
+     "0.99": 1.313726226309019
+    }
+   },
+   "rebuild": {
+    "cpu_curve": [
+     [
+      10,
+      0.5909,
+      1005.477,
+      602.760484
+     ],
+     [
+      20,
+      0.7291,
+      1511.259,
+      960.7698290000001
+     ],
+     [
+      30,
+      0.8003,
+      1964.197,
+      1244.724635
+     ],
+     [
+      50,
+      0.8804,
+      2840.176,
+      1796.0266370000002
+     ],
+     [
+      75,
+      0.9216,
+      3875.458,
+      2447.683578
+     ],
+     [
+      100,
+      0.9473,
+      4882.276,
+      3109.664145
+     ],
+     [
+      150,
+      0.9718,
+      6766.259,
+      4327.846865
+     ],
+     [
+      200,
+      0.9819,
+      8538.266,
+      5427.511337
+     ],
+     [
+      300,
+      0.9904,
+      11806.866,
+      7700.143542999999
+     ],
+     [
+      400,
+      0.9947,
+      14820.376,
+      10111.578871
+     ],
+     [
+      600,
+      0.9976,
+      20278.565,
+      13960.541561
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 3332.688796116506,
+     "0.95": 5089.898616326525,
+     "0.99": 11653.04952941178
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.648,
+      0.010469569358974695
+     ],
+     [
+      32,
+      0.7983,
+      0.017681023105978966
+     ],
+     [
+      48,
+      0.871,
+      0.024958711117506027
+     ],
+     [
+      64,
+      0.9033,
+      0.0315140369348228
+     ],
+     [
+      96,
+      0.9428,
+      0.045042065903544426
+     ],
+     [
+      128,
+      0.964,
+      0.058788618072867393
+     ],
+     [
+      192,
+      0.9806,
+      0.08813848812133074
+     ],
+     [
+      256,
+      0.9887,
+      0.11341105680912733
+     ],
+     [
+      384,
+      0.9943,
+      0.17576631158590317
+     ],
+     [
+      512,
+      0.9963,
+      0.2283372711390257
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.030844297764632544,
+     "0.95": 0.049710706262937124,
+     "0.99": 0.12788638381087866
+    },
+    "dup_rows_frac_sample": 0.0,
+    "H_r": {
+     "0.9": 0.983400210061695,
+     "0.95": 1.0038861593894786,
+     "0.99": 0.9972949153380859
+    },
+    "H_r_gpu": {
+     "0.9": 0.9867387820402265,
+     "0.95": 0.9703539109712517,
+     "0.99": 0.9588993742746058
+    }
+   },
+   "fresh": {
+    "cpu_curve": [
+     [
+      10,
+      0.5848,
+      997.3,
+      491.74839299999996
+     ],
+     [
+      20,
+      0.7283,
+      1494.023,
+      787.0240550000001
+     ],
+     [
+      30,
+      0.801,
+      1944.681,
+      1056.814732
+     ],
+     [
+      50,
+      0.8748,
+      2813.956,
+      1510.527472
+     ],
+     [
+      75,
+      0.9209,
+      3865.82,
+      2257.8212999999996
+     ],
+     [
+      100,
+      0.9475,
+      4866.142,
+      2878.3675040000003
+     ],
+     [
+      150,
+      0.9706,
+      6751.592,
+      4080.853398
+     ],
+     [
+      200,
+      0.9816,
+      8520.056,
+      4977.442102
+     ],
+     [
+      300,
+      0.9903,
+      11797.679,
+      7511.15204
+     ],
+     [
+      400,
+      0.995,
+      14805.72,
+      9334.464709
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 3388.944563991323,
+     "0.95": 5070.195030303025,
+     "0.99": 11684.65751724139
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.6447,
+      0.01044044690206647
+     ],
+     [
+      32,
+      0.8002,
+      0.0176408551633358
+     ],
+     [
+      48,
+      0.8662,
+      0.02456037327647209
+     ],
+     [
+      64,
+      0.9019,
+      0.03163536824285984
+     ],
+     [
+      96,
+      0.9414,
+      0.04526607133448124
+     ],
+     [
+      128,
+      0.9616,
+      0.059273099061101675
+     ],
+     [
+      192,
+      0.9805,
+      0.08871085802093148
+     ],
+     [
+      256,
+      0.988,
+      0.113833820912987
+     ],
+     [
+      384,
+      0.9944,
+      0.17634283378720284
+     ],
+     [
+      512,
+      0.9964,
+      0.22895976016297936
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.03125882789450867,
+     "0.95": 0.05122945937650772,
+     "0.99": 0.13336788743617958
+    },
+    "dup_rows_frac_sample": 0.0
+   }
+  },
+  "10": {
+   "live": 1000000,
+   "medoid": 356422,
+   "fastener": {
+    "cpu_curve": [
+     [
+      10,
+      0.4917,
+      1062.692,
+      606.9902169999999
+     ],
+     [
+      20,
+      0.6327,
+      1627.989,
+      857.825834
+     ],
+     [
+      30,
+      0.7053,
+      2128.045,
+      1233.6167169999999
+     ],
+     [
+      50,
+      0.8014,
+      3110.903,
+      1879.6898
+     ],
+     [
+      75,
+      0.8662,
+      4294.925,
+      2471.172326
+     ],
+     [
+      100,
+      0.9039,
+      5437.815,
+      3220.383903
+     ],
+     [
+      150,
+      0.9481,
+      7614.546,
+      4877.896145
+     ],
+     [
+      200,
+      0.9662,
+      9678.117,
+      6251.603597
+     ],
+     [
+      300,
+      0.9834,
+      13532.904,
+      8797.8195
+     ],
+     [
+      400,
+      0.9916,
+      17101.486,
+      11511.643527
+     ],
+     [
+      600,
+      0.9971,
+      23634.624,
+      13916.771534
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 5319.584999999999,
+     "0.95": 7831.163950276234,
+     "0.99": 16405.17731707315
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.5309,
+      0.010685374960303307
+     ],
+     [
+      32,
+      0.6984,
+      0.017934206873178482
+     ],
+     [
+      48,
+      0.7852,
+      0.02538675395771861
+     ],
+     [
+      64,
+      0.8353,
+      0.03225575387477875
+     ],
+     [
+      96,
+      0.898,
+      0.04628640925511718
+     ],
+     [
+      128,
+      0.9312,
+      0.0606266581453383
+     ],
+     [
+      192,
+      0.9636,
+      0.09094691416248679
+     ],
+     [
+      256,
+      0.9768,
+      0.11841793963685632
+     ],
+     [
+      384,
+      0.9906,
+      0.18282854091376066
+     ],
+     [
+      512,
+      0.9944,
+      0.23955181194469333
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.04715027967019074,
+     "0.95": 0.07821989311825156,
+     "0.99": 0.18002807998867765
+    },
+    "dup_rows_frac_sample": 0.0,
+    "H_r": {
+     "0.9": 1.4491405953109013,
+     "0.95": 1.349488014753306,
+     "0.99": 1.3146083371236748
+    },
+    "H_r_gpu": {
+     "0.9": 1.3443444880132476,
+     "0.95": 1.3774868815846706,
+     "0.99": 1.203051996071471
+    }
+   },
+   "rebuild": {
+    "cpu_curve": [
+     [
+      10,
+      0.5891,
+      1002.574,
+      493.392313
+     ],
+     [
+      20,
+      0.7223,
+      1506.226,
+      855.800324
+     ],
+     [
+      30,
+      0.7933,
+      1961.513,
+      1216.224602
+     ],
+     [
+      50,
+      0.8663,
+      2841.734,
+      1755.20175
+     ],
+     [
+      75,
+      0.9165,
+      3889.073,
+      2459.645598
+     ],
+     [
+      100,
+      0.9397,
+      4892.025,
+      3023.368537
+     ],
+     [
+      150,
+      0.9667,
+      6805.771,
+      4214.305246
+     ],
+     [
+      200,
+      0.9799,
+      8592.233,
+      5386.7955489999995
+     ],
+     [
+      300,
+      0.9896,
+      11912.094,
+      7475.639951
+     ],
+     [
+      400,
+      0.9938,
+      14965.069,
+      10158.421727
+     ],
+     [
+      600,
+      0.9973,
+      20528.025,
+      13241.747442
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 3544.828109561754,
+     "0.95": 5622.083659259257,
+     "0.99": 12202.853523809492
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.6393,
+      0.010530461091548204
+     ],
+     [
+      32,
+      0.786,
+      0.017717970069497824
+     ],
+     [
+      48,
+      0.8539,
+      0.025033683981746435
+     ],
+     [
+      64,
+      0.8939,
+      0.031639581080526114
+     ],
+     [
+      96,
+      0.9348,
+      0.04505166504532099
+     ],
+     [
+      128,
+      0.9561,
+      0.05890883319079876
+     ],
+     [
+      192,
+      0.9775,
+      0.0887378086335957
+     ],
+     [
+      256,
+      0.986,
+      0.11385218799114227
+     ],
+     [
+      384,
+      0.993,
+      0.17652649711817503
+     ],
+     [
+      512,
+      0.9962,
+      0.22925337916240096
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.03363991634177914,
+     "0.95": 0.054940348416741745,
+     "0.99": 0.14966607892087527
+    },
+    "dup_rows_frac_sample": 0.0,
+    "H_r": {
+     "0.9": 0.9656682461066302,
+     "0.95": 0.9688131373936001,
+     "0.99": 0.9778603832830148
+    },
+    "H_r_gpu": {
+     "0.9": 0.9591382368806766,
+     "0.95": 0.9675238126360218,
+     "0.99": 1.0001555035263023
+    }
+   },
+   "fresh": {
+    "cpu_curve": [
+     [
+      10,
+      0.5707,
+      998.423,
+      536.5287900000001
+     ],
+     [
+      20,
+      0.718,
+      1504.795,
+      746.062585
+     ],
+     [
+      30,
+      0.7921,
+      1961.813,
+      1113.654595
+     ],
+     [
+      50,
+      0.8636,
+      2836.203,
+      1649.678147
+     ],
+     [
+      75,
+      0.9093,
+      3884.104,
+      2198.506982
+     ],
+     [
+      100,
+      0.9348,
+      4887.326,
+      2975.615281
+     ],
+     [
+      150,
+      0.9664,
+      6791.095,
+      4240.257297
+     ],
+     [
+      200,
+      0.9784,
+      8579.814,
+      5453.360549999999
+     ],
+     [
+      300,
+      0.989,
+      11903.144,
+      7696.570155
+     ],
+     [
+      400,
+      0.9943,
+      14955.906,
+      9575.594391
+     ],
+     [
+      600,
+      0.9975,
+      20514.909,
+      13795.508602
+     ]
+    ],
+    "cpu_dcs": {
+     "0.9": 3670.855,
+     "0.95": 5803.062987341769,
+     "0.99": 12479.136830188683
+    },
+    "gpu_curve": [
+     [
+      16,
+      0.6292,
+      0.010642522014677525
+     ],
+     [
+      32,
+      0.7849,
+      0.01782653806731105
+     ],
+     [
+      48,
+      0.8558,
+      0.024785645306110382
+     ],
+     [
+      64,
+      0.8907,
+      0.03190295537933707
+     ],
+     [
+      96,
+      0.93,
+      0.04529921896755695
+     ],
+     [
+      128,
+      0.9541,
+      0.059138973243534565
+     ],
+     [
+      192,
+      0.9767,
+      0.08848710730671883
+     ],
+     [
+      256,
+      0.9853,
+      0.11380541091784835
+     ],
+     [
+      384,
+      0.9935,
+      0.1763302329927683
+     ],
+     [
+      512,
+      0.996,
+      0.22911995789036155
+     ]
+    ],
+    "gpu_s": {
+     "0.9": 0.035073063556702075,
+     "0.95": 0.05678449222562965,
+     "0.99": 0.1496428089363999
+    },
+    "dup_rows_frac_sample": 0.0
+   }
+  }
+ },
+ "finished": "2026-11-13 02:48:24"
+}

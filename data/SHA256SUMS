@@ -1,0 +1,21 @@
+# SHA-256 of the dataset files we ran on (computed 2026-12-22 on our CPU server). Paths are relative to DATA_ROOT.
+# 1M-10M sets as downloaded by data/download_datasets.sh; 100M prefixes as staged by runs/stage_lib.sh (range requests).
+92f1270c5e3a0cb46b89983e72b0511e4df065c31a9fa0276d8c9b1fca5bc81a  sift.tgz
+b8f1e59b20319ac44279d5251706909dd3a5b8ca5ce2a11ddb1e73902252770e  siftsmall.tgz
+01469a7f1c3768853525e543d537e2dfa1adece927616405e360952e3f67df73  gist.tgz
+544af1d5e84e112cd4749571dcfd8ca109818a572f850af75a3a09e093a953c4  glove100/glove-100-angular.hdf5
+# deep1b/deep-image-96-angular.hdf5: our CPU-server copy is truncated (713,916,263 B of 3,848,008,288); the complete
+# file was used on the cluster and its checksum was not recorded. Verify by size (download_datasets.sh does).
+24f9c72cb7cf4cb388a2e6e2eeb939f671739be16e84edc9b3b52813063c918f  bigann10m/base.10M.u8bin   # first 10M of BigANN (1.28 GB); our file was named bigann_base.100M.u8bin
+eca755831fc9a8004e14886df48b81109a8ed3bfc6b632509c93c0460a30d552  bigann/query.public.10K.u8bin
+80a4e35d5dc918e00e55f81e133e333e3b65f4de1426728c8a3ca93ac5ce74df  bigann/GT_10M_bigann-10M
+8438fc763f14e0f9741fda15b3e11215aef089ce17d1ad47d53b52a7c9fda5bb  deep1b/query.public.10K.fbin
+766d7e0e2ff81796f44adfc46e2cab98809c8e802b952063d7b8fa647697066f  deep1b/GT_100M_deep-100M
+b5dadde259a20589955807ab680169b13130ee15452fe5da17915fc2d483e798  deep1b/base.100M.fbin
+# MD5 of the staged >=100M inputs on the cluster (runs/stage_lib.sh verifies these when copying):
+# de32f00be4c35f890aacb8fcc7736f2f  bigann100m/base.u8bin
+# 21575e95e90b03110e1f2307fed90aba  bigann100m/query.public.10K.u8bin
+# 79478dc157ac2193f588fa83cf23865d  bigann100m/GT_100M_bigann-100M
+# 485197ef49ec4e4cd2c3caa700e5d0b6  bigann10m/base.u8bin
+# bbeb67b42a3cded3b26300e033b25468  bigann10m/GT_10M_bigann-10M
+# MS MARCO v2.1 Cohere shards: checked by huggingface_hub against the hub's per-file SHA-256 at download.

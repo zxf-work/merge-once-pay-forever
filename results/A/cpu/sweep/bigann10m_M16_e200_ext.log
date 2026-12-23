@@ -1,0 +1,28 @@
+loaded bigann10m n=10000000 d=128 (source uint8, harness float32) nq=1000 in 2.2s; sequential R=5 L=6 M=16 efc=200 lambda=4 threads=16 merge_threads=16 fresh_rounds=[1, 2, 3, 4, 5] machine=cpu load=[2.31, 2.35, 4.52] harness=ce0e54900089d0df
+history: r1:0+1->6(1666667+1666667) r2:6+2->7(3333334+1666667) r3:7+3->8(5000001+1666667) r4:8+4->9(6666668+1666666) r5:9+5->10(8333334+1666666)
+input files ready in ${HOME}/mvi_sweep_run/bigann10m_M16_e200_ext (2.8s)
+  hm leaf 0: size=1666667 wall=191.209s cpu=3053.3599999999997s
+  hm leaf 1: size=1666667 wall=190.242s cpu=3037.98s
+  hm leaf 2: size=1666667 wall=192.638s cpu=3075.96s
+  hm leaf 3: size=1666667 wall=194.033s cpu=3098.5499999999997s
+  hm leaf 4: size=1666666 wall=192.984s cpu=3081.47s
+  hm leaf 5: size=1666666 wall=191.924s cpu=3064.76s
+  ref[hnsw]@round1: size=3333334 build wall=193.7s cpu=3090.0s avgdeg=22.5 dcs@0.9=  1072 dcs@0.95=  1691 dcs@0.99=  3987 R@400=0.9969 load=[18.16, 16.73, 13.7]
+  hm_merge round 1: 0+1->6 size=3333334 merge cpu=316.9s wall=23.6s rss=5959MB avgdeg=24.13 dcs@0.9=  1298 dcs@0.95=  1985 dcs@0.99=  4745 R@400=0.9951 | H @0.9=1.210 @0.95=1.174 @0.99=1.190 load=[17.08, 16.59, 13.4]
+  ref[hnsw]@round2: size=5000001 build wall=303.4s cpu=4842.2s avgdeg=22.6 dcs@0.9=  1131 dcs@0.95=  1725 dcs@0.99=  4223 R@400=0.9963 load=[17.46, 16.79, 14.6]
+  hm_merge round 2: 6+2->7 size=5000001 merge cpu=350.3s wall=26.8s rss=8971MB avgdeg=24.59 dcs@0.9=  1564 dcs@0.95=  2364 dcs@0.99=  5330 R@600=0.9967 | H @0.9=1.383 @0.95=1.370 @0.99=1.262 load=[16.06, 16.77, 14.33]
+  ref[hnsw]@round3: size=6666668 build wall=419.2s cpu=6688.7s avgdeg=22.6 dcs@0.9=  1258 dcs@0.95=  1918 dcs@0.99=  4526 R@400=0.9962 load=[17.78, 16.77, 15.44]
+  hm_merge round 3: 7+3->8 size=6666668 merge cpu=370.7s wall=29.7s rss=11962MB avgdeg=24.78 dcs@0.9=  1892 dcs@0.95=  2933 dcs@0.99=  6782 R@600=0.9954 | H @0.9=1.505 @0.95=1.529 @0.99=1.498 load=[15.99, 16.82, 15.28]
+  ref[hnsw]@round4: size=8333334 build wall=535.7s cpu=8555.2s avgdeg=22.7 dcs@0.9=  1339 dcs@0.95=  2009 dcs@0.99=  4716 R@400=0.9954 load=[17.5, 16.49, 15.96]
+  hm_merge round 4: 8+4->9 size=8333334 merge cpu=393.0s wall=31.9s rss=14995MB avgdeg=24.88 dcs@0.9=  2149 dcs@0.95=  3393 dcs@0.99=  7825 R@600=0.9950 | H @0.9=1.605 @0.95=1.689 @0.99=1.659 load=[16.1, 16.9, 16.04]
+  ref[hnsw]@round5: size=10000000 build wall=653.4s cpu=10440.3s avgdeg=22.7 dcs@0.9=  1341 dcs@0.95=  1998 dcs@0.99=  4806 R@600=0.9979 load=[9.02, 14.63, 15.72]
+  hm_merge round 5: 9+5->10 size=10000000 merge cpu=396.4s wall=33.7s rss=17979MB avgdeg=24.95 dcs@0.9=  2443 dcs@0.95=  3886 dcs@0.99=  9030 R@900=0.9964 | H @0.9=1.821 @0.95=1.945 @0.99=1.879 load=[16.06, 16.9, 16.47]
+hm_merge done -> results/A/cpu/sweep/bigann10m_M16_e200_ext_hm_merge.json cum_merge_cpu=1827.3s D_R={'D_r': {'0.9': 0.5049479630757885, '0.95': 0.5413786577959688, '0.99': 0.49774081065231124}} slope={'0.9': {'all': 0.14439758489888874, 'last_half': 0.15834966776582213}, '0.95': {'all': 0.18611881889411003, 'last_half': 0.20776210896628614}, '0.99': {'all': 0.1775111892750438, 'last_half': 0.19029753153239545}}
+  [hm_merge total 3884s, rss=13365MB, load=[16.06, 16.72, 16.44]]
+  hm_es round 1: 0+1->6 size=3333334 merge cpu=355.2s wall=355.2s rss=5778MB avgdeg=22.42 dcs@0.9=  1261 dcs@0.95=  1898 dcs@0.99=  4453 R@400=0.9950 | H @0.9=1.176 @0.95=1.123 @0.99=1.117 load=[16.06, 16.72, 16.44]
+  hm_es round 2: 6+2->7 size=5000001 merge cpu=362.7s wall=362.7s rss=8623MB avgdeg=22.38 dcs@0.9=  1454 dcs@0.95=  2270 dcs@0.99=  5360 R@600=0.9974 | H @0.9=1.285 @0.95=1.316 @0.99=1.269 load=[2.15, 6.32, 11.69]
+  hm_es round 3: 7+3->8 size=6666668 merge cpu=369.6s wall=369.6s rss=11447MB avgdeg=22.32 dcs@0.9=  1611 dcs@0.95=  2643 dcs@0.99=  6100 R@600=0.9960 | H @0.9=1.281 @0.95=1.378 @0.99=1.348 load=[1.94, 3.2, 8.41]
+  hm_es round 4: 8+4->9 size=8333334 merge cpu=375.6s wall=375.6s rss=14317MB avgdeg=22.27 dcs@0.9=  1848 dcs@0.95=  3018 dcs@0.99=  6550 R@600=0.9954 | H @0.9=1.380 @0.95=1.503 @0.99=1.389 load=[2.23, 2.49, 6.24]
+  hm_es round 5: 9+5->10 size=10000000 merge cpu=380.6s wall=380.6s rss=17137MB avgdeg=22.22 dcs@0.9=  2070 dcs@0.95=  3391 dcs@0.99=  8023 R@900=0.9973 | H @0.9=1.544 @0.95=1.697 @0.99=1.669 load=[2.21, 2.34, 4.81]
+hm_es done -> results/A/cpu/sweep/bigann10m_M16_e200_ext_hm_es.json cum_merge_cpu=1843.7s D_R={'D_r': {'0.9': 0.3332782933119921, '0.95': 0.4031901645834438, '0.99': 0.35844453719886527}} slope={'0.9': {'all': 0.08298078546564043, 'last_half': 0.13126993391811367}, '0.95': {'all': 0.13355459319431726, 'last_half': 0.15936705668311893}, '0.99': {'all': 0.12248838971101375, 'last_half': 0.16093932386680973}}
+  [hm_es total 2002s, rss=13510MB, load=[2.07, 2.16, 3.81]]

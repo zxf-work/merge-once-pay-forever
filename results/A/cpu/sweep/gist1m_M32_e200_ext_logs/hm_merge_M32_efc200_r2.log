@@ -1,0 +1,8 @@
+$ ${HOME}/mvi_ext/build/hm/hm_merge two_merge ${HOME}/mvi_sweep_run/gist1m_M32_e200_ext/hm_M32_efc200/hm_merge_r1.theirs.hnsw ${HOME}/mvi_sweep_run/gist1m_M32_e200_ext/hm_M32_efc200/leaf_2.hnsw 960 ${HOME}/mvi_sweep_run/gist1m_M32_e200_ext/hm_M32_efc200/hm_merge_r2 --lambda 4 --labelmap ${HOME}/mvi_sweep_run/gist1m_M32_e200_ext/labelmap.i64 --save_theirs ${HOME}/mvi_sweep_run/gist1m_M32_e200_ext/hm_M32_efc200/hm_merge_r2.theirs.hnsw
+loaded A n=333334 maxlevel=3, B n=166667 maxlevel=3, M=32 efc=200 threads=16
+Swap index with more current element count to index1.
+time for new layer: 0.986697
+mergeIndex1BasedOnIndex2Connection sum0: 5.291871
+mergeIndex1BasedOnIndex2Connection sum1: 0.765096
+mergeIndex1BasedOnIndex2Connection sum2: 6.056969
+{"method": "two_merge", "lambda": 4, "alpha": 1.050, "threads": 16, "merge_wall_s": 7.0630, "merge_cpu_s": 80.3468, "merge_dcs": 86860920, "peak_rss_mb": 4319.2, "n": 500001, "edges_l0": 9927254, "maxlevel": 3, "entry": 56824, "n_a": 333334, "n_b": 166667}

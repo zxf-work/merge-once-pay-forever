@@ -1,0 +1,15 @@
+loaded sift1m n=1000000 d=128 (source float32, harness float32) nq=1000 in 2.0s; sequential R=10 L=11 M=16 efc=100 lambda=4 threads=64 merge_threads=1 fresh_rounds=[] machine=cluster load=[1.71, 7.86, 12.35] harness=56c416019d05a89b
+history: r1:0+1->11(90910+90909) r2:11+2->12(181819+90909) r3:12+3->13(272728+90909) r4:13+4->14(363637+90909) r5:14+5->15(454546+90909) r6:15+6->16(545455+90909) r7:16+7->17(636364+90909) r8:17+8->18(727273+90909) r9:18+9->19(818182+90909) r10:19+10->20(909091+90909)
+input files ready in /tmp/mvi_f2time_job09/run (0.0s)
+  hnsw_insert round 1: 0+1->11 size=181819 merge cpu=18.1s wall=17.8s rss=1015MB avgdeg=18.95  load=[1.71, 7.86, 12.35]
+  hnsw_insert round 2: 11+2->12 size=272728 merge cpu=21.8s wall=21.9s rss=1015MB avgdeg=19.11  load=[1.51, 7.41, 12.11]
+  hnsw_insert round 3: 12+3->13 size=363637 merge cpu=21.4s wall=21.5s rss=1039MB avgdeg=19.20  load=[1.36, 7.0, 11.87]
+  hnsw_insert round 4: 13+4->14 size=454546 merge cpu=21.0s wall=21.1s rss=1113MB avgdeg=19.26  load=[1.24, 6.51, 11.58]
+  hnsw_insert round 5: 14+5->15 size=545455 merge cpu=21.1s wall=21.2s rss=1152MB avgdeg=19.29  load=[1.17, 6.16, 11.36]
+  hnsw_insert round 6: 15+6->16 size=636364 merge cpu=20.9s wall=20.9s rss=1233MB avgdeg=19.31  load=[1.12, 5.82, 11.14]
+  hnsw_insert round 7: 16+7->17 size=727273 merge cpu=20.7s wall=20.8s rss=1293MB avgdeg=19.32  load=[1.09, 5.51, 10.92]
+  hnsw_insert round 8: 17+8->18 size=818182 merge cpu=20.7s wall=20.7s rss=1357MB avgdeg=19.33  load=[1.06, 5.21, 10.71]
+  hnsw_insert round 9: 18+9->19 size=909091 merge cpu=20.5s wall=20.6s rss=1418MB avgdeg=19.33  load=[1.04, 4.88, 10.45]
+  hnsw_insert round 10: 19+10->20 size=1000000 merge cpu=20.5s wall=20.5s rss=1480MB avgdeg=19.32 dcs@0.9=  1696 dcs@0.95=  1696 dcs@0.99=   nan R@100=0.9750 load=[1.03, 4.62, 10.25]
+hnsw_insert done -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t1_rep3_hnsw_insert.json cum_merge_cpu=206.7s D_R={} slope=None
+  [hnsw_insert total 208s, rss=1481MB, load=[1.02, 4.39, 10.05]]

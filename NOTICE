@@ -1,0 +1,13 @@
+Merge Once, Pay Forever? Benchmark for repeated graph-index merging
+Copyright 2026 Xiaofei Zhang, University of Memphis
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party components are NOT included in this repository. They are fetched by
+third_party/fetch_third_party.sh and remain under their own licences:
+  - hnswlib 0.8.0 (Apache-2.0)                      https://github.com/nmslib/hnswlib
+  - HNSW-Merger @ 88f6b71 (Apache-2.0)              https://github.com/Kimchuls/HNSWMerger
+  - FGIM / pg-fast-merging @ ac60860 (MIT)          https://github.com/Mingle-2012/pg-fast-merging
+  - NVIDIA cuVS 26.10.0, cuvs-cu12 wheel (Apache-2.0) https://github.com/rapidsai/cuvs
+The patches in bench/third_party_merge/patches/ modify the HNSW-Merger and FGIM sources;
+they are distributed under the licence of the file they patch.

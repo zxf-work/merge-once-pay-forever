@@ -1,0 +1,27 @@
+$ ${HOME}/mvi4/ext_build/fgim_chain rebuild 16 100 16 /tmp/mvi_diag_job11/ext/ref_fgim_r2_M16_efc100 /tmp/mvi_diag_job11/ext/labelmap.i64 /tmp/mvi_diag_job11/ext/leaf_0.fvecs /tmp/mvi_diag_job11/ext/leaf_1.fvecs /tmp/mvi_diag_job11/ext/leaf_2.fvecs
+[Thread 0] Loading data from /tmp/mvi_diag_job11/ext/leaf_0.fvecs
+[Thread 0] Vector size: 16667
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from /tmp/mvi_diag_job11/ext/leaf_1.fvecs
+[Thread 0] Vector size: 16667
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from /tmp/mvi_diag_job11/ext/leaf_2.fvecs
+[Thread 0] Vector size: 16666
+[Thread 0] Vector dimension: 128
+[Thread 0] Building HNSW index with parameters:
+[Thread 0] max_neighbors: 16
+[Thread 0] ef_construction: 100
+[Thread 0] dataset size: 50000
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: 
+[Thread 0] Dataset Size: 50000
+[Thread 0] Number of threads: 16
+[Thread 0] HNSW Index Info:
+[Thread 0] Max Neighbors: 16
+[Thread 0] Max Base Neighbors: 32
+[Thread 0] EF Construction: 100
+[Thread 0] Max Level: 4
+[Thread 0] Indexing time: 0.638919s
+l0csr: n=50000 N=50000 nnz=761253 mean_deg=15.23 entry=28220
+hnswlib export: n=50000 maxlevel=3 entry=9427 maxM=16 maxM0=32
+{"mode": "rebuild", "n": 50000, "build_wall_s": 0.6447, "build_cpu_s": 9.3791, "peak_rss_mb": 91.2, "edges_l0": 761253, "levels": 5, "entry": 9427, "threads": 16, "M": 16, "efc": 100}

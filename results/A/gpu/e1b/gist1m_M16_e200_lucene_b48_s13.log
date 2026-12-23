@@ -1,0 +1,12 @@
+loaded gist1m n0=1000000 n_ext=1000000 d=960 dtype=float32 nq=1000 R=5 p=0.0 order_seed=13 seed_all=13 pattern=uniform update=none consolidate=fresh threads=16 machine=gpu load+simulate 3.4s
+  fresh[hnsw] r1 live=333334 build 85.7s dcs@0.9=2245 @0.95=3685
+lucene_rule r1: live=333334 merge 23.7s cpu/fresh=0.27 H@0.9=1.086 H@0.95=1.152 rss=8284MB
+  fresh[hnsw] r2 live=500001 build 157.7s dcs@0.9=2603 @0.95=4408
+lucene_rule r2: live=500001 merge 29.3s cpu/fresh=0.17 H@0.9=1.149 H@0.95=1.210 rss=10232MB
+  fresh[hnsw] r3 live=666668 build 203.2s dcs@0.9=2863 @0.95=4907
+lucene_rule r3: live=666668 merge 33.4s cpu/fresh=0.15 H@0.9=1.304 H@0.95=1.412 rss=12150MB
+  fresh[hnsw] r4 live=833334 build 260.7s dcs@0.9=3205 @0.95=5637
+lucene_rule r4: live=833334 merge 30.8s cpu/fresh=0.10 H@0.9=1.261 H@0.95=1.368 rss=14100MB
+  fresh[hnsw] r5 live=1000000 build 317.7s dcs@0.9=3359 @0.95=6046
+lucene_rule r5: live=1000000 merge 33.5s cpu/fresh=0.09 H@0.9=1.328 H@0.95=1.455 rss=16032MB
+wrote ${HOME}/mvi_r1/res/e1b/gist1m_M16_e200_lucene_b48_s13.json

@@ -1,0 +1,175 @@
+$ ${HOME}/mvi_ext/build/fgim/fgim_bench mgraph /tmp/mvi_job03/f1run/X_perm.fvecs /tmp/mvi_job03/f1run/query.fvecs /tmp/mvi_job03/f1run/gt_perm.ivecs /tmp/mvi_job03/f1run/A.fvecs /tmp/mvi_job03/f1run/B.fvecs 32 64 64 64 /tmp/mvi_job03/f1run/fgim_mgraph none /tmp/mvi_job03/f1run/labelmap.i64
+labelmap: 10000000 entries
+[Thread 0] Loading data from /tmp/mvi_job03/f1run/X_perm.fvecs
+[Thread 0] Vector size: 10000000
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from /tmp/mvi_job03/f1run/query.fvecs
+[Thread 0] Vector size: 1000
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from /tmp/mvi_job03/f1run/gt_perm.ivecs
+[Thread 0] Vector size: 1000
+[Thread 0] Vector dimension: 100
+full n=10000000 dim=128 nq=1000
+[Thread 0] Loading data from /tmp/mvi_job03/f1run/A.fvecs
+[Thread 0] Vector size: 5000000
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from /tmp/mvi_job03/f1run/B.fvecs
+[Thread 0] Vector size: 5000000
+[Thread 0] Vector dimension: 128
+[Thread 0] Building HNSW index with parameters:
+[Thread 0] max_neighbors: 32
+[Thread 0] ef_construction: 64
+[Thread 0] dataset size: 5000000
+[Thread 0] Building HNSW index with parameters:
+[Thread 0] max_neighbors: 32
+[Thread 0] ef_construction: 64
+[Thread 0] dataset size: 5000000
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: A
+[Thread 0] Dataset Size: 5000000
+[Thread 42] Number of threads: 64
+[Thread 0] HNSW Index Info:
+[Thread 0] Max Neighbors: 32
+[Thread 0] Max Base Neighbors: 64
+[Thread 0] EF Construction: 64
+[Thread 0] Max Level: 5
+[Thread 56] Adding 100000 / 5000000
+[Thread 59] Adding 200000 / 5000000
+[Thread 45] Adding 300000 / 5000000
+[Thread 22] Adding 400000 / 5000000
+[Thread 60] Adding 500000 / 5000000
+[Thread 35] Adding 600000 / 5000000
+[Thread 36] Adding 700000 / 5000000
+[Thread 47] Adding 800000 / 5000000
+[Thread 62] Adding 900000 / 5000000
+[Thread 12] Adding 1000000 / 5000000
+[Thread 15] Adding 1100000 / 5000000
+[Thread 42] Adding 1200000 / 5000000
+[Thread 59] Adding 1300000 / 5000000
+[Thread 53] Adding 1400000 / 5000000
+[Thread 31] Adding 1500000 / 5000000
+[Thread 2] Adding 1600000 / 5000000
+[Thread 51] Adding 1700000 / 5000000
+[Thread 40] Adding 1800000 / 5000000
+[Thread 30] Adding 1900000 / 5000000
+[Thread 12] Adding 2000000 / 5000000
+[Thread 57] Adding 2100000 / 5000000
+[Thread 47] Adding 2200000 / 5000000
+[Thread 6] Adding 2300000 / 5000000
+[Thread 25] Adding 2400000 / 5000000
+[Thread 37] Adding 2500000 / 5000000
+[Thread 38] Adding 2600000 / 5000000
+[Thread 27] Adding 2700000 / 5000000
+[Thread 9] Adding 2800000 / 5000000
+[Thread 46] Adding 2900000 / 5000000
+[Thread 1] Adding 3000000 / 5000000
+[Thread 46] Adding 3100000 / 5000000
+[Thread 27] Adding 3200000 / 5000000
+[Thread 10] Adding 3300000 / 5000000
+[Thread 23] Adding 3400000 / 5000000
+[Thread 61] Adding 3500000 / 5000000
+[Thread 10] Adding 3600000 / 5000000
+[Thread 46] Adding 3700000 / 5000000
+[Thread 24] Adding 3800000 / 5000000
+[Thread 57] Adding 3900000 / 5000000
+[Thread 7] Adding 4000000 / 5000000
+[Thread 49] Adding 4100000 / 5000000
+[Thread 13] Adding 4200000 / 5000000
+[Thread 3] Adding 4300000 / 5000000
+[Thread 63] Adding 4400000 / 5000000
+[Thread 46] Adding 4500000 / 5000000
+[Thread 13] Adding 4600000 / 5000000
+[Thread 37] Adding 4700000 / 5000000
+[Thread 28] Adding 4800000 / 5000000
+[Thread 29] Adding 4900000 / 5000000
+[Thread 0] Indexing time: 180.234s
+build A: 180.615 s (threads=64)
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: B
+[Thread 0] Dataset Size: 5000000
+[Thread 0] Number of threads: 64
+[Thread 0] HNSW Index Info:
+[Thread 0] Max Neighbors: 32
+[Thread 0] Max Base Neighbors: 64
+[Thread 0] EF Construction: 64
+[Thread 0] Max Level: 5
+[Thread 8] Adding 100000 / 5000000
+[Thread 7] Adding 200000 / 5000000
+[Thread 16] Adding 300000 / 5000000
+[Thread 45] Adding 400000 / 5000000
+[Thread 41] Adding 500000 / 5000000
+[Thread 48] Adding 600000 / 5000000
+[Thread 38] Adding 700000 / 5000000
+[Thread 30] Adding 800000 / 5000000
+[Thread 36] Adding 900000 / 5000000
+[Thread 30] Adding 1000000 / 5000000
+[Thread 15] Adding 1100000 / 5000000
+[Thread 26] Adding 1200000 / 5000000
+[Thread 46] Adding 1300000 / 5000000
+[Thread 21] Adding 1400000 / 5000000
+[Thread 17] Adding 1500000 / 5000000
+[Thread 49] Adding 1600000 / 5000000
+[Thread 13] Adding 1700000 / 5000000
+[Thread 29] Adding 1800000 / 5000000
+[Thread 21] Adding 1900000 / 5000000
+[Thread 48] Adding 2000000 / 5000000
+[Thread 29] Adding 2100000 / 5000000
+[Thread 13] Adding 2200000 / 5000000
+[Thread 59] Adding 2300000 / 5000000
+[Thread 49] Adding 2400000 / 5000000
+[Thread 36] Adding 2500000 / 5000000
+[Thread 57] Adding 2600000 / 5000000
+[Thread 16] Adding 2700000 / 5000000
+[Thread 40] Adding 2800000 / 5000000
+[Thread 62] Adding 2900000 / 5000000
+[Thread 29] Adding 3000000 / 5000000
+[Thread 14] Adding 3100000 / 5000000
+[Thread 7] Adding 3200000 / 5000000
+[Thread 42] Adding 3300000 / 5000000
+[Thread 28] Adding 3400000 / 5000000
+[Thread 18] Adding 3500000 / 5000000
+[Thread 7] Adding 3600000 / 5000000
+[Thread 48] Adding 3700000 / 5000000
+[Thread 40] Adding 3800000 / 5000000
+[Thread 58] Adding 3900000 / 5000000
+[Thread 56] Adding 4000000 / 5000000
+[Thread 29] Adding 4100000 / 5000000
+[Thread 15] Adding 4200000 / 5000000
+[Thread 13] Adding 4300000 / 5000000
+[Thread 10] Adding 4400000 / 5000000
+[Thread 15] Adding 4500000 / 5000000
+[Thread 28] Adding 4600000 / 5000000
+[Thread 23] Adding 4700000 / 5000000
+[Thread 16] Adding 4800000 / 5000000
+[Thread 25] Adding 4900000 / 5000000
+[Thread 0] Indexing time: 196.347s
+build B: 196.820 s (threads=64)
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: X_perm
+[Thread 0] Dataset Size: 10000000
+[Thread 3] Number of threads: 64
+[Thread 0] Max degree: 32
+[Thread 0] Max base degree: 64
+[Thread 0] Sample rate: 0.3
+[Thread 0] MGraph Info:
+[Thread 0] Ef Construction: 64
+[Thread 0] Start merging index from scratch.
+[Thread 0] Performing Cross Query
+[Thread 0] ef_construction: 32
+[Thread 0] Cross query time: 248.684s
+[Thread 0] Max Index Size 5000000
+[Thread 0] Offsets: 5000000 10000000
+[Thread 0] Iteration 0 with 102481463 new edges
+[Thread 0] Connect 21832 nodes
+[Thread 0] Iteration 1 with 223210 new edges
+[Thread 0] Connect 292 nodes
+[Thread 0] Iterative update time: 17.5407s
+[Thread 0] Pruning time: 18.846s
+[Thread 0] Adding reverse edge time: 12.2429s
+[Thread 0] Reconstruct time: 5.67692s
+[Thread 0] Merging time: 302.995s
+MERGE mgraph: 312.714 s (threads=64)
+{"mode": "mgraph", "merge_wall_s": 312.7141, "merge_cpu_s": 17898.9032, "peak_rss_mb": 62357.2, "merge_threads": 64, "build_threads": 64, "M": 32, "efc": 64}
+l0csr: n=10000000 nnz=252556902 mean_deg=25.26 entry=1275892
+hnswlib export: n=10000000 maxlevel=4 entry=1275892 maxM=32 maxM0=64
+search (their search path, single thread), recall@10:

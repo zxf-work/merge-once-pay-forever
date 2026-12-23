@@ -1,0 +1,7 @@
+$ ${HOME}/mvi_ext/build/hm/hm_merge two_merge ${HOME}/mvi_sweep_run/sift1m_M48_e200_ext/hm_M48_efc200/leaf_0.hnsw ${HOME}/mvi_sweep_run/sift1m_M48_e200_ext/hm_M48_efc200/leaf_1.hnsw 128 ${HOME}/mvi_sweep_run/sift1m_M48_e200_ext/hm_M48_efc200/hm_merge_r1 --lambda 4 --labelmap ${HOME}/mvi_sweep_run/sift1m_M48_e200_ext/labelmap.i64 --save_theirs ${HOME}/mvi_sweep_run/sift1m_M48_e200_ext/hm_M48_efc200/hm_merge_r1.theirs.hnsw
+loaded A n=166667 maxlevel=3, B n=166667 maxlevel=3, M=48 efc=200 threads=16
+time for new layer: 0.236869
+mergeIndex1BasedOnIndex2Connection sum0: 1.733195
+mergeIndex1BasedOnIndex2Connection sum1: 0.056776
+mergeIndex1BasedOnIndex2Connection sum2: 1.789973
+{"method": "two_merge", "lambda": 4, "alpha": 1.050, "threads": 16, "merge_wall_s": 2.0387, "merge_cpu_s": 24.5337, "merge_dcs": 60108639, "peak_rss_mb": 927.2, "n": 333334, "edges_l0": 11247937, "maxlevel": 3, "entry": 489958, "n_a": 166667, "n_b": 166667}

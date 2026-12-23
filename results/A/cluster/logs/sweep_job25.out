@@ -1,0 +1,11 @@
+[14:24:34] job25 on node08; MODE=del; JOBS=cell:gist1m:32:400 cell:gist1m:48:200 cell:gist1m:16:64 cell:gist1m:16:100
+[21:53:37] done
+=== 2026-11-09 14:24:34 gist1m_M32_e400_del
+=== 2026-11-09 17:32:05 gist1m_M32_e400_del exit=0
+=== 2026-11-09 17:32:05 gist1m_M48_e200_del
+=== 2026-11-09 19:56:20 gist1m_M48_e200_del exit=0
+=== 2026-11-09 19:56:20 gist1m_M16_e64_del
+=== 2026-11-09 20:49:34 gist1m_M16_e64_del exit=0
+=== 2026-11-09 20:49:34 gist1m_M16_e100_del
+=== 2026-11-09 21:53:37 gist1m_M16_e100_del exit=0
+=== 2026-11-09 21:53:37 sweep_del batch done (cell:gist1m:32:400 cell:gist1m:48:200 cell:gist1m:16:64 cell:gist1m:16:100)

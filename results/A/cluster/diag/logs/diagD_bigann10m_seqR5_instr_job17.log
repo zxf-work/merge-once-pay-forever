@@ -1,0 +1,14 @@
+--perf: perf_event_open available=True 
+loaded bigann10m n=10000000 d=128 dtype=uint8 nq=1000 in 11.6s; order=random schedule=sequential L=6 R=5; machine=cluster threads=64 openmp=True visit=bitset hnsw_external=False rss=1452MB harness=b8e2c31634a5120a
+history: r1:0+1->6(1666667+1666667) r2:6+2->7(3333334+1666667) r3:7+3->8(5000001+1666667) r4:8+4->9(6666668+1666666) r5:9+5->10(8333334+1666666)
+segment builds [flat]: 6 x ~1666667 dcs=142,087,544,123 wall=199.5s
+  closure round 1: 0+1->6 size=3333334 merge_dcs=3,525,950,622 wall=195.9s avgdeg=30.2 rss=17244MB med:dcs@0.9=  1367 med:dcs@0.95=  2196 med:dcs@0.99=  5665
+  closure round 2: 6+2->7 size=5000001 merge_dcs=5,195,891,759 wall=232.0s avgdeg=30.2 rss=17244MB med:dcs@0.9=  1751 med:dcs@0.95=  2745 med:dcs@0.99=  6789
+  closure round 3: 7+3->8 size=6666668 merge_dcs=6,675,528,405 wall=316.8s avgdeg=30.3 rss=17244MB med:dcs@0.9=  2009 med:dcs@0.95=  3233 med:dcs@0.99=  8881
+  saved /tmp/mvi_diagD_bigann10m_job17/g/closure_r4.npz (1572 MB)
+  closure round 4: 8+4->9 size=8333334 merge_dcs=8,089,607,265 wall=378.4s avgdeg=30.4 rss=17244MB med:dcs@0.9=  2328 med:dcs@0.95=  3675 med:dcs@0.99= 10370
+  saved /tmp/mvi_diagD_bigann10m_job17/g/closure_r5.npz (1864 MB)
+  saved /tmp/mvi_diagD_bigann10m_job17/g/fresh_flat_r5.npz (1857 MB)
+  fresh[flat]@round5: size=10000000 build_dcs=151,286,337,372 wall=316.1s edges=302,879,989 med:dcs@0.9=  1460 med:dcs@0.95=  2456 med:dcs@0.99=  7196 rss=17244MB
+  closure round 5: 9+5->10 size=10000000 merge_dcs=9,465,547,821 wall=439.2s avgdeg=30.4 rss=17244MB med:dcs@0.9=  2538 med:dcs@0.95=  4082 med:dcs@0.99= 12394 | H_med @0.9=1.738 @0.95=1.662 @0.99=1.722
+closure done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_bigann10m_seqR5_instr_closure.json  cum_merge_dcs=32,952,525,872 wall=1562.3s  D_R={'D_r_medoid': {'0.9': 0.7375454576170601, '0.95': 0.6623588199216808, '0.99': 0.7222733390388312}}

@@ -1,0 +1,10 @@
+loaded gist1m n=1000000 d=960 (source float32, harness float32) nq=1000 in 2.2s; sequential R=5 L=6 M=16 efc=100 lambda=4 threads=64 merge_threads=1 fresh_rounds=[] machine=cluster load=[1.8, 24.32, 27.38] harness=56c416019d05a89b
+history: r1:0+1->6(166667+166667) r2:6+2->7(333334+166667) r3:7+3->8(500001+166667) r4:8+4->9(666668+166666) r5:9+5->10(833334+166666)
+input files ready in /tmp/mvi_f2time_job10/run (0.0s)
+  fgim_mgraph round 1: 0+1->6 size=333334 merge cpu=54.0s wall=53.7s rss=7367MB avgdeg=7.71  load=[1.8, 24.32, 27.38]
+  fgim_mgraph round 2: 6+2->7 size=500001 merge cpu=78.8s wall=78.7s rss=7367MB avgdeg=7.85  load=[1.8, 24.32, 27.38]
+  fgim_mgraph round 3: 7+3->8 size=666668 merge cpu=104.1s wall=104.2s rss=7367MB avgdeg=7.98  load=[1.8, 24.32, 27.38]
+  fgim_mgraph round 4: 8+4->9 size=833334 merge cpu=126.5s wall=126.6s rss=8492MB avgdeg=8.12  load=[1.8, 24.32, 27.38]
+  fgim_mgraph round 5: 9+5->10 size=1000000 merge cpu=155.0s wall=155.2s rss=10224MB avgdeg=8.24 dcs@0.9=   nan dcs@0.95=   nan dcs@0.99=   nan R@100=0.7824 load=[1.8, 24.32, 27.38]
+fgim_mgraph done -> /tmp/mvi_f2time_job10/out/f2time_gist1m_sequential_R5_t1_rep3_fgim_mgraph.json cum_merge_cpu=518.4s D_R={} slope=None
+  [fgim_mgraph total 647s, rss=7659MB, load=[2.24, 9.44, 18.62]]

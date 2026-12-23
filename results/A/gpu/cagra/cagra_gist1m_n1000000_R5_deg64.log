@@ -1,0 +1,40 @@
+gist1m n=1000000 d=960 R=5 leaves=[166667, 166667, 166667, 166667, 166666, 166666] nq=1000
+chain fastener: 27.4s r0:2.31s r1:0.00s r1:1.02s r2:0.00s r2:1.49s r3:0.00s r3:1.98s r4:0.00s r4:2.51s r5:0.00s r5:3.02s
+chain rebuild: 48.4s r0:2.36s r1:0.00s r1:3.51s r2:0.00s r2:4.75s r3:0.00s r3:6.09s r4:0.00s r4:7.44s r5:0.00s r5:8.84s
+chain fresh: 37.8s r1:0.00s r1:3.96s r2:0.00s r2:4.67s r3:0.00s r3:6.85s r4:0.00s r4:8.21s r5:0.00s r5:8.76s
+[3581809][02:03:23:621147][warning] The new dataset row count (333334) does not match the graph row count (0)
+[3581809][02:03:23:621176][warning] The new dataset dimension (960) does not match the index dimension (0)
+[3581809][02:04:13:327658][warning] The new dataset row count (333334) does not match the graph row count (0)
+[3581809][02:04:13:327699][warning] The new dataset dimension (960) does not match the index dimension (0)
+[3581809][02:04:46:300138][warning] The new dataset row count (333334) does not match the graph row count (0)
+[3581809][02:04:46:300175][warning] The new dataset dimension (960) does not match the index dimension (0)
+r1 live=333334 fastener: H@0.9=1.168 H@0.95=1.180 Hgpu@0.95=1.166 | rebuild: H@0.9=0.980 H@0.95=0.972 Hgpu@0.95=0.951
+[3581809][02:05:43:422987][warning] The new dataset row count (500001) does not match the graph row count (0)
+[3581809][02:05:43:423024][warning] The new dataset dimension (960) does not match the index dimension (0)
+[3581809][02:06:18:804658][warning] The new dataset row count (500001) does not match the graph row count (0)
+[3581809][02:06:18:804700][warning] The new dataset dimension (960) does not match the index dimension (0)
+[3581809][02:06:54:411206][warning] The new dataset row count (500001) does not match the graph row count (0)
+[3581809][02:06:54:411238][warning] The new dataset dimension (960) does not match the index dimension (0)
+r2 live=500001 fastener: H@0.9=1.332 H@0.95=1.273 Hgpu@0.95=1.231 | rebuild: H@0.9=0.974 H@0.95=0.996 Hgpu@0.95=0.985
+[3581809][02:08:01:511547][warning] The new dataset row count (666668) does not match the graph row count (0)
+[3581809][02:08:01:511799][warning] The new dataset dimension (960) does not match the index dimension (0)
+[3581809][02:08:40:124736][warning] The new dataset row count (666668) does not match the graph row count (0)
+[3581809][02:08:40:124779][warning] The new dataset dimension (960) does not match the index dimension (0)
+[3581809][02:09:19:998157][warning] The new dataset row count (666668) does not match the graph row count (0)
+[3581809][02:09:19:998206][warning] The new dataset dimension (960) does not match the index dimension (0)
+r3 live=666668 fastener: H@0.9=1.376 H@0.95=1.401 Hgpu@0.95=1.328 | rebuild: H@0.9=1.028 H@0.95=1.008 Hgpu@0.95=1.000
+[3581809][02:10:57:898774][warning] The new dataset row count (833334) does not match the graph row count (0)
+[3581809][02:10:57:898825][warning] The new dataset dimension (960) does not match the index dimension (0)
+[3581809][02:11:50:476969][warning] The new dataset row count (833334) does not match the graph row count (0)
+[3581809][02:11:50:477004][warning] The new dataset dimension (960) does not match the index dimension (0)
+[3581809][02:12:32:265552][warning] The new dataset row count (833334) does not match the graph row count (0)
+[3581809][02:12:32:265595][warning] The new dataset dimension (960) does not match the index dimension (0)
+r4 live=833334 fastener: H@0.9=1.362 H@0.95=1.357 Hgpu@0.95=1.254 | rebuild: H@0.9=1.017 H@0.95=1.035 Hgpu@0.95=1.009
+[3581809][02:14:23:818503][warning] The new dataset row count (1000000) does not match the graph row count (0)
+[3581809][02:14:23:818542][warning] The new dataset dimension (960) does not match the index dimension (0)
+[3581809][02:15:16:567763][warning] The new dataset row count (1000000) does not match the graph row count (0)
+[3581809][02:15:16:567815][warning] The new dataset dimension (960) does not match the index dimension (0)
+[3581809][02:16:00:414936][warning] The new dataset row count (1000000) does not match the graph row count (0)
+[3581809][02:16:00:414973][warning] The new dataset dimension (960) does not match the index dimension (0)
+r5 live=1000000 fastener: H@0.9=1.405 H@0.95=1.356 Hgpu@0.95=1.336 | rebuild: H@0.9=0.973 H@0.95=0.962 Hgpu@0.95=0.977
+wrote results/A/gpu/cagra/cagra_gist1m_n1000000_R5_deg64.json

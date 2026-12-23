@@ -1,0 +1,20 @@
+{
+ "job": "job15",
+ "host": "node011",
+ "dataset": "bigann100m",
+ "cmd": "MB_PYDIR=bench/python_phases python -m bench.driver.lifecycle --src bigann100m --n 100000000 --nq 1000 --order random --schedule sequential --R 2 --operators closure --seed_frac 0.05 --refine 0 --fresh_every 2 --eval_entries both --repeats 1 --data_root $WORK/data --out $WORK/out/pc_bigann100m_sequential_R2 --snapshot none --threads 64 --closure_threads 1,64 --phases --machine cluster",
+ "written": "2026-11-08 06:17:04",
+ "bytes": {
+  "work_data": 12809280427,
+  "work_out": 40760,
+  "results_dir": 426896289,
+  "tmp_free_now": 15238884814848
+ },
+ "phases_s": {
+  "stage_bigann100m": 128,
+  "gate_bigann100m": 1426,
+  "run": 15586,
+  "copy_project": 0,
+  "copy_cpu": 0
+ }
+}

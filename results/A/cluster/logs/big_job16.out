@@ -1,0 +1,91 @@
+[04:18:48] job16 on node04; datasets: bigann100m
+Filesystem                 Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1              14T  100G   14T   1% /tmp
+shared-storage:/shared  900T   69T  832T   8% /shared
+[04:18:48] WARN ${HOME}/mvi6/data symlink missing
+[04:18:48] == stage bigann100m -> /tmp/mvi_job16/data/bigann100m  (n=100000000)
+[04:20:52] phase stage_bigann100m: 124s
+base header [100000000, 128] (n ignored, reading 100000000 rows)
+queries (10000, 128) gt (10000, 100) k 100
+  2,000,000/100,000,000 rows  28s
+  4,000,000/100,000,000 rows  55s
+  6,000,000/100,000,000 rows  82s
+  8,000,000/100,000,000 rows  111s
+  10,000,000/100,000,000 rows  139s
+  12,000,000/100,000,000 rows  169s
+  14,000,000/100,000,000 rows  198s
+  16,000,000/100,000,000 rows  224s
+  18,000,000/100,000,000 rows  256s
+  20,000,000/100,000,000 rows  283s
+  22,000,000/100,000,000 rows  306s
+  24,000,000/100,000,000 rows  338s
+  26,000,000/100,000,000 rows  364s
+  28,000,000/100,000,000 rows  389s
+  30,000,000/100,000,000 rows  421s
+  32,000,000/100,000,000 rows  448s
+  34,000,000/100,000,000 rows  491s
+  36,000,000/100,000,000 rows  522s
+  38,000,000/100,000,000 rows  551s
+  40,000,000/100,000,000 rows  576s
+  42,000,000/100,000,000 rows  606s
+  44,000,000/100,000,000 rows  635s
+  46,000,000/100,000,000 rows  660s
+  48,000,000/100,000,000 rows  688s
+  50,000,000/100,000,000 rows  718s
+  52,000,000/100,000,000 rows  742s
+  54,000,000/100,000,000 rows  772s
+  56,000,000/100,000,000 rows  802s
+  58,000,000/100,000,000 rows  838s
+  60,000,000/100,000,000 rows  868s
+  62,000,000/100,000,000 rows  901s
+  64,000,000/100,000,000 rows  927s
+  66,000,000/100,000,000 rows  958s
+  68,000,000/100,000,000 rows  987s
+  70,000,000/100,000,000 rows  1011s
+  72,000,000/100,000,000 rows  1043s
+  74,000,000/100,000,000 rows  1073s
+  76,000,000/100,000,000 rows  1100s
+  78,000,000/100,000,000 rows  1132s
+  80,000,000/100,000,000 rows  1160s
+  82,000,000/100,000,000 rows  1196s
+  84,000,000/100,000,000 rows  1228s
+  86,000,000/100,000,000 rows  1253s
+  88,000,000/100,000,000 rows  1281s
+  90,000,000/100,000,000 rows  1312s
+  92,000,000/100,000,000 rows  1342s
+  94,000,000/100,000,000 rows  1368s
+  96,000,000/100,000,000 rows  1398s
+  98,000,000/100,000,000 rows  1424s
+  100,000,000/100,000,000 rows  1450s
+GT id overlap: top-k 0.999930  top-10 0.999880  max rel dist diff 0.00e+00
+VERDICT PASS
+[04:45:41] phase gate_bigann100m: 1489s
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   14T  112G   14T   1% /tmp
+0	/tmp/mvi_job16/data/bigann
+12G	/tmp/mvi_job16/data/bigann100m
+[04:45:41] CMD: python bench/driver/lifecycle_del.py --src bigann100m --n 100000000 --nq 1000 --dtype uint8 --R 5 --del_frac 0 --operators lucene_rule --threads 64 --machine cluster --data_root $WORK/data --out $WORK/out/big_bigann100m_sequential_R5_lucene_rule.json
+loaded bigann100m n0=100000000 n_ext=100000000 d=128 dtype=uint8 nq=1000 R=5 p=0.0 pattern=uniform update=none consolidate=fresh threads=64 machine=cluster load+simulate 19.3s
+  fresh[hnsw] r1 live=33333334 build 520.4s dcs@0.9=1823 @0.95=3085
+lucene_rule r1: live=33333334 merge 207.8s cpu/fresh=0.28 H@0.9=1.068 H@0.95=1.063 rss=60435MB
+  fresh[hnsw] r2 live=50000001 build 695.6s dcs@0.9=2051 @0.95=3546
+lucene_rule r2: live=50000001 merge 210.9s cpu/fresh=0.20 H@0.9=1.059 H@0.95=1.070 rss=77933MB
+  fresh[hnsw] r3 live=66666668 build 855.4s dcs@0.9=2258 @0.95=3901
+lucene_rule r3: live=66666668 merge 214.4s cpu/fresh=0.16 H@0.9=1.071 H@0.95=1.100 rss=93180MB
+  fresh[hnsw] r4 live=83333334 build 1001.0s dcs@0.9=2288 @0.95=3917
+lucene_rule r4: live=83333334 merge 220.8s cpu/fresh=0.13 H@0.9=1.083 H@0.95=1.168 rss=109036MB
+  fresh[hnsw] r5 live=100000000 build 1158.8s dcs@0.9=2451 @0.95=4068
+lucene_rule r5: live=100000000 merge 229.1s cpu/fresh=0.12 H@0.9=1.075 H@0.95=1.186 rss=125182MB
+wrote /tmp/mvi_job16/out/big_bigann100m_sequential_R5_lucene_rule.json
+[07:00:25] phase run: 8084s
+[07:00:25] CMD exit 0
+[07:00:25] cleanup (rc=0): du of everything
+12G	/tmp/mvi_job16/data
+32K	/tmp/mvi_job16/out
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   14T  112G   14T   1% /tmp
+[07:00:26] out size: 30912 B
+[07:00:26] phase copy_project: 0s
+[07:00:26] WARN cpu rsync failed (results are still in /shared if small)
+[07:00:26] phase copy_cpu: 0s
+[07:00:27] removed /tmp/mvi_job16

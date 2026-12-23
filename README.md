@@ -1,0 +1,235 @@
+# Merge Once, Pay Forever?
+
+A benchmark that follows a vector graph index through many merges and measures, after every merge, how much more
+search work it needs than a fresh rebuild of the same data.
+
+This repository holds the code, run commands and result files of the paper
+
+> **Merge Once, Pay Forever? An Experimental Study of Repeated Graph-Index Merging** [Experiment, Analysis & Benchmark]
+> Xiaofei Zhang, University of Memphis.
+
+## Key findings
+
+Vector stores such as Lucene and Elasticsearch merge per-segment graphs at every compaction, so a live index is the
+result of a long chain of merges. Merge algorithms, however, are evaluated on one merge. We ran eight merge operators
+(including HNSW-Merger, FGIM and cuVS CAGRA's fast merge) over up to 40 merges at 1M vectors and up to 10 merges at
+100M (BigANN, DEEP, 1024-d MS MARCO), and compared each merged graph with a rebuild at equal recall.
+
+- **Cheap merges get worse with every merge.** After five merges at BigANN-100M, HNSW-Merger with the fixed setting of
+  its public code needs **1.8×** a rebuild's search work at recall 0.9 (2.0× after ten merges on SIFT1M). Recall
+  targets are still reached; the loss shows up as extra search work, which a single-merge evaluation does not show.
+- **Not merging is worse.** Searching six unmerged segments independently costs **2.6–5.0×** a rebuild's search work.
+- **The cause is the edges between segments.** Restoring the lost degree with random edges recovers nothing; exact
+  cross-segment neighbours recover half to nearly all of the loss. What a merge needs is a search of its own for
+  every incoming vertex, with a wide enough beam.
+- **A cheap merge can be stable.** Built that way, our reimplementation of Lucene's merge path stays within **2–4%**
+  of a rebuild over ten merges on SIFT1M for about **a tenth** of a rebuild's distance computations. The beam it needs
+  grows with the data: at BigANN-100M Lucene's default of 48 leaves 6–11% extra work and 96 removes it; on GIST1M no
+  beam up to 96 is enough.
+- **Insertion is safe but expensive.** It stays within 8% of a rebuild at 100M (14% on MS MARCO text) and costs
+  0.74–0.85 of a rebuild's CPU over five merges. Our cheap, eroding merge beats it on BigANN-100M only below
+  18–101 queries per inserted vector.
+- **One configuration is not enough to rank merges.** Across 27 build settings insertion stays within ±0.02 of a
+  rebuild and HNSW-Merger always erodes, but the operators in between change order.
+
+Two terms are used throughout:
+
+- **H_r**: the merged graph's search cost after merge *r* divided by the rebuild's, at the same recall. 1 means no loss.
+- **D_R**: the mean of H_r − 1 over a history of R merges. 0 means no loss.
+
+## Repository layout
+
+```
+bench/          the benchmark harness
+  cpp/            C++17 core: flat graph, merge operators, hnswlib wrapper, counters (Python module `mergebench`)
+  driver/         Python drivers (lifecycle*.py), histories, metrics, dataset loaders, summaries
+  gpu/            cuVS CAGRA driver
+  third_party_merge/  patches and wrappers for HNSW-Merger and FGIM (their code is fetched, not included)
+  tests/          parity test against the Python prototype in mvi/
+exp/            two small protocols on the harness (E5 lifecycle, entry-vertex check)
+mvi/            the pure-Python prototype the harness is checked against
+data/           dataset download script and checksums (no data)
+third_party/    fetch script for hnswlib, HNSW-Merger and FGIM
+runs/           launch scripts as run, RUN_MAP.md (paper result -> files) and COMMANDS.tsv (command per result file)
+results/A/      result JSONs and logs behind every number in the paper, by machine (cpu/, gpu/, cluster/)
+plots/          one script per paper figure
+repro/          make_figures.sh, check_figures.py, tables/ (one script per table + check_tables.py)
+docs/           DETAILS.md (supplementary details, pinned versions), HARNESS_VERSIONS.md (harness build per result)
+```
+
+## Quick start
+
+All commands run from the repository root.
+
+### 1. Check the paper's figures and tables from the shipped results (minutes)
+
+```bash
+python3 repro/tables/check_tables.py results/A     # Python 3 standard library only
+```
+
+This recomputes every cell of the numeric tables from the result JSONs and compares it with the paper. Expected last
+line: `132/132 cells OK, 0 not OK`.
+
+```bash
+pip install numpy matplotlib
+bash repro/make_figures.sh figures
+```
+
+This redraws Figures 1–6 into `figures/`, prints every plotted value and checks each one against the result JSONs.
+Expected last line: `check_figures: 617 passed, 0 failed`.
+
+To trace one number, open `runs/RUN_MAP.md`: it maps every figure, table and text result to its result files.
+
+### 2. Set up the environment and build
+
+Linux with gcc ≥ 9.4 (OpenMP) is needed for everything beyond step 1.
+
+```bash
+conda create -n mvi python=3.11 && conda activate mvi
+pip install numpy==2.4.6 faiss-cpu==1.15.1 pybind11==3.1.0 cmake ninja h5py matplotlib
+third_party/fetch_third_party.sh                       # hnswlib headers, HNSW-Merger and FGIM at the commits we ran
+PYTHON=$(which python) bench/build.sh                  # the harness module `mergebench`
+bench/third_party_merge/tools/build_third_party.sh     # HNSW-Merger and FGIM binaries (about 2 min)
+```
+
+The last line is only needed for the published merge codes (HM, HM-port, FGIM). For the GPU runs see `bench/gpu/`:
+`pip install cuvs-cu12==26.10.0 libcuvs-cu12==26.10.0`, then `bench/gpu/build_gpu.sh`.
+
+### 3. Smoke run on SIFT1M (about 15 minutes)
+
+```bash
+export DATA_ROOT=/path/to/data
+data/download_datasets.sh $DATA_ROOT sift                       # SIFT1M and siftsmall
+python bench/tests/test_parity.py --data_root $DATA_ROOT        # harness vs prototype on siftsmall, about 15 s
+```
+
+Five sequential merges, insertion with hnswlib against unmerged segments (about 10 minutes on 8 threads):
+
+```bash
+python bench/driver/lifecycle.py --src sift1m --n 1000000 --nq 1000 --data_root $DATA_ROOT --order random \
+  --schedule sequential --R 5 --operators hnsw_insert,hnsw_separate --fresh_every all --eval_entries both \
+  --threads 8 --out smoke/f2_sift1m_sequential_R5 --machine local
+```
+
+The same history with the Lucene-style merge (JoinPath) at beam 48 (about 5 minutes):
+
+```bash
+python bench/driver/lifecycle_del.py --src sift1m --n 1000000 --R 5 --nq 1000 --threads 8 --del_frac 0 \
+  --data_root $DATA_ROOT --operators lucene_rule --lucene_join_ef 48 --out smoke/joinpath_b48.json --machine local
+```
+
+What to expect: insertion has H within a few percent of 1.0 after every merge, the unmerged segments are well above 1,
+and JoinPath has D_R between about 0 and +0.03. Multi-threaded builds are not deterministic, so values move by about
+±0.01 between runs.
+
+Published merge codes, two merges on a 20K prefix (under a minute; needs `build_third_party.sh`):
+
+```bash
+python bench/driver/lifecycle_ext.py --src sift1m --n 20000 --nq 200 --R 2 --threads 4 \
+  --operators hm_merge,hm_es,fgim_mgraph --data_root $DATA_ROOT --run_dir smoke/ext_run --out smoke/ext_sift20k_R2
+```
+
+It writes one JSON per operator (`smoke/ext_sift20k_R2_{hm_merge,hm_es,fgim_mgraph}.json`). The driver keeps going
+when one operator fails and prints `FAILED` for it, so check that every JSON has both merges. Do not go below 20K
+vectors here: HNSW-Merger aborts in its second merge at 10K.
+
+### 4. Re-run a paper experiment
+
+`runs/COMMANDS.tsv` holds the exact command recorded in each of the 786 result files, with `$DATA_ROOT`, `$WORK` and
+`$OUT` standing for local directories. `runs/RUN_MAP.md` tells you which result files a figure or table uses.
+
+Worked example, the JoinPath point at beam 48 over ten merges on SIFT1M (Figure 2a; about 10 minutes on 16 threads):
+
+```bash
+awk -F'\t' '$1 == "results/A/gpu/del/beam_sift1m_R10_b48.json" {print $2}' runs/COMMANDS.tsv     # the recorded command
+
+python bench/driver/lifecycle_del.py --nq 1000 --threads 16 --machine local --del_frac 0 --operators lucene_rule \
+  --src sift1m --n 1000000 --R 10 --lucene_join_ef 48 --data_root $DATA_ROOT --out rerun/beam_sift1m_R10_b48.json
+
+python3 - <<'EOF'                                    # D_R at recall 0.9: shipped run vs yours
+import json
+for f in ('results/A/gpu/del/beam_sift1m_R10_b48.json', 'rerun/beam_sift1m_R10_b48.json'):
+    print(f, round(json.load(open(f))['operators']['lucene_rule']['D_R_0.9'], 3))
+EOF
+```
+
+The shipped value is +0.016; three order seeds give +0.02 to +0.04 in the paper.
+
+Operator names in commands and file names: `insert` = Ins-flat, `hnsw_insert` = Ins-hnsw, `closure` = Closure,
+`lucene_rule` = JoinPath, `hm_merge` = HM, `hm_es` = HM-port, `fgim_mgraph` = FGIM, `hnsw_separate` = unmerged segments.
+The scripts in `runs/` are the launchers we used, kept as run; they show thread counts and job sizes but use our
+directory layout. For the 100M runs start from `runs/README_staging.md`.
+
+### 5. Per-query traces
+
+The per-query files behind the bootstrap intervals and the tail analysis (1,876 `.npz` files, 124 MB) are a release
+asset, not part of the repository:
+
+```bash
+curl -L -O https://github.com/zxf-work/merge-once-pay-forever/releases/download/traces-v1/per_query_traces.zip
+unzip per_query_traces.zip        # run at the repository root; files land in results/A/.../pq/
+python bench/driver/ci.py results/A/gpu/r1/e1/beam_sift1m_R10_b48_s12.json \
+  results/A/gpu/r1/e1/beam_sift1m_R10_b48_s13.json --pq_dir results/A/gpu/r1/e1/pq
+```
+
+`ci.py` prints the 95% query-bootstrap intervals of H and D_R and the spread over order seeds; `--pq_dir` names the
+directory that holds the runs' `.npz` files. New runs write their own traces with `--per_query DIR`.
+
+## Data
+
+All datasets are public and none is included. `data/download_datasets.sh DATA_ROOT [sift gist glove deep10m openai]`
+fetches the 1M–10M sets. The 100M sets (BigANN and DEEP prefixes, MS MARCO v2.1 Cohere embeddings) are staged inside
+the cluster jobs by `runs/stage_lib.sh`, which downloads, converts and computes ground truth; `runs/README_staging.md`
+describes it. `data/SHA256SUMS` lists checksums of the files we ran on.
+
+## Hardware and runtimes
+
+| Label in `results/A/` | Machine | Used for |
+|---|---|---|
+| `cpu` | Intel Xeon W-2255 (10 cores / 20 threads), 188 GB | runs up to 10M; every time-based result |
+| `gpu` | 2× Intel Xeon Silver 4210, 93 GB, NVIDIA Quadro RTX 6000 24 GB | cuVS CAGRA; some 1M CPU runs |
+| `cluster` | Slurm nodes, 2× AMD EPYC 7513 (64 cores), 515 GB | all 100M runs, the 1M operator matrix, diagnosis |
+
+Distance computations do not depend on the machine; wall-clock numbers do and are reported per machine. `results/A/local_mac/`
+holds one analysis output computed on a laptop from the per-query traces; `datasets/` and `summary/` hold dataset
+statistics and the 1M matrix summary.
+
+| Experiment | Runtime |
+|---|---|
+| SIFT1M, five merges, Ins-hnsw + unmerged (step 3) | about 10 min on 8 threads |
+| SIFT1M, five merges, adding Ins-flat and Closure | about 1 h on 8 threads |
+| BigANN-100M, tiered, five merges, four operators | 7.1 h on one 64-core node |
+| DEEP-100M, tiered, five merges | 10.0 h |
+| BigANN-100M, sequential, ten merges | 14.7 h |
+| MS MARCO-100M (1024-d), five merges, one operator | 6.2–8.9 h |
+
+Every result JSON records its own wall times, so the runtime of any other run can be read there.
+
+## More documentation
+
+- `runs/RUN_MAP.md`: paper figure, table or text result → result files and launch script.
+- `docs/DETAILS.md`: supplementary method and result details, pinned software versions.
+- `docs/HARNESS_VERSIONS.md`: which harness build produced which result file, and the checks between builds.
+- `bench/README.md`: harness internals. `bench/third_party_merge/README.md`: patches and build flags of the published
+  codes. `plots/README.md` and `repro/tables/README.md`: figure and table scripts.
+
+Not in the repository: datasets, third-party code (both fetched by scripts), saved graphs (regenerate with
+`--save_graph`), and the per-query traces (step 5).
+
+## Third-party components
+
+Fetched by `third_party/fetch_third_party.sh` and used under their own licences; none is redistributed here.
+
+| Component | Version | Licence |
+|---|---|---|
+| [hnswlib](https://github.com/nmslib/hnswlib) | 0.8.0 | Apache-2.0 |
+| [HNSW-Merger](https://github.com/Kimchuls/HNSWMerger) | commit `88f6b71` | Apache-2.0 |
+| [FGIM](https://github.com/Mingle-2012/pg-fast-merging) (pg-fast-merging) | commit `ac60860` | MIT |
+| [NVIDIA cuVS](https://github.com/rapidsai/cuvs) | 26.10.0 wheels | Apache-2.0 |
+
+Our patches to HNSW-Merger and FGIM fix three crashes and add one environment switch; their algorithms are unchanged
+(`bench/third_party_merge/README.md`). Full commit hashes are in `docs/DETAILS.md`.
+
+## Licence
+
+Apache-2.0 (`LICENSE`, `NOTICE`). © 2026 Xiaofei Zhang, University of Memphis.

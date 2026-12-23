@@ -1,0 +1,1085 @@
+{
+ "n": 50000,
+ "S": 3,
+ "n_segments": 3,
+ "n_merges": 2,
+ "src": "sift1m",
+ "nq": 200,
+ "k": 10,
+ "efs": [
+  10,
+  20,
+  30,
+  50,
+  75,
+  100,
+  150,
+  200,
+  300,
+  400
+ ],
+ "recall_ceiling": 0.995,
+ "ef_max": 3000,
+ "targets": [
+  "0.9",
+  "0.95",
+  "0.99"
+ ],
+ "order": "random",
+ "schedule": "sequential",
+ "operator": "hm_es",
+ "label": "reimplementation",
+ "operator_description": "Lucene/Elasticsearch-style graph-reuse merge as ported by the HNSW-Merger authors (baseline.h, single-threaded)",
+ "hnsw": {
+  "version": "0.8.0",
+  "M": 16,
+  "ef_construction": 100,
+  "kernel": "hnswlib"
+ },
+ "hm_lambda": null,
+ "source_dtype": "float32",
+ "space_dtype": "float32",
+ "history": [
+  {
+   "round": 1,
+   "inputs": [
+    0,
+    1
+   ],
+   "output_id": 3,
+   "input_sizes": [
+    16667,
+    16667
+   ],
+   "output_size": 33334,
+   "output_leaves": [
+    0,
+    1
+   ],
+   "live_leaves": [
+    0,
+    1
+   ]
+  },
+  {
+   "round": 2,
+   "inputs": [
+    3,
+    2
+   ],
+   "output_id": 4,
+   "input_sizes": [
+    33334,
+    16666
+   ],
+   "output_size": 50000,
+   "output_leaves": [
+    0,
+    1,
+    2
+   ],
+   "live_leaves": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "segment_sizes": [
+  16667,
+  16667,
+  16666
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "size": 33334,
+   "inputs": [
+    0,
+    1
+   ],
+   "output_id": 3,
+   "input_sizes": [
+    16667,
+    16667
+   ],
+   "merge_dcs": 9406421,
+   "merge_cpu_s": 0.7624,
+   "merge_wall_s": 0.7651,
+   "peak_rss_mb": 68.5,
+   "child_peak_rss_mb": null,
+   "threads": 1,
+   "tool_meta": {
+    "phases": {
+     "insert_join_set_s": 0.0994,
+     "insert_non_join_s": 0.6473,
+     "join_set_s": 0.0134,
+     "new_layer_s": 0.0045,
+     "wrapper_load_s": 0.0348,
+     "wrapper_merge_s": 0.7651,
+     "wrapper_save_theirs_s": 0.0129,
+     "wrapper_export_s": 0.0209
+    },
+    "phases_source": "their printf timers (captured) + wrapper timers; merge internals not separable from outside",
+    "method": "es",
+    "lambda": 4,
+    "alpha": 1.05,
+    "threads": 16,
+    "merge_wall_s": 0.7651,
+    "merge_cpu_s": 0.7624,
+    "merge_dcs": 9406421,
+    "peak_rss_mb": 68.5,
+    "n": 33334,
+    "edges_l0": 534877,
+    "maxlevel": 3,
+    "entry": 13250,
+    "n_a": 16667,
+    "n_b": 16667,
+    "child_wall_s": 0.8521740436553955,
+    "perf_child": {
+     "perfwrap": 1,
+     "ok": true,
+     "wall_s": 0.8502,
+     "cpu_s": 0.8368,
+     "peak_rss_mb": 72.0,
+     "exit": 0,
+     "cycles": 2824520827,
+     "cycles_running_frac": 1.0,
+     "instructions": 5491036456,
+     "instructions_running_frac": 1.0,
+     "l1d_read_miss": 136625915,
+     "l1d_read_miss_running_frac": 1.0,
+     "cache_misses_generic": 85846852,
+     "cache_misses_generic_running_frac": 1.0,
+     "dtlb_load_miss": 187590,
+     "dtlb_load_miss_running_frac": 1.0
+    }
+   },
+   "phases": {
+    "insert_join_set_s": 0.0994,
+    "insert_non_join_s": 0.6473,
+    "join_set_s": 0.0134,
+    "new_layer_s": 0.0045,
+    "wrapper_load_s": 0.0348,
+    "wrapper_merge_s": 0.7651,
+    "wrapper_save_theirs_s": 0.0129,
+    "wrapper_export_s": 0.0209
+   },
+   "load_avg": [
+    4.09,
+    32.08,
+    41.56
+   ],
+   "load_avg_after_eval": [
+    4.09,
+    32.08,
+    41.56
+   ],
+   "cum_cpu_s": 0.7624,
+   "cum_wall_s": 0.7651,
+   "cum_dcs": 9406421,
+   "curve": [
+    [
+     10,
+     0.8115,
+     251.96,
+     21.464795
+    ],
+    [
+     20,
+     0.922,
+     366.23,
+     18.609630000000003
+    ],
+    [
+     30,
+     0.963,
+     470.045,
+     22.188544999999998
+    ],
+    [
+     50,
+     0.987,
+     664.915,
+     32.71534
+    ],
+    [
+     75,
+     0.9945,
+     890.325,
+     44.51364
+    ],
+    [
+     100,
+     0.9985,
+     1092.045,
+     56.38669
+    ],
+    [
+     150,
+     1.0,
+     1454.865,
+     80.119145
+    ],
+    [
+     200,
+     1.0,
+     1778.325,
+     102.603545
+    ],
+    [
+     300,
+     1.0,
+     2345.76,
+     146.38757999999999
+    ],
+    [
+     400,
+     1.0,
+     2845.0,
+     196.375945
+    ]
+   ],
+   "cost": {
+    "0.9": 343.4794117647059,
+    "0.95": 437.12804878048775,
+    "0.99": 755.0789999999994
+   },
+   "cost_us": {
+    "0.9": 18.609630000000003,
+    "0.95": 22.126441039603957,
+    "0.99": 37.434659999999965
+   },
+   "efs_used": [
+    10,
+    20,
+    30,
+    50,
+    75,
+    100,
+    150,
+    200,
+    300,
+    400
+   ],
+   "recall_max": 1.0,
+   "ef_at_recall_max": 150,
+   "recall_at_last_ef": 1.0,
+   "last_ef": 400,
+   "edges": 534877,
+   "avg_degree": 16.045989080218394,
+   "n_present": 33334,
+   "maxlevel": 3,
+   "entry": 13250,
+   "max_degree": 32,
+   "H_r": {
+    "0.9": 1.1105597453385476,
+    "0.95": 1.176049555614969,
+    "0.99": 1.0647174739929464
+   },
+   "H_r_us": {
+    "0.9": 1.3690292097510839,
+    "0.95": 1.402048771471215,
+    "0.99": 1.117025587626615
+   },
+   "fresh_cost": {
+    "0.9": 309.2849468085107,
+    "0.95": 371.69186170212765,
+    "0.99": 709.1824999999969
+   },
+   "fresh_build_cpu_s": 5.687635000000002,
+   "cum_cpu_over_ref_build_cpu": 0.13404516991684587,
+   "D_r": {
+    "0.9": 0.11055974533854762,
+    "0.95": 0.17604955561496904,
+    "0.99": 0.06471747399294636
+   }
+  },
+  {
+   "round": 2,
+   "size": 50000,
+   "inputs": [
+    3,
+    2
+   ],
+   "output_id": 4,
+   "input_sizes": [
+    33334,
+    16666
+   ],
+   "merge_dcs": 9721691,
+   "merge_cpu_s": 0.7903,
+   "merge_wall_s": 0.7931,
+   "peak_rss_mb": 97.0,
+   "child_peak_rss_mb": null,
+   "threads": 1,
+   "tool_meta": {
+    "phases": {
+     "insert_join_set_s": 0.1051,
+     "insert_non_join_s": 0.6668,
+     "join_set_s": 0.0135,
+     "new_layer_s": 0.0068,
+     "wrapper_load_s": 0.0481,
+     "wrapper_merge_s": 0.7931,
+     "wrapper_save_theirs_s": 0.0,
+     "wrapper_export_s": 0.0319
+    },
+    "phases_source": "their printf timers (captured) + wrapper timers; merge internals not separable from outside",
+    "method": "es",
+    "lambda": 4,
+    "alpha": 1.05,
+    "threads": 16,
+    "merge_wall_s": 0.7931,
+    "merge_cpu_s": 0.7903,
+    "merge_dcs": 9721691,
+    "peak_rss_mb": 97.0,
+    "n": 50000,
+    "edges_l0": 798353,
+    "maxlevel": 3,
+    "entry": 13250,
+    "n_a": 33334,
+    "n_b": 16666,
+    "child_wall_s": 0.8833870887756348,
+    "perf_child": {
+     "perfwrap": 1,
+     "ok": true,
+     "wall_s": 0.8807,
+     "cpu_s": 0.8773,
+     "peak_rss_mb": 101.0,
+     "exit": 0,
+     "cycles": 2949891147,
+     "cycles_running_frac": 1.0,
+     "instructions": 5497043722,
+     "instructions_running_frac": 1.0,
+     "l1d_read_miss": 140973756,
+     "l1d_read_miss_running_frac": 1.0,
+     "cache_misses_generic": 90359596,
+     "cache_misses_generic_running_frac": 1.0,
+     "dtlb_load_miss": 159327,
+     "dtlb_load_miss_running_frac": 1.0
+    }
+   },
+   "phases": {
+    "insert_join_set_s": 0.1051,
+    "insert_non_join_s": 0.6668,
+    "join_set_s": 0.0135,
+    "new_layer_s": 0.0068,
+    "wrapper_load_s": 0.0481,
+    "wrapper_merge_s": 0.7931,
+    "wrapper_save_theirs_s": 0.0,
+    "wrapper_export_s": 0.0319
+   },
+   "load_avg": [
+    4.09,
+    32.08,
+    41.56
+   ],
+   "load_avg_after_eval": [
+    3.84,
+    31.56,
+    41.34
+   ],
+   "cum_cpu_s": 1.5527,
+   "cum_wall_s": 1.5582,
+   "cum_dcs": 19128112,
+   "curve": [
+    [
+     10,
+     0.801,
+     260.77,
+     22.452595000000002
+    ],
+    [
+     20,
+     0.9045,
+     377.015,
+     21.89734
+    ],
+    [
+     30,
+     0.949,
+     485.475,
+     25.883615000000002
+    ],
+    [
+     50,
+     0.9835,
+     689.81,
+     39.34807
+    ],
+    [
+     75,
+     0.9935,
+     924.235,
+     55.19549
+    ],
+    [
+     100,
+     0.9965,
+     1145.085,
+     69.56814999999999
+    ],
+    [
+     150,
+     0.9985,
+     1540.57,
+     99.295625
+    ],
+    [
+     200,
+     1.0,
+     1897.12,
+     129.542605
+    ],
+    [
+     300,
+     1.0,
+     2532.535,
+     204.43932999999998
+    ],
+    [
+     400,
+     1.0,
+     3094.56,
+     255.135095
+    ]
+   ],
+   "cost": {
+    "0.9": 371.9608695652174,
+    "0.95": 491.3977536231884,
+    "0.99": 842.1862499999987
+   },
+   "cost_us": {
+    "0.9": 21.89734,
+    "0.95": 26.273889057971015,
+    "0.99": 49.648892999999916
+   },
+   "efs_used": [
+    10,
+    20,
+    30,
+    50,
+    75,
+    100,
+    150,
+    200,
+    300,
+    400
+   ],
+   "recall_max": 1.0,
+   "ef_at_recall_max": 200,
+   "recall_at_last_ef": 1.0,
+   "last_ef": 400,
+   "edges": 798353,
+   "avg_degree": 15.96706,
+   "n_present": 50000,
+   "maxlevel": 3,
+   "entry": 13250,
+   "max_degree": 32,
+   "H_r": {
+    "0.9": 1.0624817275114142,
+    "0.95": 1.0642454505877506,
+    "0.99": 1.0811544552077859
+   },
+   "H_r_us": {
+    "0.9": 1.1479382433626792,
+    "0.95": 1.0060188103270389,
+    "0.99": 1.0388615706493405
+   },
+   "fresh_cost": {
+    "0.9": 350.0868390804598,
+    "0.95": 461.7334782608695,
+    "0.99": 778.9694117647048
+   },
+   "fresh_build_cpu_s": 8.165099000000001,
+   "cum_cpu_over_ref_build_cpu": 0.19016303415304575,
+   "D_r": {
+    "0.9": 0.08652073642498093,
+    "0.95": 0.1201475031013598,
+    "0.99": 0.07293596460036611
+   }
+  }
+ ],
+ "configs": {
+  "fresh_full": {
+   "merge_wall_s": 0.534553050994873,
+   "merge_cpu_s": 8.165099000000001,
+   "curve": [
+    [
+     10,
+     0.8405,
+     269.16,
+     14.58771
+    ],
+    [
+     20,
+     0.9275,
+     387.49,
+     21.14949
+    ],
+    [
+     30,
+     0.962,
+     501.33,
+     28.765875
+    ],
+    [
+     50,
+     0.9875,
+     708.465,
+     42.944585
+    ],
+    [
+     75,
+     0.996,
+     948.18,
+     59.424555
+    ],
+    [
+     100,
+     0.999,
+     1171.22,
+     75.50047500000001
+    ],
+    [
+     150,
+     1.0,
+     1565.85,
+     108.073815
+    ],
+    [
+     200,
+     1.0,
+     1923.995,
+     136.80289000000002
+    ],
+    [
+     300,
+     1.0,
+     2553.175,
+     195.54244
+    ],
+    [
+     400,
+     1.0,
+     3111.45,
+     249.64727
+    ]
+   ],
+   "cost_at_recall": {
+    "0.9": 350.0868390804598,
+    "0.95": 461.7334782608695,
+    "0.99": 778.9694117647048
+   },
+   "cost_at_recall_us": {
+    "0.9": 19.075364137931036,
+    "0.95": 26.11669760869565,
+    "0.99": 47.79163499999992
+   },
+   "avg_degree": 16.76978,
+   "size": 50000,
+   "reference": "hnsw"
+  },
+  "hm_es_final": {
+   "merge_cpu_s": 1.5527,
+   "merge_wall_s": 1.5582,
+   "merge_dcs": 19128112,
+   "curve": [
+    [
+     10,
+     0.801,
+     260.77,
+     22.452595000000002
+    ],
+    [
+     20,
+     0.9045,
+     377.015,
+     21.89734
+    ],
+    [
+     30,
+     0.949,
+     485.475,
+     25.883615000000002
+    ],
+    [
+     50,
+     0.9835,
+     689.81,
+     39.34807
+    ],
+    [
+     75,
+     0.9935,
+     924.235,
+     55.19549
+    ],
+    [
+     100,
+     0.9965,
+     1145.085,
+     69.56814999999999
+    ],
+    [
+     150,
+     0.9985,
+     1540.57,
+     99.295625
+    ],
+    [
+     200,
+     1.0,
+     1897.12,
+     129.542605
+    ],
+    [
+     300,
+     1.0,
+     2532.535,
+     204.43932999999998
+    ],
+    [
+     400,
+     1.0,
+     3094.56,
+     255.135095
+    ]
+   ],
+   "cost_at_recall": {
+    "0.9": 371.9608695652174,
+    "0.95": 491.3977536231884,
+    "0.99": 842.1862499999987
+   },
+   "cost_at_recall_us": {
+    "0.9": 21.89734,
+    "0.95": 26.273889057971015,
+    "0.99": 49.648892999999916
+   },
+   "avg_degree": 15.96706,
+   "size": 50000
+  }
+ },
+ "fresh_refs": {
+  "1": {
+   "kind": "hnsw",
+   "tool": "mergebench HnswIndex (hnswlib 0.8.0), seed 100, add_items",
+   "build_dcs": 40083327,
+   "build_wall_s": 0.3739817142486572,
+   "build_cpu_s": 5.687635000000002,
+   "threads": 16,
+   "edges": 556742,
+   "avg_degree": 16.70192596148077,
+   "cost": {
+    "0.9": 309.2849468085107,
+    "0.95": 371.69186170212765,
+    "0.99": 709.1824999999969
+   },
+   "cost_us": {
+    "0.9": 13.593303829787237,
+    "0.95": 15.781505957446807,
+    "0.99": 33.51280437499982
+   },
+   "efs_used": [
+    10,
+    20,
+    30,
+    50,
+    75,
+    100,
+    150,
+    200,
+    300,
+    400
+   ],
+   "recall_max": 0.999,
+   "ef_at_recall_max": 150,
+   "recall_at_last_ef": 0.999,
+   "last_ef": 400,
+   "round": 1,
+   "size": 33334,
+   "load_avg": [
+    4.09,
+    32.08,
+    41.56
+   ],
+   "load_avg_end": [
+    4.09,
+    32.08,
+    41.56
+   ],
+   "curve": [
+    [
+     10,
+     0.857,
+     255.615,
+     11.711450000000001
+    ],
+    [
+     20,
+     0.951,
+     372.94,
+     15.82527
+    ],
+    [
+     30,
+     0.975,
+     478.385,
+     21.474294999999998
+    ],
+    [
+     50,
+     0.9895,
+     681.1,
+     31.896884999999997
+    ],
+    [
+     75,
+     0.9935,
+     905.76,
+     44.824239999999996
+    ],
+    [
+     100,
+     0.9975,
+     1109.235,
+     58.4454
+    ],
+    [
+     150,
+     0.999,
+     1473.96,
+     82.01680499999999
+    ],
+    [
+     200,
+     0.999,
+     1798.38,
+     105.630255
+    ],
+    [
+     300,
+     0.999,
+     2365.135,
+     153.02501
+    ],
+    [
+     400,
+     0.999,
+     2859.285,
+     196.506445
+    ]
+   ]
+  },
+  "2": {
+   "kind": "hnsw",
+   "tool": "mergebench HnswIndex (hnswlib 0.8.0), seed 100, add_items",
+   "build_dcs": 63821270,
+   "build_wall_s": 0.534553050994873,
+   "build_cpu_s": 8.165099000000001,
+   "threads": 16,
+   "edges": 838489,
+   "avg_degree": 16.76978,
+   "cost": {
+    "0.9": 350.0868390804598,
+    "0.95": 461.7334782608695,
+    "0.99": 778.9694117647048
+   },
+   "cost_us": {
+    "0.9": 19.075364137931036,
+    "0.95": 26.11669760869565,
+    "0.99": 47.79163499999992
+   },
+   "efs_used": [
+    10,
+    20,
+    30,
+    50,
+    75,
+    100,
+    150,
+    200,
+    300,
+    400
+   ],
+   "recall_max": 1.0,
+   "ef_at_recall_max": 150,
+   "recall_at_last_ef": 1.0,
+   "last_ef": 400,
+   "round": 2,
+   "size": 50000,
+   "load_avg": [
+    4.09,
+    32.08,
+    41.56
+   ],
+   "load_avg_end": [
+    4.09,
+    32.08,
+    41.56
+   ],
+   "curve": [
+    [
+     10,
+     0.8405,
+     269.16,
+     14.58771
+    ],
+    [
+     20,
+     0.9275,
+     387.49,
+     21.14949
+    ],
+    [
+     30,
+     0.962,
+     501.33,
+     28.765875
+    ],
+    [
+     50,
+     0.9875,
+     708.465,
+     42.944585
+    ],
+    [
+     75,
+     0.996,
+     948.18,
+     59.424555
+    ],
+    [
+     100,
+     0.999,
+     1171.22,
+     75.50047500000001
+    ],
+    [
+     150,
+     1.0,
+     1565.85,
+     108.073815
+    ],
+    [
+     200,
+     1.0,
+     1923.995,
+     136.80289000000002
+    ],
+    [
+     300,
+     1.0,
+     2553.175,
+     195.54244
+    ],
+    [
+     400,
+     1.0,
+     3111.45,
+     249.64727
+    ]
+   ]
+  }
+ },
+ "fresh_refs_fgim": {},
+ "wall_s": {
+  "operator_total": 2.2186813354492188
+ },
+ "eval_entries": "own",
+ "eval_policy": "hnswlib hierarchy search from the exported entry point (HNSW-family outputs, A_results.md M3.0)",
+ "reference": "hnsw",
+ "fresh_rounds": [
+  1,
+  2
+ ],
+ "machine": "cluster",
+ "threads": 16,
+ "merge_threads": 1,
+ "harness_version": "b8e2c31634a5120a",
+ "openmp": true,
+ "platform": "Linux-5.14.0-427.31.1.el9_4.x86_64-x86_64-with-glibc2.34",
+ "tools": {
+  "hm_builds": "${HOME}/mvi_ext/build/hm/builds",
+  "hm_merge": "${HOME}/mvi4/ext_build/hm_merge",
+  "fgim_chain": "${HOME}/mvi4/ext_build/fgim_chain"
+ },
+ "run_dir": "/tmp/mvi_diag_job11/ext",
+ "args": {
+  "src": "sift1m",
+  "n": 50000,
+  "nq": 200,
+  "data_root": "${HOME}/mvi4/data",
+  "order": "random",
+  "R": 2,
+  "operators": "hm_merge,hm_es,fgim_mgraph",
+  "hnsw_M": 16,
+  "hnsw_efc": 100,
+  "hnsw_kernel": "hnswlib",
+  "hm_lambda": 4,
+  "threads": 16,
+  "merge_threads": 16,
+  "fresh_every": "all",
+  "k": 10,
+  "efs": "10,20,30,50,75,100,150,200,300,400",
+  "repeats": 1,
+  "recall_ceiling": 0.995,
+  "ef_max": 3000,
+  "run_dir": "/tmp/mvi_diag_job11/ext",
+  "out": "${SHARED_ROOT}/results/A/cluster/diag/diag_ext_sift50k_R2",
+  "log_dir": "${SHARED_ROOT}/results/A/cluster/diag/logs/ext_job11",
+  "keep_exports": false,
+  "machine": "cluster",
+  "hm_builds": "${HOME}/mvi_ext/build/hm/builds",
+  "hm_merge": "${HOME}/mvi4/ext_build/hm_merge",
+  "fgim_chain": "${HOME}/mvi4/ext_build/fgim_chain",
+  "time_bin": "/usr/bin/time",
+  "perfwrap": "${HOME}/mvi4/bench/tools/perfwrap",
+  "ref_threads": 16,
+  "timing_only": false,
+  "check_ef": 100
+ },
+ "command": "bench/driver/lifecycle_ext.py --src sift1m --n 50000 --R 2 --nq 200 --threads 16 --data_root ${HOME}/mvi4/data --operators hm_merge,hm_es,fgim_mgraph --hm_merge ${HOME}/mvi4/ext_build/hm_merge --fgim_chain ${HOME}/mvi4/ext_build/fgim_chain --perfwrap ${HOME}/mvi4/bench/tools/perfwrap --run_dir /tmp/mvi_diag_job11/ext --log_dir ${SHARED_ROOT}/results/A/cluster/diag/logs/ext_job11 --out ${SHARED_ROOT}/results/A/cluster/diag/diag_ext_sift50k_R2 --machine cluster",
+ "started": "2026-11-07 07:25:17",
+ "load_avg_start": [
+  4.09,
+  32.08,
+  41.56
+ ],
+ "segment_builds": {
+  "tool": "HNSW-Merger builds (their hnswlib 0.8.0 fork addPoint)",
+  "0": {
+   "size": 16667,
+   "build_wall_s": 0.96,
+   "build_dcs": 17562004,
+   "threads": 16,
+   "load_avg": [
+    3.06,
+    32.35,
+    41.69
+   ],
+   "child_wall_s": 1.0275018215179443,
+   "perf_child": {
+    "perfwrap": 1,
+    "ok": true,
+    "wall_s": 1.0001,
+    "cpu_s": 14.7777,
+    "peak_rss_mb": 45.1,
+    "exit": 0,
+    "cycles": 52203940866,
+    "cycles_running_frac": 1.0,
+    "instructions": 5680427411,
+    "instructions_running_frac": 1.0,
+    "l1d_read_miss": 312510827,
+    "l1d_read_miss_running_frac": 1.0,
+    "cache_misses_generic": 211919099,
+    "cache_misses_generic_running_frac": 1.0,
+    "dtlb_load_miss": 222061,
+    "dtlb_load_miss_running_frac": 1.0
+   }
+  },
+  "1": {
+   "size": 16667,
+   "build_wall_s": 0.971,
+   "build_dcs": 17738130,
+   "threads": 16,
+   "load_avg": [
+    3.06,
+    32.35,
+    41.69
+   ],
+   "child_wall_s": 1.0045521259307861,
+   "perf_child": {
+    "perfwrap": 1,
+    "ok": true,
+    "wall_s": 1.0024,
+    "cpu_s": 14.8897,
+    "peak_rss_mb": 45.2,
+    "exit": 0,
+    "cycles": 52170907675,
+    "cycles_running_frac": 1.0,
+    "instructions": 5716743704,
+    "instructions_running_frac": 1.0,
+    "l1d_read_miss": 326865066,
+    "l1d_read_miss_running_frac": 1.0,
+    "cache_misses_generic": 219055966,
+    "cache_misses_generic_running_frac": 1.0,
+    "dtlb_load_miss": 209906,
+    "dtlb_load_miss_running_frac": 1.0
+   }
+  },
+  "2": {
+   "size": 16666,
+   "build_wall_s": 0.96,
+   "build_dcs": 17551701,
+   "threads": 16,
+   "load_avg": [
+    4.09,
+    32.08,
+    41.56
+   ],
+   "child_wall_s": 0.997159481048584,
+   "perf_child": {
+    "perfwrap": 1,
+    "ok": true,
+    "wall_s": 0.995,
+    "cpu_s": 14.7805,
+    "peak_rss_mb": 46.2,
+    "exit": 0,
+    "cycles": 51774249025,
+    "cycles_running_frac": 1.0,
+    "instructions": 5676644527,
+    "instructions_running_frac": 1.0,
+    "l1d_read_miss": 320391221,
+    "l1d_read_miss_running_frac": 1.0,
+    "cache_misses_generic": 213075484,
+    "cache_misses_generic_running_frac": 1.0,
+    "dtlb_load_miss": 180331,
+    "dtlb_load_miss_running_frac": 1.0
+   }
+  }
+ },
+ "finished": "2026-11-07 07:25:19",
+ "H_r": [
+  {
+   "round": 1,
+   "0.9": 1.1105597453385476,
+   "0.95": 1.176049555614969,
+   "0.99": 1.0647174739929464
+  },
+  {
+   "round": 2,
+   "0.9": 1.0624817275114142,
+   "0.95": 1.0642454505877506,
+   "0.99": 1.0811544552077859
+  }
+ ],
+ "H_slope": {
+  "0.9": {
+   "all": -0.04807801782713301,
+   "last_half": -0.04807801782713301
+  },
+  "0.95": {
+   "all": -0.11180410502721819,
+   "last_half": -0.11180410502721819
+  },
+  "0.99": {
+   "all": 0.016436981214839608,
+   "last_half": 0.016436981214839608
+  }
+ },
+ "D_R": {
+  "D_r": {
+   "0.9": 0.08652073642498093,
+   "0.95": 0.1201475031013598,
+   "0.99": 0.07293596460036611
+  }
+ },
+ "fresh_build_cpu_s": 8.165099000000001,
+ "cum_merge_cpu_s": 1.5527,
+ "load_avg_end": [
+  3.84,
+  31.56,
+  41.34
+ ]
+}

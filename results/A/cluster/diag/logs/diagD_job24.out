@@ -1,0 +1,37 @@
+[2026-11-08 22:06:10] job24 on node03; DS=gist1m steps=instr,flat_closure,flat_insert,ext_run,ext_hm_merge,ext_hm_es target=0.9 W=/tmp/mvi_diagD_gist1m_job24; perf_event_paranoid=2
+Model name:                         AMD EPYC 7513 32-Core Processor
+/dev/nvme0n1p1   14T  100G   14T   1% /tmp
+               total        used        free      shared  buff/cache   available
+Mem:             503          13         345           3         151         490
+[2026-11-08 22:06:10] start instr
+[2026-11-08 22:42:13] end instr rc=0 (2163s)
+  saved /tmp/mvi_diagD_gist1m_job24/g/insert_r5.npz (122 MB)
+  insert round 5: 9+5->10 size=1000000 merge_dcs=1,567,724,498 wall=43.1s avgdeg=19.1 rss=15551MB med:dcs@0.9=  7008 med:dcs@0.95= 19248 med:dcs@0.99=   nan | H_med @0.9=0.978 @0.95=1.000 @0.99=nan
+insert done -> ${SHARED_ROOT}/results/A/cluster/diag/gist_rerun/diagD_gist1m_seqR5_instr_insert.json  cum_merge_dcs=7,842,350,231 wall=217.5s  D_R={'D_r_medoid': {'0.9': 0.012207200466754978, '0.95': 0.023609169248820578, '0.99': nan}}
+[2026-11-08 22:42:13] start flat_closure
+[2026-11-09 01:11:42] end flat_closure rc=0 (8969s)
+[01:11:04]   iv d_last: H={'0.9': 0.949, '0.95': 0.715, '0.99': nan} recovery={'0.9': 2.567, '0.95': nan, '0.99': nan} (593s)
+[01:11:42]   iv d_oldest: H={'0.9': 0.985, '0.95': 0.74, '0.99': nan} recovery={'0.9': 1.465, '0.95': nan, '0.99': nan} (631s)
+[01:11:42] -> ${SHARED_ROOT}/results/A/cluster/diag/gist_rerun/diagD_gist1m_seqR5_flat_closure.json
+[2026-11-09 01:11:42] start flat_insert
+[2026-11-09 01:16:51] end flat_insert rc=0 (309s)
+[01:16:51]   counters fresh_common: ef=100 dcs/q=2155 ns/dcs=300.7 off=301.3 per_dcs={'cycles': 1092.95, 'instructions': 1068.27, 'l1d_read_miss': 76.09, 'cache_misses_generic': 24.71, 'dtlb_load_miss': 0.12}
+[01:16:51]   counters merged_common: ef=100 dcs/q=2161 ns/dcs=302.4 off=302.3 per_dcs={'cycles': 1099.13, 'instructions': 1068.37, 'l1d_read_miss': 76.09, 'cache_misses_generic': 24.83, 'dtlb_load_miss': 0.14}
+[01:16:51] -> ${SHARED_ROOT}/results/A/cluster/diag/gist_rerun/diagD_gist1m_seqR5_flat_insert.json
+[2026-11-09 01:16:51] start ext_run
+[2026-11-09 01:42:11] end ext_run rc=0 (1520s)
+  hm_es round 5: 9+5->10 size=1000000 merge cpu=27.5s wall=27.5s rss=11094MB avgdeg=9.46 dcs@0.9=  7627 dcs@0.95= 12785 dcs@0.99=   nan R@3000=0.9874 | H @0.9=1.737 @0.95=1.566 @0.99=nan load=[1.61, 17.37, 24.49]
+hm_es done -> ${SHARED_ROOT}/results/A/cluster/diag/gist_rerun/diagD_gist1m_seqR5_ext_hm_es.json cum_merge_cpu=132.5s D_R={'D_r': {'0.9': 0.49633530367042483, '0.95': 0.4035139983920871, '0.99': nan}} slope={'0.9': {'all': 0.12678345572466704, 'last_half': 0.09944344989635855}, '0.95': {'all': 0.09103296843730956, 'last_half': 0.04973427953716587}, '0.99': {'all': -0.006217432018601168, 'last_half': nan}}
+  [hm_es total 319s, rss=11093MB, load=[1.19, 13.95, 22.78]]
+[2026-11-09 01:42:11] start ext_hm_merge
+[2026-11-09 02:26:32] end ext_hm_merge rc=0 (2661s)
+[02:25:45]   iv d_oldest: H={'0.9': 1.3, '0.95': 1.234, '0.99': nan} recovery={'0.9': 0.278, '0.95': 0.195, '0.99': nan} (175s) deg=13.6 capped=0
+[02:26:31]   identity rewrite H={'0.9': 1.416, '0.95': 1.291, '0.99': nan} (must equal H0)
+[02:26:31] -> ${SHARED_ROOT}/results/A/cluster/diag/gist_rerun/diagD_gist1m_seqR5_ext_hm_merge.json
+[2026-11-09 02:26:32] start ext_hm_es
+[2026-11-09 03:09:27] end ext_hm_es rc=0 (2575s)
+[03:08:48]   iv d_oldest: H={'0.9': 1.599, '0.95': 1.453, '0.99': nan} recovery={'0.9': 0.192, '0.95': 0.199, '0.99': nan} (162s) deg=9.5 capped=0
+[03:09:27]   identity rewrite H={'0.9': 1.741, '0.95': 1.565, '0.99': nan} (must equal H0)
+[03:09:27] -> ${SHARED_ROOT}/results/A/cluster/diag/gist_rerun/diagD_gist1m_seqR5_ext_hm_es.json
+1.1M	${SHARED_ROOT}/results/A/cluster/diag/gist_rerun
+[2026-11-09 03:09:27] done

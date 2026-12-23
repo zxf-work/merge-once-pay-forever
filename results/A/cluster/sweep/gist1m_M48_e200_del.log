@@ -1,0 +1,42 @@
+loaded gist1m n0=1000000 n_ext=1000000 d=960 dtype=float32 nq=1000 R=5 p=0.0 pattern=uniform update=none consolidate=fresh threads=32 machine=cluster load+simulate 2.7s
+  fresh[flat] r1 live=333334 build 213.1s dcs@0.9=2004 @0.95=2903
+  insert r1 matched to base (topup) deg 49.4 (target 49.5, repruned 45.9, raw 49.4): H@0.9=1.023 H@0.95=1.008 unr=942
+insert r1: live=333334 merge 120.7s cpu/fresh=0.57 H@0.9=1.023 H@0.95=1.008 rss=7807MB
+  fresh[flat] r2 live=500001 build 338.2s dcs@0.9=2282 @0.95=3486
+  insert r2 matched to base (topup) deg 49.8 (target 49.8, repruned 46.6, raw 49.8): H@0.9=1.027 H@0.95=1.030 unr=1512
+insert r2: live=500001 merge 126.2s cpu/fresh=0.37 H@0.9=1.027 H@0.95=1.030 rss=9760MB
+  fresh[flat] r3 live=666668 build 468.6s dcs@0.9=2597 @0.95=3936
+  insert r3 matched to base (topup) deg 50.0 (target 50.0, repruned 46.9, raw 50.0): H@0.9=1.005 H@0.95=1.008 unr=2098
+insert r3: live=666668 merge 124.7s cpu/fresh=0.27 H@0.9=1.005 H@0.95=1.007 rss=11604MB
+  fresh[flat] r4 live=833334 build 598.7s dcs@0.9=2839 @0.95=4300
+  insert r4 matched to base (topup) deg 50.1 (target 50.1, repruned 47.1, raw 50.1): H@0.9=1.010 H@0.95=1.006 unr=2731
+insert r4: live=833334 merge 130.2s cpu/fresh=0.22 H@0.9=1.009 H@0.95=1.007 rss=13453MB
+  fresh[flat] r5 live=1000000 build 725.1s dcs@0.9=3019 @0.95=4582
+  insert r5 matched to base (topup) deg 50.2 (target 50.2, repruned 47.2, raw 50.2): H@0.9=0.988 H@0.95=0.989 unr=3382
+insert r5: live=1000000 merge 128.5s cpu/fresh=0.18 H@0.9=0.986 H@0.95=0.991 rss=15300MB
+  closure r1 matched to base (topup) deg 49.5 (target 49.5, repruned 47.4, raw 50.7): H@0.9=1.270 H@0.95=1.227 unr=960
+closure r1: live=333334 merge 17.5s cpu/fresh=0.08 H@0.9=1.277 H@0.95=1.239 rss=15300MB
+  closure r2 matched to base (topup) deg 49.8 (target 49.8, repruned 49.3, raw 52.2): H@0.9=1.420 H@0.95=1.386 unr=1483
+closure r2: live=500001 merge 27.5s cpu/fresh=0.08 H@0.9=1.437 H@0.95=1.398 rss=15300MB
+  closure r3 matched to base (truncate) deg 50.0 (target 50.0, repruned 51.1, raw 53.5): H@0.9=1.497 H@0.95=1.436 unr=2200
+closure r3: live=666668 merge 39.6s cpu/fresh=0.08 H@0.9=1.513 H@0.95=1.451 rss=15300MB
+  closure r4 matched to base (truncate) deg 50.1 (target 50.1, repruned 52.8, raw 54.7): H@0.9=1.541 H@0.95=1.569 unr=3168
+closure r4: live=833334 merge 48.5s cpu/fresh=0.08 H@0.9=1.573 H@0.95=1.561 rss=15300MB
+  closure r5 matched to base (truncate) deg 50.2 (target 50.2, repruned 54.3, raw 55.8): H@0.9=1.543 H@0.95=1.629 unr=4224
+closure r5: live=1000000 merge 56.0s cpu/fresh=0.08 H@0.9=1.563 H@0.95=1.596 rss=15300MB
+  fresh[hnsw] r1 live=333334 build 127.6s dcs@0.9=2181 @0.95=3260
+hnsw_insert r1: live=333334 merge 73.4s cpu/fresh=0.57 H@0.9=1.026 H@0.95=1.031 rss=15300MB
+  fresh[hnsw] r2 live=500001 build 193.3s dcs@0.9=2535 @0.95=3987
+hnsw_insert r2: live=500001 merge 66.8s cpu/fresh=0.34 H@0.9=1.018 H@0.95=1.017 rss=15300MB
+  fresh[hnsw] r3 live=666668 build 252.9s dcs@0.9=2853 @0.95=4648
+hnsw_insert r3: live=666668 merge 60.7s cpu/fresh=0.24 H@0.9=1.009 H@0.95=1.026 rss=15300MB
+  fresh[hnsw] r4 live=833334 build 312.9s dcs@0.9=3168 @0.95=5192
+hnsw_insert r4: live=833334 merge 61.2s cpu/fresh=0.19 H@0.9=0.980 H@0.95=0.996 rss=15300MB
+  fresh[hnsw] r5 live=1000000 build 382.4s dcs@0.9=3290 @0.95=5449
+hnsw_insert r5: live=1000000 merge 60.9s cpu/fresh=0.16 H@0.9=0.983 H@0.95=1.005 rss=15300MB
+lucene_rule r1: live=333334 merge 46.0s cpu/fresh=0.36 H@0.9=1.065 H@0.95=1.126 rss=15300MB
+lucene_rule r2: live=500001 merge 43.8s cpu/fresh=0.22 H@0.9=1.128 H@0.95=1.128 rss=15300MB
+lucene_rule r3: live=666668 merge 40.1s cpu/fresh=0.15 H@0.9=1.083 H@0.95=1.119 rss=15300MB
+lucene_rule r4: live=833334 merge 43.7s cpu/fresh=0.13 H@0.9=1.105 H@0.95=1.152 rss=15300MB
+lucene_rule r5: live=1000000 merge 40.4s cpu/fresh=0.10 H@0.9=1.100 H@0.95=1.148 rss=15300MB
+wrote ${SHARED_ROOT}/results/A/cluster/sweep/gist1m_M48_e200_del.json

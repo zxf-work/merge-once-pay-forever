@@ -1,0 +1,4 @@
+$ ${HOME}/mvi_ext/build/hm/hm_merge igtm ${HOME}/mvi_ext/runs/f1/sift1m_n100000_r1/hm_A.hnsw ${HOME}/mvi_ext/runs/f1/sift1m_n100000_r1/hm_B.hnsw 128 ${HOME}/mvi_ext/runs/f1/sift1m_n100000_r1/hm_igtm --lambda 4 --labelmap ${HOME}/mvi_ext/runs/f1/sift1m_n100000_r1/labelmap.i64
+loaded A n=50000 maxlevel=3, B n=50000 maxlevel=3, M=16 efc=100 threads=8
+time for new layer: 0.044739
+{"method": "igtm", "lambda": 4, "alpha": 1.050, "threads": 8, "merge_wall_s": 5.4421, "merge_cpu_s": 5.4418, "merge_dcs": 46390789, "peak_rss_mb": 191.2, "n": 100000, "edges_l0": 1049741, "maxlevel": 3, "entry": 8890, "n_a": 50000, "n_b": 50000}

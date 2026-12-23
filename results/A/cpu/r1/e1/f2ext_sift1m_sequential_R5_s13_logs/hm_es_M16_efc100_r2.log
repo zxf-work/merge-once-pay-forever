@@ -1,0 +1,8 @@
+$ ${HOME}/mvi_ext/build/hm/hm_merge es ${HOME}/mvi_r1/runs/ext_sift1m_R5_s13/hm_M16_efc100/hm_es_r1.theirs.hnsw ${HOME}/mvi_r1/runs/ext_sift1m_R5_s13/hm_M16_efc100/leaf_2.hnsw 128 ${HOME}/mvi_r1/runs/ext_sift1m_R5_s13/hm_M16_efc100/hm_es_r2 --lambda 4 --labelmap ${HOME}/mvi_r1/runs/ext_sift1m_R5_s13/labelmap.i64 --save_theirs ${HOME}/mvi_r1/runs/ext_sift1m_R5_s13/hm_M16_efc100/hm_es_r2.theirs.hnsw
+loaded A n=333334 maxlevel=4, B n=166667 maxlevel=4, M=16 efc=100 threads=8
+time for new layer: 0.147732
+Join set size: 31161
+time for computeJoinSet: 0.344076
+time for addPoint in join set: 2.604779
+time for addPoint in non-join set: 17.169196
+{"method": "es", "lambda": 4, "alpha": 1.050, "threads": 8, "merge_wall_s": 20.2748, "merge_cpu_s": 20.2735, "merge_dcs": 126677060, "peak_rss_mb": 870.2, "n": 500001, "edges_l0": 9200791, "maxlevel": 4, "entry": 488991, "n_a": 333334, "n_b": 166667}

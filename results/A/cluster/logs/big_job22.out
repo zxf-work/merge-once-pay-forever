@@ -1,0 +1,273 @@
+[11:34:04] job22 on node03; datasets: msmarco100m
+Filesystem                 Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1              14T  100G   14T   1% /tmp
+shared-storage:/shared  900T   70T  831T   8% /shared
+[11:34:04] WARN ${HOME}/mvi6/data symlink missing
+[11:34:04] vm sampler every 60s -> ${SHARED_ROOT}/logs/big_job22_vm.log
+[11:34:04] == stage msmarco100m -> /tmp/mvi_job22/data/msmarco100m  (n=100000000)
+[11:36:57] shard 00 ok (3604848768 B)
+[11:37:22] shard 03 ok (4066207872 B)
+[11:37:57] shard 05 ok (3818895488 B)
+[11:38:08] shard 04 ok (3844892800 B)
+[11:38:31] shard 06 ok (3531712640 B)
+[11:39:07] shard 07 ok (3478284416 B)
+[11:39:19] shard 02 ok (3887368320 B)
+[11:39:55] shard 01 ok (4076988544 B)
+[11:41:10] shard 09 ok (3747762304 B)
+[11:41:14] shard 08 ok (3586437248 B)
+[11:41:37] shard 10 ok (3195453568 B)
+[11:43:02] shard 13 ok (4049709184 B)
+[11:43:33] shard 11 ok (3698800768 B)
+[11:44:08] shard 15 ok (4168190080 B)
+[11:44:49] shard 18 ok (4816185472 B)
+[11:45:30] shard 17 ok (4876624000 B)
+[11:45:32] shard 14 ok (3988713600 B)
+[11:46:34] shard 12 ok (4447985792 B)
+[11:47:19] shard 20 ok (4181756032 B)
+[11:47:52] shard 21 ok (3864598656 B)
+[11:48:28] shard 23 ok (4144601216 B)
+[11:48:42] shard 16 ok (4823203968 B)
+[11:49:07] shard 19 ok (4147257472 B)
+[11:49:39] shard 22 ok (4152211584 B)
+[11:51:20] shard 24 ok (4077410432 B)
+[11:51:30] shard 26 ok (3708475520 B)
+[11:51:44] shard 25 ok (3935699072 B)
+[11:53:49] shard 27 ok (3997059200 B)
+[11:53:57] shard 29 ok (4051959936 B)
+[11:55:07] shard 31 ok (4009166976 B)
+[11:55:13] shard 32 ok (3780325504 B)
+[11:55:34] shard 28 ok (4080951424 B)
+[11:55:46] shard 33 ok (3504220288 B)
+[11:55:58] shard 30 ok (4453171328 B)
+[11:56:21] shard 34 ok (3796791424 B)
+[11:58:10] shard 36 ok (3719923840 B)
+[11:58:52] shard 39 ok (3641043072 B)
+[11:58:59] shard 35 ok (3744258176 B)
+[11:59:41] shard 38 ok (3718310016 B)
+[12:00:25] shard 41 ok (3991924864 B)
+[12:00:44] shard 37 ok (3606401152 B)
+[12:01:06] shard 40 ok (3803199616 B)
+[12:02:05] shard 42 ok (4010016896 B)
+[12:04:25] shard 45 ok (3496648832 B)
+[12:10:33] shard 46 ok (3133761664 B)
+[12:12:49] shard 44 ok (3811252352 B)
+[12:12:50] shard 43 ok (3460200576 B)
+[12:13:54] shard 51 ok (3857090688 B)
+[12:14:34] shard 47 ok (3460243584 B)
+[12:14:57] shard 49 ok (3749421184 B)
+[12:17:49] shard 48 ok (3867015296 B)
+[12:18:18] shard 52 ok (3781429376 B)
+[12:19:30] shard 50 ok (4961955968 B)
+[12:19:30] sub-phase download_msmarco100m: 2726s
+shards ok, rows 101273443
+17,992,395/100,010,000 rows  30s  1223 MB/s in
+34,877,416/100,010,000 rows  60s  1187 MB/s in
+49,356,154/100,010,000 rows  90s  1119 MB/s in
+62,627,690/100,010,000 rows  120s  1064 MB/s in
+76,430,807/100,010,000 rows  151s  1040 MB/s in
+90,891,980/100,010,000 rows  181s  1030 MB/s in
+done base 100000000 x 1024 float16 -> /tmp/mvi_job22/data/msmarco100m/base.f16bin; queries 10000 float32 -> /tmp/mvi_job22/data/msmarco100m/query.fbin; 206s
+[12:23:00] sub-phase convert_msmarco100m: 208s
+text_gt: base /tmp/mvi_job22/data/msmarco100m/base.f16bin n=100,000,000 d=1024 float16; queries 1000; k=100; block=2,000,000; threads=64
+  2,000,000/100,000,000 rows  6s (convert 0s, knn 6s)  eta 288s
+  4,000,000/100,000,000 rows  11s (convert 0s, knn 11s)  eta 276s
+  6,000,000/100,000,000 rows  16s (convert 0s, knn 16s)  eta 257s
+  8,000,000/100,000,000 rows  22s (convert 1s, knn 21s)  eta 249s
+  10,000,000/100,000,000 rows  27s (convert 1s, knn 26s)  eta 244s
+  12,000,000/100,000,000 rows  32s (convert 1s, knn 31s)  eta 237s
+  14,000,000/100,000,000 rows  38s (convert 1s, knn 36s)  eta 230s
+  16,000,000/100,000,000 rows  43s (convert 1s, knn 41s)  eta 224s
+  18,000,000/100,000,000 rows  48s (convert 1s, knn 46s)  eta 216s
+  20,000,000/100,000,000 rows  53s (convert 2s, knn 51s)  eta 211s
+  22,000,000/100,000,000 rows  59s (convert 2s, knn 57s)  eta 208s
+  24,000,000/100,000,000 rows  64s (convert 2s, knn 62s)  eta 201s
+  26,000,000/100,000,000 rows  68s (convert 2s, knn 66s)  eta 193s
+  28,000,000/100,000,000 rows  73s (convert 2s, knn 71s)  eta 189s
+  30,000,000/100,000,000 rows  79s (convert 2s, knn 77s)  eta 185s
+  32,000,000/100,000,000 rows  85s (convert 3s, knn 82s)  eta 181s
+  34,000,000/100,000,000 rows  92s (convert 3s, knn 89s)  eta 179s
+  36,000,000/100,000,000 rows  98s (convert 3s, knn 95s)  eta 175s
+  38,000,000/100,000,000 rows  104s (convert 3s, knn 101s)  eta 169s
+  40,000,000/100,000,000 rows  109s (convert 3s, knn 105s)  eta 163s
+  42,000,000/100,000,000 rows  114s (convert 4s, knn 110s)  eta 157s
+  44,000,000/100,000,000 rows  119s (convert 4s, knn 115s)  eta 151s
+  46,000,000/100,000,000 rows  125s (convert 4s, knn 121s)  eta 146s
+  48,000,000/100,000,000 rows  130s (convert 4s, knn 126s)  eta 141s
+  50,000,000/100,000,000 rows  135s (convert 4s, knn 131s)  eta 135s
+  52,000,000/100,000,000 rows  142s (convert 4s, knn 137s)  eta 131s
+  54,000,000/100,000,000 rows  148s (convert 5s, knn 143s)  eta 126s
+  56,000,000/100,000,000 rows  153s (convert 5s, knn 148s)  eta 120s
+  58,000,000/100,000,000 rows  159s (convert 5s, knn 154s)  eta 115s
+  60,000,000/100,000,000 rows  164s (convert 5s, knn 158s)  eta 109s
+  62,000,000/100,000,000 rows  169s (convert 5s, knn 164s)  eta 104s
+  64,000,000/100,000,000 rows  175s (convert 6s, knn 169s)  eta 98s
+  66,000,000/100,000,000 rows  181s (convert 6s, knn 176s)  eta 93s
+  68,000,000/100,000,000 rows  187s (convert 6s, knn 181s)  eta 88s
+  70,000,000/100,000,000 rows  193s (convert 6s, knn 186s)  eta 83s
+  72,000,000/100,000,000 rows  198s (convert 6s, knn 192s)  eta 77s
+  74,000,000/100,000,000 rows  203s (convert 6s, knn 196s)  eta 71s
+  76,000,000/100,000,000 rows  208s (convert 7s, knn 201s)  eta 66s
+  78,000,000/100,000,000 rows  215s (convert 7s, knn 208s)  eta 61s
+  80,000,000/100,000,000 rows  221s (convert 7s, knn 214s)  eta 55s
+  82,000,000/100,000,000 rows  226s (convert 7s, knn 219s)  eta 50s
+  84,000,000/100,000,000 rows  232s (convert 7s, knn 224s)  eta 44s
+  86,000,000/100,000,000 rows  237s (convert 8s, knn 230s)  eta 39s
+  88,000,000/100,000,000 rows  243s (convert 8s, knn 235s)  eta 33s
+  90,000,000/100,000,000 rows  249s (convert 8s, knn 241s)  eta 28s
+  92,000,000/100,000,000 rows  254s (convert 8s, knn 246s)  eta 22s
+  94,000,000/100,000,000 rows  260s (convert 8s, knn 251s)  eta 17s
+  96,000,000/100,000,000 rows  265s (convert 9s, knn 256s)  eta 11s
+  98,000,000/100,000,000 rows  270s (convert 9s, knn 261s)  eta 6s
+  100,000,000/100,000,000 rows  277s (convert 9s, knn 267s)  eta 0s
+GT_DONE {"convert_s": 9.1, "knn_s": 267.3, "rescore_s": 0.4, "total_s": 276.9, "queries_reordered_by_rescore": 16, "base": "/tmp/mvi_job22/data/msmarco100m/base.f16bin", "queries": "/tmp/mvi_job22/data/msmarco100m/query.fbin", "n": 100000000, "d": 1024, "dtype": "float16", "nq": 1000, "k": 100, "block": 2000000, "threads": 64, "margin": 16, "out": "/tmp/mvi_job22/data/msmarco100m/gt.q1000.k100.ibin", "format": "int32 nq, int32 k, uint32 ids, float32 squared L2"}
+[12:27:57] sub-phase gt_msmarco100m: 285s
+[12:27:57] phase stage_msmarco100m: 3233s
+header /tmp/mvi_job22/data/msmarco100m/base.f16bin [100000000, 1024] ok
+header /tmp/mvi_job22/data/msmarco100m/query.fbin [10000, 1024] ok
+header /tmp/mvi_job22/data/msmarco100m/gt.q1000.k100.ibin [1000, 100] ok
+[12:27:59] phase gate_msmarco100m: 2s
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   14T  291G   14T   3% /tmp
+191G	/tmp/mvi_job22/data/msmarco100m
+[12:27:59] CMD: python -m bench.driver.lifecycle --src raw --base $WORK/data/msmarco100m/base.f16bin --queries $WORK/data/msmarco100m/query.fbin --gt $WORK/data/msmarco100m/gt.q1000.k100.ibin --dtype float16 --hnsw_external --n 100000000 --nq 1000 --order random --schedule sequential --R 5 --operators hnsw_insert --seed_frac 0.05 --refine 0 --fresh_every proto --eval_entries both --repeats 1 --data_root $WORK/data --out $WORK/out/big_msmarco100m_sequential_R5 --trace $WORK/out/traces/big_msmarco100m_sequential_R5_hnsw_insert --snapshot none --threads 64 --machine cluster --step_log --thp_disable --region_of ${SHARED_ROOT}/results/A/cluster/region_of/msmarco100m/region_of.npy
++ python -m bench.driver.lifecycle --src raw --base $WORK/data/msmarco100m/base.f16bin --queries $WORK/data/msmarco100m/query.fbin --gt $WORK/data/msmarco100m/gt.q1000.k100.ibin --dtype float16 --hnsw_external --n 100000000 --nq 1000 --order random --schedule sequential --R 5 --operators hnsw_insert --seed_frac 0.05 --refine 0 --fresh_every proto --eval_entries both --repeats 1 --data_root $WORK/data --out $WORK/out/big_msmarco100m_sequential_R5 --trace $WORK/out/traces/big_msmarco100m_sequential_R5_hnsw_insert --snapshot none --threads 64 --machine cluster --step_log --thp_disable --region_of ${SHARED_ROOT}/results/A/cluster/region_of/msmarco100m/region_of.npy --estimate --d 1024
+[2026-11-09 12:27:59] thp_disable: ok (PR_GET_THP_DISABLE=1)
+peak RSS estimate: src=raw n=100,000,000 d=1024 dtype=float16 R=32 threads=64 operators=hnsw_insert hnsw_M=16 hnsw_external=True snapshot=none node_stats_sample=100000 free_leaves=True
+  vectors                                190.7 GB   n x d x 2 B (float16)
+  hnswlib                                 60.3 GB   3 live x n x (8 (external) + 8M + 80) B (M=16; hnsw_insert)
+  hnswlib visited lists                   11.9 GB   64 threads x 2n B
+  ground truth / queries                   4.0 GB   knn_blocked block 2^20 x d x 4 B + Q, gt
+  trace node stats (sampled)               0.8 GB   degrees + in_degrees + present = 9n B
+  python + faiss + numpy baseline          0.5 GB   
+  TOTAL                                  268.3 GB   (request ~1.2x in slurm)
+[2026-11-09 12:28:00] thp_disable: ok (PR_GET_THP_DISABLE=1)
+loaded raw n=100000000 d=1024 dtype=float16 nq=1000 in 187.3s; order=random schedule=sequential L=6 R=5; machine=cluster threads=64 openmp=True visit=bitset hnsw_external=True rss=197260MB harness=ce0e54900089d0df
+history: r1:0+1->6(16666667+16666667) r2:6+2->7(33333334+16666667) r3:7+3->8(50000001+16666667) r4:8+4->9(66666668+16666666) r5:9+5->10(83333334+16666666)
+region_of.npy reused (K=25000) in 5.2s
+[2026-11-09 12:58:07] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job22
+[2026-11-09 13:28:07] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job22
+segment builds [hnsw]: 6 x ~16666667 dcs=196,445,755,220 wall=3806.8s
+[2026-11-09 13:44:43] step perf hnsw_insert r1 begin rss=241778MB
+[2026-11-09 13:44:43] step perf hnsw_insert r1 end wall=0.0s user=0.0s sys=0.0s majflt=0 minflt=134 rss=241778MB peak=241842MB
+[2026-11-09 13:44:43] step prov hnsw_insert r1 begin rss=241778MB
+[2026-11-09 13:44:43] step prov hnsw_insert r1 end wall=0.0s user=0.0s sys=0.0s majflt=0 minflt=7 rss=241778MB peak=241842MB
+[2026-11-09 13:44:47] hnsw_insert r1 merge done wall=595.5s
+[2026-11-09 13:44:47] step evaluate hnsw_insert r1 (gt+medoid+policies) begin rss=236377MB
+[2026-11-09 13:44:47] step gt gid=6 n=33333334 begin rss=236377MB
+[2026-11-09 13:49:33] step gt gid=6 n=33333334 end wall=286.1s user=6170.1s sys=1467.9s majflt=62 minflt=50122966 rss=236397MB peak=246637MB
+[2026-11-09 13:49:33] step eval gid=6 policy=own begin rss=236397MB
+[2026-11-09 13:51:05] step eval gid=6 policy=own end wall=91.7s user=80.7s sys=10.9s majflt=0 minflt=8928018 rss=236397MB peak=246637MB
+[2026-11-09 13:51:05] step medoid gid=6 n=33333334 begin rss=236397MB
+[2026-11-09 13:58:07] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job22
+[2026-11-09 14:00:52] step medoid gid=6 n=33333334 end wall=587.5s user=213.3s sys=374.1s majflt=0 minflt=213055674 rss=236398MB peak=248685MB
+[2026-11-09 14:00:52] step eval gid=6 policy=medoid begin rss=236398MB
+[2026-11-09 14:02:07] step eval gid=6 policy=medoid end wall=75.2s user=73.6s sys=1.5s majflt=0 minflt=1029782 rss=236398MB peak=248685MB
+[2026-11-09 14:02:07] step evaluate hnsw_insert r1 (gt+medoid+policies) end wall=1040.5s user=6537.7s sys=1854.4s majflt=62 minflt=273136474 rss=236398MB peak=248685MB
+  hnsw_insert round 1: 0+1->6 size=33333334 merge_dcs=31,512,758,238 wall=595.5s avgdeg=16.1 rss=248685MB dcs@0.9=   588 dcs@0.95=   936 dcs@0.99=  7966
+[2026-11-09 14:02:08] step trace hnsw_insert r1 begin rss=236398MB
+[2026-11-09 14:02:29] step trace hnsw_insert r1 end wall=21.6s user=21.2s sys=1.8s majflt=0 minflt=938089 rss=236410MB peak=248685MB
+[2026-11-09 14:11:54] step perf hnsw_insert r2 begin rss=242024MB
+[2026-11-09 14:11:54] step perf hnsw_insert r2 end wall=0.0s user=0.0s sys=0.0s majflt=0 minflt=0 rss=242024MB peak=248685MB
+[2026-11-09 14:11:54] step prov hnsw_insert r2 begin rss=242024MB
+[2026-11-09 14:11:54] step prov hnsw_insert r2 end wall=0.0s user=0.0s sys=0.0s majflt=0 minflt=0 rss=242024MB peak=248685MB
+[2026-11-09 14:11:58] hnsw_insert r2 merge done wall=565.3s
+[2026-11-09 14:11:58] step evaluate hnsw_insert r2 (gt+medoid+policies) begin rss=236623MB
+[2026-11-09 14:11:58] step gt gid=7 n=50000001 begin rss=236623MB
+[2026-11-09 14:19:14] step gt gid=7 n=50000001 end wall=436.2s user=9359.7s sys=2207.2s majflt=0 minflt=79337225 rss=236626MB peak=248685MB
+[2026-11-09 14:19:14] step eval gid=7 policy=own begin rss=236626MB
+[2026-11-09 14:20:56] step eval gid=7 policy=own end wall=102.2s user=60.9s sys=41.3s majflt=0 minflt=19878591 rss=236626MB peak=248685MB
+[2026-11-09 14:20:56] step medoid gid=7 n=50000001 begin rss=236626MB
+[2026-11-09 14:28:07] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job22
+[2026-11-09 14:35:49] step medoid gid=7 n=50000001 end wall=893.1s user=360.7s sys=532.4s majflt=0 minflt=332707591 rss=236626MB peak=248913MB
+[2026-11-09 14:35:49] step eval gid=7 policy=medoid begin rss=236626MB
+[2026-11-09 14:36:56] step eval gid=7 policy=medoid end wall=67.0s user=55.1s sys=11.9s majflt=0 minflt=5685342 rss=236626MB peak=248913MB
+[2026-11-09 14:36:56] step evaluate hnsw_insert r2 (gt+medoid+policies) end wall=1498.5s user=9836.4s sys=2792.8s majflt=0 minflt=437609146 rss=236626MB peak=248913MB
+[2026-11-09 14:36:57] step fresh build hnsw gid=7 n=50000001 begin rss=236626MB
+[2026-11-09 14:58:07] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job22
+[2026-11-09 15:00:33] step fresh build hnsw gid=7 n=50000001 end wall=1416.5s user=88022.2s sys=336.8s majflt=0 minflt=29291965 rss=254196MB peak=254762MB
+[2026-11-09 15:00:33] step eval gid=7 policy=own begin rss=254196MB
+[2026-11-09 15:01:33] step eval gid=7 policy=own end wall=59.8s user=58.7s sys=1.0s majflt=0 minflt=241507 rss=254196MB peak=254762MB
+[2026-11-09 15:01:33] step eval gid=7 policy=medoid begin rss=254196MB
+[2026-11-09 15:02:33] step eval gid=7 policy=medoid end wall=59.7s user=58.0s sys=1.7s majflt=0 minflt=266167 rss=254196MB peak=254762MB
+  fresh[hnsw]@round2: size=50000001 build_dcs=88,976,900,762 wall=1416.5s edges=762,430,420 dcs@0.9=   648 dcs@0.95=  1034 dcs@0.99= 17507 rss=254762MB
+  hnsw_insert round 2: 6+2->7 size=50000001 merge_dcs=29,947,760,737 wall=565.3s avgdeg=15.6 rss=248913MB dcs@0.9=   580 dcs@0.95=   930 dcs@0.99=  7378 | H_own @0.9=0.895 @0.95=0.899 @0.99=0.421 / H_med @0.9=0.885 @0.95=0.878 @0.99=0.421
+[2026-11-09 15:02:44] step trace hnsw_insert r2 begin rss=237782MB
+[2026-11-09 15:03:05] step trace hnsw_insert r2 end wall=21.1s user=20.5s sys=2.5s majflt=0 minflt=1153094 rss=237783MB peak=254762MB
+[2026-11-09 15:11:27] step perf hnsw_insert r3 begin rss=242994MB
+[2026-11-09 15:11:27] step perf hnsw_insert r3 end wall=0.0s user=0.0s sys=0.0s majflt=0 minflt=0 rss=242994MB peak=254762MB
+[2026-11-09 15:11:27] step prov hnsw_insert r3 begin rss=242994MB
+[2026-11-09 15:11:27] step prov hnsw_insert r3 end wall=0.0s user=0.0s sys=0.0s majflt=0 minflt=0 rss=242994MB peak=254762MB
+[2026-11-09 15:11:31] hnsw_insert r3 merge done wall=502.0s
+[2026-11-09 15:11:31] step evaluate hnsw_insert r3 (gt+medoid+policies) begin rss=237593MB
+[2026-11-09 15:11:31] step gt gid=8 n=66666668 begin rss=237593MB
+[2026-11-09 15:20:20] step gt gid=8 n=66666668 end wall=529.1s user=11518.0s sys=2429.6s majflt=4 minflt=105937120 rss=237595MB peak=254762MB
+[2026-11-09 15:20:20] step eval gid=8 policy=own begin rss=237595MB
+[2026-11-09 15:21:32] step eval gid=8 policy=own end wall=71.6s user=50.0s sys=21.6s majflt=0 minflt=18662347 rss=237595MB peak=254762MB
+[2026-11-09 15:21:32] step medoid gid=8 n=66666668 begin rss=237595MB
+[2026-11-09 15:28:07] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job22
+[2026-11-09 15:39:19] step medoid gid=8 n=66666668 end wall=1067.3s user=397.9s sys=669.3s majflt=0 minflt=431342565 rss=237595MB peak=254762MB
+[2026-11-09 15:39:19] step eval gid=8 policy=medoid begin rss=237595MB
+[2026-11-09 15:40:11] step eval gid=8 policy=medoid end wall=52.3s user=50.1s sys=2.2s majflt=0 minflt=1618985 rss=237595MB peak=254762MB
+[2026-11-09 15:40:11] step evaluate hnsw_insert r3 (gt+medoid+policies) end wall=1720.4s user=12016.1s sys=3122.8s majflt=4 minflt=557561182 rss=237595MB peak=254762MB
+  hnsw_insert round 3: 7+3->8 size=66666668 merge_dcs=29,033,182,603 wall=502.0s avgdeg=15.2 rss=254762MB dcs@0.9=   582 dcs@0.95=   960 dcs@0.99=  9658
+[2026-11-09 15:40:12] step trace hnsw_insert r3 begin rss=237595MB
+[2026-11-09 15:40:40] step trace hnsw_insert r3 end wall=28.4s user=27.8s sys=2.8s majflt=0 minflt=1291185 rss=237604MB peak=254762MB
+[2026-11-09 15:48:40] step perf hnsw_insert r4 begin rss=242818MB
+[2026-11-09 15:48:40] step perf hnsw_insert r4 end wall=0.0s user=0.0s sys=0.0s majflt=0 minflt=3 rss=242818MB peak=254762MB
+[2026-11-09 15:48:40] step prov hnsw_insert r4 begin rss=242818MB
+[2026-11-09 15:48:40] step prov hnsw_insert r4 end wall=0.0s user=0.0s sys=0.0s majflt=0 minflt=5 rss=242818MB peak=254762MB
+[2026-11-09 15:48:44] hnsw_insert r4 merge done wall=479.7s
+[2026-11-09 15:48:44] step evaluate hnsw_insert r4 (gt+medoid+policies) begin rss=237416MB
+[2026-11-09 15:48:44] step gt gid=9 n=83333334 begin rss=237416MB
+[2026-11-09 15:58:07] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job22
+[2026-11-09 15:59:24] step gt gid=9 n=83333334 end wall=640.0s user=12408.8s sys=2590.7s majflt=0 minflt=148213827 rss=237417MB peak=254762MB
+[2026-11-09 15:59:24] step eval gid=9 policy=own begin rss=237417MB
+[2026-11-09 16:00:20] step eval gid=9 policy=own end wall=55.7s user=46.1s sys=9.6s majflt=0 minflt=3713957 rss=237417MB peak=254762MB
+[2026-11-09 16:00:20] step medoid gid=9 n=83333334 begin rss=237417MB
+[2026-11-09 16:23:32] step medoid gid=9 n=83333334 end wall=1392.2s user=581.4s sys=810.8s majflt=0 minflt=511841285 rss=237417MB peak=254762MB
+[2026-11-09 16:23:32] step eval gid=9 policy=medoid begin rss=237417MB
+[2026-11-09 16:24:24] step eval gid=9 policy=medoid end wall=51.8s user=47.5s sys=4.3s majflt=0 minflt=3331914 rss=237417MB peak=254762MB
+[2026-11-09 16:24:24] step evaluate hnsw_insert r4 (gt+medoid+policies) end wall=2139.7s user=13083.8s sys=3415.3s majflt=0 minflt=667101139 rss=237417MB peak=254762MB
+  hnsw_insert round 4: 8+4->9 size=83333334 merge_dcs=28,381,598,056 wall=479.7s avgdeg=14.9 rss=254762MB dcs@0.9=   590 dcs@0.95=   975 dcs@0.99=   nan
+[2026-11-09 16:24:24] step trace hnsw_insert r4 begin rss=237417MB
+[2026-11-09 16:24:56] step trace hnsw_insert r4 end wall=32.0s user=32.2s sys=2.4s majflt=0 minflt=1374334 rss=237426MB peak=254762MB
+[2026-11-09 16:28:08] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job22
+[2026-11-09 16:32:29] step perf hnsw_insert r5 begin rss=242640MB
+[2026-11-09 16:32:29] step perf hnsw_insert r5 end wall=0.0s user=0.0s sys=0.0s majflt=0 minflt=3 rss=242640MB peak=254762MB
+[2026-11-09 16:32:29] step prov hnsw_insert r5 begin rss=242640MB
+[2026-11-09 16:32:29] step prov hnsw_insert r5 end wall=0.0s user=0.0s sys=0.0s majflt=0 minflt=6 rss=242640MB peak=254762MB
+[2026-11-09 16:32:33] hnsw_insert r5 merge done wall=452.7s
+[2026-11-09 16:32:33] step evaluate hnsw_insert r5 (gt+medoid+policies) begin rss=237239MB
+[2026-11-09 16:32:33] step eval gid=10 policy=own begin rss=237239MB
+[2026-11-09 16:33:22] step eval gid=10 policy=own end wall=48.5s user=48.1s sys=0.4s majflt=0 minflt=158907 rss=237239MB peak=254762MB
+[2026-11-09 16:33:22] step medoid gid=10 n=100000000 begin rss=237239MB
+[2026-11-09 16:58:08] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job22
+[2026-11-09 17:00:05] step medoid gid=10 n=100000000 end wall=1603.4s user=590.5s sys=1012.8s majflt=0 minflt=607630477 rss=237239MB peak=254762MB
+[2026-11-09 17:00:05] step eval gid=10 policy=medoid begin rss=237239MB
+[2026-11-09 17:00:56] step eval gid=10 policy=medoid end wall=50.6s user=48.8s sys=1.8s majflt=0 minflt=1196514 rss=237239MB peak=254762MB
+[2026-11-09 17:00:56] step evaluate hnsw_insert r5 (gt+medoid+policies) end wall=1702.5s user=687.4s sys=1015.0s majflt=0 minflt=608985899 rss=237239MB peak=254762MB
+[2026-11-09 17:00:57] step fresh build hnsw gid=10 n=100000000 begin rss=237239MB
+[2026-11-09 17:28:08] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job22
+[2026-11-09 17:41:50] step fresh build hnsw gid=10 n=100000000 end wall=2453.2s user=153611.3s sys=710.9s majflt=0 minflt=30419955 rss=271049MB peak=271429MB
+[2026-11-09 17:41:50] step eval gid=10 policy=own begin rss=271049MB
+[2026-11-09 17:42:41] step eval gid=10 policy=own end wall=51.3s user=51.0s sys=0.3s majflt=0 minflt=93878 rss=271049MB peak=271429MB
+[2026-11-09 17:42:41] step eval gid=10 policy=medoid begin rss=271049MB
+[2026-11-09 17:43:33] step eval gid=10 policy=medoid end wall=52.3s user=52.0s sys=0.3s majflt=0 minflt=117677 rss=271049MB peak=271429MB
+  fresh[hnsw]@round5: size=100000000 build_dcs=163,875,182,946 wall=2453.2s edges=1,396,078,310 dcs@0.9=   623 dcs@0.95=  1041 dcs@0.99=   nan rss=271429MB
+  hnsw_insert round 5: 9+5->10 size=100000000 merge_dcs=27,824,509,800 wall=452.7s avgdeg=14.6 rss=254762MB dcs@0.9=   578 dcs@0.95=   972 dcs@0.99=   nan | H_own @0.9=0.929 @0.95=0.934 @0.99=nan / H_med @0.9=0.884 @0.95=1.007 @0.99=nan
+[2026-11-09 17:43:49] step trace hnsw_insert r5 begin rss=238994MB
+[2026-11-09 17:44:27] step trace hnsw_insert r5 end wall=38.2s user=38.7s sys=2.3s majflt=0 minflt=1100594 rss=238994MB peak=271429MB
+hnsw_insert done -> /tmp/mvi_job22/out/big_msmarco100m_sequential_R5_hnsw_insert.json  cum_merge_dcs=146,699,809,434 wall=2595.1s  D_R={'D_r': {'0.9': -0.0882221995756074, '0.95': -0.08360418538649528, '0.99': nan}, 'D_r_medoid': {'0.9': -0.11560721055536394, '0.95': -0.0572305334041458, '0.99': nan}}
+[17:45:18] phase run: 19039s
+[17:45:18] CMD exit 0
+[17:45:18] cleanup (rc=0): du of everything
+191G	/tmp/mvi_job22/data
+399M	/tmp/mvi_job22/out
+0	/tmp/mvi_job22/raw
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   14T  291G   14T   3% /tmp
+[17:45:19] out size: 417782336 B
+[17:45:24] phase copy_project: 5s
+[17:45:25] WARN cpu rsync failed (results are still in /shared if small)
+[17:45:25] phase copy_cpu: 1s
+[17:45:25] removed /tmp/mvi_job22

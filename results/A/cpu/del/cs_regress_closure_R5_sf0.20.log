@@ -1,0 +1,12 @@
+loaded sift1m n0=1000000 n_ext=1000000 d=128 dtype=float32 nq=1000 R=5 p=0.0 pattern=uniform update=none consolidate=fresh threads=16 machine=cpu load+simulate 3.1s
+  fresh[flat] r1 live=333334 build 14.9s dcs@0.9=652 @0.95=964
+closure r1: live=333334 merge 2.9s cpu/fresh=0.19 H@0.9=1.244 H@0.95=1.195 rss=1398MB
+  fresh[flat] r2 live=500001 build 24.7s dcs@0.9=757 @0.95=1104
+closure r2: live=500001 merge 4.7s cpu/fresh=0.19 H@0.9=1.279 H@0.95=1.267 rss=1723MB
+  fresh[flat] r3 live=666668 build 33.8s dcs@0.9=781 @0.95=1163
+closure r3: live=666668 merge 6.5s cpu/fresh=0.19 H@0.9=1.374 H@0.95=1.383 rss=2021MB
+  fresh[flat] r4 live=833334 build 43.2s dcs@0.9=825 @0.95=1205
+closure r4: live=833334 merge 8.4s cpu/fresh=0.19 H@0.9=1.384 H@0.95=1.418 rss=2316MB
+  fresh[flat] r5 live=1000000 build 52.6s dcs@0.9=840 @0.95=1233
+closure r5: live=1000000 merge 9.9s cpu/fresh=0.18 H@0.9=1.431 H@0.95=1.451 rss=2617MB
+wrote results/A/cpu/del/cs_regress_closure_R5_sf0.20.json

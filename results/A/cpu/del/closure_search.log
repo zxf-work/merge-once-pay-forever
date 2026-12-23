@@ -1,0 +1,36 @@
+=== 2026-11-07 19:11:37 cs_regress_closure_R5_sf0.20
+=== 2026-11-07 19:17:04 cs_regress_closure_R5_sf0.20 exit=0
+=== 2026-11-07 19:17:04 cs_sift1m_R10_sf0.20_b4
+=== 2026-11-07 19:26:10 cs_sift1m_R10_sf0.20_b4 exit=0
+=== 2026-11-07 19:26:10 cs_sift1m_R10_sf0.20_b8
+=== 2026-11-07 19:35:21 cs_sift1m_R10_sf0.20_b8 exit=0
+=== 2026-11-07 19:35:21 cs_sift1m_R10_sf0.20_b16
+=== 2026-11-07 19:44:23 cs_sift1m_R10_sf0.20_b16 exit=0
+=== 2026-11-07 19:44:23 cs_sift1m_R5_sf0.20_b4
+=== 2026-11-07 19:49:48 cs_sift1m_R5_sf0.20_b4 exit=0
+=== 2026-11-07 19:49:48 cs_sift1m_R5_sf0.20_b8
+=== 2026-11-07 19:55:20 cs_sift1m_R5_sf0.20_b8 exit=0
+=== 2026-11-07 19:55:20 cs_sift1m_R5_sf0.20_b16
+=== 2026-11-07 20:00:50 cs_sift1m_R5_sf0.20_b16 exit=0
+=== 2026-11-07 20:00:50 closure_search cpu done
+cov_rc=0
+=== 2026-11-07 20:11:52 cov1_sift1m_R5_closure
+=== 2026-11-07 20:17:24 cov1_sift1m_R5_closure exit=0
+=== 2026-11-07 20:17:24 cov1_sift1m_R5_cs_b8
+=== 2026-11-07 20:23:00 cov1_sift1m_R5_cs_b8 exit=0
+=== 2026-11-07 20:23:00 cov1_sift1m_R5_cs_b32
+=== 2026-11-07 20:28:49 cov1_sift1m_R5_cs_b32 exit=0
+=== 2026-11-07 20:28:49 cov1_sift1m_R10_closure
+=== 2026-11-07 20:38:03 cov1_sift1m_R10_closure exit=0
+=== 2026-11-07 20:38:03 cov1_sift1m_R10_cs_b8
+=== 2026-11-07 20:47:23 cov1_sift1m_R10_cs_b8 exit=0
+=== 2026-11-07 20:47:23 cov1_sift1m_R10_cs_b32
+=== 2026-11-07 20:57:06 cov1_sift1m_R10_cs_b32 exit=0
+=== 2026-11-07 20:57:06 cov2_sift1m_R5_cs_b32
+=== 2026-11-07 21:03:06 cov2_sift1m_R5_cs_b32 exit=0
+=== 2026-11-07 21:03:06 cover ablation done; resuming C6 campaign
+=== 2026-11-07 21:17:52 gist_R10_closure_cov0
+=== 2026-11-07 21:56:30 gist_R10_closure_cov0 exit=0
+=== 2026-11-07 21:56:30 gist_R10_cs_b8_cov1
+=== 2026-11-07 22:35:37 gist_R10_cs_b8_cov1 exit=0
+=== 2026-11-07 22:35:37 gist pair done; restarting C6 campaign

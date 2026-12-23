@@ -1,0 +1,6 @@
+$ ${HOME}/mvi_ext/build/hm/builds /tmp/mvi_f2time_job10/run/logs/hm_build_leaf2_M16_efc100.cfg
+fvecs_read: /tmp/mvi_f2time_job10/run/X_perm.fvecs
+loaded base vectors: 1000000 vectors of dimension 960
+Processed 400000 items.
+[24.053 s] build index (dataset size = 333334 - 500001)
+distance calls = 302792654

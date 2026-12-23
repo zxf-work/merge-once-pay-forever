@@ -1,0 +1,9 @@
+$ ${HOME}/mvi_ext/build/hm/hm_merge cgtm ${HOME}/mvi_ext/runs/f1/sift1m_n1000000_r1/hm_A.hnsw ${HOME}/mvi_ext/runs/f1/sift1m_n1000000_r1/hm_B.hnsw 128 ${HOME}/mvi_ext/runs/f1/sift1m_n1000000_r1/hm_cgtm --lambda 4 --labelmap ${HOME}/mvi_ext/runs/f1/sift1m_n1000000_r1/labelmap.i64
+loaded A n=500000 maxlevel=4, B n=500000 maxlevel=4, M=16 efc=100 threads=8
+time for new layer: 0.453376
+[log] Index merge process 200000 / 1000000, time 11.931999
+[log] Index merge process 400000 / 1000000, time 20.889889
+[log] Index merge process 600000 / 1000000, time 32.285987
+[log] Index merge process 800000 / 1000000, time 49.092197
+[log] Index merge process 1000000 / 1000000, time 87.963089
+{"method": "cgtm", "lambda": 4, "alpha": 1.050, "threads": 8, "merge_wall_s": 87.9637, "merge_cpu_s": 87.9559, "merge_dcs": 584895383, "peak_rss_mb": 1803.0, "n": 1000000, "edges_l0": 12907869, "maxlevel": 4, "entry": 163052, "n_a": 500000, "n_b": 500000}

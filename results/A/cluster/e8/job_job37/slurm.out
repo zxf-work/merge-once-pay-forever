@@ -1,0 +1,381 @@
+[16:12:47] job37 on node08; datasets: bigann100m
+Filesystem                 Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1              14T  100G   14T   1% /tmp
+shared-storage:/shared  900T   76T  825T   9% /shared
+[16:12:47] progress guard: CMD must start within 7200s
+[16:12:47] == stage bigann100m -> /tmp/mvi_job37/data/bigann100m  (n=100000000)
+[16:13:15] local copy ok: bigann100m/base.u8bin <- ${SHARED_ROOT}/data/bigann/bigann_base.100M.u8bin (12800000008 bytes, md5 de32f00be4c35f890aacb8fcc7736f2f)
+[16:13:15] local copy ok: bigann100m/query.public.10K.u8bin <- ${SHARED_ROOT}/data/bigann/query.public.10K.u8bin (1280008 bytes, md5 21575e95e90b03110e1f2307fed90aba)
+[16:13:15] local copy ok: bigann100m/GT_100M_bigann-100M <- ${SHARED_ROOT}/data/bigann/GT_100M_bigann-100M (8000008 bytes, md5 79478dc157ac2193f588fa83cf23865d)
+[16:13:15] staged bigann100m from local copy ${SHARED_ROOT}/data
+[16:13:15] phase stage_bigann100m: 28s
+base header [100000000, 128] (n ignored, reading 100000000 rows)
+queries (10000, 128) gt (10000, 100) k 100
+  2,000,000/100,000,000 rows  29s
+  4,000,000/100,000,000 rows  58s
+  6,000,000/100,000,000 rows  88s
+  8,000,000/100,000,000 rows  123s
+  10,000,000/100,000,000 rows  152s
+  12,000,000/100,000,000 rows  182s
+  14,000,000/100,000,000 rows  213s
+  16,000,000/100,000,000 rows  241s
+  18,000,000/100,000,000 rows  268s
+  20,000,000/100,000,000 rows  297s
+  22,000,000/100,000,000 rows  326s
+  24,000,000/100,000,000 rows  353s
+  26,000,000/100,000,000 rows  389s
+  28,000,000/100,000,000 rows  419s
+  30,000,000/100,000,000 rows  448s
+  32,000,000/100,000,000 rows  475s
+  34,000,000/100,000,000 rows  501s
+  36,000,000/100,000,000 rows  530s
+  38,000,000/100,000,000 rows  571s
+  40,000,000/100,000,000 rows  597s
+  42,000,000/100,000,000 rows  625s
+  44,000,000/100,000,000 rows  651s
+  46,000,000/100,000,000 rows  679s
+  48,000,000/100,000,000 rows  709s
+  50,000,000/100,000,000 rows  742s
+  52,000,000/100,000,000 rows  769s
+  54,000,000/100,000,000 rows  797s
+  56,000,000/100,000,000 rows  825s
+  58,000,000/100,000,000 rows  852s
+  60,000,000/100,000,000 rows  880s
+  62,000,000/100,000,000 rows  910s
+  64,000,000/100,000,000 rows  936s
+  66,000,000/100,000,000 rows  966s
+  68,000,000/100,000,000 rows  994s
+  70,000,000/100,000,000 rows  1020s
+  72,000,000/100,000,000 rows  1048s
+  74,000,000/100,000,000 rows  1074s
+  76,000,000/100,000,000 rows  1101s
+  78,000,000/100,000,000 rows  1128s
+  80,000,000/100,000,000 rows  1155s
+  82,000,000/100,000,000 rows  1181s
+  84,000,000/100,000,000 rows  1209s
+  86,000,000/100,000,000 rows  1238s
+  88,000,000/100,000,000 rows  1265s
+  90,000,000/100,000,000 rows  1292s
+  92,000,000/100,000,000 rows  1320s
+  94,000,000/100,000,000 rows  1346s
+  96,000,000/100,000,000 rows  1374s
+  98,000,000/100,000,000 rows  1407s
+  100,000,000/100,000,000 rows  1433s
+GT id overlap: top-k 0.999930  top-10 0.999880  max rel dist diff 0.00e+00
+VERDICT PASS
+[16:37:48] phase gate_bigann100m: 1473s
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   14T  112G   14T   1% /tmp
+0	/tmp/mvi_job37/data/bigann
+12G	/tmp/mvi_job37/data/bigann100m
+[16:37:48] CMD: python -m bench.driver.lifecycle --src bigann100m --n 100000000 --order random --schedule tiered_capped --n_segments 40 --max_segment 10000000 --fresh_every all --final_shared plain,0.9 --operators hnsw_insert --eval_entries own --repeats 1 --snapshot none --threads 64 --nq 1000 --data_root $WORK/data --machine cluster --per_query $WORK/out/pq --order_seed 11 --out $WORK/out/e8_bigann100m_tc10m_L40_hnsw_insert.json ; python bench/driver/lifecycle_del.py --src bigann100m --n 100000000 --dtype uint8 --schedule tiered_capped --n_segments 40 --max_segment 10000000 --fresh_every all --final_shared plain,0.9 --del_frac 0 --operators lucene_rule --lucene_join_ef 48 --tag_suffix _b48 --threads 64 --nq 1000 --data_root $WORK/data --machine cluster --per_query $WORK/out/pq --order_seed 11 --out $WORK/out/e8_bigann100m_tc10m_L40_lucene_rule_b48.json ; python bench/driver/lifecycle_ext.py --src bigann100m --n 100000000 --schedule tiered_capped --n_segments 40 --max_segment 10000000 --fresh_every all --final_shared plain,0.9 --threads 64 --merge_threads 64 --operators hm_merge --nq 1000 --data_root $WORK/data --machine cluster --per_query $WORK/out/pq --order_seed 11 --run_dir $WORK/f2run --out $WORK/out/f2ext/e8_bigann100m_tc10m_L40
+numa: interleave over 2 nodes; single-thread timing on core 1
+loaded bigann100m n=100000000 d=128 dtype=uint8 nq=1000 in 15.4s; order=random order_seed=11 seed_all=None schedule=tiered_capped L=40 R=30; machine=cluster threads=64 openmp=True visit=bitset hnsw_external=False rss=14150MB harness=5a7ad7d03bef71ff
+history: r1:0+1->40(2500000+2500000) r2:2+3->41(2500000+2500000) r3:40+41->42(5000000+5000000) r4:4+5->43(2500000+2500000) r5:6+7->44(2500000+2500000) r6:43+44->45(5000000+5000000) r7:8+9->46(2500000+2500000) r8:10+11->47(2500000+2500000) r9:46+47->48(5000000+5000000) r10:12+13->49(2500000+2500000) r11:14+15->50(2500000+2500000) r12:49+50->51(5000000+5000000) r13:16+17->52(2500000+2500000) r14:18+19->53(2500000+2500000) r15:52+53->54(5000000+5000000) r16:20+21->55(2500000+2500000) r17:22+23->56(2500000+2500000) r18:55+56->57(5000000+5000000) r19:24+25->58(2500000+2500000) r20:26+27->59(2500000+2500000) r21:58+59->60(5000000+5000000) r22:28+29->61(2500000+2500000) r23:30+31->62(2500000+2500000) r24:61+62->63(5000000+5000000) r25:32+33->64(2500000+2500000) r26:34+35->65(2500000+2500000) r27:64+65->66(5000000+5000000) r28:36+37->67(2500000+2500000) r29:38+39->68(2500000+2500000) r30:67+68->69(5000000+5000000)
+capped: max_segment=10000000 final k=10 sizes=[10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000, 10000000] rounds=[3, 6, 9, 12, 15, 18, 21, 24, 27, 30] in-loop fresh=[1, 2, 4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 19, 20, 22, 23, 25, 26, 28, 29]
+[2026-11-20 17:07:48] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job37
+segment builds [hnsw]: 40 x ~2500000 dcs=247,697,381,031 wall=1977.5s
+  fresh[hnsw]@round1: size=5000000 build_dcs=13,183,845,731 wall=116.1s edges=107,095,301 dcs@0.9=  1229 dcs@0.95=  1840 dcs@0.99=  4561 rss=66499MB
+  hnsw_insert round 1: 0+1->40 size=5000000 merge_dcs=6,997,309,119 wall=66.5s avgdeg=21.4 rss=65472MB dcs@0.9=  1247 dcs@0.95=  1900 dcs@0.99=  4503 | H_own @0.9=1.015 @0.95=1.033 @0.99=0.987
+  fresh[hnsw]@round2: size=5000000 build_dcs=13,183,711,098 wall=116.9s edges=107,069,862 dcs@0.9=  1190 dcs@0.95=  1835 dcs@0.99=  4618 rss=67040MB
+  hnsw_insert round 2: 2+3->41 size=5000000 merge_dcs=7,012,643,092 wall=66.7s avgdeg=21.4 rss=66499MB dcs@0.9=  1196 dcs@0.95=  1866 dcs@0.99=  4664 | H_own @0.9=1.005 @0.95=1.017 @0.99=1.010
+  hnsw_insert round 3: 40+41->42 size=10000000 merge_dcs=14,803,963,520 wall=103.5s avgdeg=21.5 rss=67805MB dcs@0.9=  1456 dcs@0.95=  2384 dcs@0.99=  6095
+  fresh[hnsw]@round4: size=5000000 build_dcs=13,176,913,353 wall=116.8s edges=107,115,366 dcs@0.9=  1177 dcs@0.95=  1815 dcs@0.99=  4660 rss=67903MB
+  hnsw_insert round 4: 4+5->43 size=5000000 merge_dcs=7,003,441,817 wall=66.8s avgdeg=21.4 rss=67805MB dcs@0.9=  1189 dcs@0.95=  1866 dcs@0.99=  4536 | H_own @0.9=1.011 @0.95=1.028 @0.99=0.973
+  fresh[hnsw]@round5: size=5000000 build_dcs=13,168,276,921 wall=116.7s edges=107,096,938 dcs@0.9=  1215 dcs@0.95=  1894 dcs@0.99=  4634 rss=68225MB
+  hnsw_insert round 5: 6+7->44 size=5000000 merge_dcs=7,004,001,075 wall=67.2s avgdeg=21.4 rss=67903MB dcs@0.9=  1166 dcs@0.95=  1871 dcs@0.99=  4704 | H_own @0.9=0.959 @0.95=0.988 @0.99=1.015
+  hnsw_insert round 6: 43+44->45 size=10000000 merge_dcs=14,841,192,030 wall=103.5s avgdeg=21.5 rss=68995MB dcs@0.9=  1392 dcs@0.95=  2280 dcs@0.99=  5782
+  fresh[hnsw]@round7: size=5000000 build_dcs=13,165,862,915 wall=116.7s edges=107,104,105 dcs@0.9=  1192 dcs@0.95=  1869 dcs@0.99=  4592 rss=69064MB
+  hnsw_insert round 7: 8+9->46 size=5000000 merge_dcs=7,002,788,439 wall=66.8s avgdeg=21.4 rss=68995MB dcs@0.9=  1173 dcs@0.95=  1839 dcs@0.99=  4881 | H_own @0.9=0.984 @0.95=0.984 @0.99=1.063
+  fresh[hnsw]@round8: size=5000000 build_dcs=13,167,964,635 wall=116.7s edges=107,086,406 dcs@0.9=  1243 dcs@0.95=  1921 dcs@0.99=  4448 rss=69248MB
+  hnsw_insert round 8: 10+11->47 size=5000000 merge_dcs=7,003,283,065 wall=67.0s avgdeg=21.4 rss=69064MB dcs@0.9=  1186 dcs@0.95=  1815 dcs@0.99=  4339 | H_own @0.9=0.954 @0.95=0.945 @0.99=0.976
+[2026-11-20 17:37:48] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job37
+  hnsw_insert round 9: 46+47->48 size=10000000 merge_dcs=14,835,107,568 wall=104.1s avgdeg=21.5 rss=70066MB dcs@0.9=  1409 dcs@0.95=  2244 dcs@0.99=  5942
+  fresh[hnsw]@round10: size=5000000 build_dcs=13,168,476,735 wall=116.2s edges=107,073,112 dcs@0.9=  1212 dcs@0.95=  1878 dcs@0.99=  4364 rss=70071MB
+  hnsw_insert round 10: 12+13->49 size=5000000 merge_dcs=6,997,639,771 wall=67.1s avgdeg=21.4 rss=70066MB dcs@0.9=  1227 dcs@0.95=  1872 dcs@0.99=  4621 | H_own @0.9=1.013 @0.95=0.997 @0.99=1.059
+  fresh[hnsw]@round11: size=5000000 build_dcs=13,184,882,826 wall=116.2s edges=107,094,749 dcs@0.9=  1156 dcs@0.95=  1832 dcs@0.99=  4646 rss=70258MB
+  hnsw_insert round 11: 14+15->50 size=5000000 merge_dcs=7,002,567,464 wall=66.6s avgdeg=21.4 rss=70071MB dcs@0.9=  1172 dcs@0.95=  1843 dcs@0.99=  5034 | H_own @0.9=1.014 @0.95=1.006 @0.99=1.084
+  hnsw_insert round 12: 49+50->51 size=10000000 merge_dcs=14,829,115,139 wall=104.2s avgdeg=21.5 rss=71213MB dcs@0.9=  1415 dcs@0.95=  2272 dcs@0.99=  5551
+  fresh[hnsw]@round13: size=5000000 build_dcs=13,186,283,583 wall=116.3s edges=107,136,138 dcs@0.9=  1239 dcs@0.95=  1869 dcs@0.99=  4705 rss=71267MB
+  hnsw_insert round 13: 16+17->52 size=5000000 merge_dcs=7,001,122,964 wall=66.9s avgdeg=21.4 rss=71213MB dcs@0.9=  1190 dcs@0.95=  1825 dcs@0.99=  4370 | H_own @0.9=0.960 @0.95=0.977 @0.99=0.929
+  fresh[hnsw]@round14: size=5000000 build_dcs=13,186,040,261 wall=116.4s edges=107,107,981 dcs@0.9=  1174 dcs@0.95=  1820 dcs@0.99=  4392 rss=71326MB
+  hnsw_insert round 14: 18+19->53 size=5000000 merge_dcs=7,003,196,857 wall=66.6s avgdeg=21.4 rss=71267MB dcs@0.9=  1198 dcs@0.95=  1853 dcs@0.99=  4540 | H_own @0.9=1.020 @0.95=1.018 @0.99=1.034
+  hnsw_insert round 15: 52+53->54 size=10000000 merge_dcs=14,842,046,371 wall=103.9s avgdeg=21.5 rss=72298MB dcs@0.9=  1423 dcs@0.95=  2303 dcs@0.99=  5868
+  fresh[hnsw]@round16: size=5000000 build_dcs=13,168,979,829 wall=116.3s edges=107,087,315 dcs@0.9=  1190 dcs@0.95=  1827 dcs@0.99=  4494 rss=72341MB
+  hnsw_insert round 16: 20+21->55 size=5000000 merge_dcs=6,998,869,091 wall=67.0s avgdeg=21.4 rss=72298MB dcs@0.9=  1185 dcs@0.95=  1850 dcs@0.99=  4449 | H_own @0.9=0.996 @0.95=1.013 @0.99=0.990
+  fresh[hnsw]@round17: size=5000000 build_dcs=13,182,223,901 wall=117.1s edges=107,101,058 dcs@0.9=  1173 dcs@0.95=  1828 dcs@0.99=  4498 rss=72411MB
+  hnsw_insert round 17: 22+23->56 size=5000000 merge_dcs=7,002,579,406 wall=66.7s avgdeg=21.4 rss=72341MB dcs@0.9=  1192 dcs@0.95=  1862 dcs@0.99=  5091 | H_own @0.9=1.016 @0.95=1.018 @0.99=1.132
+  hnsw_insert round 18: 55+56->57 size=10000000 merge_dcs=14,836,986,813 wall=105.1s avgdeg=21.5 rss=73455MB dcs@0.9=  1427 dcs@0.95=  2240 dcs@0.99=  5452
+[2026-11-20 18:07:48] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job37
+  fresh[hnsw]@round19: size=5000000 build_dcs=13,161,745,721 wall=116.7s edges=107,093,575 dcs@0.9=  1167 dcs@0.95=  1778 dcs@0.99=  4482 rss=73455MB
+  hnsw_insert round 19: 24+25->58 size=5000000 merge_dcs=7,003,223,318 wall=66.6s avgdeg=21.4 rss=73455MB dcs@0.9=  1186 dcs@0.95=  1834 dcs@0.99=  4498 | H_own @0.9=1.016 @0.95=1.031 @0.99=1.004
+  fresh[hnsw]@round20: size=5000000 build_dcs=13,170,097,210 wall=116.7s edges=107,083,762 dcs@0.9=  1177 dcs@0.95=  1867 dcs@0.99=  4599 rss=73493MB
+  hnsw_insert round 20: 26+27->59 size=5000000 merge_dcs=7,000,568,281 wall=66.9s avgdeg=21.4 rss=73455MB dcs@0.9=  1181 dcs@0.95=  1844 dcs@0.99=  4463 | H_own @0.9=1.003 @0.95=0.988 @0.99=0.970
+  hnsw_insert round 21: 58+59->60 size=10000000 merge_dcs=14,836,090,082 wall=103.9s avgdeg=21.5 rss=74525MB dcs@0.9=  1408 dcs@0.95=  2258 dcs@0.99=  5866
+  fresh[hnsw]@round22: size=5000000 build_dcs=13,170,021,966 wall=116.8s edges=107,117,394 dcs@0.9=  1195 dcs@0.95=  1852 dcs@0.99=  4568 rss=74557MB
+  hnsw_insert round 22: 28+29->61 size=5000000 merge_dcs=7,003,603,907 wall=66.7s avgdeg=21.4 rss=74525MB dcs@0.9=  1183 dcs@0.95=  1891 dcs@0.99=  4798 | H_own @0.9=0.990 @0.95=1.021 @0.99=1.050
+  fresh[hnsw]@round23: size=5000000 build_dcs=13,188,814,755 wall=116.4s edges=107,117,746 dcs@0.9=  1206 dcs@0.95=  1830 dcs@0.99=  4422 rss=74600MB
+  hnsw_insert round 23: 30+31->62 size=5000000 merge_dcs=7,004,902,833 wall=66.7s avgdeg=21.4 rss=74557MB dcs@0.9=  1205 dcs@0.95=  1870 dcs@0.99=  4544 | H_own @0.9=0.999 @0.95=1.022 @0.99=1.028
+  hnsw_insert round 24: 61+62->63 size=10000000 merge_dcs=14,818,472,202 wall=103.4s avgdeg=21.5 rss=75627MB dcs@0.9=  1381 dcs@0.95=  2184 dcs@0.99=  5604
+  fresh[hnsw]@round25: size=5000000 build_dcs=13,178,330,924 wall=116.6s edges=107,085,341 dcs@0.9=  1158 dcs@0.95=  1790 dcs@0.99=  4550 rss=75652MB
+  hnsw_insert round 25: 32+33->64 size=5000000 merge_dcs=7,005,472,677 wall=66.8s avgdeg=21.4 rss=75627MB dcs@0.9=  1122 dcs@0.95=  1776 dcs@0.99=  4483 | H_own @0.9=0.969 @0.95=0.993 @0.99=0.985
+  fresh[hnsw]@round26: size=5000000 build_dcs=13,183,520,396 wall=116.4s edges=107,089,892 dcs@0.9=  1178 dcs@0.95=  1917 dcs@0.99=  4583 rss=75684MB
+  hnsw_insert round 26: 34+35->65 size=5000000 merge_dcs=6,998,330,752 wall=66.8s avgdeg=21.4 rss=75652MB dcs@0.9=  1136 dcs@0.95=  1826 dcs@0.99=  4623 | H_own @0.9=0.965 @0.95=0.952 @0.99=1.009
+  hnsw_insert round 27: 64+65->66 size=10000000 merge_dcs=14,829,207,679 wall=103.9s avgdeg=21.5 rss=76740MB dcs@0.9=  1406 dcs@0.95=  2281 dcs@0.99=  5987
+[2026-11-20 18:37:48] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job37
+  fresh[hnsw]@round28: size=5000000 build_dcs=13,165,069,661 wall=116.3s edges=107,092,012 dcs@0.9=  1192 dcs@0.95=  1835 dcs@0.99=  4661 rss=76775MB
+  hnsw_insert round 28: 36+37->67 size=5000000 merge_dcs=6,995,341,843 wall=67.0s avgdeg=21.4 rss=76740MB dcs@0.9=  1252 dcs@0.95=  1946 dcs@0.99=  4556 | H_own @0.9=1.050 @0.95=1.060 @0.99=0.978
+  fresh[hnsw]@round29: size=5000000 build_dcs=13,167,086,252 wall=116.0s edges=107,076,019 dcs@0.9=  1246 dcs@0.95=  1895 dcs@0.99=  4373 rss=76823MB
+  hnsw_insert round 29: 38+39->68 size=5000000 merge_dcs=7,007,497,627 wall=66.6s avgdeg=21.4 rss=76775MB dcs@0.9=  1206 dcs@0.95=  1819 dcs@0.99=  4496 | H_own @0.9=0.968 @0.95=0.960 @0.99=1.028
+  hnsw_insert round 30: 67+68->69 size=10000000 merge_dcs=14,824,101,748 wall=104.4s avgdeg=21.5 rss=77792MB dcs@0.9=  1481 dcs@0.95=  2420 dcs@0.99=  5761
+  final (a) merged k=10: separate: dcs@0.9=8971 shared_plain: dcs@0.9=nan shared_g0.9: dcs@0.9=12800
+  fresh[hnsw]@round3: size=10000000 build_dcs=27,968,316,577 wall=222.1s edges=215,355,577 dcs@0.9=  1474 dcs@0.95=  2407 dcs@0.99=  5921 rss=77792MB
+  final segment gid=42 r3 size=10000000: H@0.9=0.988 H@0.95=0.990
+  fresh[hnsw]@round6: size=10000000 build_dcs=27,962,272,521 wall=222.0s edges=215,376,165 dcs@0.9=  1400 dcs@0.95=  2241 dcs@0.99=  5836 rss=77792MB
+  final segment gid=45 r6 size=10000000: H@0.9=0.994 H@0.95=1.018
+  fresh[hnsw]@round9: size=10000000 build_dcs=27,933,659,213 wall=222.0s edges=215,355,925 dcs@0.9=  1355 dcs@0.95=  2122 dcs@0.99=  5489 rss=77792MB
+  final segment gid=48 r9 size=10000000: H@0.9=1.040 H@0.95=1.057
+  fresh[hnsw]@round12: size=10000000 build_dcs=27,958,760,819 wall=221.0s edges=215,357,585 dcs@0.9=  1411 dcs@0.95=  2282 dcs@0.99=  6168 rss=77792MB
+  final segment gid=51 r12 size=10000000: H@0.9=1.003 H@0.95=0.995
+  fresh[hnsw]@round15: size=10000000 build_dcs=27,944,884,279 wall=222.7s edges=215,412,508 dcs@0.9=  1421 dcs@0.95=  2296 dcs@0.99=  5940 rss=77792MB
+[2026-11-20 19:07:48] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job37
+  final segment gid=54 r15 size=10000000: H@0.9=1.001 H@0.95=1.003
+  fresh[hnsw]@round18: size=10000000 build_dcs=27,929,787,439 wall=221.7s edges=215,349,003 dcs@0.9=  1386 dcs@0.95=  2220 dcs@0.99=  5362 rss=77792MB
+  final segment gid=57 r18 size=10000000: H@0.9=1.030 H@0.95=1.009
+  fresh[hnsw]@round21: size=10000000 build_dcs=27,948,459,749 wall=222.8s edges=215,357,907 dcs@0.9=  1427 dcs@0.95=  2361 dcs@0.99=  5811 rss=77792MB
+  final segment gid=60 r21 size=10000000: H@0.9=0.987 H@0.95=0.957
+  fresh[hnsw]@round24: size=10000000 build_dcs=27,953,825,065 wall=222.5s edges=215,401,311 dcs@0.9=  1403 dcs@0.95=  2254 dcs@0.99=  5194 rss=77792MB
+  final segment gid=63 r24 size=10000000: H@0.9=0.984 H@0.95=0.969
+  fresh[hnsw]@round27: size=10000000 build_dcs=27,981,762,297 wall=221.7s edges=215,353,811 dcs@0.9=  1414 dcs@0.95=  2265 dcs@0.99=  5739 rss=77792MB
+  final segment gid=66 r27 size=10000000: H@0.9=0.995 H@0.95=1.007
+  fresh[hnsw]@round30: size=10000000 build_dcs=27,956,660,099 wall=222.3s edges=215,353,033 dcs@0.9=  1413 dcs@0.95=  2332 dcs@0.99=  6185 rss=77792MB
+[2026-11-20 19:37:49] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job37
+  final segment gid=69 r30 size=10000000: H@0.9=1.049 H@0.95=1.038
+  fresh[hnsw]@roundfinal_all: size=100000000 build_dcs=331,526,881,536 wall=1137.3s edges=2,180,488,502 dcs@0.9=  2407 dcs@0.95=  4056 dcs@0.99= 13018 rss=77792MB
+  final: H_total@0.9=3.728 H_segments@0.9=3.651 H_erosion@0.9=1.021 | plain: total nan seg nan ero nan | g0.9: total 5.318 seg 5.360 ero 0.992
+hnsw_insert done -> /tmp/mvi_job37/out/e8_bigann100m_tc10m_L40_hnsw_insert.json  cum_merge_dcs=288,344,666,550 wall=2375.7s  D_R={'D_r': {'0.9': -0.0007075952858713245, '0.95': 0.003096336988879596, '0.99': 0.012451557874499563}}
+numa: interleave over 2 nodes; single-thread timing on core 1
+capped: bigann100m n=100000000 d=128 dtype=uint8 nq=1000 L=40 max_segment=10000000 R=30 final k=10 rounds=[3, 6, 9, 12, 15, 18, 21, 24, 27, 30] in-loop fresh=[1, 2, 4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 19, 20, 22, 23, 25, 26, 28, 29] order_seed=11 threads=64 machine=cluster
+history: r1:0+1->40(2500000+2500000) r2:2+3->41(2500000+2500000) r3:40+41->42(5000000+5000000) r4:4+5->43(2500000+2500000) r5:6+7->44(2500000+2500000) r6:43+44->45(5000000+5000000) r7:8+9->46(2500000+2500000) r8:10+11->47(2500000+2500000) r9:46+47->48(5000000+5000000) r10:12+13->49(2500000+2500000) r11:14+15->50(2500000+2500000) r12:49+50->51(5000000+5000000) r13:16+17->52(2500000+2500000) r14:18+19->53(2500000+2500000) r15:52+53->54(5000000+5000000) r16:20+21->55(2500000+2500000) r17:22+23->56(2500000+2500000) r18:55+56->57(5000000+5000000) r19:24+25->58(2500000+2500000) r20:26+27->59(2500000+2500000) r21:58+59->60(5000000+5000000) r22:28+29->61(2500000+2500000) r23:30+31->62(2500000+2500000) r24:61+62->63(5000000+5000000) r25:32+33->64(2500000+2500000) r26:34+35->65(2500000+2500000) r27:64+65->66(5000000+5000000) r28:36+37->67(2500000+2500000) r29:38+39->68(2500000+2500000) r30:67+68->69(5000000+5000000)
+[2026-11-20 20:07:49] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job37
+lucene_rule: 40 leaves built in 1991.3s
+  fresh[hnsw] gid=40 r1 live=5000000 build 118.3s dcs@0.9=1185 @0.95=1843
+lucene_rule r1: 0+1->40 live=5000000 merge 50.7s dcs=4,963,363,343 dcs@0.9=1268 H@0.9=1.070 H@0.95=1.077 rss=67811MB
+  fresh[hnsw] gid=41 r2 live=5000000 build 114.6s dcs@0.9=1178 @0.95=1838
+lucene_rule r2: 2+3->41 live=5000000 merge 51.2s dcs=4,960,776,029 dcs@0.9=1258 H@0.9=1.068 H@0.95=1.049 rss=68416MB
+lucene_rule r3: 40+41->42 live=10000000 merge 79.1s dcs=10,246,612,247 dcs@0.9=1471 rss=70282MB
+  fresh[hnsw] gid=43 r4 live=5000000 build 117.9s dcs@0.9=1160 @0.95=1805
+lucene_rule r4: 4+5->43 live=5000000 merge 50.5s dcs=4,963,925,335 dcs@0.9=1262 H@0.9=1.088 H@0.95=1.108 rss=70282MB
+  fresh[hnsw] gid=44 r5 live=5000000 build 117.2s dcs@0.9=1179 @0.95=1869
+lucene_rule r5: 6+7->44 live=5000000 merge 51.1s dcs=4,955,504,090 dcs@0.9=1258 H@0.9=1.067 H@0.95=1.055 rss=70282MB
+[2026-11-20 20:37:49] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job37
+lucene_rule r6: 43+44->45 live=10000000 merge 85.0s dcs=10,273,044,408 dcs@0.9=1456 rss=71426MB
+  fresh[hnsw] gid=46 r7 live=5000000 build 117.2s dcs@0.9=1189 @0.95=1820
+lucene_rule r7: 8+9->46 live=5000000 merge 51.2s dcs=4,968,392,991 dcs@0.9=1269 H@0.9=1.067 H@0.95=1.086 rss=71426MB
+  fresh[hnsw] gid=47 r8 live=5000000 build 117.2s dcs@0.9=1208 @0.95=1876
+lucene_rule r8: 10+11->47 live=5000000 merge 51.1s dcs=4,961,561,708 dcs@0.9=1292 H@0.9=1.069 H@0.95=1.065 rss=71426MB
+lucene_rule r9: 46+47->48 live=10000000 merge 85.6s dcs=10,268,716,406 dcs@0.9=1446 rss=72613MB
+  fresh[hnsw] gid=49 r10 live=5000000 build 117.8s dcs@0.9=1219 @0.95=1847
+lucene_rule r10: 12+13->49 live=5000000 merge 50.9s dcs=4,969,884,197 dcs@0.9=1302 H@0.9=1.068 H@0.95=1.127 rss=72613MB
+  fresh[hnsw] gid=50 r11 live=5000000 build 117.0s dcs@0.9=1222 @0.95=1844
+lucene_rule r11: 14+15->50 live=5000000 merge 51.0s dcs=4,967,535,270 dcs@0.9=1270 H@0.9=1.039 H@0.95=1.062 rss=72613MB
+lucene_rule r12: 49+50->51 live=10000000 merge 84.6s dcs=10,252,542,949 dcs@0.9=1513 rss=73760MB
+  fresh[hnsw] gid=52 r13 live=5000000 build 117.3s dcs@0.9=1203 @0.95=1846
+lucene_rule r13: 16+17->52 live=5000000 merge 50.6s dcs=4,968,285,884 dcs@0.9=1282 H@0.9=1.066 H@0.95=1.109 rss=73760MB
+  fresh[hnsw] gid=53 r14 live=5000000 build 117.3s dcs@0.9=1198 @0.95=1860
+lucene_rule r14: 18+19->53 live=5000000 merge 50.8s dcs=4,958,645,982 dcs@0.9=1242 H@0.9=1.037 H@0.95=1.022 rss=73760MB
+lucene_rule r15: 52+53->54 live=10000000 merge 86.5s dcs=10,264,803,692 dcs@0.9=1482 rss=74929MB
+  fresh[hnsw] gid=55 r16 live=5000000 build 116.7s dcs@0.9=1184 @0.95=1847
+lucene_rule r16: 20+21->55 live=5000000 merge 50.8s dcs=4,973,364,702 dcs@0.9=1299 H@0.9=1.097 H@0.95=1.118 rss=74929MB
+[2026-11-20 21:07:49] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job37
+  fresh[hnsw] gid=56 r17 live=5000000 build 116.9s dcs@0.9=1118 @0.95=1760
+lucene_rule r17: 22+23->56 live=5000000 merge 50.8s dcs=4,966,878,247 dcs@0.9=1233 H@0.9=1.103 H@0.95=1.084 rss=74929MB
+lucene_rule r18: 55+56->57 live=10000000 merge 84.9s dcs=10,273,751,401 dcs@0.9=1411 rss=76190MB
+  fresh[hnsw] gid=58 r19 live=5000000 build 117.4s dcs@0.9=1220 @0.95=1830
+lucene_rule r19: 24+25->58 live=5000000 merge 50.4s dcs=4,961,840,477 dcs@0.9=1254 H@0.9=1.028 H@0.95=1.101 rss=76190MB
+  fresh[hnsw] gid=59 r20 live=5000000 build 116.8s dcs@0.9=1222 @0.95=1863
+lucene_rule r20: 26+27->59 live=5000000 merge 50.6s dcs=4,962,765,986 dcs@0.9=1233 H@0.9=1.009 H@0.95=1.070 rss=76190MB
+lucene_rule r21: 58+59->60 live=10000000 merge 85.3s dcs=10,251,515,278 dcs@0.9=1497 rss=77365MB
+  fresh[hnsw] gid=61 r22 live=5000000 build 116.4s dcs@0.9=1184 @0.95=1818
+lucene_rule r22: 28+29->61 live=5000000 merge 50.5s dcs=4,964,833,067 dcs@0.9=1245 H@0.9=1.051 H@0.95=1.101 rss=77365MB
+  fresh[hnsw] gid=62 r23 live=5000000 build 116.7s dcs@0.9=1141 @0.95=1823
+lucene_rule r23: 30+31->62 live=5000000 merge 50.7s dcs=4,958,262,898 dcs@0.9=1274 H@0.9=1.116 H@0.95=1.088 rss=77365MB
+lucene_rule r24: 61+62->63 live=10000000 merge 84.4s dcs=10,250,864,668 dcs@0.9=1533 rss=78654MB
+  fresh[hnsw] gid=64 r25 live=5000000 build 116.8s dcs@0.9=1145 @0.95=1823
+lucene_rule r25: 32+33->64 live=5000000 merge 50.8s dcs=4,968,329,385 dcs@0.9=1206 H@0.9=1.053 H@0.95=1.061 rss=78654MB
+  fresh[hnsw] gid=65 r26 live=5000000 build 117.6s dcs@0.9=1220 @0.95=1888
+lucene_rule r26: 34+35->65 live=5000000 merge 50.7s dcs=4,959,763,157 dcs@0.9=1273 H@0.9=1.044 H@0.95=1.038 rss=78654MB
+lucene_rule r27: 64+65->66 live=10000000 merge 85.5s dcs=10,263,439,348 dcs@0.9=1429 rss=79931MB
+[2026-11-20 21:37:49] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job37
+  fresh[hnsw] gid=67 r28 live=5000000 build 117.1s dcs@0.9=1220 @0.95=1934
+lucene_rule r28: 36+37->67 live=5000000 merge 50.6s dcs=4,959,869,875 dcs@0.9=1267 H@0.9=1.039 H@0.95=1.035 rss=79931MB
+  fresh[hnsw] gid=68 r29 live=5000000 build 117.1s dcs@0.9=1218 @0.95=1903
+lucene_rule r29: 38+39->68 live=5000000 merge 50.6s dcs=4,972,543,826 dcs@0.9=1271 H@0.9=1.044 H@0.95=1.057 rss=79931MB
+lucene_rule r30: 67+68->69 live=10000000 merge 86.2s dcs=10,239,391,668 dcs@0.9=1476 rss=81181MB
+  final (a) merged k=10: separate: dcs@0.9=9685 shared_plain: dcs@0.9=nan shared_g0.9: dcs@0.9=13927
+  fresh[hnsw] gid=42 r3 live=10000000 build 225.2s dcs@0.9=1435 @0.95=2310
+  final segment gid=42 r3 size=10000000: H@0.9=1.025 H@0.95=1.042
+  fresh[hnsw] gid=45 r6 live=10000000 build 225.1s dcs@0.9=1386 @0.95=2232
+  final segment gid=45 r6 size=10000000: H@0.9=1.050 H@0.95=1.100
+  fresh[hnsw] gid=48 r9 live=10000000 build 223.5s dcs@0.9=1406 @0.95=2220
+  final segment gid=48 r9 size=10000000: H@0.9=1.029 H@0.95=1.084
+  fresh[hnsw] gid=51 r12 live=10000000 build 236.5s dcs@0.9=1433 @0.95=2253
+[2026-11-20 22:07:49] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job37
+  final segment gid=51 r12 size=10000000: H@0.9=1.055 H@0.95=1.103
+  fresh[hnsw] gid=54 r15 live=10000000 build 223.4s dcs@0.9=1428 @0.95=2294
+  final segment gid=54 r15 size=10000000: H@0.9=1.038 H@0.95=1.073
+  fresh[hnsw] gid=57 r18 live=10000000 build 224.7s dcs@0.9=1395 @0.95=2196
+  final segment gid=57 r18 size=10000000: H@0.9=1.012 H@0.95=1.046
+  fresh[hnsw] gid=60 r21 live=10000000 build 225.8s dcs@0.9=1430 @0.95=2269
+  final segment gid=60 r21 size=10000000: H@0.9=1.047 H@0.95=1.081
+  fresh[hnsw] gid=63 r24 live=10000000 build 224.2s dcs@0.9=1432 @0.95=2279
+  final segment gid=63 r24 size=10000000: H@0.9=1.070 H@0.95=1.087
+  fresh[hnsw] gid=66 r27 live=10000000 build 225.1s dcs@0.9=1415 @0.95=2308
+  final segment gid=66 r27 size=10000000: H@0.9=1.010 H@0.95=1.036
+  fresh[hnsw] gid=69 r30 live=10000000 build 226.2s dcs@0.9=1440 @0.95=2324
+[2026-11-20 22:37:49] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job37
+  final segment gid=69 r30 size=10000000: H@0.9=1.025 H@0.95=1.031
+  fresh[hnsw] gid=-1 rfinal_all live=100000000 build 1153.4s dcs@0.9=2419 @0.95=4174
+  final: H_total@0.9=4.004 H_segments@0.9=3.672 H_erosion@0.9=1.090 | plain: total nan seg nan ero nan | g0.9: total 5.757 seg 5.439 ero 1.059
+lucene_rule done: D_R@0.9=0.053 final H_total@0.9=4.004 H_segments=3.672 H_erosion=1.090
+wrote /tmp/mvi_job37/out/e8_bigann100m_tc10m_L40_lucene_rule_b48.json
+numa: interleave over 2 nodes; single-thread timing on core 1
+capped: max_segment=10000000 L=40 R=30 final k=10 rounds=[3, 6, 9, 12, 15, 18, 21, 24, 27, 30]
+loaded bigann100m n=100000000 d=128 (source uint8, harness float32) nq=1000 in 33.9s; sequential R=30 L=40 order_seed=11 seed_all=None M=16 efc=100 lambda=4 threads=64 merge_threads=64 fresh_rounds=[1, 2, 4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 19, 20, 22, 23, 25, 26, 28, 29] machine=cluster load=[20.57, 49.85, 54.91] harness=5a7ad7d03bef71ff
+history: r1:0+1->40(2500000+2500000) r2:2+3->41(2500000+2500000) r3:40+41->42(5000000+5000000) r4:4+5->43(2500000+2500000) r5:6+7->44(2500000+2500000) r6:43+44->45(5000000+5000000) r7:8+9->46(2500000+2500000) r8:10+11->47(2500000+2500000) r9:46+47->48(5000000+5000000) r10:12+13->49(2500000+2500000) r11:14+15->50(2500000+2500000) r12:49+50->51(5000000+5000000) r13:16+17->52(2500000+2500000) r14:18+19->53(2500000+2500000) r15:52+53->54(5000000+5000000) r16:20+21->55(2500000+2500000) r17:22+23->56(2500000+2500000) r18:55+56->57(5000000+5000000) r19:24+25->58(2500000+2500000) r20:26+27->59(2500000+2500000) r21:58+59->60(5000000+5000000) r22:28+29->61(2500000+2500000) r23:30+31->62(2500000+2500000) r24:61+62->63(5000000+5000000) r25:32+33->64(2500000+2500000) r26:34+35->65(2500000+2500000) r27:64+65->66(5000000+5000000) r28:36+37->67(2500000+2500000) r29:38+39->68(2500000+2500000) r30:67+68->69(5000000+5000000)
+input files ready in /tmp/mvi_job37/f2run (28.3s)
+  hm leaf 0: size=2500000 wall=186.78s cpu=Nones
+  hm leaf 1: size=2500000 wall=186.842s cpu=Nones
+  hm leaf 2: size=2500000 wall=187.071s cpu=Nones
+  hm leaf 3: size=2500000 wall=186.784s cpu=Nones
+[2026-11-20 23:07:49] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job37
+  hm leaf 4: size=2500000 wall=187.555s cpu=Nones
+  hm leaf 5: size=2500000 wall=187.371s cpu=Nones
+  hm leaf 6: size=2500000 wall=186.633s cpu=Nones
+  hm leaf 7: size=2500000 wall=186.739s cpu=Nones
+  hm leaf 8: size=2500000 wall=186.895s cpu=Nones
+  hm leaf 9: size=2500000 wall=186.687s cpu=Nones
+  hm leaf 10: size=2500000 wall=187.796s cpu=Nones
+  hm leaf 11: size=2500000 wall=186.587s cpu=Nones
+  hm leaf 12: size=2500000 wall=187.241s cpu=Nones
+[2026-11-20 23:37:50] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job37
+  hm leaf 13: size=2500000 wall=186.629s cpu=Nones
+  hm leaf 14: size=2500000 wall=186.808s cpu=Nones
+  hm leaf 15: size=2500000 wall=186.723s cpu=Nones
+  hm leaf 16: size=2500000 wall=186.62s cpu=Nones
+  hm leaf 17: size=2500000 wall=187.309s cpu=Nones
+  hm leaf 18: size=2500000 wall=187.28s cpu=Nones
+  hm leaf 19: size=2500000 wall=186.686s cpu=Nones
+  hm leaf 20: size=2500000 wall=186.567s cpu=Nones
+  hm leaf 21: size=2500000 wall=186.734s cpu=Nones
+[2026-11-21 00:07:50] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job37
+  hm leaf 22: size=2500000 wall=186.83s cpu=Nones
+  hm leaf 23: size=2500000 wall=190.453s cpu=Nones
+  hm leaf 24: size=2500000 wall=187.506s cpu=Nones
+  hm leaf 25: size=2500000 wall=186.695s cpu=Nones
+  hm leaf 26: size=2500000 wall=186.755s cpu=Nones
+  hm leaf 27: size=2500000 wall=186.669s cpu=Nones
+  hm leaf 28: size=2500000 wall=186.498s cpu=Nones
+  hm leaf 29: size=2500000 wall=186.684s cpu=Nones
+[2026-11-21 00:37:50] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job37
+  hm leaf 30: size=2500000 wall=186.933s cpu=Nones
+  hm leaf 31: size=2500000 wall=186.696s cpu=Nones
+  hm leaf 32: size=2500000 wall=187.11s cpu=Nones
+  hm leaf 33: size=2500000 wall=186.379s cpu=Nones
+  hm leaf 34: size=2500000 wall=186.74s cpu=Nones
+  hm leaf 35: size=2500000 wall=186.862s cpu=Nones
+  hm leaf 36: size=2500000 wall=186.424s cpu=Nones
+  hm leaf 37: size=2500000 wall=186.781s cpu=Nones
+  hm leaf 38: size=2500000 wall=186.774s cpu=Nones
+[2026-11-21 01:07:50] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job37
+  hm leaf 39: size=2500000 wall=186.618s cpu=Nones
+  ref[hnsw]@round1: size=5000000 build wall=191.8s cpu=12137.0s avgdeg=21.4 dcs@0.9=  1219 dcs@0.95=  1797 dcs@0.99=  4532 R@600=0.9967 load=[34.14, 51.26, 55.4]
+  hm_merge round 1: 0+1->40 size=5000000 merge cpu=1686.0s wall=31.4s rss=61071MB avgdeg=23.28 dcs@0.9=  1518 dcs@0.95=  2405 dcs@0.99=  5656 R@600=0.9965 | H @0.9=1.245 @0.95=1.338 @0.99=1.248 load=[58.14, 58.51, 57.87]
+  ref[hnsw]@round2: size=5000000 build wall=191.7s cpu=12130.8s avgdeg=21.4 dcs@0.9=  1192 dcs@0.95=  1837 dcs@0.99=  4592 R@600=0.9971 load=[38.32, 50.13, 54.44]
+  hm_merge round 2: 2+3->41 size=5000000 merge cpu=1711.9s wall=31.7s rss=61071MB avgdeg=23.28 dcs@0.9=  1427 dcs@0.95=  2192 dcs@0.99=  5694 R@600=0.9971 | H @0.9=1.197 @0.95=1.193 @0.99=1.240 load=[51.72, 54.58, 56.08]
+  hm_merge round 3: 40+41->42 size=10000000 merge cpu=4040.2s wall=71.6s rss=61071MB avgdeg=24.62 dcs@0.9=  2088 dcs@0.95=  3254 dcs@0.99=  8364 R@900=0.9968 load=[58.04, 55.85, 55.96]
+  ref[hnsw]@round4: size=5000000 build wall=192.0s cpu=12139.3s avgdeg=21.4 dcs@0.9=  1153 dcs@0.95=  1804 dcs@0.99=  4705 R@600=0.9969 load=[28.01, 44.34, 51.54]
+  hm_merge round 4: 4+5->43 size=5000000 merge cpu=1702.5s wall=31.5s rss=63202MB avgdeg=23.29 dcs@0.9=  1476 dcs@0.95=  2227 dcs@0.99=  5094 R@600=0.9975 | H @0.9=1.280 @0.95=1.234 @0.99=1.083 load=[34.44, 48.7, 53.37]
+  ref[hnsw]@round5: size=5000000 build wall=191.8s cpu=12131.2s avgdeg=21.4 dcs@0.9=  1207 dcs@0.95=  1883 dcs@0.99=  4630 R@600=0.9971 load=[41.29, 49.03, 52.24]
+  hm_merge round 5: 6+7->44 size=5000000 merge cpu=1697.9s wall=31.4s rss=63202MB avgdeg=23.28 dcs@0.9=  1460 dcs@0.95=  2381 dcs@0.99=  5529 R@600=0.9967 | H @0.9=1.210 @0.95=1.264 @0.99=1.194 load=[53.08, 51.88, 53.3]
+  hm_merge round 6: 43+44->45 size=10000000 merge cpu=4044.1s wall=71.1s rss=63202MB avgdeg=24.63 dcs@0.9=  2026 dcs@0.95=  3293 dcs@0.99=  8832 R@900=0.9965 load=[58.07, 55.28, 54.18]
+  ref[hnsw]@round7: size=5000000 build wall=191.7s cpu=12124.2s avgdeg=21.4 dcs@0.9=  1186 dcs@0.95=  1862 dcs@0.99=  4585 R@400=0.9951 load=[36.22, 46.91, 51.19]
+  hm_merge round 7: 8+9->46 size=5000000 merge cpu=1706.2s wall=31.7s rss=63544MB avgdeg=23.28 dcs@0.9=  1445 dcs@0.95=  2212 dcs@0.99=  5221 R@600=0.9973 | H @0.9=1.218 @0.95=1.188 @0.99=1.139 load=[36.23, 49.04, 52.12]
+[2026-11-21 01:37:50] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job37
+  ref[hnsw]@round8: size=5000000 build wall=187.0s cpu=11826.4s avgdeg=21.4 dcs@0.9=  1207 dcs@0.95=  1885 dcs@0.99=  4547 R@600=0.9972 load=[35.25, 48.82, 51.58]
+  hm_merge round 8: 10+11->47 size=5000000 merge cpu=1702.7s wall=31.3s rss=63544MB avgdeg=23.28 dcs@0.9=  1454 dcs@0.95=  2252 dcs@0.99=  5285 R@600=0.9965 | H @0.9=1.204 @0.95=1.195 @0.99=1.162 load=[57.99, 54.23, 53.35]
+  hm_merge round 9: 46+47->48 size=10000000 merge cpu=4057.6s wall=72.2s rss=63544MB avgdeg=24.62 dcs@0.9=  2038 dcs@0.95=  3223 dcs@0.99=  8499 R@900=0.9969 load=[53.21, 54.05, 53.27]
+  ref[hnsw]@round10: size=5000000 build wall=191.8s cpu=12130.5s avgdeg=21.4 dcs@0.9=  1236 dcs@0.95=  1886 dcs@0.99=  4386 R@400=0.9953 load=[32.37, 44.26, 49.65]
+  hm_merge round 10: 12+13->49 size=5000000 merge cpu=1701.7s wall=31.5s rss=63766MB avgdeg=23.28 dcs@0.9=  1466 dcs@0.95=  2335 dcs@0.99=  6001 R@600=0.9954 | H @0.9=1.186 @0.95=1.238 @0.99=1.368 load=[28.08, 46.14, 50.58]
+  ref[hnsw]@round11: size=5000000 build wall=191.9s cpu=12139.7s avgdeg=21.4 dcs@0.9=  1150 dcs@0.95=  1829 dcs@0.99=  4569 R@600=0.9968 load=[36.4, 47.87, 50.44]
+  hm_merge round 11: 14+15->50 size=5000000 merge cpu=1695.8s wall=31.3s rss=63766MB avgdeg=23.28 dcs@0.9=  1411 dcs@0.95=  2258 dcs@0.99=  5351 R@600=0.9978 | H @0.9=1.227 @0.95=1.234 @0.99=1.171 load=[53.21, 51.84, 51.77]
+  hm_merge round 12: 49+50->51 size=10000000 merge cpu=3990.3s wall=70.4s rss=63766MB avgdeg=24.62 dcs@0.9=  2008 dcs@0.95=  3177 dcs@0.99=  8344 R@900=0.9972 load=[53.32, 53.67, 52.4]
+  ref[hnsw]@round13: size=5000000 build wall=192.1s cpu=12155.2s avgdeg=21.4 dcs@0.9=  1226 dcs@0.95=  1835 dcs@0.99=  4464 R@600=0.9973 load=[32.89, 44.73, 49.25]
+  hm_merge round 13: 16+17->52 size=5000000 merge cpu=1685.2s wall=31.3s rss=63929MB avgdeg=23.29 dcs@0.9=  1443 dcs@0.95=  2197 dcs@0.99=  5072 R@400=0.9954 | H @0.9=1.177 @0.95=1.197 @0.99=1.136 load=[30.41, 46.83, 50.18]
+  ref[hnsw]@round14: size=5000000 build wall=191.8s cpu=12128.2s avgdeg=21.4 dcs@0.9=  1191 dcs@0.95=  1826 dcs@0.99=  4459 R@400=0.9952 load=[41.01, 48.58, 50.24]
+  hm_merge round 14: 18+19->53 size=5000000 merge cpu=1691.3s wall=31.6s rss=63929MB avgdeg=23.28 dcs@0.9=  1426 dcs@0.95=  2224 dcs@0.99=  5142 R@600=0.9972 | H @0.9=1.198 @0.95=1.218 @0.99=1.153 load=[51.65, 51.25, 51.13]
+  hm_merge round 15: 52+53->54 size=10000000 merge cpu=4020.0s wall=71.0s rss=63929MB avgdeg=24.63 dcs@0.9=  2062 dcs@0.95=  3252 dcs@0.99=  8005 R@900=0.9964 load=[57.84, 54.48, 52.29]
+[2026-11-21 02:07:50] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job37
+  ref[hnsw]@round16: size=5000000 build wall=192.8s cpu=12192.5s avgdeg=21.4 dcs@0.9=  1208 dcs@0.95=  1846 dcs@0.99=  4537 R@600=0.9968 load=[35.07, 45.82, 49.41]
+  hm_merge round 16: 20+21->55 size=5000000 merge cpu=1713.3s wall=31.6s rss=64032MB avgdeg=23.28 dcs@0.9=  1473 dcs@0.95=  2330 dcs@0.99=  5338 R@600=0.9974 | H @0.9=1.219 @0.95=1.263 @0.99=1.176 load=[34.61, 47.9, 50.26]
+  ref[hnsw]@round17: size=5000000 build wall=192.0s cpu=12148.3s avgdeg=21.4 dcs@0.9=  1191 dcs@0.95=  1864 dcs@0.99=  4474 R@600=0.9976 load=[36.44, 48.88, 50.42]
+  hm_merge round 17: 22+23->56 size=5000000 merge cpu=1702.2s wall=31.3s rss=64032MB avgdeg=23.28 dcs@0.9=  1465 dcs@0.95=  2248 dcs@0.99=  5064 R@600=0.9970 | H @0.9=1.230 @0.95=1.206 @0.99=1.132 load=[57.92, 53.63, 51.89]
+  hm_merge round 18: 55+56->57 size=10000000 merge cpu=4092.9s wall=71.7s rss=64032MB avgdeg=24.62 dcs@0.9=  2029 dcs@0.95=  3354 dcs@0.99=  7860 R@900=0.9973 load=[53.29, 54.18, 52.38]
+  ref[hnsw]@round19: size=5000000 build wall=192.2s cpu=12157.7s avgdeg=21.4 dcs@0.9=  1168 dcs@0.95=  1805 dcs@0.99=  4503 R@600=0.9973 load=[30.38, 44.65, 49.15]
+  hm_merge round 19: 24+25->58 size=5000000 merge cpu=1676.6s wall=31.2s rss=64087MB avgdeg=23.28 dcs@0.9=  1480 dcs@0.95=  2351 dcs@0.99=  5786 R@600=0.9962 | H @0.9=1.268 @0.95=1.303 @0.99=1.285 load=[35.32, 48.12, 50.48]
+  ref[hnsw]@round20: size=5000000 build wall=191.8s cpu=12127.4s avgdeg=21.4 dcs@0.9=  1149 dcs@0.95=  1808 dcs@0.99=  4565 R@600=0.9975 load=[35.29, 47.92, 50.05]
+  hm_merge round 20: 26+27->59 size=5000000 merge cpu=1710.3s wall=31.7s rss=64087MB avgdeg=23.28 dcs@0.9=  1444 dcs@0.95=  2295 dcs@0.99=  5095 R@600=0.9974 | H @0.9=1.257 @0.95=1.270 @0.99=1.116 load=[57.8, 53.05, 51.69]
+  hm_merge round 21: 58+59->60 size=10000000 merge cpu=4058.8s wall=70.9s rss=64087MB avgdeg=24.62 dcs@0.9=  2047 dcs@0.95=  3262 dcs@0.99=  7912 R@900=0.9968 load=[53.22, 53.65, 52.06]
+  ref[hnsw]@round22: size=5000000 build wall=191.5s cpu=12115.7s avgdeg=21.4 dcs@0.9=  1200 dcs@0.95=  1843 dcs@0.99=  4579 R@600=0.9968 load=[26.3, 42.82, 48.32]
+  hm_merge round 22: 28+29->61 size=5000000 merge cpu=1696.3s wall=31.6s rss=64161MB avgdeg=23.29 dcs@0.9=  1404 dcs@0.95=  2224 dcs@0.99=  5570 R@600=0.9963 | H @0.9=1.170 @0.95=1.206 @0.99=1.216 load=[31.14, 47.03, 49.96]
+[2026-11-21 02:37:50] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job37
+  ref[hnsw]@round23: size=5000000 build wall=192.1s cpu=12148.8s avgdeg=21.4 dcs@0.9=  1195 dcs@0.95=  1822 dcs@0.99=  4379 R@400=0.9952 load=[39.88, 47.95, 49.65]
+  hm_merge round 23: 30+31->62 size=5000000 merge cpu=1702.8s wall=31.5s rss=64161MB avgdeg=23.28 dcs@0.9=  1470 dcs@0.95=  2239 dcs@0.99=  5070 R@600=0.9979 | H @0.9=1.230 @0.95=1.229 @0.99=1.158 load=[52.78, 51.05, 50.68]
+  hm_merge round 24: 61+62->63 size=10000000 merge cpu=3980.9s wall=70.1s rss=64161MB avgdeg=24.63 dcs@0.9=  2052 dcs@0.95=  3243 dcs@0.99=  7880 R@900=0.9973 load=[58.11, 54.76, 52.11]
+  ref[hnsw]@round25: size=5000000 build wall=191.7s cpu=12128.8s avgdeg=21.4 dcs@0.9=  1147 dcs@0.95=  1814 dcs@0.99=  4549 R@600=0.9982 load=[33.75, 45.14, 48.93]
+  hm_merge round 25: 32+33->64 size=5000000 merge cpu=1696.1s wall=31.3s rss=64225MB avgdeg=23.28 dcs@0.9=  1469 dcs@0.95=  2316 dcs@0.99=  5689 R@600=0.9968 | H @0.9=1.280 @0.95=1.277 @0.99=1.251 load=[30.7, 47.05, 49.75]
+  ref[hnsw]@round26: size=5000000 build wall=191.9s cpu=12140.4s avgdeg=21.4 dcs@0.9=  1141 dcs@0.95=  1869 dcs@0.99=  4512 R@600=0.9972 load=[35.15, 47.94, 49.81]
+  hm_merge round 26: 34+35->65 size=5000000 merge cpu=1689.1s wall=31.3s rss=64225MB avgdeg=23.28 dcs@0.9=  1450 dcs@0.95=  2351 dcs@0.99=  5383 R@600=0.9963 | H @0.9=1.270 @0.95=1.258 @0.99=1.193 load=[57.86, 53.28, 51.51]
+  hm_merge round 27: 64+65->66 size=10000000 merge cpu=4020.7s wall=72.4s rss=64225MB avgdeg=24.62 dcs@0.9=  2073 dcs@0.95=  3336 dcs@0.99=  8675 R@900=0.9971 load=[52.07, 53.07, 51.65]
+  ref[hnsw]@round28: size=5000000 build wall=191.9s cpu=12140.0s avgdeg=21.4 dcs@0.9=  1168 dcs@0.95=  1836 dcs@0.99=  4655 R@600=0.9974 load=[34.91, 45.37, 49.0]
+  hm_merge round 28: 36+37->67 size=5000000 merge cpu=1718.3s wall=32.0s rss=64277MB avgdeg=23.28 dcs@0.9=  1469 dcs@0.95=  2385 dcs@0.99=  5666 R@600=0.9969 | H @0.9=1.258 @0.95=1.299 @0.99=1.217 load=[41.0, 48.6, 50.23]
+  ref[hnsw]@round29: size=5000000 build wall=192.7s cpu=12187.5s avgdeg=21.4 dcs@0.9=  1210 dcs@0.95=  1869 dcs@0.99=  4303 R@400=0.9953 load=[33.77, 47.39, 49.63]
+  hm_merge round 29: 38+39->68 size=5000000 merge cpu=1705.4s wall=31.8s rss=64277MB avgdeg=23.28 dcs@0.9=  1454 dcs@0.95=  2253 dcs@0.99=  5044 R@600=0.9970 | H @0.9=1.202 @0.95=1.205 @0.99=1.172 load=[53.27, 52.39, 51.24]
+  hm_merge round 30: 67+68->69 size=10000000 merge cpu=4051.3s wall=73.1s rss=64277MB avgdeg=24.62 dcs@0.9=  2107 dcs@0.95=  3222 dcs@0.99=  7952 R@600=0.9950 load=[53.3, 53.44, 51.75]
+[2026-11-21 03:07:50] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job37
+  final (a) merged k=10: separate: dcs@0.9=13836 shared_plain: dcs@0.9=nan shared_g0.9: dcs@0.9=20304
+  ref[hnsw]@3: size=10000000 build wall=310.9s dcs@0.9=  1455 dcs@0.95=  2409 dcs@0.99=  5952 R@600=0.9960
+  final segment gid=42 r3 size=10000000: H@0.9=1.435 H@0.95=1.351
+  ref[hnsw]@6: size=10000000 build wall=310.7s dcs@0.9=  1375 dcs@0.95=  2152 dcs@0.99=  5681 R@600=0.9958
+  final segment gid=45 r6 size=10000000: H@0.9=1.474 H@0.95=1.530
+  ref[hnsw]@9: size=10000000 build wall=310.7s dcs@0.9=  1359 dcs@0.95=  2190 dcs@0.99=  5617 R@600=0.9956
+  final segment gid=48 r9 size=10000000: H@0.9=1.499 H@0.95=1.471
+  ref[hnsw]@12: size=10000000 build wall=309.5s dcs@0.9=  1407 dcs@0.95=  2329 dcs@0.99=  6171 R@600=0.9955
+  final segment gid=51 r12 size=10000000: H@0.9=1.428 H@0.95=1.364
+  ref[hnsw]@15: size=10000000 build wall=307.0s dcs@0.9=  1420 dcs@0.95=  2351 dcs@0.99=  5673 R@600=0.9959
+[2026-11-21 03:37:51] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job37
+  final segment gid=54 r15 size=10000000: H@0.9=1.452 H@0.95=1.383
+  ref[hnsw]@18: size=10000000 build wall=310.0s dcs@0.9=  1417 dcs@0.95=  2220 dcs@0.99=  5142 R@600=0.9967
+  final segment gid=57 r18 size=10000000: H@0.9=1.432 H@0.95=1.511
+  ref[hnsw]@21: size=10000000 build wall=309.8s dcs@0.9=  1431 dcs@0.95=  2338 dcs@0.99=  5814 R@600=0.9959
+  final segment gid=60 r21 size=10000000: H@0.9=1.430 H@0.95=1.395
+  ref[hnsw]@24: size=10000000 build wall=310.4s dcs@0.9=  1422 dcs@0.95=  2302 dcs@0.99=  5428 R@600=0.9955
+  final segment gid=63 r24 size=10000000: H@0.9=1.443 H@0.95=1.409
+  ref[hnsw]@27: size=10000000 build wall=309.9s dcs@0.9=  1427 dcs@0.95=  2310 dcs@0.99=  5951 R@900=0.9977
+  final segment gid=66 r27 size=10000000: H@0.9=1.453 H@0.95=1.445
+  ref[hnsw]@30: size=10000000 build wall=310.1s dcs@0.9=  1404 dcs@0.95=  2262 dcs@0.99=  5979 R@600=0.9965
+[2026-11-21 04:07:51] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job37
+[2026-11-21 04:37:51] periodic sync -> ${SHARED_ROOT}/results/A/cluster/partial_job37
+  final segment gid=69 r30 size=10000000: H@0.9=1.501 H@0.95=1.424
+  ref[hnsw]@final_all: size=100000000 build wall=1940.5s dcs@0.9=  2491 dcs@0.95=  4332 dcs@0.99= 13353 R@1350=0.9955
+  final: H_total@0.9=5.553 H_segments@0.9=3.507 H_erosion@0.9=1.584 | plain: total nan seg nan ero nan | g0.9: total 8.150 seg 5.087 ero 1.602
+hm_merge done -> /tmp/mvi_job37/out/f2ext/e8_bigann100m_tc10m_L40_hm_merge.json cum_merge_cpu=74348.2s D_R={'D_r': {'0.9': 0.30244578186845505, '0.95': 0.3032693362017645, '0.99': 0.27255682625701466}} slope={'0.9': {'all': 0.0016856715608648755, 'last_half': 0.0018222644645405311}, '0.95': {'all': 0.0011742374442063502, 'last_half': 0.00013454237112121018}, '0.99': {'all': 0.00015078659677478812, 'last_half': -0.001070956582053427}}
+  [hm_merge total 20727s, rss=151294MB, load=[42.53, 58.95, 60.75]]
+[04:38:21] phase run: 43233s
+[04:38:21] CMD exit 0
+[04:38:21] cleanup (rc=0): du of everything
+12G	/tmp/mvi_job37/data
+139G	/tmp/mvi_job37/f2run
+7.4M	/tmp/mvi_job37/out
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   14T  251G   14T   2% /tmp

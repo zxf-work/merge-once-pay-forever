@@ -1,0 +1,22 @@
+loaded sift1m n0=1000000 n_ext=1000000 d=128 dtype=float32 nq=1000 R=10 p=0.0 pattern=uniform update=none consolidate=fresh threads=16 machine=cpu load+simulate 0.4s
+  fresh[flat] r1 live=181819 build 7.3s dcs@0.9=585 @0.95=821
+closure r1: live=181819 merge 1.0s cpu/fresh=0.12 H@0.9=1.279 H@0.95=1.291 rss=1169MB
+  fresh[flat] r2 live=272728 build 12.3s dcs@0.9=619 @0.95=913
+closure r2: live=272728 merge 1.4s cpu/fresh=0.11 H@0.9=1.555 H@0.95=1.488 rss=1385MB
+  fresh[flat] r3 live=363637 build 17.1s dcs@0.9=678 @0.95=993
+closure r3: live=363637 merge 1.8s cpu/fresh=0.10 H@0.9=1.681 H@0.95=1.630 rss=1528MB
+  fresh[flat] r4 live=454546 build 22.3s dcs@0.9=737 @0.95=1068
+closure r4: live=454546 merge 2.2s cpu/fresh=0.09 H@0.9=1.717 H@0.95=1.792 rss=1673MB
+  fresh[flat] r5 live=545455 build 27.1s dcs@0.9=741 @0.95=1095
+closure r5: live=545455 merge 2.6s cpu/fresh=0.09 H@0.9=1.868 H@0.95=1.895 rss=1817MB
+  fresh[flat] r6 live=636364 build 32.1s dcs@0.9=786 @0.95=1152
+closure r6: live=636364 merge 3.0s cpu/fresh=0.09 H@0.9=1.951 H@0.95=1.930 rss=1960MB
+  fresh[flat] r7 live=727273 build 37.3s dcs@0.9=788 @0.95=1169
+closure r7: live=727273 merge 3.5s cpu/fresh=0.09 H@0.9=2.002 H@0.95=2.007 rss=2105MB
+  fresh[flat] r8 live=818182 build 42.4s dcs@0.9=797 @0.95=1206
+closure r8: live=818182 merge 3.8s cpu/fresh=0.08 H@0.9=2.110 H@0.95=2.087 rss=2249MB
+  fresh[flat] r9 live=909091 build 48.2s dcs@0.9=820 @0.95=1202
+closure r9: live=909091 merge 4.1s cpu/fresh=0.08 H@0.9=2.110 H@0.95=2.165 rss=2396MB
+  fresh[flat] r10 live=1000000 build 52.8s dcs@0.9=839 @0.95=1235
+closure r10: live=1000000 merge 4.5s cpu/fresh=0.08 H@0.9=2.129 H@0.95=2.184 rss=2547MB
+wrote results/A/cpu/del/beam_closure_sift1m_R10_sf0.05.json

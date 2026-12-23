@@ -1,0 +1,94 @@
+[22:43:20]     knn gist1m_live333334_33b8c28c: 65536/333334 (64s)
+[22:47:45]     knn gist1m_live333334_33b8c28c: 327680/333334 (329s)
+[22:47:50]   knn gist1m_live333334_33b8c28c: 333334 x K=100 in 334s
+[22:47:51] closure r1: live=333334 deg=20.6 edge_recall10=0.253 by_label={'build': (0.2, 0.153), 'search': (0.021, 0.236), 'prop': (0.068, 0.132), 'reverse': (0.03, 0.097), 'build+surv': (0.664, 0.109), 'search+surv': (0.008, 0.187), 'prop+surv': (0.003, 0.122), 'reverse+surv': (0.005, 0.129)}
+[22:48:53]   r1: fresh dcs@(0.9, 0.95, 0.99)=[3039, 6499, None] H0={'0.9': 1.099, '0.95': 1.048, '0.99': nan} fresh edge_recall10=0.350
+[22:48:55]   anatomy fresh: ef=200 dcs=3184 nav=259 local=2925
+[22:48:55]   anatomy merged: ef=200 dcs=3434 nav=274 local=3160
+[22:48:55]   anatomy merged_at_fresh_ef: ef=200 dcs=3434 nav=274 local=3160
+[22:48:55]   path enrichment: {'build': 0.28, 'search': 1.44, 'prop': 1.11, 'reverse': 1.82, 'build+surv': 1.13, 'search+surv': 0.94, 'prop+surv': 3.62, 'reverse+surv': 2.9}
+[22:49:38]   iv a: H={'0.9': 0.959, '0.95': 0.825, '0.99': nan} recovery={'0.9': 1.418, '0.95': 4.677, '0.99': nan} (43s)
+[22:50:19]   iv a=: H={'0.9': 1.064, '0.95': 0.941, '0.99': nan} recovery={'0.9': 0.353, '0.95': 2.239, '0.99': nan} (41s)
+[22:51:02]   iv topup: H={'0.9': 0.944, '0.95': 0.82, '0.99': nan} recovery={'0.9': 1.561, '0.95': 4.789, '0.99': nan} (43s)
+[22:51:44]   iv b:build: replaced 0.202 of slots H={'0.9': 1.016, '0.95': 0.924, '0.99': nan} recovery={'0.9': 0.844, '0.95': 2.593, '0.99': nan}
+[22:52:25]   iv b:search: replaced 0.021 of slots H={'0.9': 1.081, '0.95': 1.014, '0.99': nan} recovery={'0.9': 0.188, '0.95': 0.697, '0.99': nan}
+[22:53:04]   iv b:prop: replaced 0.068 of slots H={'0.9': 1.018, '0.95': 0.92, '0.99': nan} recovery={'0.9': 0.814, '0.95': 2.683, '0.99': nan}
+[22:53:43]   iv b:reverse: replaced 0.031 of slots H={'0.9': 1.096, '0.95': 1.028, '0.99': nan} recovery={'0.9': 0.038, '0.95': 0.416, '0.99': nan}
+[22:54:22]   iv b:build+surv: replaced 0.662 of slots H={'0.9': 1.128, '0.95': 1.018, '0.99': nan} recovery={'0.9': -0.291, '0.95': 0.62, '0.99': nan}
+[22:54:58]   iv b:search+surv: replaced 0.009 of slots H={'0.9': 1.086, '0.95': 1.032, '0.99': nan} recovery={'0.9': 0.131, '0.95': 0.332, '0.99': nan}
+[22:55:34]   iv b:prop+surv: replaced 0.002 of slots H={'0.9': 1.094, '0.95': 1.033, '0.99': nan} recovery={'0.9': 0.058, '0.95': 0.302, '0.99': nan}
+[22:56:12]   iv b:reverse+surv: replaced 0.006 of slots H={'0.9': 1.103, '0.95': 1.042, '0.99': nan} recovery={'0.9': -0.037, '0.95': 0.124, '0.99': nan}
+[22:56:51]   iv b:build*: replaced 0.864 of slots H={'0.9': 1.16, '0.95': 1.052, '0.99': nan} recovery={'0.9': -0.612, '0.95': -0.087, '0.99': nan}
+[22:57:29]   iv b:search*: replaced 0.030 of slots H={'0.9': 1.066, '0.95': 1.004, '0.99': nan} recovery={'0.9': 0.333, '0.95': 0.913, '0.99': nan}
+[22:58:08]   iv b:prop*: replaced 0.070 of slots H={'0.9': 1.016, '0.95': 0.918, '0.99': nan} recovery={'0.9': 0.838, '0.95': 2.726, '0.99': nan}
+[22:58:47]   iv b:reverse*: replaced 0.036 of slots H={'0.9': 1.107, '0.95': 1.013, '0.99': nan} recovery={'0.9': -0.08, '0.95': 0.732, '0.99': nan}
+[22:59:26]   iv b:surv: replaced 0.678 of slots H={'0.9': 1.149, '0.95': 1.015, '0.99': nan} recovery={'0.9': -0.496, '0.95': 0.684, '0.99': nan}
+[23:00:03]   iv c: H={'0.9': 1.13, '0.95': 1.087, '0.99': nan} recovery={'0.9': -0.312, '0.95': -0.83, '0.99': nan} (36s)
+[23:09:04]   iv d_last: H={'0.9': 0.937, '0.95': 0.89, '0.99': nan} recovery={'0.9': 1.638, '0.95': 3.322, '0.99': nan} (542s)
+[23:09:36]   iv d_oldest: H={'0.9': 0.958, '0.95': 0.889, '0.99': nan} recovery={'0.9': 1.428, '0.95': 3.326, '0.99': nan} (574s)
+[23:09:52] closure r2: live=500001 deg=20.8 edge_recall10=0.207 by_label={'build': (0.117, 0.135), 'search': (0.023, 0.198), 'prop': (0.078, 0.118), 'reverse': (0.032, 0.076), 'build+surv': (0.672, 0.085), 'search+surv': (0.025, 0.182), 'prop+surv': (0.032, 0.108), 'reverse+surv': (0.021, 0.105)} kept=0.883 good_kept=0.962
+[23:12:15]     knn gist1m_live666668_a4896343: 65536/666668 (143s)
+[23:20:43]     knn gist1m_live666668_a4896343: 327680/666668 (651s)
+[23:28:39]     knn gist1m_live666668_a4896343: 589824/666668 (1127s)
+[23:31:05]   knn gist1m_live666668_a4896343: 666668 x K=100 in 1273s
+[23:31:06] closure r3: live=666668 deg=20.9 edge_recall10=0.182 by_label={'build': (0.089, 0.116), 'search': (0.025, 0.174), 'prop': (0.081, 0.102), 'reverse': (0.031, 0.075), 'build+surv': (0.646, 0.072), 'search+surv': (0.037, 0.167), 'prop+surv': (0.057, 0.098), 'reverse+surv': (0.034, 0.091)} kept=0.895 good_kept=0.973
+[23:32:17]   r3: fresh dcs@(0.9, 0.95, 0.99)=[5557, 13056, None] H0={'0.9': 0.947, '0.95': 0.847, '0.99': nan} fresh edge_recall10=0.332
+[23:32:21]   anatomy fresh: ef=400 dcs=5654 nav=321 local=5333
+[23:32:21]   anatomy merged: ef=300 dcs=5264 nav=373 local=4891
+[23:32:21]   anatomy merged_at_fresh_ef: ef=400 dcs=6557 nav=373 local=6184
+[23:32:21]   path enrichment: {'build': 0.09, 'search': 0.79, 'prop': 0.79, 'reverse': 2.33, 'build+surv': 0.98, 'search+surv': 1.2, 'prop+surv': 1.23, 'reverse+surv': 2.61}
+[23:33:16]   iv a: H={'0.9': 0.822, '0.95': 0.626, '0.99': nan} recovery={'0.9': nan, '0.95': nan, '0.99': nan} (55s)
+[23:34:06]   iv a=: H={'0.9': 0.887, '0.95': 0.735, '0.99': nan} recovery={'0.9': nan, '0.95': nan, '0.99': nan} (50s)
+[23:35:00]   iv topup: H={'0.9': 0.835, '0.95': 0.637, '0.99': nan} recovery={'0.9': nan, '0.95': nan, '0.99': nan} (54s)
+[23:35:47]   iv b:build: replaced 0.088 of slots H={'0.9': 0.932, '0.95': 0.809, '0.99': nan} recovery={'0.9': nan, '0.95': nan, '0.99': nan}
+[23:36:36]   iv b:search: replaced 0.025 of slots H={'0.9': 0.931, '0.95': 0.803, '0.99': nan} recovery={'0.9': nan, '0.95': nan, '0.99': nan}
+[23:37:27]   iv b:prop: replaced 0.080 of slots H={'0.9': 0.875, '0.95': 0.731, '0.99': nan} recovery={'0.9': nan, '0.95': nan, '0.99': nan}
+[23:38:16]   iv b:reverse: replaced 0.030 of slots H={'0.9': 0.941, '0.95': 0.843, '0.99': nan} recovery={'0.9': nan, '0.95': nan, '0.99': nan}
+[23:39:04]   iv b:build+surv: replaced 0.648 of slots H={'0.9': 0.943, '0.95': 0.869, '0.99': nan} recovery={'0.9': nan, '0.95': nan, '0.99': nan}
+[23:39:53]   iv b:search+surv: replaced 0.037 of slots H={'0.9': 0.926, '0.95': 0.813, '0.99': nan} recovery={'0.9': nan, '0.95': nan, '0.99': nan}
+[23:40:43]   iv b:prop+surv: replaced 0.057 of slots H={'0.9': 0.903, '0.95': 0.786, '0.99': nan} recovery={'0.9': nan, '0.95': nan, '0.99': nan}
+[23:41:30]   iv b:reverse+surv: replaced 0.035 of slots H={'0.9': 0.968, '0.95': 0.859, '0.99': nan} recovery={'0.9': nan, '0.95': nan, '0.99': nan}
+[23:42:19]   iv b:build*: replaced 0.736 of slots H={'0.9': 0.939, '0.95': 0.859, '0.99': nan} recovery={'0.9': nan, '0.95': nan, '0.99': nan}
+[23:43:08]   iv b:search*: replaced 0.062 of slots H={'0.9': 0.904, '0.95': 0.772, '0.99': nan} recovery={'0.9': nan, '0.95': nan, '0.99': nan}
+[23:44:00]   iv b:prop*: replaced 0.137 of slots H={'0.9': 0.856, '0.95': 0.694, '0.99': nan} recovery={'0.9': nan, '0.95': nan, '0.99': nan}
+[23:44:50]   iv b:reverse*: replaced 0.065 of slots H={'0.9': 0.996, '0.95': 0.855, '0.99': nan} recovery={'0.9': nan, '0.95': nan, '0.99': nan}
+[23:45:39]   iv b:surv: replaced 0.777 of slots H={'0.9': 1.012, '0.95': 0.897, '0.99': nan} recovery={'0.9': nan, '0.95': nan, '0.99': nan}
+[23:46:26]   iv c: H={'0.9': 0.968, '0.95': 0.871, '0.99': nan} recovery={'0.9': nan, '0.95': nan, '0.99': nan} (47s)
+[23:56:38]   iv d_last: H={'0.9': 0.86, '0.95': 0.772, '0.99': nan} recovery={'0.9': nan, '0.95': nan, '0.99': nan} (612s)
+[23:57:20]   iv d_oldest: H={'0.9': 0.883, '0.95': 0.762, '0.99': nan} recovery={'0.9': nan, '0.95': nan, '0.99': nan} (655s)
+[23:57:59] closure r4: live=833334 deg=21.1 edge_recall10=0.166 by_label={'build': (0.071, 0.101), 'search': (0.026, 0.149), 'prop': (0.082, 0.094), 'reverse': (0.029, 0.065), 'build+surv': (0.619, 0.064), 'search+surv': (0.046, 0.153), 'prop+surv': (0.078, 0.093), 'reverse+surv': (0.047, 0.082)} kept=0.898 good_kept=0.975
+[00:00:51]     knn gist1m_live1000000_4b3b1202: 65536/1000000 (172s)
+[00:12:22]     knn gist1m_live1000000_4b3b1202: 327680/1000000 (863s)
+[00:24:51]     knn gist1m_live1000000_4b3b1202: 589824/1000000 (1612s)
+[00:37:08]     knn gist1m_live1000000_4b3b1202: 851968/1000000 (2349s)
+[00:44:06]   knn gist1m_live1000000_4b3b1202: 1000000 x K=100 in 2766s
+[00:44:07] closure r5: live=1000000 deg=21.2 edge_recall10=0.155 by_label={'build': (0.059, 0.092), 'search': (0.026, 0.135), 'prop': (0.083, 0.088), 'reverse': (0.027, 0.063), 'build+surv': (0.592, 0.058), 'search+surv': (0.056, 0.142), 'prop+surv': (0.098, 0.085), 'reverse+surv': (0.058, 0.075)} kept=0.904 good_kept=0.980
+[00:45:28]   r5: fresh dcs@(0.9, 0.95, 0.99)=[7167, 19257, None] H0={'0.9': 1.033, '0.95': 0.784, '0.99': nan} fresh edge_recall10=0.321
+[00:45:34]   anatomy fresh: ef=600 dcs=8095 nav=347 local=7748
+[00:45:34]   anatomy merged: ef=600 dcs=9756 nav=369 local=9387
+[00:45:34]   anatomy merged_at_fresh_ef: ef=600 dcs=9756 nav=369 local=9387
+[00:45:34]   path enrichment: {'build': 0.09, 'search': 0.98, 'prop': 0.78, 'reverse': 2.2, 'build+surv': 0.9, 'search+surv': 1.27, 'prop+surv': 0.98, 'reverse+surv': 2.46}
+[00:46:21]   counters fresh_matched: ef=600 dcs/q=8115 ns/dcs=346.0 off=346.0 per_dcs={'cycles': 1259.14, 'instructions': 1099.59, 'l1d_read_miss': 78.36, 'cache_misses_generic': 24.48, 'dtlb_load_miss': 0.12}
+[00:46:21]   counters merged_matched: ef=600 dcs/q=9781 ns/dcs=350.2 off=350.3 per_dcs={'cycles': 1274.98, 'instructions': 1079.07, 'l1d_read_miss': 77.66, 'cache_misses_generic': 24.24, 'dtlb_load_miss': 0.15}
+[00:46:21]   counters fresh_common: ef=100 dcs/q=2155 ns/dcs=327.2 off=327.8 per_dcs={'cycles': 1190.31, 'instructions': 1068.24, 'l1d_read_miss': 76.23, 'cache_misses_generic': 24.72, 'dtlb_load_miss': 0.1}
+[00:46:21]   counters merged_common: ef=100 dcs/q=2467 ns/dcs=332.7 off=331.8 per_dcs={'cycles': 1210.16, 'instructions': 1056.46, 'l1d_read_miss': 75.89, 'cache_misses_generic': 24.44, 'dtlb_load_miss': 0.14}
+[00:47:24]   iv a: H={'0.9': 0.814, '0.95': 0.581, '0.99': nan} recovery={'0.9': 6.691, '0.95': nan, '0.99': nan} (63s)
+[00:48:20]   iv a=: H={'0.9': 0.907, '0.95': 0.661, '0.99': nan} recovery={'0.9': 3.829, '0.95': nan, '0.99': nan} (57s)
+[00:49:18]   iv topup: H={'0.9': 0.871, '0.95': 0.597, '0.99': nan} recovery={'0.9': 4.952, '0.95': nan, '0.99': nan} (58s)
+[00:50:08]   iv b:build: replaced 0.057 of slots H={'0.9': 1.004, '0.95': 0.748, '0.99': nan} recovery={'0.9': 0.868, '0.95': nan, '0.99': nan}
+[00:50:57]   iv b:search: replaced 0.028 of slots H={'0.9': 0.987, '0.95': 0.748, '0.99': nan} recovery={'0.9': 1.402, '0.95': nan, '0.99': nan}
+[00:51:50]   iv b:prop: replaced 0.083 of slots H={'0.9': 0.923, '0.95': 0.669, '0.99': nan} recovery={'0.9': 3.361, '0.95': nan, '0.99': nan}
+[00:52:40]   iv b:reverse: replaced 0.027 of slots H={'0.9': 1.017, '0.95': 0.78, '0.99': nan} recovery={'0.9': 0.481, '0.95': nan, '0.99': nan}
+[00:53:32]   iv b:build+surv: replaced 0.593 of slots H={'0.9': 0.91, '0.95': 0.726, '0.99': nan} recovery={'0.9': 3.759, '0.95': nan, '0.99': nan}
+[00:54:24]   iv b:search+surv: replaced 0.056 of slots H={'0.9': 0.96, '0.95': 0.717, '0.99': nan} recovery={'0.9': 2.216, '0.95': nan, '0.99': nan}
+[00:55:15]   iv b:prop+surv: replaced 0.098 of slots H={'0.9': 0.915, '0.95': 0.668, '0.99': nan} recovery={'0.9': 3.609, '0.95': nan, '0.99': nan}
+[00:56:06]   iv b:reverse+surv: replaced 0.058 of slots H={'0.9': 1.048, '0.95': 0.804, '0.99': nan} recovery={'0.9': -0.466, '0.95': nan, '0.99': nan}
+[00:56:59]   iv b:build*: replaced 0.651 of slots H={'0.9': 0.905, '0.95': 0.731, '0.99': nan} recovery={'0.9': 3.898, '0.95': nan, '0.99': nan}
+[00:57:51]   iv b:search*: replaced 0.084 of slots H={'0.9': 0.929, '0.95': 0.686, '0.99': nan} recovery={'0.9': 3.17, '0.95': nan, '0.99': nan}
+[00:58:44]   iv b:prop*: replaced 0.180 of slots H={'0.9': 0.862, '0.95': 0.633, '0.99': nan} recovery={'0.9': 5.22, '0.95': nan, '0.99': nan}
+[00:59:35]   iv b:reverse*: replaced 0.085 of slots H={'0.9': 1.072, '0.95': 0.807, '0.99': nan} recovery={'0.9': -1.215, '0.95': nan, '0.99': nan}
+[01:00:26]   iv b:surv: replaced 0.805 of slots H={'0.9': 1.03, '0.95': 0.79, '0.99': nan} recovery={'0.9': 0.097, '0.95': nan, '0.99': nan}
+[01:01:11]   iv c: H={'0.9': 1.054, '0.95': 0.802, '0.99': nan} recovery={'0.9': -0.648, '0.95': nan, '0.99': nan} (45s)
+[01:11:04]   iv d_last: H={'0.9': 0.949, '0.95': 0.715, '0.99': nan} recovery={'0.9': 2.567, '0.95': nan, '0.99': nan} (593s)
+[01:11:42]   iv d_oldest: H={'0.9': 0.985, '0.95': 0.74, '0.99': nan} recovery={'0.9': 1.465, '0.95': nan, '0.99': nan} (631s)
+[01:11:42] -> ${SHARED_ROOT}/results/A/cluster/diag/gist_rerun/diagD_gist1m_seqR5_flat_closure.json

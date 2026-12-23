@@ -1,0 +1,23 @@
+{
+ "job": "job22",
+ "host": "node03",
+ "dataset": "msmarco100m",
+ "cmd": "python -m bench.driver.lifecycle --src raw --base $WORK/data/msmarco100m/base.f16bin --queries $WORK/data/msmarco100m/query.fbin --gt $WORK/data/msmarco100m/gt.q1000.k100.ibin --dtype float16 --hnsw_external --n 100000000 --nq 1000 --order random --schedule sequential --R 5 --operators hnsw_insert --seed_frac 0.05 --refine 0 --fresh_every proto --eval_entries both --repeats 1 --data_root $WORK/data --out $WORK/out/big_msmarco100m_sequential_R5 --trace $WORK/out/traces/big_msmarco100m_sequential_R5_hnsw_insert --snapshot none --threads 64 --machine cluster --step_log --thp_disable --region_of ${SHARED_ROOT}/results/A/cluster/region_of/msmarco100m/region_of.npy",
+ "written": "2026-11-09 17:45:25",
+ "bytes": {
+  "work_data": 204841848932,
+  "work_out": 417782336,
+  "results_dir": 3391873821,
+  "tmp_free_now": 15046434414592
+ },
+ "phases_s": {
+  "download_msmarco100m": 2726,
+  "convert_msmarco100m": 208,
+  "gt_msmarco100m": 285,
+  "stage_msmarco100m": 3233,
+  "gate_msmarco100m": 2,
+  "run": 19039,
+  "copy_project": 5,
+  "copy_cpu": 1
+ }
+}

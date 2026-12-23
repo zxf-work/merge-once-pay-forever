@@ -1,0 +1,15 @@
+loaded sift1m n=1000000 d=128 (source float32, harness float32) nq=1000 in 2.2s; sequential R=10 L=11 M=16 efc=100 lambda=4 threads=64 merge_threads=64 fresh_rounds=[] machine=cluster load=[3.33, 3.12, 15.34] harness=56c416019d05a89b
+history: r1:0+1->11(90910+90909) r2:11+2->12(181819+90909) r3:12+3->13(272728+90909) r4:13+4->14(363637+90909) r5:14+5->15(454546+90909) r6:15+6->16(545455+90909) r7:16+7->17(636364+90909) r8:17+8->18(727273+90909) r9:18+9->19(818182+90909) r10:19+10->20(909091+90909)
+input files ready in /tmp/mvi_f2time_job09/run (0.0s)
+  fgim_mgraph round 1: 0+1->11 size=181819 merge cpu=152.2s wall=2.6s rss=1016MB avgdeg=14.45  load=[3.33, 3.12, 15.34]
+  fgim_mgraph round 2: 11+2->12 size=272728 merge cpu=236.1s wall=4.1s rss=1320MB avgdeg=14.85  load=[3.33, 3.12, 15.34]
+  fgim_mgraph round 3: 12+3->13 size=363637 merge cpu=336.5s wall=5.8s rss=1772MB avgdeg=15.20  load=[3.33, 3.12, 15.34]
+  fgim_mgraph round 4: 13+4->14 size=454546 merge cpu=362.1s wall=6.5s rss=2241MB avgdeg=15.60  load=[3.33, 3.12, 15.34]
+  fgim_mgraph round 5: 14+5->15 size=545455 merge cpu=522.8s wall=9.1s rss=2717MB avgdeg=15.92  load=[3.33, 3.12, 15.34]
+  fgim_mgraph round 6: 15+6->16 size=636364 merge cpu=545.2s wall=9.5s rss=3208MB avgdeg=16.22  load=[3.33, 3.12, 15.34]
+  fgim_mgraph round 7: 16+7->17 size=727273 merge cpu=633.7s wall=11.1s rss=3693MB avgdeg=16.48  load=[3.33, 3.12, 15.34]
+  fgim_mgraph round 8: 17+8->18 size=818182 merge cpu=779.1s wall=13.3s rss=4196MB avgdeg=16.72  load=[3.33, 3.12, 15.34]
+  fgim_mgraph round 9: 18+9->19 size=909091 merge cpu=782.9s wall=13.6s rss=4678MB avgdeg=16.94  load=[3.33, 3.12, 15.34]
+  fgim_mgraph round 10: 19+10->20 size=1000000 merge cpu=814.6s wall=14.3s rss=5183MB avgdeg=17.12 dcs@0.9=  1667 dcs@0.95=  1667 dcs@0.99=   nan R@100=0.9782 load=[3.33, 3.12, 15.34]
+fgim_mgraph done -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t64_rep2_fgim_mgraph.json cum_merge_cpu=5165.3s D_R={} slope=None
+  [fgim_mgraph total 120s, rss=1460MB, load=[44.26, 19.47, 19.88]]

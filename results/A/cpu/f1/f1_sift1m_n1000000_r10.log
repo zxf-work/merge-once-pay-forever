@@ -1,0 +1,56 @@
+loaded sift1m n=1000000 d=128 nq=1000 in 17.8s; ratio 1:10 -> |A|=909091 |B|=90909; machine=cpu threads=8 load=[8.0, 6.63, 7.54] harness=56c416019d05a89b medoid=123742
+segment files written to ${HOME}/mvi_ext/runs/f1/sift1m_n1000000_r10 in 19.2s
+  hm build A: size=909091 wall=78.263s dcs=1,805,759,278 rss=1289MB
+  hm build B: size=90909 wall=5.565s dcs=138,149,002 rss=579MB
+  reference[hnsw_fresh]: build_dcs=1,996,696,193 wall=33.9s cpu=270.2s edges=19,229,468 dcs@0.9=   873 dcs@0.95=  1259 dcs@0.99=  2824
+  exported ref_hnsw_fresh.l0csr (n=1000000 nnz=19,229,468 entry=572188)
+  hm_two_merge: merge_dcs=32184034 wall=1.9348s cpu=9.821s rss=1797.7MB avgdeg=19.6 dcs@0.9=   931 dcs@0.95=  1351 dcs@0.99=  2898 | H_1 @0.9=1.067 @0.95=1.073 @0.99=1.026 | H_med @0.9=nan @0.95=nan @0.99=nan
+  [hm_two_merge total 148s, rss=2302MB, load=[9.27, 8.44, 8.14]]
+  hm_es: merge_dcs=82980096 wall=13.7242s cpu=13.724s rss=1721.8MB avgdeg=19.0 dcs@0.9=   902 dcs@0.95=  1295 dcs@0.99=  2816 | H_1 @0.9=1.034 @0.95=1.028 @0.99=0.997 | H_med @0.9=nan @0.95=nan @0.99=nan
+  [hm_es total 23s, rss=2302MB, load=[7.78, 8.15, 8.05]]
+  hm_ngm: merge_dcs=999637117 wall=135.6131s cpu=135.6098s rss=1771.2MB avgdeg=14.9 dcs@0.9=   820 dcs@0.95=  1238 dcs@0.99=  2740 | H_1 @0.9=0.940 @0.95=0.983 @0.99=0.970 | H_med @0.9=nan @0.95=nan @0.99=nan
+  [hm_ngm total 148s, rss=2302MB, load=[7.66, 7.41, 7.75]]
+  hm_igtm: merge_dcs=544926976 wall=81.6383s cpu=81.6334s rss=1801.4MB avgdeg=13.6 dcs@0.9=   843 dcs@0.95=  1264 dcs@0.99=  2794 | H_1 @0.9=0.966 @0.95=1.004 @0.99=0.989 | H_med @0.9=nan @0.95=nan @0.99=nan
+  [hm_igtm total 92s, rss=2302MB, load=[9.35, 8.06, 7.95]]
+  hm_cgtm: merge_dcs=633417103 wall=119.5423s cpu=119.5323s rss=1808.8MB avgdeg=13.6 dcs@0.9=   836 dcs@0.95=  1276 dcs@0.99=  2845 | H_1 @0.9=0.958 @0.95=1.013 @0.99=1.008 | H_med @0.9=nan @0.95=nan @0.99=nan
+  [hm_cgtm total 130s, rss=2302MB, load=[11.24, 9.26, 8.41]]
+  fgim_mgraph: merge_dcs=None wall=30.3795s cpu=224.9966s rss=4284.4MB avgdeg=16.1 dcs@0.9=   833 dcs@0.95=  1187 dcs@0.99=  2605 | H_1 @0.9=0.954 @0.95=0.942 @0.99=0.923 | H_med @0.9=nan @0.95=nan @0.99=nan
+  [fgim_mgraph total 129s, rss=2302MB, load=[15.97, 12.2, 9.63]]
+  reference[flat_fresh]: build_dcs=12,329,718,169 wall=111.8s cpu=890.6s edges=29,124,939 dcs@0.9=   840 dcs@0.95=  1229 dcs@0.99=  2950
+  exported ref_flat_fresh.l0csr (n=1000000 nnz=29,124,939 entry=123742)
+  fgim_flat: merge_dcs=None wall=34.8664s cpu=258.2692s rss=3631.1MB avgdeg=15.9 dcs@0.9=   827 dcs@0.95=  1180 dcs@0.99=  2601 | H_1 @0.9=0.985 @0.95=0.960 @0.99=0.881 | H_med @0.9=0.985 @0.95=0.960 @0.99=0.881
+  [fgim_flat total 247s, rss=2302MB, load=[17.47, 15.64, 11.69]]
+  flat leaves: dcs=12,025,329,826 wall=67.1s
+  insert: merge_dcs=1,166,600,537 wall=6.8s cpu=53.9s rss=2302MB avgdeg=29.1 dcs@0.9=   818 dcs@0.95=  1239 dcs@0.99=  3052 | H_1 @0.9=0.974 @0.95=1.009 @0.99=1.034 | H_med @0.9=0.974 @0.95=1.009 @0.99=1.034
+  exported insert.l0csr (n=1000000 nnz=29,132,077 entry=123742)
+  [insert total 81s, rss=2302MB, load=[10.77, 14.04, 11.48]]
+  closure: merge_dcs=780,048,564 wall=39.1s cpu=39.1s rss=2302MB avgdeg=28.4 dcs@0.9=   957 dcs@0.95=  1519 dcs@0.99=  3720 | H_1 @0.9=1.140 @0.95=1.236 @0.99=1.261 | H_med @0.9=1.182 @0.95=1.256 @0.99=1.257
+  exported closure.l0csr (n=1000000 nnz=28,420,812 entry=123742)
+  [closure total 47s, rss=2302MB, load=[7.2, 12.63, 11.12]]
+  stitch_0.1: merge_dcs=910,517,558 wall=45.0s cpu=45.0s rss=2302MB avgdeg=29.3 dcs@0.9=  1009 dcs@0.95=  1546 dcs@0.99=  3459 | H_1 @0.9=1.202 @0.95=1.258 @0.99=1.172 | H_med @0.9=1.220 @0.95=1.281 @0.99=1.197
+  exported stitch_0.1.l0csr (n=1000000 nnz=29,327,336 entry=123742)
+  [stitch_0.1 total 53s, rss=2302MB, load=[5.0, 11.1, 10.68]]
+  stitch_0.25: merge_dcs=2,330,725,922 wall=114.3s cpu=114.3s rss=2302MB avgdeg=29.6 dcs@0.9=   884 dcs@0.95=  1369 dcs@0.99=  3267 | H_1 @0.9=1.053 @0.95=1.114 @0.99=1.107 | H_med @0.9=1.060 @0.95=1.107 @0.99=1.111
+  exported stitch_0.25.l0csr (n=1000000 nnz=29,591,507 entry=123742)
+  [stitch_0.25 total 122s, rss=2302MB, load=[3.61, 8.63, 9.83]]
+  hnsw leaves: dcs=1,945,236,467 wall=29.9s
+  hnsw_insert: merge_dcs=204,865,978 wall=3.3s cpu=26.6s rss=2302MB avgdeg=19.3 dcs@0.9=   836 dcs@0.95=  1215 dcs@0.99=  2673 | H_1 @0.9=0.958 @0.95=0.965 @0.99=0.947 | H_med @0.9=nan @0.95=nan @0.99=nan
+  exported hnsw_insert.l0csr (n=1000000 nnz=19,281,864 entry=629529)
+  [hnsw_insert total 40s, rss=2302MB, load=[6.35, 8.73, 9.82]]
+  hnsw leaves: dcs=1,945,982,799 wall=29.9s
+  hnsw_separate: merge_dcs=0 wall=0.0s cpu=0.0s rss=2302MB avgdeg=19.2 dcs@0.9=  1467 dcs@0.95=  2015 dcs@0.99=  4127 | H_1 @0.9=1.681 @0.95=1.600 @0.99=1.462
+  [hnsw_separate total 35s, rss=2302MB, load=[7.28, 8.73, 9.78]]
+done -> ${HOME}/mvi_ext/runs/f1/f1_sift1m_n1000000_r10.json
+  hm_two_merge   faithful         cpu=     9.8s wall=    1.9s dcs=32184034 H_1=1.067 1.073 1.026
+  hm_es          reimplementation cpu=    13.7s wall=   13.7s dcs=82980096 H_1=1.034 1.028 0.997
+  hm_ngm         reimplementation cpu=   135.6s wall=  135.6s dcs=999637117 H_1=0.940 0.983 0.970
+  hm_igtm        reimplementation cpu=    81.6s wall=   81.6s dcs=544926976 H_1=0.966 1.004 0.989
+  hm_cgtm        reimplementation cpu=   119.5s wall=  119.5s dcs=633417103 H_1=0.958 1.013 1.008
+  fgim_mgraph    faithful         cpu=   225.0s wall=   30.4s dcs=None H_1=0.954 0.942 0.923
+  fgim_flat      faithful         cpu=   258.3s wall=   34.9s dcs=None H_1=0.985 0.960 0.881
+  insert         reimplementation cpu=    53.9s wall=    6.8s dcs=1166600537 H_1=0.974 1.009 1.034
+  closure        proxy            cpu=    39.1s wall=   39.1s dcs=780048564 H_1=1.140 1.236 1.261
+  stitch_0.1     proxy            cpu=    45.0s wall=   45.0s dcs=910517558 H_1=1.202 1.258 1.172
+  stitch_0.25    proxy            cpu=   114.3s wall=  114.3s dcs=2330725922 H_1=1.053 1.114 1.107
+  hnsw_insert    faithful         cpu=    26.6s wall=    3.3s dcs=204865978 H_1=0.958 0.965 0.947
+  hnsw_separate  faithful         cpu=     0.0s wall=    0.0s dcs=0 H_1=1.681 1.600 1.462

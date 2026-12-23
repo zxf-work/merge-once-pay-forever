@@ -1,0 +1,28 @@
+loaded gist1m n=1000000 d=960 (source float32, harness float32) nq=1000 in 1.7s; sequential R=5 L=6 M=16 efc=400 lambda=4 threads=16 merge_threads=16 fresh_rounds=[1, 2, 3, 4, 5] machine=cpu load=[2.43, 2.87, 6.56] harness=ce0e54900089d0df
+history: r1:0+1->6(166667+166667) r2:6+2->7(333334+166667) r3:7+3->8(500001+166667) r4:8+4->9(666668+166666) r5:9+5->10(833334+166666)
+input files ready in ${HOME}/mvi_sweep_run/gist1m_M16_e400_ext (3.3s)
+  hm leaf 0: size=166667 wall=67.378s cpu=1071.8799999999999s
+  hm leaf 1: size=166667 wall=68.469s cpu=1088.98s
+  hm leaf 2: size=166667 wall=67.4s cpu=1072.09s
+  hm leaf 3: size=166667 wall=68.282s cpu=1086.56s
+  hm leaf 4: size=166666 wall=67.713s cpu=1077.5600000000002s
+  hm leaf 5: size=166666 wall=68.389s cpu=1088.67s
+  ref[hnsw]@round1: size=333334 build wall=162.3s cpu=2585.6s avgdeg=15.2 dcs@0.9=  2018 dcs@0.95=  3193 dcs@0.99=  8321 R@1350=0.9963 load=[11.38, 12.27, 9.98]
+  hm_merge round 1: 0+1->6 size=333334 merge cpu=47.4s wall=4.2s rss=2717MB avgdeg=17.35 dcs@0.9=  2539 dcs@0.95=  4047 dcs@0.99=  9439 R@1350=0.9959 | H @0.9=1.258 @0.95=1.267 @0.99=1.134 load=[16.72, 13.12, 10.14]
+  ref[hnsw]@round2: size=500001 build wall=263.9s cpu=4206.6s avgdeg=15.2 dcs@0.9=  2459 dcs@0.95=  3733 dcs@0.99=  9121 R@1350=0.9954 load=[8.51, 12.33, 10.69]
+  hm_merge round 2: 6+2->7 size=500001 merge cpu=57.4s wall=5.3s rss=4076MB avgdeg=17.95 dcs@0.9=  3167 dcs@0.95=  5287 dcs@0.99= 12720 R@1350=0.9959 | H @0.9=1.288 @0.95=1.416 @0.99=1.395 load=[11.97, 13.41, 10.92]
+  ref[hnsw]@round3: size=666668 build wall=377.9s cpu=6029.7s avgdeg=15.2 dcs@0.9=  2773 dcs@0.95=  4371 dcs@0.99= 11635 R@2025=0.9962 load=[9.64, 13.56, 12.03]
+  hm_merge round 3: 7+3->8 size=666668 merge cpu=62.4s wall=5.9s rss=5435MB avgdeg=18.24 dcs@0.9=  4021 dcs@0.95=  6517 dcs@0.99= 14738 R@1350=0.9951 | H @0.9=1.450 @0.95=1.491 @0.99=1.267 load=[12.12, 14.46, 12.2]
+  ref[hnsw]@round4: size=833334 build wall=489.7s cpu=7815.9s avgdeg=15.2 dcs@0.9=  2978 dcs@0.95=  4892 dcs@0.99= 14742 R@3000=0.9966 load=[7.2, 12.75, 12.78]
+  hm_merge round 4: 8+4->9 size=833334 merge cpu=66.3s wall=6.6s rss=6791MB avgdeg=18.41 dcs@0.9=  4830 dcs@0.95=  7791 dcs@0.99= 19210 R@2025=0.9960 | H @0.9=1.622 @0.95=1.592 @0.99=1.303 load=[9.98, 14.4, 13.26]
+  ref[hnsw]@round5: size=1000000 build wall=607.8s cpu=9704.0s avgdeg=15.2 dcs@0.9=  3274 dcs@0.95=  5328 dcs@0.99= 15160 R@2025=0.9951 load=[5.42, 12.33, 13.41]
+  hm_merge round 5: 9+5->10 size=1000000 merge cpu=69.8s wall=7.1s rss=8154MB avgdeg=18.52 dcs@0.9=  5519 dcs@0.95=  9091 dcs@0.99= 21194 R@2025=0.9952 | H @0.9=1.686 @0.95=1.706 @0.99=1.398 load=[8.28, 14.18, 14.04]
+hm_merge done -> results/A/cpu/sweep/gist1m_M16_e400_ext_hm_merge.json cum_merge_cpu=303.3s D_R={'D_r': {'0.9': 0.46073232513271245, '0.95': 0.4945787208491835, '0.99': 0.29937131596774086}} slope={'0.9': {'all': 0.11896116104223661, 'last_half': 0.11782215654503848}, '0.95': {'all': 0.10539070598800784, 'last_half': 0.107620975359484}, '0.99': {'all': 0.04357030092344249, 'last_half': 0.06566605131652242}}
+  [hm_merge total 2791s, rss=11095MB, load=[9.91, 14.89, 14.76]]
+  hm_es round 1: 0+1->6 size=333334 merge cpu=104.8s wall=104.8s rss=2702MB avgdeg=15.19 dcs@0.9=  2593 dcs@0.95=  4017 dcs@0.99=  9895 R@1350=0.9951 | H @0.9=1.285 @0.95=1.258 @0.99=1.189 load=[9.91, 14.89, 14.76]
+  hm_es round 2: 6+2->7 size=500001 merge cpu=106.6s wall=106.6s rss=4044MB avgdeg=15.22 dcs@0.9=  3290 dcs@0.95=  5180 dcs@0.99= 13361 R@2025=0.9963 | H @0.9=1.338 @0.95=1.388 @0.99=1.465 load=[3.14, 10.35, 13.09]
+  hm_es round 3: 7+3->8 size=666668 merge cpu=108.2s wall=108.2s rss=5387MB avgdeg=15.21 dcs@0.9=  4129 dcs@0.95=  6654 dcs@0.99= 17173 R@2025=0.9954 | H @0.9=1.489 @0.95=1.522 @0.99=1.476 load=[2.33, 7.14, 11.46]
+  hm_es round 4: 8+4->9 size=833334 merge cpu=109.8s wall=109.8s rss=6726MB avgdeg=15.20 dcs@0.9=  4880 dcs@0.95=  8156 dcs@0.99= 22028 R@3000=0.9960 | H @0.9=1.639 @0.95=1.667 @0.99=1.494 load=[2.33, 5.17, 10.04]
+  hm_es round 5: 9+5->10 size=1000000 merge cpu=110.6s wall=110.6s rss=8073MB avgdeg=15.17 dcs@0.9=  5470 dcs@0.95=  9392 dcs@0.99= 24933 R@3000=0.9957 | H @0.9=1.671 @0.95=1.763 @0.99=1.645 load=[2.57, 3.97, 8.73]
+hm_es done -> results/A/cpu/sweep/gist1m_M16_e400_ext_hm_es.json cum_merge_cpu=540.0s D_R={'D_r': {'0.9': 0.4843714436342865, '0.95': 0.51950540797391, '0.99': 0.4537873708470726}} slope={'0.9': {'all': 0.10731376470842562, 'last_half': 0.09082701972269557}, '0.95': {'all': 0.1288872749376168, 'last_half': 0.1201600952696551}, '0.99': {'all': 0.09400617033183907, 'last_half': 0.08432420551209463}}
+  [hm_es total 792s, rss=11095MB, load=[2.43, 3.21, 7.61]]

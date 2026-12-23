@@ -1,0 +1,38 @@
+[01:20:42]   knn gist1m_live333334_33b8c28c: cached /tmp/mvi_diagD_gist1m_job13/knn/gist1m_live333334_33b8c28c_K100.npz
+[01:20:42] hm_merge r1: live=333334 deg=12.8 snap={'kept_from_input': 3216231, 'kept_from_acc': 1623010, 'kept_from_leaf': 1593221, 'new_cross': 1060720, 'new_intra': 0, 'edges_out': 4276951, 'acc_edges_survived_frac': 0.9684599076179673, 'leaf_edges_survived_frac': 0.9420420022681556} edge_recall10=0.264 by_label={'build': (0.752, 0.182), 'merge_cross': (0.248, 0.274)}
+[01:22:52]   r1: fresh hnsw dcs@(0.9, 0.95, 0.99)=[2540, 4504, 16584] H0={'0.9': 1.15, '0.95': 1.118, '0.99': 1.007} fresh deg=10.0 edge_recall10=0.251
+[01:22:56]   anatomy(h) fresh: ef=200 dcs=2979 (upper 85) nav=162 local=2817
+[01:22:56]   anatomy(h) merged: ef=200 dcs=3410 (upper 92) nav=193 local=3217
+[01:22:56]   anatomy(h) merged_at_fresh_ef: ef=200 dcs=3410 (upper 92) nav=193 local=3217
+[01:22:56]   hnswlib dcs on the same queries: fresh 2979 merged 3410
+[01:22:56]   path enrichment: {'build': 1.0348460585337964, 'merge_cross': 0.894342546869852}
+[01:23:33]   iv a: H={'0.9': 0.941, '0.95': 0.895, '0.99': 0.762} recovery={'0.9': 1.393, '0.95': 1.892, '0.99': 34.592} (37s) deg=12.3 capped=0
+[01:24:07]   iv a=: H={'0.9': 0.971, '0.95': 0.953, '0.99': 0.88} recovery={'0.9': 1.194, '0.95': 1.403, '0.99': 17.995} (34s) deg=11.5 capped=0
+[01:24:40]   iv topup: H={'0.9': 0.952, '0.95': 0.881, '0.99': 0.662} recovery={'0.9': 1.321, '0.95': 2.009, '0.99': 48.744} (33s) deg=15.0 capped=0
+[01:25:11]   iv b:build: H={'0.9': 1.175, '0.95': 1.324, '0.99': nan} recovery={'0.9': -0.169, '0.95': -1.75, '0.99': nan} (31s) deg=8.6 capped=0
+[01:25:47]   iv b:merge_cross: H={'0.9': 0.938, '0.95': 0.911, '0.99': 0.75} recovery={'0.9': 1.413, '0.95': 1.754, '0.99': 36.316} (36s) deg=11.8 capped=0
+[01:26:22]   iv c: H={'0.9': 1.188, '0.95': 1.154, '0.99': 1.012} recovery={'0.9': -0.254, '0.95': -0.308, '0.99': -0.727} (36s) deg=13.4 capped=0
+[01:29:05]   iv d_last: H={'0.9': 0.94, '0.95': 0.866, '0.99': 0.634} recovery={'0.9': 1.398, '0.95': 2.142, '0.99': 52.574} (162s) deg=12.8 capped=0
+[01:31:34]   iv d_oldest: H={'0.9': 0.964, '0.95': 0.971, '0.99': 1.066} recovery={'0.9': 1.242, '0.95': 1.249, '0.99': -8.367} (150s) deg=11.3 capped=0
+[01:32:09]   identity rewrite H={'0.9': 1.15, '0.95': 1.118, '0.99': 1.007} (must equal H0)
+[01:32:30] hm_merge r2: live=500001 deg=13.6 snap={'kept_from_input': 5727767, 'kept_from_acc': 4114637, 'kept_from_leaf': 1613130, 'new_cross': 1064984, 'new_intra': 0, 'edges_out': 6792751, 'acc_edges_survived_frac': 0.9620491326648353, 'leaf_edges_survived_frac': 0.9661659539296367} edge_recall10=0.240 by_label={'build': (0.695, 0.143), 'merge_cross': (0.305, 0.25)} kept=0.959 good_kept=0.983
+[01:34:40]     knn gist1m_live666668_a4896343: 65536/666668 (125s)
+[01:42:48]     knn gist1m_live666668_a4896343: 327680/666668 (614s)
+[01:51:06]     knn gist1m_live666668_a4896343: 589824/666668 (1112s)
+[01:53:32]   knn gist1m_live666668_a4896343: 666668 x K=100 in 1258s
+[01:53:33] hm_merge r3: live=666668 deg=14.0 snap={'kept_from_input': 8232845, 'kept_from_acc': 6612479, 'kept_from_leaf': 1620366, 'new_cross': 1072403, 'new_intra': 0, 'edges_out': 9305248, 'acc_edges_survived_frac': 0.9734611205386448, 'leaf_edges_survived_frac': 0.964714315567746} edge_recall10=0.218 by_label={'build': (0.67, 0.118), 'merge_cross': (0.33, 0.231)} kept=0.971 good_kept=0.987
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "${HOME}/mvi4/bench/driver/diag2.py", line 1143, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "${HOME}/mvi4/bench/driver/diag2.py", line 1138, in main
+    {'flat': run_flat, 'ext': run_ext, 'parclosure': run_parclosure}[a.mode](a)
+  File "${HOME}/mvi4/bench/driver/diag2.py", line 929, in run_ext
+    log(f'  r{r}: fresh hnsw dcs@{T}={[round(ev_f["cost"][str(t)]) for t in T]} H0={fmt(H0)} '
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${HOME}/mvi4/bench/driver/diag2.py", line 929, in <listcomp>
+    log(f'  r{r}: fresh hnsw dcs@{T}={[round(ev_f["cost"][str(t)]) for t in T]} H0={fmt(H0)} '
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: cannot convert float NaN to integer

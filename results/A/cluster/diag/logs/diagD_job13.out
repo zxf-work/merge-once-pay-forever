@@ -1,0 +1,52 @@
+[2026-11-08 00:11:20] job13 on node04; DS=gist1m steps=instr,flat_closure,flat_insert,ext_run,ext_hm_merge,ext_hm_es,parclosure,control,provonly target=0.9 W=/tmp/mvi_diagD_gist1m_job13; perf_event_paranoid=2
+Model name:                         AMD EPYC 7513 32-Core Processor
+/dev/nvme0n1p1   14T  100G   14T   1% /tmp
+               total        used        free      shared  buff/cache   available
+Mem:             503          14         375           3         121         489
+[2026-11-08 00:11:20] start instr
+[2026-11-08 00:47:53] end instr rc=0 (2193s)
+  saved /tmp/mvi_diagD_gist1m_job13/g/insert_r5.npz (122 MB)
+  insert round 5: 9+5->10 size=1000000 merge_dcs=1,567,591,140 wall=47.3s avgdeg=19.1 rss=15555MB med:dcs@0.9=  6954 med:dcs@0.95= 19090 med:dcs@0.99=   nan | H_med @0.9=0.963 @0.95=0.989 @0.99=nan
+insert done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_gist1m_seqR5_instr_insert.json  cum_merge_dcs=7,841,975,373 wall=222.7s  D_R={'D_r_medoid': {'0.9': 0.005397322181779314, '0.95': 0.00850769066975754, '0.99': nan}}
+[2026-11-08 00:47:53] start flat_closure
+[2026-11-08 00:54:14] end flat_closure rc=1 (381s)
+    log(f'  r{r}: fresh dcs@{T}={[round(ev_f["cost"][str(t)]) for t in T]} H0={fmt(H0)} fresh edge_recall10={fq["edge_recall10"]:.3f}')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: cannot convert float NaN to integer
+[2026-11-08 00:54:14] start flat_insert
+[2026-11-08 00:55:17] end flat_insert rc=1 (63s)
+    log(f'  r{r}: fresh dcs@{T}={[round(ev_f["cost"][str(t)]) for t in T]} H0={fmt(H0)} fresh edge_recall10={fq["edge_recall10"]:.3f}')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: cannot convert float NaN to integer
+[2026-11-08 00:55:17] start ext_run
+[2026-11-08 01:20:36] end ext_run rc=0 (1519s)
+  hm_es round 5: 9+5->10 size=1000000 merge cpu=27.0s wall=27.1s rss=11098MB avgdeg=9.46 dcs@0.9=  7349 dcs@0.95= 12657 dcs@0.99=   nan R@3000=0.9862 | H @0.9=1.715 @0.95=1.576 @0.99=nan load=[1.46, 17.33, 29.7]
+hm_es done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_gist1m_seqR5_ext_hm_es.json cum_merge_cpu=132.5s D_R={'D_r': {'0.9': 0.5023706923919524, '0.95': 0.4150477782125822, '0.99': nan}} slope={'0.9': {'all': 0.12249468471523327, 'last_half': 0.09422169170930941}, '0.95': {'all': 0.0925826757583882, 'last_half': 0.08208784861821113}, '0.99': {'all': 0.03349523818707526, 'last_half': nan}}
+  [hm_es total 323s, rss=11098MB, load=[1.23, 14.15, 27.76]]
+[2026-11-08 01:20:36] start ext_hm_merge
+[2026-11-08 01:56:55] end ext_hm_merge rc=1 (2179s)
+    log(f'  r{r}: fresh hnsw dcs@{T}={[round(ev_f["cost"][str(t)]) for t in T]} H0={fmt(H0)} '
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: cannot convert float NaN to integer
+[2026-11-08 01:56:55] start ext_hm_es
+[2026-11-08 03:19:10] end ext_hm_es rc=1 (4935s)
+    log(f'  r{r}: fresh hnsw dcs@{T}={[round(ev_f["cost"][str(t)]) for t in T]} H0={fmt(H0)} '
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: cannot convert float NaN to integer
+[2026-11-08 03:19:10] start parclosure
+[2026-11-08 03:19:43] end parclosure rc=0 (33s)
+[03:19:43]   est r4: {'round': 4, 'merge_wall_s': 113.73576164245605, 'phase_sum_s': 113.709573997, 'est_wall_t8_serial_rest': 48.28325366428311, 'est_wall_t8_all_parallel': 30.73343966923323, 'serial_rest_s_t8': 21.971669633, 'est_wall_t64_serial_rest': 47.76493973059625, 'est_wall_t64_all_parallel': 29.220989001302105, 'serial_rest_s_t64': 21.971669633, 'insert_wall_s': 47.245105504989624}
+[03:19:43]   est r5: {'round': 5, 'merge_wall_s': 127.65548849105835, 'phase_sum_s': 127.63272044, 'est_wall_t8_serial_rest': 52.050942899985074, 'est_wall_t8_all_parallel': 34.754807194097225, 'serial_rest_s_t8': 21.654074497, 'est_wall_t64_serial_rest': 51.45256790879499, 'est_wall_t64_all_parallel': 33.17666547315451, 'serial_rest_s_t64': 21.654074497, 'insert_wall_s': 47.262871503829956}
+[03:19:43] -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_gist1m_seqR5_parclosure.json
+[2026-11-08 03:19:43] start control
+[2026-11-08 03:50:27] end control rc=0 (1844s)
+  insert round 4: 8+4->9 size=833334 merge_dcs=1,568,838,228 wall=55.1s avgdeg=19.2 rss=15129MB med:dcs@0.9=  6503 med:dcs@0.95= 16912 med:dcs@0.99=   nan
+  insert round 5: 9+5->10 size=1000000 merge_dcs=1,567,957,762 wall=53.9s avgdeg=19.1 rss=15129MB med:dcs@0.9=  7089 med:dcs@0.95= 19103 med:dcs@0.99=   nan | H_med @0.9=0.987 @0.95=0.997 @0.99=nan
+insert done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_gist1m_seqR5_control_insert.json  cum_merge_dcs=7,842,909,076 wall=249.7s  D_R={'D_r_medoid': {'0.9': -0.013231054292490607, '0.95': -0.003123943074871738, '0.99': nan}}
+[2026-11-08 03:50:27] start provonly
+[2026-11-08 04:18:42] end provonly rc=0 (1695s)
+  insert round 4: 8+4->9 size=833334 merge_dcs=1,568,730,280 wall=41.9s avgdeg=19.2 rss=15257MB med:dcs@0.9=  6321 med:dcs@0.95= 16727 med:dcs@0.99=   nan
+  insert round 5: 9+5->10 size=1000000 merge_dcs=1,567,514,243 wall=41.8s avgdeg=19.1 rss=15257MB med:dcs@0.9=  6929 med:dcs@0.95= 19335 med:dcs@0.99=   nan | H_med @0.9=0.968 @0.95=1.025 @0.99=nan
+insert done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_gist1m_seqR5_provonly_insert.json  cum_merge_dcs=7,841,991,683 wall=205.4s  D_R={'D_r_medoid': {'0.9': -0.03213317984609054, '0.95': 0.024549522295955084, '0.99': nan}}
+3.9M	${SHARED_ROOT}/results/A/cluster/diag
+[2026-11-08 04:18:42] done

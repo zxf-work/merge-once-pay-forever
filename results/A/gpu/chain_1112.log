@@ -1,0 +1,19 @@
+=== 2026-11-13 02:00:45 cagra gist1m n=1000000 R=5
+=== 2026-11-13 02:16:04 cagra gist1m R5 exit=0 wrote results/A/gpu/cagra/cagra_gist1m_n1000000_R5_deg64.json
+=== 2026-11-13 02:16:04 cagra gist1m n=1000000 R=10
+=== 2026-11-13 02:48:25 cagra gist1m R10 exit=0 wrote results/A/gpu/cagra/cagra_gist1m_n1000000_R10_deg64.json
+=== 2026-11-13 02:48:25 cagra bigann10m n=10000000 R=5
+=== 2026-11-13 02:49:42 cagra bigann10m R5 exit=1 cagra_chain fastener failed (2)
+bash: ${HOME}/miniconda3/envs/mvi/lib/libtinfo.so.6: no version information available (required by bash)
+=== 2026-11-13 02:49:43 R5_p20_uniform
+=== 2026-11-13 04:13:24 R5_p20_uniform exit=0 wrote results/A/gpu/del/del_gist1m_R5_p20_uniform.json
+=== 2026-11-13 04:13:24 R5_p20_clustered
+=== 2026-11-13 07:08:12 R5_p20_clustered exit=0 wrote results/A/gpu/del/del_gist1m_R5_p20_clustered.json
+=== 2026-11-13 07:08:12 R5_p10_uniform
+=== 2026-11-13 08:40:34 R5_p10_uniform exit=0 wrote results/A/gpu/del/del_gist1m_R5_p10_uniform.json
+=== 2026-11-13 08:40:34 R5_p30_uniform
+=== 2026-11-13 09:52:48 R5_p30_uniform exit=0 wrote results/A/gpu/del/del_gist1m_R5_p30_uniform.json
+=== 2026-11-13 09:52:48 R5_p20_uniform_upd_perturbed
+=== 2026-11-13 11:32:06 R5_p20_uniform_upd_perturbed exit=0 wrote results/A/gpu/del/del_gist1m_R5_p20_uniform_upd_perturbed.json
+=== 2026-11-13 11:32:06 queue done
+=== 2026-11-13 11:32:06 chain done

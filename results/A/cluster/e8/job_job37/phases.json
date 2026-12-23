@@ -1,0 +1,20 @@
+{
+ "job": "job37",
+ "host": "node08",
+ "dataset": "bigann100m",
+ "cmd": "python -m bench.driver.lifecycle --src bigann100m --n 100000000 --order random --schedule tiered_capped --n_segments 40 --max_segment 10000000 --fresh_every all --final_shared plain,0.9 --operators hnsw_insert --eval_entries own --repeats 1 --snapshot none --threads 64 --nq 1000 --data_root $WORK/data --machine cluster --per_query $WORK/out/pq --order_seed 11 --out $WORK/out/e8_bigann100m_tc10m_L40_hnsw_insert.json ; python bench/driver/lifecycle_del.py --src bigann100m --n 100000000 --dtype uint8 --schedule tiered_capped --n_segments 40 --max_segment 10000000 --fresh_every all --final_shared plain,0.9 --del_frac 0 --operators lucene_rule --lucene_join_ef 48 --tag_suffix _b48 --threads 64 --nq 1000 --data_root $WORK/data --machine cluster --per_query $WORK/out/pq --order_seed 11 --out $WORK/out/e8_bigann100m_tc10m_L40_lucene_rule_b48.json ; python bench/driver/lifecycle_ext.py --src bigann100m --n 100000000 --schedule tiered_capped --n_segments 40 --max_segment 10000000 --fresh_every all --final_shared plain,0.9 --threads 64 --merge_threads 64 --operators hm_merge --nq 1000 --data_root $WORK/data --machine cluster --per_query $WORK/out/pq --order_seed 11 --run_dir $WORK/f2run --out $WORK/out/f2ext/e8_bigann100m_tc10m_L40",
+ "written": "2026-11-21 04:38:31",
+ "bytes": {
+  "work_data": 12809280427,
+  "work_out": 6750793,
+  "results_dir": 4243741123,
+  "tmp_free_now": 15090030133248
+ },
+ "phases_s": {
+  "stage_bigann100m": 28,
+  "gate_bigann100m": 1473,
+  "run": 43233,
+  "copy_project": 1,
+  "copy_cpu": 0
+ }
+}

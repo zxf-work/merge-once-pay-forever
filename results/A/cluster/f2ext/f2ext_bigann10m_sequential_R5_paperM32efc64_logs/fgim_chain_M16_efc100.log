@@ -1,0 +1,345 @@
+$ ${HOME}/mvi_ext/build/fgim/fgim_chain chain 16 100 64 64 /tmp/mvi_job06/f2run/fgim_M16_efc100 /tmp/mvi_job06/f2run/labelmap.i64 /tmp/mvi_job06/f2run/leaf_0.fvecs /tmp/mvi_job06/f2run/leaf_1.fvecs /tmp/mvi_job06/f2run/leaf_2.fvecs /tmp/mvi_job06/f2run/leaf_3.fvecs /tmp/mvi_job06/f2run/leaf_4.fvecs /tmp/mvi_job06/f2run/leaf_5.fvecs
+[Thread 0] Loading data from /tmp/mvi_job06/f2run/leaf_0.fvecs
+[Thread 0] Vector size: 1666667
+[Thread 0] Vector dimension: 128
+[Thread 0] Building HNSW index with parameters:
+[Thread 0] max_neighbors: 16
+[Thread 0] ef_construction: 100
+[Thread 0] dataset size: 1666667
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: leaf_0
+[Thread 0] Dataset Size: 1666667
+[Thread 39] Number of threads: 64
+[Thread 0] HNSW Index Info:
+[Thread 0] Max Neighbors: 16
+[Thread 0] Max Base Neighbors: 32
+[Thread 0] EF Construction: 100
+[Thread 0] Max Level: 6
+[Thread 14] Adding 100000 / 1666667
+[Thread 25] Adding 200000 / 1666667
+[Thread 37] Adding 300000 / 1666667
+[Thread 14] Adding 400000 / 1666667
+[Thread 59] Adding 500000 / 1666667
+[Thread 45] Adding 600000 / 1666667
+[Thread 38] Adding 700000 / 1666667
+[Thread 3] Adding 800000 / 1666667
+[Thread 45] Adding 900000 / 1666667
+[Thread 62] Adding 1000000 / 1666667
+[Thread 43] Adding 1100000 / 1666667
+[Thread 5] Adding 1200000 / 1666667
+[Thread 59] Adding 1300000 / 1666667
+[Thread 6] Adding 1400000 / 1666667
+[Thread 44] Adding 1500000 / 1666667
+[Thread 37] Adding 1600000 / 1666667
+[Thread 0] Indexing time: 64.9858s
+{"leaf": 0, "build_wall_s": 65.1326, "build_cpu_s": 4095.3762, "n": 1666667}
+[Thread 0] Loading data from /tmp/mvi_job06/f2run/leaf_1.fvecs
+[Thread 0] Vector size: 1666667
+[Thread 0] Vector dimension: 128
+[Thread 0] Building HNSW index with parameters:
+[Thread 0] max_neighbors: 16
+[Thread 0] ef_construction: 100
+[Thread 0] dataset size: 1666667
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: leaf_1
+[Thread 0] Dataset Size: 1666667
+[Thread 18] Number of threads: 64
+[Thread 0] HNSW Index Info:
+[Thread 0] Max Neighbors: 16
+[Thread 0] Max Base Neighbors: 32
+[Thread 0] EF Construction: 100
+[Thread 0] Max Level: 6
+[Thread 22] Adding 100000 / 1666667
+[Thread 30] Adding 200000 / 1666667
+[Thread 23] Adding 300000 / 1666667
+[Thread 27] Adding 400000 / 1666667
+[Thread 47] Adding 500000 / 1666667
+[Thread 7] Adding 600000 / 1666667
+[Thread 51] Adding 700000 / 1666667
+[Thread 14] Adding 800000 / 1666667
+[Thread 38] Adding 900000 / 1666667
+[Thread 60] Adding 1000000 / 1666667
+[Thread 45] Adding 1100000 / 1666667
+[Thread 40] Adding 1200000 / 1666667
+[Thread 58] Adding 1300000 / 1666667
+[Thread 47] Adding 1400000 / 1666667
+[Thread 39] Adding 1500000 / 1666667
+[Thread 35] Adding 1600000 / 1666667
+[Thread 0] Indexing time: 74.9831s
+{"leaf": 1, "build_wall_s": 75.1150, "build_cpu_s": 4744.2265, "n": 1666667}
+[Thread 0] No dataset found, merging data from indexes
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: 
+[Thread 0] Dataset Size: 3333334
+[Thread 15] Number of threads: 64
+[Thread 0] Max degree: 16
+[Thread 0] Max base degree: 32
+[Thread 0] Sample rate: 0.3
+[Thread 0] MGraph Info:
+[Thread 0] Ef Construction: 100
+[Thread 0] Start merging index from scratch.
+[Thread 0] Performing Cross Query
+[Thread 0] ef_construction: 16
+[Thread 0] Cross query time: 46.3626s
+[Thread 0] Max Index Size 1666667
+[Thread 0] Offsets: 1666667 3333334
+[Thread 0] Iteration 0 with 9722977 new edges
+[Thread 0] Connect 13984 nodes
+[Thread 0] Iteration 1 with 127144 new edges
+[Thread 0] Connect 309 nodes
+[Thread 0] Iterative update time: 3.72768s
+[Thread 0] Pruning time: 5.97278s
+[Thread 0] Adding reverse edge time: 3.13001s
+[Thread 0] Reconstruct time: 3.95008s
+[Thread 0] Merging time: 63.146s
+l0csr: n=3333334 N=10000000 nnz=60508736 mean_deg=18.15 entry=7655320
+hnswlib export: n=3333334 maxlevel=5 entry=1275892 maxM=16 maxM0=32
+{"round": 1, "n_a": 1666667, "n_b": 1666667, "n": 3333334, "merge_wall_s": 64.6424, "merge_cpu_s": 3740.2916, "cum_merge_wall_s": 64.6424, "cum_merge_cpu_s": 3740.2916, "peak_rss_mb": 18236.8, "rss_after_merge_mb": 18236.8, "rss_before_merge_mb": 7714.4, "edges_l0": 60508736, "levels": 7, "entry": 1275892, "entry_global": 7655320, "merge_threads": 64, "build_threads": 64, "M": 16, "efc": 100, "export_wall_s": 3.10, "prefix": "/tmp/mvi_job06/f2run/fgim_M16_efc100/fgim_r1"}
+[Thread 0] Loading data from /tmp/mvi_job06/f2run/leaf_2.fvecs
+[Thread 0] Vector size: 1666667
+[Thread 0] Vector dimension: 128
+[Thread 0] Building HNSW index with parameters:
+[Thread 0] max_neighbors: 16
+[Thread 0] ef_construction: 100
+[Thread 0] dataset size: 1666667
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: leaf_2
+[Thread 0] Dataset Size: 1666667
+[Thread 23] Number of threads: 64
+[Thread 0] HNSW Index Info:
+[Thread 0] Max Neighbors: 16
+[Thread 0] Max Base Neighbors: 32
+[Thread 0] EF Construction: 100
+[Thread 0] Max Level: 6
+[Thread 13] Adding 100000 / 1666667
+[Thread 36] Adding 200000 / 1666667
+[Thread 42] Adding 300000 / 1666667
+[Thread 30] Adding 400000 / 1666667
+[Thread 3] Adding 500000 / 1666667
+[Thread 24] Adding 600000 / 1666667
+[Thread 56] Adding 700000 / 1666667
+[Thread 18] Adding 800000 / 1666667
+[Thread 3] Adding 900000 / 1666667
+[Thread 26] Adding 1000000 / 1666667
+[Thread 56] Adding 1100000 / 1666667
+[Thread 8] Adding 1200000 / 1666667
+[Thread 5] Adding 1300000 / 1666667
+[Thread 54] Adding 1400000 / 1666667
+[Thread 54] Adding 1500000 / 1666667
+[Thread 15] Adding 1600000 / 1666667
+[Thread 0] Indexing time: 85.1538s
+{"leaf": 2, "build_wall_s": 85.2618, "build_cpu_s": 5391.3979, "n": 1666667}
+[Thread 0] No dataset found, merging data from indexes
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: 
+[Thread 0] Dataset Size: 5000001
+[Thread 37] Number of threads: 64
+[Thread 0] Max degree: 16
+[Thread 0] Max base degree: 32
+[Thread 0] Sample rate: 0.3
+[Thread 0] MGraph Info:
+[Thread 0] Ef Construction: 100
+[Thread 0] Start merging index from scratch.
+[Thread 0] Performing Cross Query
+[Thread 0] ef_construction: 16
+[Thread 0] Cross query time: 87.7852s
+[Thread 0] Max Index Size 3333334
+[Thread 0] Offsets: 3333334 5000001
+[Thread 0] Iteration 0 with 15354564 new edges
+[Thread 0] Connect 12775 nodes
+[Thread 0] Iteration 1 with 147120 new edges
+[Thread 0] Connect 321 nodes
+[Thread 0] Iterative update time: 4.36956s
+[Thread 0] Pruning time: 6.6226s
+[Thread 0] Adding reverse edge time: 4.54902s
+[Thread 0] Reconstruct time: 6.27799s
+[Thread 0] Merging time: 109.608s
+l0csr: n=5000001 N=10000000 nnz=92827578 mean_deg=18.57 entry=7655320
+hnswlib export: n=5000001 maxlevel=5 entry=1275892 maxM=16 maxM0=32
+{"round": 2, "n_a": 3333334, "n_b": 1666667, "n": 5000001, "merge_wall_s": 111.3920, "merge_cpu_s": 6541.6504, "cum_merge_wall_s": 176.0344, "cum_merge_cpu_s": 10281.9420, "peak_rss_mb": 28403.3, "rss_after_merge_mb": 28403.3, "rss_before_merge_mb": 15081.6, "edges_l0": 92827578, "levels": 7, "entry": 1275892, "entry_global": 7655320, "merge_threads": 64, "build_threads": 64, "M": 16, "efc": 100, "export_wall_s": 5.40, "prefix": "/tmp/mvi_job06/f2run/fgim_M16_efc100/fgim_r2"}
+[Thread 0] Loading data from /tmp/mvi_job06/f2run/leaf_3.fvecs
+[Thread 0] Vector size: 1666667
+[Thread 0] Vector dimension: 128
+[Thread 0] Building HNSW index with parameters:
+[Thread 0] max_neighbors: 16
+[Thread 0] ef_construction: 100
+[Thread 0] dataset size: 1666667
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: leaf_3
+[Thread 0] Dataset Size: 1666667
+[Thread 5] Number of threads: 64
+[Thread 0] HNSW Index Info:
+[Thread 0] Max Neighbors: 16
+[Thread 0] Max Base Neighbors: 32
+[Thread 0] EF Construction: 100
+[Thread 0] Max Level: 6
+[Thread 3] Adding 100000 / 1666667
+[Thread 30] Adding 200000 / 1666667
+[Thread 32] Adding 300000 / 1666667
+[Thread 59] Adding 400000 / 1666667
+[Thread 3] Adding 500000 / 1666667
+[Thread 31] Adding 600000 / 1666667
+[Thread 29] Adding 700000 / 1666667
+[Thread 10] Adding 800000 / 1666667
+[Thread 60] Adding 900000 / 1666667
+[Thread 31] Adding 1000000 / 1666667
+[Thread 25] Adding 1100000 / 1666667
+[Thread 47] Adding 1200000 / 1666667
+[Thread 63] Adding 1300000 / 1666667
+[Thread 54] Adding 1400000 / 1666667
+[Thread 57] Adding 1500000 / 1666667
+[Thread 61] Adding 1600000 / 1666667
+[Thread 0] Indexing time: 86.6653s
+{"leaf": 3, "build_wall_s": 86.7697, "build_cpu_s": 5481.5457, "n": 1666667}
+[Thread 0] No dataset found, merging data from indexes
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: 
+[Thread 0] Dataset Size: 6666668
+[Thread 2] Number of threads: 64
+[Thread 0] Max degree: 16
+[Thread 0] Max base degree: 32
+[Thread 0] Sample rate: 0.3
+[Thread 0] MGraph Info:
+[Thread 0] Ef Construction: 100
+[Thread 0] Start merging index from scratch.
+[Thread 0] Performing Cross Query
+[Thread 0] ef_construction: 16
+[Thread 0] Cross query time: 116.236s
+[Thread 0] Max Index Size 5000001
+[Thread 0] Offsets: 5000001 6666668
+[Thread 0] Iteration 0 with 19381548 new edges
+[Thread 0] Connect 13334 nodes
+[Thread 0] Iteration 1 with 192152 new edges
+[Thread 0] Connect 336 nodes
+[Thread 0] Iterative update time: 5.83674s
+[Thread 0] Pruning time: 8.50927s
+[Thread 0] Adding reverse edge time: 5.83369s
+[Thread 0] Reconstruct time: 9.71348s
+[Thread 0] Merging time: 146.136s
+l0csr: n=6666668 N=10000000 nnz=126888658 mean_deg=19.03 entry=7655320
+hnswlib export: n=6666668 maxlevel=5 entry=1275892 maxM=16 maxM0=32
+{"round": 3, "n_a": 5000001, "n_b": 1666667, "n": 6666668, "merge_wall_s": 150.9742, "merge_cpu_s": 8773.5346, "cum_merge_wall_s": 327.0086, "cum_merge_cpu_s": 19055.4766, "peak_rss_mb": 38281.2, "rss_after_merge_mb": 38281.2, "rss_before_merge_mb": 22971.8, "edges_l0": 126888658, "levels": 7, "entry": 1275892, "entry_global": 7655320, "merge_threads": 64, "build_threads": 64, "M": 16, "efc": 100, "export_wall_s": 6.72, "prefix": "/tmp/mvi_job06/f2run/fgim_M16_efc100/fgim_r3"}
+[Thread 0] Loading data from /tmp/mvi_job06/f2run/leaf_4.fvecs
+[Thread 0] Vector size: 1666666
+[Thread 0] Vector dimension: 128
+[Thread 0] Building HNSW index with parameters:
+[Thread 0] max_neighbors: 16
+[Thread 0] ef_construction: 100
+[Thread 0] dataset size: 1666666
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: leaf_4
+[Thread 0] Dataset Size: 1666666
+[Thread 34] Number of threads: 64
+[Thread 0] HNSW Index Info:
+[Thread 0] Max Neighbors: 16
+[Thread 0] Max Base Neighbors: 32
+[Thread 0] EF Construction: 100
+[Thread 0] Max Level: 6
+[Thread 1] Adding 100000 / 1666666
+[Thread 30] Adding 200000 / 1666666
+[Thread 10] Adding 300000 / 1666666
+[Thread 43] Adding 400000 / 1666666
+[Thread 35] Adding 500000 / 1666666
+[Thread 17] Adding 600000 / 1666666
+[Thread 41] Adding 700000 / 1666666
+[Thread 52] Adding 800000 / 1666666
+[Thread 4] Adding 900000 / 1666666
+[Thread 0] Adding 1000000 / 1666666
+[Thread 40] Adding 1100000 / 1666666
+[Thread 18] Adding 1200000 / 1666666
+[Thread 36] Adding 1300000 / 1666666
+[Thread 51] Adding 1400000 / 1666666
+[Thread 38] Adding 1500000 / 1666666
+[Thread 32] Adding 1600000 / 1666666
+[Thread 0] Indexing time: 78.5062s
+{"leaf": 4, "build_wall_s": 78.6177, "build_cpu_s": 4943.9531, "n": 1666666}
+[Thread 0] No dataset found, merging data from indexes
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: 
+[Thread 0] Dataset Size: 8333334
+[Thread 26] Number of threads: 64
+[Thread 0] Max degree: 16
+[Thread 0] Max base degree: 32
+[Thread 0] Sample rate: 0.3
+[Thread 0] MGraph Info:
+[Thread 0] Ef Construction: 100
+[Thread 0] Start merging index from scratch.
+[Thread 0] Performing Cross Query
+[Thread 0] ef_construction: 16
+[Thread 0] Cross query time: 119.762s
+[Thread 0] Max Index Size 6666668
+[Thread 0] Offsets: 6666668 8333334
+[Thread 0] Iteration 0 with 22357812 new edges
+[Thread 0] Connect 14192 nodes
+[Thread 0] Iteration 1 with 212339 new edges
+[Thread 0] Connect 385 nodes
+[Thread 0] Iterative update time: 6.47345s
+[Thread 0] Pruning time: 10.3052s
+[Thread 0] Adding reverse edge time: 6.4557s
+[Thread 0] Reconstruct time: 10.2143s
+[Thread 0] Merging time: 153.214s
+l0csr: n=8333334 N=10000000 nnz=162174566 mean_deg=19.46 entry=7655320
+hnswlib export: n=8333334 maxlevel=5 entry=1275892 maxM=16 maxM0=32
+{"round": 4, "n_a": 6666668, "n_b": 1666666, "n": 8333334, "merge_wall_s": 156.9810, "merge_cpu_s": 9191.2677, "cum_merge_wall_s": 483.9896, "cum_merge_cpu_s": 28246.7444, "peak_rss_mb": 48282.0, "rss_after_merge_mb": 48282.0, "rss_before_merge_mb": 30290.0, "edges_l0": 162174566, "levels": 7, "entry": 1275892, "entry_global": 7655320, "merge_threads": 64, "build_threads": 64, "M": 16, "efc": 100, "export_wall_s": 9.68, "prefix": "/tmp/mvi_job06/f2run/fgim_M16_efc100/fgim_r4"}
+[Thread 0] Loading data from /tmp/mvi_job06/f2run/leaf_5.fvecs
+[Thread 0] Vector size: 1666666
+[Thread 0] Vector dimension: 128
+[Thread 0] Building HNSW index with parameters:
+[Thread 0] max_neighbors: 16
+[Thread 0] ef_construction: 100
+[Thread 0] dataset size: 1666666
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: leaf_5
+[Thread 0] Dataset Size: 1666666
+[Thread 31] Number of threads: 64
+[Thread 0] HNSW Index Info:
+[Thread 0] Max Neighbors: 16
+[Thread 0] Max Base Neighbors: 32
+[Thread 0] EF Construction: 100
+[Thread 0] Max Level: 6
+[Thread 48] Adding 100000 / 1666666
+[Thread 57] Adding 200000 / 1666666
+[Thread 59] Adding 300000 / 1666666
+[Thread 51] Adding 400000 / 1666666
+[Thread 36] Adding 500000 / 1666666
+[Thread 19] Adding 600000 / 1666666
+[Thread 25] Adding 700000 / 1666666
+[Thread 14] Adding 800000 / 1666666
+[Thread 46] Adding 900000 / 1666666
+[Thread 61] Adding 1000000 / 1666666
+[Thread 28] Adding 1100000 / 1666666
+[Thread 48] Adding 1200000 / 1666666
+[Thread 14] Adding 1300000 / 1666666
+[Thread 50] Adding 1400000 / 1666666
+[Thread 14] Adding 1500000 / 1666666
+[Thread 36] Adding 1600000 / 1666666
+[Thread 0] Indexing time: 85.9278s
+{"leaf": 5, "build_wall_s": 86.0446, "build_cpu_s": 5417.3766, "n": 1666666}
+[Thread 0] No dataset found, merging data from indexes
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: 
+[Thread 0] Dataset Size: 10000000
+[Thread 4] Number of threads: 64
+[Thread 0] Max degree: 16
+[Thread 0] Max base degree: 32
+[Thread 0] Sample rate: 0.3
+[Thread 0] MGraph Info:
+[Thread 0] Ef Construction: 100
+[Thread 0] Start merging index from scratch.
+[Thread 0] Performing Cross Query
+[Thread 0] ef_construction: 16
+[Thread 0] Cross query time: 172.746s
+[Thread 0] Max Index Size 8333334
+[Thread 0] Offsets: 8333334 10000000
+[Thread 0] Iteration 0 with 25034575 new edges
+[Thread 0] Connect 14820 nodes
+[Thread 0] Iteration 1 with 241231 new edges
+[Thread 0] Connect 356 nodes
+[Thread 0] Iterative update time: 7.55257s
+[Thread 0] Pruning time: 11.9686s
+[Thread 0] Adding reverse edge time: 8.77729s
+[Thread 0] Reconstruct time: 18.3156s
+[Thread 0] Merging time: 219.364s
+l0csr: n=10000000 N=10000000 nnz=198742980 mean_deg=19.87 entry=7655320
+hnswlib export: n=10000000 maxlevel=5 entry=1275892 maxM=16 maxM0=32
+{"round": 5, "n_a": 8333334, "n_b": 1666666, "n": 10000000, "merge_wall_s": 223.4624, "merge_cpu_s": 13319.8803, "cum_merge_wall_s": 707.4520, "cum_merge_cpu_s": 41566.6247, "peak_rss_mb": 58486.2, "rss_after_merge_mb": 58448.4, "rss_before_merge_mb": 37394.4, "edges_l0": 198742980, "levels": 7, "entry": 1275892, "entry_global": 7655320, "merge_threads": 64, "build_threads": 64, "M": 16, "efc": 100, "export_wall_s": 9.87, "prefix": "/tmp/mvi_job06/f2run/fgim_M16_efc100/fgim_r5"}

@@ -1,0 +1,20 @@
+# Beam study (paper Section 5, HM-port beam sweep): make the layer-0 primary beam of ExtendSearchBaseLayer (used by
+# HNSWMerger_ES's seeded insertion) overridable by the environment variable MB_ES_BEAM0. Unset = the authors' value
+# maxM_*2/3 (bit-identical). Apply on top of 0001 in a separate copy (HNSWMerger_beam), never to the faithful tree.
+diff --git a/HNSW-Merger/extension.h b/HNSW-Merger/extension.h
+index e2a1271..7a7ba52 100644
+--- a/HNSW-Merger/extension.h
++++ b/HNSW-Merger/extension.h
+@@ -1,3 +1,4 @@
++#include <cstdlib>
+ #pragma once
+ #include "hnswalg.h"
+ #include <mutex>
+@@ -166,6 +167,7 @@ HierarchicalNSW<dist_t>::ExtendSearchBaseLayer(const void *query_data,
+     if (local_ef == -1) { 
+         local_ef = ef_construction_;
+         beamWidth = level == 0 ? (size_t)(maxM_ * 2 / 3) : (size_t)(maxM_); 
++        if (level == 0) { static const char* mb_b0 = std::getenv("MB_ES_BEAM0"); if (mb_b0) beamWidth = (size_t)std::atoll(mb_b0); }
+     }
+     else{
+         beamWidth = level == 0 ? (size_t)(local_ef / 3) : (size_t)(local_ef/2); 

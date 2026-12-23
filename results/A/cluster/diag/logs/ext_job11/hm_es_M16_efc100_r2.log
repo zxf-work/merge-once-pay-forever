@@ -1,0 +1,8 @@
+$ ${HOME}/mvi4/ext_build/hm_merge es /tmp/mvi_diag_job11/ext/hm_M16_efc100/hm_es_r1.theirs.hnsw /tmp/mvi_diag_job11/ext/hm_M16_efc100/leaf_2.hnsw 128 /tmp/mvi_diag_job11/ext/hm_M16_efc100/hm_es_r2 --lambda 4 --labelmap /tmp/mvi_diag_job11/ext/labelmap.i64
+loaded A n=33334 maxlevel=3, B n=16666 maxlevel=3, M=16 efc=100 threads=16
+time for new layer: 0.006833
+Join set size: 2983
+time for computeJoinSet: 0.013484
+time for addPoint in join set: 0.105083
+time for addPoint in non-join set: 0.666787
+{"phases": {"insert_join_set_s": 0.1051, "insert_non_join_s": 0.6668, "join_set_s": 0.0135, "new_layer_s": 0.0068, "wrapper_load_s": 0.0481, "wrapper_merge_s": 0.7931, "wrapper_save_theirs_s": 0.0000, "wrapper_export_s": 0.0319}, "phases_source": "their printf timers (captured) + wrapper timers; merge internals not separable from outside", "method": "es", "lambda": 4, "alpha": 1.050, "threads": 16, "merge_wall_s": 0.7931, "merge_cpu_s": 0.7903, "merge_dcs": 9721691, "peak_rss_mb": 97.0, "n": 50000, "edges_l0": 798353, "maxlevel": 3, "entry": 13250, "n_a": 33334, "n_b": 16666}

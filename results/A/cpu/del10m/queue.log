@@ -1,0 +1,7 @@
+=== 2026-11-13 01:54:22 R5_p20_uniform
+=== 2026-11-13 03:10:59 R5_p20_uniform exit=0 wrote results/A/cpu/del10m/del_bigann10m_R5_p20_uniform.json
+=== 2026-11-13 03:10:59 R5_p20_clustered
+=== 2026-11-13 04:28:49 R5_p20_clustered exit=0 wrote results/A/cpu/del10m/del_bigann10m_R5_p20_clustered.json
+=== 2026-11-13 04:28:49 R5_p20_uniform_upd_perturbed
+=== 2026-11-13 06:34:58 R5_p20_uniform_upd_perturbed exit=0 wrote results/A/cpu/del10m/del_bigann10m_R5_p20_uniform_upd_perturbed.json
+=== 2026-11-13 06:34:58 queue done

@@ -1,0 +1,28 @@
+[10:20:48] closure r4: live=8333334 deg=30.4 edge_recall10=0.280 by_label={'build': (0.019, 0.074), 'search': (0.029, 0.135), 'prop': (0.055, 0.094), 'reverse': (0.03, 0.161), 'build+surv': (0.699, 0.079), 'search+surv': (0.044, 0.151), 'prop+surv': (0.061, 0.094), 'reverse+surv': (0.063, 0.153)}
+[10:20:58]     approx knn bigann10m_live10000000_fdb044d7: 65536/10000000 (4s)
+[10:21:52]     approx knn bigann10m_live10000000_fdb044d7: 1114112/10000000 (58s)
+[10:22:46]     approx knn bigann10m_live10000000_fdb044d7: 2162688/10000000 (111s)
+[10:23:39]     approx knn bigann10m_live10000000_fdb044d7: 3211264/10000000 (164s)
+[10:24:32]     approx knn bigann10m_live10000000_fdb044d7: 4259840/10000000 (217s)
+[10:25:26]     approx knn bigann10m_live10000000_fdb044d7: 5308416/10000000 (271s)
+[10:26:19]     approx knn bigann10m_live10000000_fdb044d7: 6356992/10000000 (325s)
+[10:27:13]     approx knn bigann10m_live10000000_fdb044d7: 7405568/10000000 (378s)
+[10:28:06]     approx knn bigann10m_live10000000_fdb044d7: 8454144/10000000 (432s)
+[10:28:59]     approx knn bigann10m_live10000000_fdb044d7: 9502720/10000000 (485s)
+[10:29:25]   knn bigann10m_live10000000_fdb044d7: 10000000 x K=100 in 510s
+[10:30:45]   approx kNN recall@10 on 5000 sampled vertices: 0.9842
+[10:30:57] closure r5: live=10000000 deg=30.4 edge_recall10=0.260 by_label={'build': (0.014, 0.074), 'search': (0.029, 0.113), 'prop': (0.056, 0.084), 'reverse': (0.029, 0.15), 'build+surv': (0.664, 0.07), 'search+surv': (0.054, 0.143), 'prop+surv': (0.077, 0.088), 'reverse+surv': (0.078, 0.142)} kept=0.919 good_kept=0.990
+[10:31:29]   r5: fresh dcs@(0.9, 0.95, 0.99)=[1460, 2456, 7196] H0={'0.9': 1.738, '0.95': 1.662, '0.99': 1.722} fresh edge_recall10=0.667
+[10:31:45]   anatomy fresh: ef=150 dcs=3277 nav=270 local=3006
+[10:31:45]   anatomy merged: ef=200 dcs=4611 nav=305 local=4306
+[10:31:45]   anatomy merged_at_fresh_ef: ef=150 dcs=3626 nav=305 local=3322
+[10:31:45]   path enrichment: {'build': 0.56, 'search': 1.24, 'prop': 0.98, 'reverse': 1.69, 'build+surv': 0.88, 'search+surv': 1.19, 'prop+surv': 1.17, 'reverse+surv': 1.5}
+[10:32:01]   counters fresh_matched: ef=150 dcs/q=3251 ns/dcs=210.2 off=198.1 per_dcs={'cycles': 762.06, 'instructions': 303.46, 'l1d_read_miss': 8.02, 'cache_misses_generic': 8.83, 'dtlb_load_miss': 0.0}
+[10:32:01]   counters merged_matched: ef=200 dcs/q=4578 ns/dcs=203.3 off=203.5 per_dcs={'cycles': 737.83, 'instructions': 296.95, 'l1d_read_miss': 7.99, 'cache_misses_generic': 8.83, 'dtlb_load_miss': 0.01}
+[10:32:01]   counters fresh_common: ef=100 dcs/q=2362 ns/dcs=208.0 off=207.6 per_dcs={'cycles': 753.03, 'instructions': 303.53, 'l1d_read_miss': 7.86, 'cache_misses_generic': 8.76, 'dtlb_load_miss': 0.0}
+[10:32:01]   counters merged_common: ef=100 dcs/q=2605 ns/dcs=200.7 off=200.7 per_dcs={'cycles': 727.5, 'instructions': 296.88, 'l1d_read_miss': 7.74, 'cache_misses_generic': 8.74, 'dtlb_load_miss': 0.01}
+[10:33:06]   iv a: H={'0.9': 1.318, '0.95': 1.313, '0.99': 1.327} recovery={'0.9': 0.569, '0.95': 0.527, '0.99': 0.547} (64s)
+[10:34:09]   iv a=: H={'0.9': 1.326, '0.95': 1.312, '0.99': 1.326} recovery={'0.9': 0.558, '0.95': 0.528, '0.99': 0.548} (64s)
+[10:34:31]   iv topup: H={'0.9': 1.68, '0.95': 1.617, '0.99': 1.626} recovery={'0.9': 0.078, '0.95': 0.069, '0.99': 0.134} (21s)
+[10:34:51]   iv c: H={'0.9': 1.773, '0.95': 1.701, '0.99': 1.762} recovery={'0.9': -0.048, '0.95': -0.058, '0.99': -0.055} (20s)
+[10:34:51] -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_bigann10m_seqR5_flat_closure.json

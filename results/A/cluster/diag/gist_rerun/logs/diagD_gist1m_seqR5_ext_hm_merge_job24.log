@@ -1,0 +1,58 @@
+[01:42:17]   knn gist1m_live333334_33b8c28c: cached /tmp/mvi_diagD_gist1m_job24/knn/gist1m_live333334_33b8c28c_K100.npz
+[01:42:17] hm_merge r1: live=333334 deg=12.8 snap={'kept_from_input': 3217011, 'kept_from_acc': 1623036, 'kept_from_leaf': 1593975, 'new_cross': 1061144, 'new_intra': 0, 'edges_out': 4278155, 'acc_edges_survived_frac': 0.9687378574715607, 'leaf_edges_survived_frac': 0.942146342328391} edge_recall10=0.264 by_label={'build': (0.753, 0.182), 'merge_cross': (0.247, 0.275)}
+[01:44:29]   r1: fresh hnsw dcs@(0.9, 0.95, 0.99)=[2544, 4532, 16926] H0={'0.9': 1.113, '0.95': 1.069, '0.99': 0.973} fresh deg=10.0 edge_recall10=0.251
+[01:44:33]   anatomy(h) fresh: ef=200 dcs=2983 (upper 91) nav=186 local=2797
+[01:44:33]   anatomy(h) merged: ef=200 dcs=3412 (upper 93) nav=185 local=3226
+[01:44:33]   anatomy(h) merged_at_fresh_ef: ef=200 dcs=3412 (upper 93) nav=185 local=3226
+[01:44:33]   hnswlib dcs on the same queries: fresh 2983 merged 3412
+[01:44:33]   path enrichment: {'build': 1.0284861925327575, 'merge_cross': 0.9136400010498111}
+[01:45:11]   iv a: H={'0.9': 0.923, '0.95': 0.886, '0.99': 0.757} recovery={'0.9': 1.677, '0.95': 2.656, '0.99': nan} (37s) deg=12.3 capped=0
+[01:45:45]   iv a=: H={'0.9': 0.961, '0.95': 0.936, '0.99': 0.846} recovery={'0.9': 1.346, '0.95': 1.927, '0.99': nan} (35s) deg=11.5 capped=0
+[01:46:17]   iv topup: H={'0.9': 0.943, '0.95': 0.866, '0.99': 0.639} recovery={'0.9': 1.502, '0.95': 2.936, '0.99': nan} (32s) deg=15.0 capped=0
+[01:46:47]   iv b:build: H={'0.9': 1.163, '0.95': 1.29, '0.99': nan} recovery={'0.9': -0.441, '0.95': -3.2, '0.99': nan} (30s) deg=8.6 capped=0
+[01:47:22]   iv b:merge_cross: H={'0.9': 0.929, '0.95': 0.892, '0.99': 0.725} recovery={'0.9': 1.624, '0.95': 2.57, '0.99': nan} (35s) deg=11.8 capped=0
+[01:47:57]   iv c: H={'0.9': 1.149, '0.95': 1.107, '0.99': 0.991} recovery={'0.9': -0.321, '0.95': -0.55, '0.99': nan} (35s) deg=13.4 capped=0
+[01:50:28]   iv d_last: H={'0.9': 0.925, '0.95': 0.849, '0.99': 0.63} recovery={'0.9': 1.659, '0.95': 3.182, '0.99': nan} (151s) deg=12.8 capped=0
+[01:52:52]   iv d_oldest: H={'0.9': 0.959, '0.95': 0.942, '0.99': 1.023} recovery={'0.9': 1.361, '0.95': 1.843, '0.99': nan} (144s) deg=11.3 capped=0
+[01:53:26]   identity rewrite H={'0.9': 1.113, '0.95': 1.069, '0.99': 0.973} (must equal H0)
+[01:53:49] hm_merge r2: live=500001 deg=13.6 snap={'kept_from_input': 5728691, 'kept_from_acc': 4115736, 'kept_from_leaf': 1612955, 'new_cross': 1066298, 'new_intra': 0, 'edges_out': 6794989, 'acc_edges_survived_frac': 0.9620352698768512, 'leaf_edges_survived_frac': 0.965889901048915} edge_recall10=0.239 by_label={'build': (0.695, 0.143), 'merge_cross': (0.305, 0.249)} kept=0.957 good_kept=0.981
+[01:53:53]   knn gist1m_live666668_a4896343: cached /tmp/mvi_diagD_gist1m_job24/knn/gist1m_live666668_a4896343_K100.npz
+[01:53:54] hm_merge r3: live=666668 deg=14.0 snap={'kept_from_input': 8235027, 'kept_from_acc': 6615028, 'kept_from_leaf': 1619999, 'new_cross': 1071583, 'new_intra': 0, 'edges_out': 9306610, 'acc_edges_survived_frac': 0.9735156304152958, 'leaf_edges_survived_frac': 0.9646635197973491} edge_recall10=0.218 by_label={'build': (0.67, 0.119), 'merge_cross': (0.33, 0.23)} kept=0.972 good_kept=0.989
+[01:57:14]   r3: fresh hnsw dcs@(0.9, 0.95, 0.99)=[3556, 6450, 25753] H0={'0.9': 1.286, '0.95': 1.163, '0.99': 0.866} fresh deg=9.9 edge_recall10=0.241
+[01:57:23]   anatomy(h) fresh: ef=300 dcs=4465 (upper 99) nav=222 local=4242
+[01:57:23]   anatomy(h) merged: ef=300 dcs=5445 (upper 98) nav=236 local=5208
+[01:57:23]   anatomy(h) merged_at_fresh_ef: ef=300 dcs=5445 (upper 98) nav=236 local=5208
+[01:57:23]   hnswlib dcs on the same queries: fresh 4465 merged 5445
+[01:57:23]   path enrichment: {'build': 0.9878186013841338, 'merge_cross': 1.0247734833594608}
+[01:58:13]   iv a: H={'0.9': 0.862, '0.95': 0.804, '0.99': 0.6} recovery={'0.9': 1.48, '0.95': 2.203, '0.99': nan} (51s) deg=13.6 capped=0
+[01:59:00]   iv a=: H={'0.9': 0.936, '0.95': 0.877, '0.99': 0.65} recovery={'0.9': 1.223, '0.95': 1.753, '0.99': nan} (47s) deg=12.5 capped=0
+[01:59:43]   iv topup: H={'0.9': 0.979, '0.95': 0.868, '0.99': 0.552} recovery={'0.9': 1.073, '0.95': 1.808, '0.99': nan} (43s) deg=16.4 capped=0
+[02:00:25]   iv b:build: H={'0.9': 1.107, '0.95': 1.125, '0.99': nan} recovery={'0.9': 0.625, '0.95': 0.231, '0.99': nan} (42s) deg=9.7 capped=0
+[02:01:12]   iv b:merge_cross: H={'0.9': 0.924, '0.95': 0.857, '0.99': 0.652} recovery={'0.9': 1.266, '0.95': 1.874, '0.99': nan} (46s) deg=12.6 capped=0
+[02:01:55]   iv c: H={'0.9': 1.321, '0.95': 1.201, '0.99': 0.886} recovery={'0.9': -0.121, '0.95': -0.23, '0.99': nan} (43s) deg=14.4 capped=0
+[02:04:42]   iv d_last: H={'0.9': 1.167, '0.95': 1.07, '0.99': 0.848} recovery={'0.9': 0.418, '0.95': 0.568, '0.99': nan} (167s) deg=13.0 capped=0
+[02:07:24]   iv d_oldest: H={'0.9': 1.161, '0.95': 1.121, '0.99': 0.8} recovery={'0.9': 0.439, '0.95': 0.258, '0.99': nan} (163s) deg=13.0 capped=0
+[02:08:06]   identity rewrite H={'0.9': 1.286, '0.95': 1.163, '0.99': 0.866} (must equal H0)
+[02:08:59] hm_merge r4: live=833334 deg=14.2 snap={'kept_from_input': 10740961, 'kept_from_acc': 9117537, 'kept_from_leaf': 1623424, 'new_cross': 1076302, 'new_intra': 0, 'edges_out': 11817263, 'acc_edges_survived_frac': 0.9796840095373074, 'leaf_edges_survived_frac': 0.9655335662776002} edge_recall10=0.201 by_label={'build': (0.657, 0.102), 'merge_cross': (0.343, 0.216)} kept=0.978 good_kept=0.990
+[02:09:05]   knn gist1m_live1000000_4b3b1202: cached /tmp/mvi_diagD_gist1m_job24/knn/gist1m_live1000000_4b3b1202_K100.npz
+[02:09:06] hm_merge r5: live=1000000 deg=14.3 snap={'kept_from_input': 13252796, 'kept_from_acc': 11623521, 'kept_from_leaf': 1629275, 'new_cross': 1079604, 'new_intra': 0, 'edges_out': 14332400, 'acc_edges_survived_frac': 0.9836051715189887, 'leaf_edges_survived_frac': 0.9635252804337439} edge_recall10=0.187 by_label={'build': (0.647, 0.09), 'merge_cross': (0.353, 0.203)} kept=0.983 good_kept=0.992
+[02:13:18]   r5: fresh hnsw dcs@(0.9, 0.95, 0.99)=[4336, 8072, None] H0={'0.9': 1.416, '0.95': 1.291, '0.99': nan} fresh deg=9.8 edge_recall10=0.237
+[02:13:30]   anatomy(h) fresh: ef=300 dcs=4672 (upper 109) nav=265 local=4407
+[02:13:30]   anatomy(h) merged: ef=400 dcs=7497 (upper 109) nav=317 local=7180
+[02:13:30]   anatomy(h) merged_at_fresh_ef: ef=300 dcs=5875 (upper 109) nav=317 local=5559
+[02:13:30]   hnswlib dcs on the same queries: fresh 4672 merged 7497
+[02:13:30]   path enrichment: {'build': 0.9857445239638666, 'merge_cross': 1.026144488439114}
+[02:14:02]   counters fresh_matched: ef=300 dcs/q=4689 ns/dcs=382.3
+[02:14:02]   counters merged_matched: ef=400 dcs/q=7476 ns/dcs=284.4
+[02:14:02]   counters fresh_common: ef=100 dcs/q=1926 ns/dcs=364.5
+[02:14:02]   counters merged_common: ef=100 dcs/q=2347 ns/dcs=268.8
+[02:15:03]   iv a: H={'0.9': 0.91, '0.95': 0.82, '0.99': nan} recovery={'0.9': 1.216, '0.95': 1.621, '0.99': nan} (62s) deg=14.1 capped=0
+[02:16:00]   iv a=: H={'0.9': 1.019, '0.95': 0.925, '0.99': nan} recovery={'0.9': 0.954, '0.95': 1.259, '0.99': nan} (57s) deg=12.9 capped=0
+[02:16:52]   iv topup: H={'0.9': 1.028, '0.95': 0.906, '0.99': nan} recovery={'0.9': 0.933, '0.95': 1.324, '0.99': nan} (52s) deg=16.9 capped=0
+[02:17:42]   iv b:build: H={'0.9': 1.128, '0.95': 1.173, '0.99': nan} recovery={'0.9': 0.692, '0.95': 0.406, '0.99': nan} (50s) deg=10.1 capped=0
+[02:18:37]   iv b:merge_cross: H={'0.9': 1.004, '0.95': 0.927, '0.99': nan} recovery={'0.9': 0.991, '0.95': 1.253, '0.99': nan} (54s) deg=13.0 capped=0
+[02:19:25]   iv c: H={'0.9': 1.452, '0.95': 1.326, '0.99': nan} recovery={'0.9': -0.089, '0.95': -0.122, '0.99': nan} (48s) deg=14.7 capped=0
+[02:22:49]   iv d_last: H={'0.9': 1.296, '0.95': 1.213, '0.99': nan} recovery={'0.9': 0.287, '0.95': 0.268, '0.99': nan} (205s) deg=13.6 capped=0
+[02:25:45]   iv d_oldest: H={'0.9': 1.3, '0.95': 1.234, '0.99': nan} recovery={'0.9': 0.278, '0.95': 0.195, '0.99': nan} (175s) deg=13.6 capped=0
+[02:26:31]   identity rewrite H={'0.9': 1.416, '0.95': 1.291, '0.99': nan} (must equal H0)
+[02:26:31] -> ${SHARED_ROOT}/results/A/cluster/diag/gist_rerun/diagD_gist1m_seqR5_ext_hm_merge.json

@@ -1,0 +1,133 @@
+=== 2026-11-09 13:44:09 _M_e_del
+=== 2026-11-09 13:44:09 _M_e_del exit=2
+=== 2026-11-09 13:44:09 sift1m_M8_e200_lucene_b8
+=== 2026-11-09 13:45:42 sift1m_M8_e64_del
+=== 2026-11-09 14:02:17 sift1m_M8_e64_del exit=0
+=== 2026-11-09 14:02:17 sift1m_M8_e100_del
+=== 2026-11-09 14:20:09 sift1m_M8_e100_del exit=0
+=== 2026-11-09 14:20:09 sift1m_M16_e64_del
+=== 2026-11-09 14:35:54 sift1m_M16_e64_del exit=0
+=== 2026-11-09 14:35:54 sift1m_M16_e100_del
+=== 2026-11-09 14:53:50 sift1m_M16_e100_del exit=0
+=== 2026-11-09 14:53:50 sift1m_M8_e200_del
+=== 2026-11-09 15:12:53 sift1m_M8_e200_del exit=0
+=== 2026-11-09 15:12:53 sift1m_M16_e200_del
+=== 2026-11-09 15:35:12 sift1m_M16_e200_del exit=0
+=== 2026-11-09 15:35:12 sift1m_M32_e100_del
+=== 2026-11-09 16:00:10 sift1m_M32_e100_del exit=0
+=== 2026-11-09 16:00:10 sift1m_M48_e100_del
+=== 2026-11-09 16:28:55 sift1m_M48_e100_del exit=0
+=== 2026-11-09 16:28:55 sift1m_M8_e400_del
+=== 2026-11-09 16:50:25 sift1m_M8_e400_del exit=0
+=== 2026-11-09 16:50:25 sift1m_M32_e200_del
+=== 2026-11-09 17:25:45 sift1m_M32_e200_del exit=0
+=== 2026-11-09 17:25:45 sift1m_M16_e400_del
+=== 2026-11-09 17:54:33 sift1m_M16_e400_del exit=0
+=== 2026-11-09 17:54:33 sift1m_M48_e200_del
+=== 2026-11-09 18:34:19 sift1m_M48_e200_del exit=0
+=== 2026-11-09 18:34:19 sift1m_M32_e400_del
+=== 2026-11-09 19:23:51 sift1m_M32_e400_del exit=0
+=== 2026-11-09 19:23:51 sift1m_M48_e400_del
+=== 2026-11-09 20:21:22 sift1m_M48_e400_del exit=0
+=== 2026-11-09 20:21:22 sift1m_M8_e200_lucene_b8
+=== 2026-11-09 20:26:37 sift1m_M8_e200_lucene_b8 exit=0
+=== 2026-11-09 20:26:37 sift1m_M8_e200_lucene_b16
+=== 2026-11-09 20:31:35 sift1m_M8_e200_lucene_b16 exit=0
+=== 2026-11-09 20:31:35 sift1m_M8_e200_lucene_b24
+=== 2026-11-09 20:36:17 sift1m_M8_e200_lucene_b24 exit=0
+=== 2026-11-09 20:36:17 sift1m_M8_e200_lucene_b32
+=== 2026-11-09 20:40:59 sift1m_M8_e200_lucene_b32 exit=0
+=== 2026-11-09 20:40:59 sift1m_M8_e200_lucene_b48
+=== 2026-11-09 20:45:37 sift1m_M8_e200_lucene_b48 exit=0
+=== 2026-11-09 20:45:37 sift1m_M8_e200_lucene_b64
+=== 2026-11-09 20:50:16 sift1m_M8_e200_lucene_b64 exit=0
+=== 2026-11-09 20:50:16 sift1m_M8_e200_lucene_b96
+=== 2026-11-09 20:54:56 sift1m_M8_e200_lucene_b96 exit=0
+=== 2026-11-09 20:54:56 sift1m_M16_e200_lucene_b8
+=== 2026-11-09 21:00:31 sift1m_M16_e200_lucene_b8 exit=0
+=== 2026-11-09 21:00:31 sift1m_M16_e200_lucene_b16
+=== 2026-11-09 21:06:01 sift1m_M16_e200_lucene_b16 exit=0
+=== 2026-11-09 21:06:01 sift1m_M16_e200_lucene_b24
+=== 2026-11-09 21:11:27 sift1m_M16_e200_lucene_b24 exit=0
+=== 2026-11-09 21:11:27 sift1m_M16_e200_lucene_b32
+=== 2026-11-09 21:16:51 sift1m_M16_e200_lucene_b32 exit=0
+=== 2026-11-09 21:16:51 sift1m_M16_e200_lucene_b48
+=== 2026-11-09 21:22:21 sift1m_M16_e200_lucene_b48 exit=0
+=== 2026-11-09 21:22:21 sift1m_M16_e200_lucene_b64
+=== 2026-11-09 21:27:52 sift1m_M16_e200_lucene_b64 exit=0
+=== 2026-11-09 21:27:52 sift1m_M16_e200_lucene_b96
+=== 2026-11-09 21:33:29 sift1m_M16_e200_lucene_b96 exit=0
+=== 2026-11-09 21:33:29 sift1m_M32_e200_lucene_b8
+=== 2026-11-09 21:39:50 sift1m_M32_e200_lucene_b8 exit=0
+=== 2026-11-09 21:39:50 sift1m_M32_e200_lucene_b16
+=== 2026-11-09 21:46:11 sift1m_M32_e200_lucene_b16 exit=0
+=== 2026-11-09 21:46:11 sift1m_M32_e200_lucene_b24
+=== 2026-11-09 21:52:39 sift1m_M32_e200_lucene_b24 exit=0
+=== 2026-11-09 21:52:39 sift1m_M32_e200_lucene_b32
+=== 2026-11-09 21:59:01 sift1m_M32_e200_lucene_b32 exit=0
+=== 2026-11-09 21:59:01 sift1m_M32_e200_lucene_b48
+=== 2026-11-09 22:05:25 sift1m_M32_e200_lucene_b48 exit=0
+=== 2026-11-09 22:05:25 sift1m_M32_e200_lucene_b64
+=== 2026-11-09 22:11:53 sift1m_M32_e200_lucene_b64 exit=0
+=== 2026-11-09 22:11:53 sift1m_M32_e200_lucene_b96
+=== 2026-11-09 22:18:29 sift1m_M32_e200_lucene_b96 exit=0
+=== 2026-11-09 22:18:29 sift1m_M48_e200_lucene_b8
+=== 2026-11-09 22:25:09 sift1m_M48_e200_lucene_b8 exit=0
+=== 2026-11-09 22:25:09 sift1m_M48_e200_lucene_b16
+=== 2026-11-09 22:31:50 sift1m_M48_e200_lucene_b16 exit=0
+=== 2026-11-09 22:31:50 sift1m_M48_e200_lucene_b24
+=== 2026-11-09 22:38:38 sift1m_M48_e200_lucene_b24 exit=0
+=== 2026-11-09 22:38:38 sift1m_M48_e200_lucene_b32
+=== 2026-11-09 22:45:33 sift1m_M48_e200_lucene_b32 exit=0
+=== 2026-11-09 22:45:33 sift1m_M48_e200_lucene_b48
+=== 2026-11-09 22:52:18 sift1m_M48_e200_lucene_b48 exit=0
+=== 2026-11-09 22:52:18 sift1m_M48_e200_lucene_b64
+=== 2026-11-09 22:59:02 sift1m_M48_e200_lucene_b64 exit=0
+=== 2026-11-09 22:59:02 sift1m_M48_e200_lucene_b96
+=== 2026-11-09 23:05:51 sift1m_M48_e200_lucene_b96 exit=0
+=== 2026-11-09 23:05:51 gist1m_M16_e200_lucene_b8
+=== 2026-11-09 23:39:39 gist1m_M16_e200_lucene_b8 exit=0
+=== 2026-11-09 23:39:39 gist1m_M16_e200_lucene_b16
+=== 2026-11-10 00:11:34 gist1m_M16_e200_lucene_b16 exit=0
+=== 2026-11-10 00:11:34 gist1m_M16_e200_lucene_b24
+=== 2026-11-10 00:42:42 gist1m_M16_e200_lucene_b24 exit=0
+=== 2026-11-10 00:42:42 gist1m_M16_e200_lucene_b32
+=== 2026-11-10 01:14:27 gist1m_M16_e200_lucene_b32 exit=0
+=== 2026-11-10 01:14:27 gist1m_M16_e200_lucene_b48
+=== 2026-11-10 01:46:09 gist1m_M16_e200_lucene_b48 exit=0
+=== 2026-11-10 01:46:09 gist1m_M16_e200_lucene_b64
+=== 2026-11-10 02:18:36 gist1m_M16_e200_lucene_b64 exit=0
+=== 2026-11-10 02:18:36 gist1m_M16_e200_lucene_b96
+=== 2026-11-10 02:51:32 gist1m_M16_e200_lucene_b96 exit=0
+=== 2026-11-10 02:51:32 gist1m_M32_e200_lucene_b8
+=== 2026-11-10 03:27:58 gist1m_M32_e200_lucene_b8 exit=0
+=== 2026-11-10 03:27:58 gist1m_M32_e200_lucene_b16
+=== 2026-11-10 04:03:25 gist1m_M32_e200_lucene_b16 exit=0
+=== 2026-11-10 04:03:25 gist1m_M32_e200_lucene_b24
+=== 2026-11-10 04:38:54 gist1m_M32_e200_lucene_b24 exit=0
+=== 2026-11-10 04:38:54 gist1m_M32_e200_lucene_b32
+=== 2026-11-10 05:15:51 gist1m_M32_e200_lucene_b32 exit=0
+=== 2026-11-10 05:15:51 gist1m_M32_e200_lucene_b48
+=== 2026-11-10 05:52:35 gist1m_M32_e200_lucene_b48 exit=0
+=== 2026-11-10 05:52:35 gist1m_M32_e200_lucene_b64
+=== 2026-11-10 06:29:48 gist1m_M32_e200_lucene_b64 exit=0
+=== 2026-11-10 06:29:48 gist1m_M32_e200_lucene_b96
+=== 2026-11-10 07:06:40 gist1m_M32_e200_lucene_b96 exit=0
+=== 2026-11-10 07:06:40 sweep_del batch done (cell:sift1m:8:64 cell:sift1m:8:100 cell:sift1m:16:64 cell:sift1m:16:100 cell:sift1m:8:200 cell:sift1m:16:200 cell:sift1m:32:100 cell:sift1m:48:100 cell:sift1m:8:400 cell:sift1m:32:200 cell:sift1m:16:400 cell:sift1m:48:200 cell:sift1m:32:400 cell:sift1m:48:400 beam:sift1m:8:200:8 beam:sift1m:8:200:16 beam:sift1m:8:200:24 beam:sift1m:8:200:32 beam:sift1m:8:200:48 beam:sift1m:8:200:64 beam:sift1m:8:200:96 beam:sift1m:16:200:8 beam:sift1m:16:200:16 beam:sift1m:16:200:24 beam:sift1m:16:200:32 beam:sift1m:16:200:48 beam:sift1m:16:200:64 beam:sift1m:16:200:96 beam:sift1m:32:200:8 beam:sift1m:32:200:16 beam:sift1m:32:200:24 beam:sift1m:32:200:32 beam:sift1m:32:200:48 beam:sift1m:32:200:64 beam:sift1m:32:200:96 beam:sift1m:48:200:8 beam:sift1m:48:200:16 beam:sift1m:48:200:24 beam:sift1m:48:200:32 beam:sift1m:48:200:48 beam:sift1m:48:200:64 beam:sift1m:48:200:96 beam:gist1m:16:200:8 beam:gist1m:16:200:16 beam:gist1m:16:200:24 beam:gist1m:16:200:32 beam:gist1m:16:200:48 beam:gist1m:16:200:64 beam:gist1m:16:200:96 beam:gist1m:32:200:8 beam:gist1m:32:200:16 beam:gist1m:32:200:24 beam:gist1m:32:200:32 beam:gist1m:32:200:48 beam:gist1m:32:200:64 beam:gist1m:32:200:96)
+=== 2026-11-10 12:45:49 gist1m_M16_e400_del
+=== 2026-11-10 15:25:34 gist1m_M16_e400_del exit=0
+=== 2026-11-10 15:25:34 gist1m_M32_e200_del
+=== 2026-11-10 18:33:29 gist1m_M32_e200_del exit=0
+=== 2026-11-10 18:33:29 gist1m_M16_e200_del
+=== 2026-11-10 20:35:16 gist1m_M16_e200_del exit=0
+=== 2026-11-10 20:35:16 gist1m_M32_e100_del
+=== 2026-11-10 22:57:41 gist1m_M32_e100_del exit=0
+=== 2026-11-10 22:57:41 gist1m_M8_e200_del
+=== 2026-11-11 00:08:18 gist1m_M8_e200_del exit=0
+=== 2026-11-11 00:08:18 bigann10m_M16_e100_del
+=== 2026-11-11 02:31:57 bigann10m_M16_e100_del exit=0
+=== 2026-11-11 02:31:57 bigann10m_M32_e100_del
+=== 2026-11-11 06:39:08 bigann10m_M32_e100_del exit=0
+=== 2026-11-11 06:39:08 bigann10m_M16_e200_del
+=== 2026-11-11 09:50:16 bigann10m_M16_e200_del exit=0
+=== 2026-11-11 09:50:16 sweep_del batch done (cell:gist1m:16:400 cell:gist1m:32:200 cell:gist1m:16:200 cell:gist1m:32:100 cell:gist1m:8:200 cell:bigann10m:16:100 cell:bigann10m:32:100 cell:bigann10m:16:200)

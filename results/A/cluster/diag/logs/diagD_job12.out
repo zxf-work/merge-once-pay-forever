@@ -1,0 +1,107 @@
+[2026-11-07 22:39:23] job12 on node011; DS=sift1m steps=instr,flat_closure,flat_insert,ext_run,ext_hm_merge,ext_hm_es,parclosure,local20,control,provonly,timing target=0.95 W=/tmp/mvi_diagD_sift1m_job12; perf_event_paranoid=2
+Model name:                         AMD EPYC 7513 32-Core Processor
+/dev/nvme0n1p1   14T  100G   14T   1% /tmp
+               total        used        free      shared  buff/cache   available
+Mem:             503          13         281           3         216         490
+[2026-11-07 22:39:23] start instr
+[2026-11-07 22:46:12] end instr rc=0 (409s)
+  saved /tmp/mvi_diagD_sift1m_job12/g/insert_r5.npz (179 MB)
+  insert round 5: 9+5->10 size=1000000 merge_dcs=2,142,358,825 wall=10.7s avgdeg=29.1 rss=2925MB med:dcs@0.9=   828 med:dcs@0.95=  1253 med:dcs@0.99=  3071 | H_med @0.9=0.985 @0.95=1.019 @0.99=0.993
+insert done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_instr_insert.json  cum_merge_dcs=10,588,964,894 wall=46.2s  D_R={'D_r_medoid': {'0.9': 0.0022943423777112004, '0.95': 0.01052398947432335, '0.99': 0.06656214842367592}}
+[2026-11-07 22:46:12] start flat_closure
+[2026-11-07 23:41:08] end flat_closure rc=0 (3296s)
+[23:41:04]   iv d_last: H={'0.9': 1.485, '0.95': 1.513, '0.99': 1.568} recovery={'0.9': 0.487, '0.95': 0.423, '0.99': 0.236} (166s)
+[23:41:07]   iv d_oldest: H={'0.9': 1.505, '0.95': 1.541, '0.99': 1.498} recovery={'0.9': 0.465, '0.95': 0.391, '0.99': 0.33} (169s)
+[23:41:07] -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_flat_closure.json
+[2026-11-07 23:41:08] start flat_insert
+[2026-11-07 23:42:17] end flat_insert rc=0 (69s)
+[23:42:17]   counters fresh_common: ef=100 dcs/q=2046 ns/dcs=118.8 off=123.3 per_dcs={'cycles': 433.7, 'instructions': 337.75, 'l1d_read_miss': 18.52, 'cache_misses_generic': 18.31, 'dtlb_load_miss': 0.0}
+[23:42:17]   counters merged_common: ef=100 dcs/q=2043 ns/dcs=122.6 off=122.1 per_dcs={'cycles': 446.11, 'instructions': 337.53, 'l1d_read_miss': 18.55, 'cache_misses_generic': 18.24, 'dtlb_load_miss': 0.0}
+[23:42:17] -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_flat_insert.json
+[2026-11-07 23:42:17] start ext_run
+[2026-11-07 23:47:34] end ext_run rc=0 (317s)
+  hm_es round 5: 9+5->10 size=1000000 merge cpu=15.6s wall=15.7s rss=1915MB avgdeg=18.00 dcs@0.9=  1181 dcs@0.95=  1766 dcs@0.99=  4093 R@600=0.9977 | H @0.9=1.375 @0.95=1.421 @0.99=1.492 load=[13.18, 28.16, 39.19]
+hm_es done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_ext_hm_es.json cum_merge_cpu=76.4s D_R={'D_r': {'0.9': 0.2920282684274821, '0.95': 0.3330187881628378, '0.99': 0.41591969076823637}} slope={'0.9': {'all': 0.0580257934995184, 'last_half': 0.01893977229466848}, '0.95': {'all': 0.05437564236087951, 'last_half': 0.015518776435854325}, '0.99': {'all': 0.08054530904594626, 'last_half': 0.018938234815143777}}
+  [hm_es total 97s, rss=1915MB, load=[9.72, 26.4, 38.38]]
+[2026-11-07 23:47:34] start ext_hm_merge
+[2026-11-07 23:56:57] end ext_hm_merge rc=0 (563s)
+[23:56:52]   iv d_oldest: H={'0.9': 1.385, '0.95': 1.43, '0.99': 1.437} recovery={'0.9': 0.403, '0.95': 0.336, '0.99': 0.354} (48s) deg=21.3 capped=0
+[23:56:57]   identity rewrite H={'0.9': 1.645, '0.95': 1.647, '0.99': 1.677} (must equal H0)
+[23:56:57] -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_ext_hm_merge.json
+[2026-11-07 23:56:57] start ext_hm_es
+[2026-11-08 00:06:18] end ext_hm_es rc=0 (561s)
+[00:06:13]   iv d_oldest: H={'0.9': 1.242, '0.95': 1.288, '0.99': 1.371} recovery={'0.9': 0.388, '0.95': 0.368, '0.99': 0.302} (55s) deg=17.8 capped=0
+[00:06:18]   identity rewrite H={'0.9': 1.396, '0.95': 1.456, '0.99': 1.531} (must equal H0)
+[00:06:18] -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_ext_hm_es.json
+[2026-11-08 00:06:18] start parclosure
+[2026-11-08 00:06:33] end parclosure rc=0 (15s)
+[00:06:33]   est r4: {'round': 4, 'merge_wall_s': 34.50758695602417, 'phase_sum_s': 34.480159989, 'est_wall_t8_serial_rest': 8.571259720402434, 'est_wall_t8_all_parallel': 3.455544034824901, 'serial_rest_s_t8': 5.573383648, 'est_wall_t64_serial_rest': 8.995649323065035, 'est_wall_t64_all_parallel': 3.7842711543972727, 'serial_rest_s_t64': 5.573383648, 'insert_wall_s': 9.875503540039062}
+[00:06:33]   est r5: {'round': 5, 'merge_wall_s': 36.24832105636597, 'phase_sum_s': 36.226151125, 'est_wall_t8_serial_rest': 9.065900225076245, 'est_wall_t8_all_parallel': 3.526032354626555, 'serial_rest_s_t8': 6.035481817, 'est_wall_t64_serial_rest': 9.360752621733807, 'est_wall_t64_all_parallel': 3.7172907384320975, 'serial_rest_s_t64': 6.035481817, 'insert_wall_s': 10.724047899246216}
+[00:06:33] -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_parclosure.json
+[2026-11-08 00:06:33] start local20_lc
+[2026-11-08 00:10:28] end local20_lc rc=0 (235s)
+  fresh[flat]@round5: size=1000000 build_dcs=12,328,783,250 wall=59.7s edges=29,124,509 med:dcs@0.9=   839 med:dcs@0.95=  1233 med:dcs@0.99=  3010 rss=3035MB
+  closure round 5: 9+5->10 size=1000000 merge_dcs=762,453,938 wall=31.9s avgdeg=29.0 rss=3035MB med:dcs@0.9=  1075 med:dcs@0.95=  1621 med:dcs@0.99=  4212 | H_med @0.9=1.282 @0.95=1.315 @0.99=1.399
+closure done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_local20_instr_closure.json  cum_merge_dcs=2,558,709,212 wall=117.3s  D_R={'D_r_medoid': {'0.9': 0.2815225475939509, '0.95': 0.3148352261397416, '0.99': 0.3993929303710393}}
+[2026-11-08 00:10:28] start local20_diag
+[2026-11-08 00:34:08] end local20_diag rc=0 (1420s)
+[00:34:05]   iv d_last: H={'0.9': 1.203, '0.95': 1.232, '0.99': 1.244} recovery={'0.9': 0.278, '0.95': 0.263, '0.99': 0.388} (154s)
+[00:34:08]   iv d_oldest: H={'0.9': 1.201, '0.95': 1.231, '0.99': 1.263} recovery={'0.9': 0.286, '0.95': 0.265, '0.99': 0.341} (157s)
+[00:34:08] -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_local20_flat_closure.json
+[2026-11-08 00:34:08] start control
+[2026-11-08 00:39:53] end control rc=0 (345s)
+  insert round 4: 8+4->9 size=833334 merge_dcs=2,146,674,960 wall=10.0s avgdeg=29.1 rss=2455MB med:dcs@0.9=   811 med:dcs@0.95=  1216 med:dcs@0.99=  2943
+  insert round 5: 9+5->10 size=1000000 merge_dcs=2,142,327,505 wall=10.3s avgdeg=29.1 rss=2455MB med:dcs@0.9=   827 med:dcs@0.95=  1240 med:dcs@0.99=  3013 | H_med @0.9=0.987 @0.95=1.011 @0.99=0.991
+insert done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_control_insert.json  cum_merge_dcs=10,588,968,134 wall=48.1s  D_R={'D_r_medoid': {'0.9': -0.01298317426901252, '0.95': 0.010799814750857006, '0.99': -0.009348207229842753}}
+[2026-11-08 00:39:53] start provonly
+[2026-11-08 00:45:37] end provonly rc=0 (344s)
+  insert round 4: 8+4->9 size=833334 merge_dcs=2,146,665,050 wall=10.6s avgdeg=29.1 rss=2576MB med:dcs@0.9=   811 med:dcs@0.95=  1215 med:dcs@0.99=  2961
+  insert round 5: 9+5->10 size=1000000 merge_dcs=2,142,409,011 wall=10.9s avgdeg=29.1 rss=2576MB med:dcs@0.9=   828 med:dcs@0.95=  1245 med:dcs@0.99=  3024 | H_med @0.9=0.988 @0.95=1.009 @0.99=1.011
+insert done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_provonly_insert.json  cum_merge_dcs=10,588,998,412 wall=49.0s  D_R={'D_r_medoid': {'0.9': -0.011642148410958675, '0.95': 0.008876223857160692, '0.99': 0.01092423731873815}}
+[2026-11-08 00:45:37] start timing_flat_t1
+[2026-11-08 01:13:08] end timing_flat_t1 rc=0 (1651s)
+  insert round 4: 8+4->9 size=833334 merge_dcs=2,146,733,847 wall=74.2s avgdeg=29.1 rss=2322MB med:dcs@0.9=   810 med:dcs@0.95=  1211 med:dcs@0.99=  2943
+  insert round 5: 9+5->10 size=1000000 merge_dcs=2,142,316,424 wall=74.8s avgdeg=29.1 rss=2322MB med:dcs@0.9=   824 med:dcs@0.95=  1227 med:dcs@0.99=  3000 | H_med @0.9=0.982 @0.95=0.995 @0.99=1.007
+insert done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_timing_t1_insert.json  cum_merge_dcs=10,589,221,300 wall=363.5s  D_R={'D_r_medoid': {'0.9': -0.018020634635249944, '0.95': -0.004766859066652973, '0.99': 0.0069216855944402855}}
+[2026-11-08 01:13:08] start timing_flat_t8
+[2026-11-08 01:20:18] end timing_flat_t8 rc=0 (430s)
+  insert round 4: 8+4->9 size=833334 merge_dcs=2,146,692,611 wall=13.6s avgdeg=29.1 rss=2336MB med:dcs@0.9=   811 med:dcs@0.95=  1219 med:dcs@0.99=  2939
+  insert round 5: 9+5->10 size=1000000 merge_dcs=2,142,333,186 wall=13.4s avgdeg=29.1 rss=2336MB med:dcs@0.9=   825 med:dcs@0.95=  1237 med:dcs@0.99=  3001 | H_med @0.9=0.985 @0.95=1.008 @0.99=0.993
+insert done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_timing_t8_insert.json  cum_merge_dcs=10,589,099,320 wall=63.8s  D_R={'D_r_medoid': {'0.9': -0.014861602849014277, '0.95': 0.007912541147388152, '0.99': -0.006808768206412297}}
+[2026-11-08 01:20:18] start timing_ext_hm_merge_t1
+[2026-11-08 01:21:46] end timing_ext_hm_merge_t1 rc=0 (88s)
+  hm_merge round 5: 9+5->10 size=1000000 merge cpu=4.4s wall=4.4s rss=1785MB avgdeg=22.15 dcs@0.9=  1967 dcs@0.95=   nan dcs@0.99=   nan R@100=0.9461 load=[27.63, 13.27, 9.44]
+hm_merge done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_timing_ext_t1_hm_merge.json cum_merge_cpu=19.8s D_R={} slope=None
+  [hm_merge total 84s, rss=1728MB, load=[23.53, 12.86, 9.35]]
+[2026-11-08 01:21:46] start timing_ext_fgim_mgraph_t1
+[2026-11-08 01:26:03] end timing_ext_fgim_mgraph_t1 rc=0 (257s)
+  fgim_mgraph round 5: 9+5->10 size=1000000 merge cpu=70.0s wall=69.9s rss=4311MB avgdeg=15.95 dcs@0.9=  1581 dcs@0.95=  1581 dcs@0.99=   nan R@100=0.9758 load=[21.73, 12.67, 9.3]
+fgim_mgraph done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_timing_ext_t1_fgim_mgraph.json cum_merge_cpu=233.4s D_R={} slope=None
+  [fgim_mgraph total 253s, rss=1563MB, load=[2.99, 7.37, 7.91]]
+[2026-11-08 01:26:03] start timing_ext_hm_es_t1
+[2026-11-08 01:27:34] end timing_ext_hm_es_t1 rc=0 (91s)
+  hm_es round 5: 9+5->10 size=1000000 merge cpu=18.1s wall=18.1s rss=1724MB avgdeg=18.00 dcs@0.9=  1669 dcs@0.95=   nan dcs@0.99=   nan R@100=0.9438 load=[3.39, 6.89, 7.73]
+hm_es done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_timing_ext_t1_hm_es.json cum_merge_cpu=80.8s D_R={} slope=None
+  [hm_es total 89s, rss=1446MB, load=[2.71, 6.51, 7.58]]
+[2026-11-08 01:27:34] start timing_ext_hm_merge_t8
+[2026-11-08 01:28:05] end timing_ext_hm_merge_t8 rc=0 (31s)
+  hm_merge round 5: 9+5->10 size=1000000 merge cpu=27.9s wall=3.9s rss=1795MB avgdeg=22.15 dcs@0.9=  1967 dcs@0.95=   nan dcs@0.99=   nan R@100=0.9461 load=[3.7, 6.42, 7.53]
+hm_merge done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_timing_ext_t8_hm_merge.json cum_merge_cpu=125.4s D_R={} slope=None
+  [hm_merge total 28s, rss=1442MB, load=[3.8, 6.36, 7.49]]
+[2026-11-08 01:28:05] start timing_ext_fgim_mgraph_t8
+[2026-11-08 01:29:36] end timing_ext_fgim_mgraph_t8 rc=0 (91s)
+  fgim_mgraph round 5: 9+5->10 size=1000000 merge cpu=141.4s wall=20.4s rss=4583MB avgdeg=15.95 dcs@0.9=  1581 dcs@0.95=  1581 dcs@0.99=   nan R@100=0.9727 load=[3.8, 6.36, 7.49]
+fgim_mgraph done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_timing_ext_t8_fgim_mgraph.json cum_merge_cpu=463.1s D_R={} slope=None
+  [fgim_mgraph total 89s, rss=1441MB, load=[13.48, 9.55, 8.56]]
+[2026-11-08 01:29:36] start timing_ext_hm_merge_t64
+[2026-11-08 01:29:59] end timing_ext_hm_merge_t64 rc=0 (23s)
+  hm_merge round 5: 9+5->10 size=1000000 merge cpu=72.8s wall=2.4s rss=1832MB avgdeg=22.15 dcs@0.9=  1967 dcs@0.95=   nan dcs@0.99=   nan R@100=0.9464 load=[13.29, 9.74, 8.64]
+hm_merge done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_timing_ext_t64_hm_merge.json cum_merge_cpu=325.1s D_R={} slope=None
+  [hm_merge total 21s, rss=1563MB, load=[11.4, 9.45, 8.56]]
+[2026-11-08 01:29:59] start timing_ext_fgim_mgraph_t64
+[2026-11-08 01:31:20] end timing_ext_fgim_mgraph_t64 rc=0 (81s)
+  fgim_mgraph round 5: 9+5->10 size=1000000 merge cpu=809.2s wall=14.2s rss=4986MB avgdeg=15.95 dcs@0.9=  1581 dcs@0.95=  1581 dcs@0.99=   nan R@100=0.9753 load=[11.4, 9.45, 8.56]
+fgim_mgraph done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_timing_ext_t64_fgim_mgraph.json cum_merge_cpu=2910.5s D_R={} slope=None
+  [fgim_mgraph total 75s, rss=1562MB, load=[36.37, 18.41, 11.8]]
+3.6M	${SHARED_ROOT}/results/A/cluster/diag
+[2026-11-08 01:31:20] done

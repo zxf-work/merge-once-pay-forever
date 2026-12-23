@@ -1,0 +1,22 @@
+[2026-11-08 09:41:12] job17 on node03; DS=bigann10m steps=instr,flat_closure,parclosure target=0.95 W=/tmp/mvi_diagD_bigann10m_job17; perf_event_paranoid=2
+Model name:                         AMD EPYC 7513 32-Core Processor
+/dev/nvme0n1p1   14T  100G   14T   1% /tmp
+               total        used        free      shared  buff/cache   available
+Mem:             503          13         313           3         183         490
+[2026-11-08 09:41:12] start instr
+[2026-11-08 10:18:31] end instr rc=0 (2239s)
+  fresh[flat]@round5: size=10000000 build_dcs=151,286,337,372 wall=316.1s edges=302,879,989 med:dcs@0.9=  1460 med:dcs@0.95=  2456 med:dcs@0.99=  7196 rss=17244MB
+  closure round 5: 9+5->10 size=10000000 merge_dcs=9,465,547,821 wall=439.2s avgdeg=30.4 rss=17244MB med:dcs@0.9=  2538 med:dcs@0.95=  4082 med:dcs@0.99= 12394 | H_med @0.9=1.738 @0.95=1.662 @0.99=1.722
+closure done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_bigann10m_seqR5_instr_closure.json  cum_merge_dcs=32,952,525,872 wall=1562.3s  D_R={'D_r_medoid': {'0.9': 0.7375454576170601, '0.95': 0.6623588199216808, '0.99': 0.7222733390388312}}
+[2026-11-08 10:18:31] start flat_closure
+[2026-11-08 10:34:51] end flat_closure rc=0 (980s)
+[10:34:31]   iv topup: H={'0.9': 1.68, '0.95': 1.617, '0.99': 1.626} recovery={'0.9': 0.078, '0.95': 0.069, '0.99': 0.134} (21s)
+[10:34:51]   iv c: H={'0.9': 1.773, '0.95': 1.701, '0.99': 1.762} recovery={'0.9': -0.048, '0.95': -0.058, '0.99': -0.055} (20s)
+[10:34:51] -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_bigann10m_seqR5_flat_closure.json
+[2026-11-08 10:34:51] start parclosure
+[2026-11-08 10:35:33] end parclosure rc=0 (42s)
+[10:35:33]   est r4: {'round': 4, 'merge_wall_s': 378.384938955307, 'phase_sum_s': 378.141829126, 'est_wall_t8_serial_rest': 121.74635520762098, 'est_wall_t8_all_parallel': 49.071918394890396, 'serial_rest_s_t8': 80.915220412, 'est_wall_t64_serial_rest': 102.95395061014207, 'est_wall_t64_all_parallel': 26.28837101384969, 'serial_rest_s_t64': 80.915220412}
+[10:35:33]   est r5: {'round': 5, 'merge_wall_s': 439.1545398235321, 'phase_sum_s': 438.906242098, 'est_wall_t8_serial_rest': 135.8330306828624, 'est_wall_t8_all_parallel': 56.376622675642814, 'serial_rest_s_t8': 88.46622071, 'est_wall_t64_serial_rest': 113.97916903630419, 'est_wall_t64_all_parallel': 30.159165199055355, 'serial_rest_s_t64': 88.46622071}
+[10:35:33] -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_bigann10m_seqR5_parclosure.json
+4.0M	${SHARED_ROOT}/results/A/cluster/diag
+[2026-11-08 10:35:33] done

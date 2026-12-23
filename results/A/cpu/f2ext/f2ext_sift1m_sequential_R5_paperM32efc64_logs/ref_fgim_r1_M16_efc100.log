@@ -1,0 +1,27 @@
+$ ${HOME}/mvi_ext/build/fgim/fgim_chain rebuild 16 100 8 ${HOME}/mvi_ext/runs/f2ext/sift1m_R5/ref_fgim_r1_M16_efc100 ${HOME}/mvi_ext/runs/f2ext/sift1m_R5/labelmap.i64 ${HOME}/mvi_ext/runs/f2ext/sift1m_R5/leaf_0.fvecs ${HOME}/mvi_ext/runs/f2ext/sift1m_R5/leaf_1.fvecs
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f2ext/sift1m_R5/leaf_0.fvecs
+[Thread 0] Vector size: 166667
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f2ext/sift1m_R5/leaf_1.fvecs
+[Thread 0] Vector size: 166667
+[Thread 0] Vector dimension: 128
+[Thread 0] Building HNSW index with parameters:
+[Thread 0] max_neighbors: 16
+[Thread 0] ef_construction: 100
+[Thread 0] dataset size: 333334
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: 
+[Thread 0] Dataset Size: 333334
+[Thread 6] Number of threads: 8
+[Thread 0] HNSW Index Info:
+[Thread 0] Max Neighbors: 16
+[Thread 0] Max Base Neighbors: 32
+[Thread 0] EF Construction: 100
+[Thread 0] Max Level: 4
+[Thread 5] Adding 100000 / 333334
+[Thread 3] Adding 200000 / 333334
+[Thread 3] Adding 300000 / 333334
+[Thread 0] Indexing time: 33.8187s
+l0csr: n=333334 N=1000000 nnz=5722617 mean_deg=17.17 entry=55888
+hnswlib export: n=333334 maxlevel=4 entry=9427 maxM=16 maxM0=32
+{"mode": "rebuild", "n": 333334, "build_wall_s": 33.8783, "build_cpu_s": 270.3013, "peak_rss_mb": 621.5, "edges_l0": 5722617, "levels": 5, "entry": 9427, "threads": 8, "M": 16, "efc": 100}

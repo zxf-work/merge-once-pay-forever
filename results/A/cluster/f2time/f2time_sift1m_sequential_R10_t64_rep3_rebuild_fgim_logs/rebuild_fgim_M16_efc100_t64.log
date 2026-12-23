@@ -1,0 +1,60 @@
+$ ${HOME}/mvi_ext/build/fgim/fgim_chain rebuild 16 100 64 /tmp/mvi_f2time_job09/run/rebuild_fgim_M16_efc100_t64 /tmp/mvi_f2time_job09/run/labelmap.i64 /tmp/mvi_f2time_job09/run/leaf_0.fvecs /tmp/mvi_f2time_job09/run/leaf_1.fvecs /tmp/mvi_f2time_job09/run/leaf_2.fvecs /tmp/mvi_f2time_job09/run/leaf_3.fvecs /tmp/mvi_f2time_job09/run/leaf_4.fvecs /tmp/mvi_f2time_job09/run/leaf_5.fvecs /tmp/mvi_f2time_job09/run/leaf_6.fvecs /tmp/mvi_f2time_job09/run/leaf_7.fvecs /tmp/mvi_f2time_job09/run/leaf_8.fvecs /tmp/mvi_f2time_job09/run/leaf_9.fvecs /tmp/mvi_f2time_job09/run/leaf_10.fvecs
+[Thread 0] Loading data from /tmp/mvi_f2time_job09/run/leaf_0.fvecs
+[Thread 0] Vector size: 90910
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from /tmp/mvi_f2time_job09/run/leaf_1.fvecs
+[Thread 0] Vector size: 90909
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from /tmp/mvi_f2time_job09/run/leaf_2.fvecs
+[Thread 0] Vector size: 90909
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from /tmp/mvi_f2time_job09/run/leaf_3.fvecs
+[Thread 0] Vector size: 90909
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from /tmp/mvi_f2time_job09/run/leaf_4.fvecs
+[Thread 0] Vector size: 90909
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from /tmp/mvi_f2time_job09/run/leaf_5.fvecs
+[Thread 0] Vector size: 90909
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from /tmp/mvi_f2time_job09/run/leaf_6.fvecs
+[Thread 0] Vector size: 90909
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from /tmp/mvi_f2time_job09/run/leaf_7.fvecs
+[Thread 0] Vector size: 90909
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from /tmp/mvi_f2time_job09/run/leaf_8.fvecs
+[Thread 0] Vector size: 90909
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from /tmp/mvi_f2time_job09/run/leaf_9.fvecs
+[Thread 0] Vector size: 90909
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from /tmp/mvi_f2time_job09/run/leaf_10.fvecs
+[Thread 0] Vector size: 90909
+[Thread 0] Vector dimension: 128
+[Thread 0] Building HNSW index with parameters:
+[Thread 0] max_neighbors: 16
+[Thread 0] ef_construction: 100
+[Thread 0] dataset size: 1000000
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: 
+[Thread 0] Dataset Size: 1000000
+[Thread 24] Number of threads: 64
+[Thread 0] HNSW Index Info:
+[Thread 0] Max Neighbors: 16
+[Thread 0] Max Base Neighbors: 32
+[Thread 0] EF Construction: 100
+[Thread 0] Max Level: 4
+[Thread 3] Adding 100000 / 1000000
+[Thread 21] Adding 200000 / 1000000
+[Thread 31] Adding 300000 / 1000000
+[Thread 54] Adding 400000 / 1000000
+[Thread 51] Adding 500000 / 1000000
+[Thread 40] Adding 600000 / 1000000
+[Thread 44] Adding 700000 / 1000000
+[Thread 6] Adding 800000 / 1000000
+[Thread 3] Adding 900000 / 1000000
+[Thread 0] Indexing time: 30.656s
+l0csr: n=1000000 N=1000000 nnz=17032548 mean_deg=17.03 entry=102182
+hnswlib export: n=1000000 maxlevel=4 entry=9427 maxM=16 maxM0=32
+{"mode": "rebuild", "n": 1000000, "build_wall_s": 30.7321, "build_cpu_s": 1925.9896, "peak_rss_mb": 2008.0, "edges_l0": 17032548, "levels": 5, "entry": 9427, "threads": 64, "M": 16, "efc": 100}

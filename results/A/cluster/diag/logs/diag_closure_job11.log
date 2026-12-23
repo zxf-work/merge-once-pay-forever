@@ -1,0 +1,21 @@
+loaded sift1m n=1000000 nq=1000; graphs 28,935,942 / fresh 29,124,411 edges in 1s; perf=[True, '']
+fresh dcs@(0.9, 0.95, 0.99): [839, 1227, 3013]; merged H: {'0.9': 1.9519273782672544, '0.95': 1.8991419126430504, '0.99': 1.7965548257876156}
+  counters fresh_matched: ef=75 dcs/q=1646 ns/dcs=144.3 per_dcs={'cycles': 525.143, 'instructions': 336.739, 'l1d_read_miss': 17.993, 'cache_misses_generic': 17.05, 'dtlb_load_miss': 0.011}
+  counters merged_matched: ef=150 dcs/q=3200 ns/dcs=138.2 per_dcs={'cycles': 504.065, 'instructions': 328.799, 'l1d_read_miss': 18.29, 'cache_misses_generic': 17.712, 'dtlb_load_miss': 0.006}
+  counters fresh_common: ef=100 dcs/q=2045 ns/dcs=137.9 per_dcs={'cycles': 504.734, 'instructions': 337.811, 'l1d_read_miss': 18.179, 'cache_misses_generic': 17.875, 'dtlb_load_miss': 0.01}
+  counters merged_common: ef=100 dcs/q=2318 ns/dcs=133.6 per_dcs={'cycles': 487.454, 'instructions': 327.232, 'l1d_read_miss': 17.959, 'cache_misses_generic': 17.581, 'dtlb_load_miss': 0.005}
+  anatomy fresh: ef=75 hops=80 dcs=1680 nav_dcs=205 local_dcs=1476 reached=1.00 kernel/queue/visit/other=0.67/0.16/0.15/0.03
+  anatomy merged: ef=150 hops=155 dcs=3257 nav_dcs=211 local_dcs=3047 reached=1.00 kernel/queue/visit/other=0.69/0.14/0.14/0.03
+  anatomy merged_at_fresh_ef: ef=75 hops=80 dcs=1870 nav_dcs=211 local_dcs=1659 reached=1.00 kernel/queue/visit/other=0.69/0.15/0.13/0.03
+  paths enrichment: {'build': 0.8946552277348395, 'search': 1.3313875414330336, 'prop': 0.9315506317894194, 'reverse': 1.4522320810127383}
+    a: leaf 0: 166667 vertices, exact 64-NN over 833333 others (208s)
+    a: leaf 1: 166667 vertices, exact 64-NN over 833333 others (413s)
+    a: leaf 2: 166667 vertices, exact 64-NN over 833333 others (603s)
+    a: leaf 3: 166667 vertices, exact 64-NN over 833333 others (830s)
+    a: leaf 4: 166666 vertices, exact 64-NN over 833334 others (1026s)
+    a: leaf 5: 166666 vertices, exact 64-NN over 833334 others (1228s)
+  intervention a: H={'0.9': 1.228, '0.95': 1.253, '0.99': 1.231} recovery={'0.9': 0.76, '0.95': 0.719, '0.99': 0.71} (1234s) {'K': 64, 'dcs': 831635771, 'wall_s': 1228.470328092575, 'edges_before': 28935942, 'edges_after': 30043119, 'cross_edges_before': 10299049, 'cross_edges_after': 11406226}
+  intervention c: H={'0.9': 2.008, '0.95': 1.952, '0.99': 1.863} recovery={'0.9': -0.059, '0.95': -0.058, '0.99': -0.083} (6s) {'target': 'fresh per-vertex out-degree', 'deficit_vertices': 276220, 'edges_before': 28935942, 'edges_after': 30249417}
+  intervention d_last: H={'0.9': 1.487, '0.95': 1.514, '0.99': 1.603} recovery={'0.9': 0.489, '0.95': 0.428, '0.99': 0.243} (171s) {'n': 166666, 'wall_s': 88.2735288143158, 'edges_after': 29500702}
+  intervention d_oldest: H={'0.9': 1.533, '0.95': 1.569, '0.99': 1.592} recovery={'0.9': 0.441, '0.95': 0.368, '0.99': 0.257} (174s) {'n': 166666, 'wall_s': 79.68188834190369, 'edges_after': 29581041}
+-> ${SHARED_ROOT}/results/A/cluster/diag/diag_sift1m_seqR5_closure_r5.json

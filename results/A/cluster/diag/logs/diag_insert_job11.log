@@ -1,0 +1,11 @@
+loaded sift1m n=1000000 nq=1000; graphs 29,127,143 / fresh 29,124,411 edges in 1s; perf=[True, '']
+fresh dcs@(0.9, 0.95, 0.99): [839, 1227, 3013]; merged H: {'0.9': 0.9861380049292016, '0.95': 1.0151355211085429, '0.99': 1.0076275863150523}
+  counters fresh_matched: ef=75 dcs/q=1646 ns/dcs=153.5 per_dcs={'cycles': 562.275, 'instructions': 336.739, 'l1d_read_miss': 17.969, 'cache_misses_generic': 17.682, 'dtlb_load_miss': 0.007}
+  counters merged_matched: ef=75 dcs/q=1642 ns/dcs=149.7 per_dcs={'cycles': 548.236, 'instructions': 336.512, 'l1d_read_miss': 17.97, 'cache_misses_generic': 17.772, 'dtlb_load_miss': 0.002}
+  counters fresh_common: ef=100 dcs/q=2045 ns/dcs=148.4 per_dcs={'cycles': 543.131, 'instructions': 337.811, 'l1d_read_miss': 17.9, 'cache_misses_generic': 17.507, 'dtlb_load_miss': 0.005}
+  counters merged_common: ef=100 dcs/q=2043 ns/dcs=150.7 per_dcs={'cycles': 550.853, 'instructions': 337.632, 'l1d_read_miss': 18.238, 'cache_misses_generic': 17.001, 'dtlb_load_miss': 0.002}
+  anatomy fresh: ef=75 hops=80 dcs=1680 nav_dcs=205 local_dcs=1476 reached=1.00 kernel/queue/visit/other=0.70/0.15/0.13/0.02
+  anatomy merged: ef=75 hops=80 dcs=1675 nav_dcs=192 local_dcs=1483 reached=1.00 kernel/queue/visit/other=0.61/0.13/0.23/0.02
+  anatomy merged_at_fresh_ef: ef=75 hops=80 dcs=1675 nav_dcs=192 local_dcs=1483 reached=1.00 kernel/queue/visit/other=0.68/0.15/0.15/0.02
+  paths enrichment: {'build': 1.1166327438766035, 'search': 0.8305192275077709, 'reverse': 1.2709537409119702}
+-> ${SHARED_ROOT}/results/A/cluster/diag/diag_sift1m_seqR5_insert_r5.json

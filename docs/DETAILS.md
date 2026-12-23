@@ -1,0 +1,151 @@
+# Supplementary details
+
+Method and result details that complement the paper. Each item names the result files it comes from (paths under
+`results/A/`) or the `runs/RUN_MAP.md` row that lists them. Job names (`job02`, ...) are the aliases used in the result
+directory names. Operator names in file names: `insert` = Ins-flat, `hnsw_insert` = Ins-hnsw, `closure` = Closure,
+`lucene_rule` = JoinPath, `hm_merge` = HM, `hm_es` = HM-port, `fgim_mgraph` = FGIM, `hnsw_separate` = unmerged segments.
+
+## Methodology (paper Section 3)
+
+- **Interpolation.** The cost at a target recall is interpolated linearly between the two measured ef points that
+  bracket it (median 1.36x apart); log-cost interpolation moves it by at most 3.2%. A graph already above the target at
+  ef = k = 10 is charged that point (an upper limit); among the reported values this happens only for unmerged search
+  over many segments and at one grid point (both graphs).
+- **Tail erosion.** H of the hardest 10% of queries (hardness = cost to reach 9/10 on the other order seed's rebuild)
+  divided by the all-query H, at matched mean recall 0.9. Range over two order seeds and 5/10 merges; JoinPath over
+  beams 16–96 (GIST1M: 5 merges, beams 24–96). The all-query H of these runs spans 0.96–2.20.
+
+  | Operator | SIFT1M | GIST1M | DEEP1M |
+  |---|---|---|---|
+  | Ins-flat | 0.99–1.01 | 1.00 | 0.98–1.01 |
+  | Ins-hnsw | 1.00–1.03 | 1.00 | 0.99–1.02 |
+  | Closure | 0.99–1.00 | 0.99–1.00 | 0.98–1.02 |
+  | HM | 0.99–1.01 | 1.00–1.01 | – |
+  | HM-port | 1.01–1.02 | 1.01 | – |
+  | JoinPath | 0.98–1.02 | 1.01–1.03 | – |
+
+  Sources: `cpu/tail/tail_decile_cpu.json`, `gpu/tail/tail_decile_gpu.json`, `bench/driver/tail_erosion.py`.
+- **Per-computation time.** Single-thread search: 138 vs 144 ns per distance computation, merged vs fresh flat graph
+  on SIFT1M; on GIST1M merged HNSW-family graphs 284–300 vs fresh 375–408 ns, so time-based H is lower there (HM-port
+  1.33 vs 1.82 in distance computations). Sources: `cluster/diag/`, `cluster/numa_val/`.
+- **Degree-matched and better-connected references** (`cpu/del/gist_R10_*`, `*/sweep/`; RUN_MAP rows "§5 coverage and
+  candidate source" and "§7 build-parameter grid").
+  - GIST1M, ten merges, Closure and Closure-search (b = 8, every incoming vertex), against flat references of degree
+    32, 48 and 64 (ef_c 100/200), with directed reachability from the medoid. Degree 32 strands 6.5–11% of vertices,
+    degree 48 strands 1.7–3.0%, degree 64 with ef_c 200 strands 0.66–1.31%.
+  - Against the degree-32 reference Closure's H fell from 1.01 to 0.78 (an artefact of the reference); against degree
+    48 it was flat at 1.01–1.14 with 36 vs 26 out-edges; degree-matched it rises 1.12 → 1.32 (base reference) and
+    1.13 → 1.35 (degree 64); covered Closure-search stays at 0.99–1.01. File suffixes: `d32r` degree 32, `d48` degree
+    48, `dm` degree-matched.
+  - Degree matching: merged graphs are re-pruned (α = 1.2) and truncated or topped up to the reference's mean
+    out-degree. In the build-parameter grid, Closure on GIST1M is 11–17% above the reference degree at M16/e64,
+    M32/e100 and M48/e200; truncation raises H at M16 (1.08 → 1.28 at e64, 1.05 → 1.15 at e100) and changes it by
+    at most 0.05 elsewhere.
+- **Same-job and cross-job cost ratios at 100M** (`cluster/big/`, `cluster/f2ext/`,
+  `cluster/big_bigann100m_*lucene_rule*`, `cluster/pc*_closure.json`; RUN_MAP "§8 merge cost axes"). Ins-flat, Closure
+  and Ins-hnsw share job02 and its rebuild (wall-clock W = 1,656 s, 104,384 CPU-s); HM and HM-port ran in job14
+  (rebuild 1,705 s); JoinPath in job16 (rebuild 1,159 s); the 64-thread Closure in job15 (two-merge history).
+- **Fresh-reference cost** (`fresh_refs` in `cluster/big/` and `cluster/msmarco100m/`): a fresh flat 100M build takes
+  up to about 1.5 h (92 min on MS MARCO).
+- **Entry vertex.** At 20K vectors an entry 3% farther from the data mean costs 35% more
+  (`cpu/entry_check_sift1m_n20000.json`); at 100M Closure's H is 1.25 from its own entry vs 1.15 from the shared
+  medoid (`cluster/msmarco100m/`).
+
+## Repeated compaction (paper Section 4)
+
+- **Ingestion order** (`cluster/diag/diagD_sift1m_seqR5_local20_*`, `cluster/diag/diagD_sift1m_seqR5_flat_closure.json`):
+  Closure's H at recall 0.95 after five merges is 1.315 with the clustered `local20` order vs 1.89 with random order.
+- **Insertion per-merge cost at 100M** (`cluster/big/`): 0.16 (Ins-hnsw) and 0.18 (Ins-flat) of a 64-thread rebuild's
+  wall-clock. Tiered insertion after ten merges at SIFT1M costs 1.55 rebuilds' worth of distance computations, against
+  0.93 for the sequential history (`cpu/f2_sift1m_tiered_R10_*`, `cpu/f2_sift1m_sequential_R10_*`).
+- **MS MARCO** (`cluster/msmarco100m/big_msmarco100m_sequential_R5_{insert,closure}.json`): Ins-flat is 1–4 recall
+  points below the rebuild at low ef with matched degrees. Closure's mean out-degree is 29.8 vs 26.2 for the
+  reference, so its H would rise further with degree matching.
+- **HM slope**: about +0.10 per merge on SIFT1M (`cpu/f2ext/f2ext_sift1m_sequential_R*_hm_merge.json`, field `H_slope`).
+- **GPU** (`gpu/cagra/`): H at recall 0.9 after five merges is 1.18 (SIFT1M), 1.40 (GIST1M) and 1.18 (BigANN-5M);
+  the GPU-time H at recall 0.95 is 1.11 / 1.34 / 1.25. REBUILD stays at a rebuild's quality and cost. The fourth
+  FASTENER merge of a 10M history runs out of memory (3.93 GB over 24 GB).
+- **Tombstones per seed** (20% clustered deletes, after five merges): SIFT1M 35.6 / 47.3 / 57.4x; GIST1M
+  51.4 / 36.8 / 36.1x (`cpu/del/`, `gpu/del/`, `cpu/e1b/`, `gpu/e1b/`).
+
+## Mechanism (paper Section 5)
+
+- **Search-cost anatomy** (`cluster/diag/`): 3,200 vs 1,646 distance computations per query at recall 0.95. At equal
+  beam the local work is similar (1,659 vs 1,476), but the merged graph needs beam 150 against 75; cache misses per
+  computation are 17.7 vs 17.1.
+- **Seeding mode** (`gpu/del/beam_sift1m_R10_b{10,48}_serial.json` vs `..._b{10,48}.json`): at beam 48 serial and
+  concurrent seeding give the same result; at beam 10 serial seeding lowers D_R from +0.30 to +0.22 and still erodes.
+- **Below-M heuristic** (`gpu/del/beam_sift1m_R{5,10}_b*.json`, final layer-0 degree): beam 10 links more edges than
+  beam 16 (16.96 vs 12.69) because hnswlib keeps every candidate while a list is below M.
+- **Closure beam at default coverage** (`cpu/del/cs_sift1m_R10_sf0.20_b{4,8,16}.json`): D_R +0.30 / +0.25 / +0.23 for
+  beams 4 / 8 / 16 (ten merges).
+- **Knee per seed.** SIFT1M, M = 16, ef_c = 100: beam 32–48 for five merges (48 in two of three seeds), 48 for ten
+  (all seeds); ef_c = 200: 48 (five merges); M in {8, 16, 32, 48} at ef_c = 200: 48–64. Beams tested: 5–96
+  (ef_c = 100), 8–96 (ef_c = 200).
+- **Cost across operator families** (`cpu/del/cov1_*`, `cpu/del/cov2_*`, `gpu/del/beam_sift1m_R10_b32.json`): covered
+  Closure-search costs 0.12 of a flat rebuild; JoinPath at beam 32 costs 0.085 of an hnswlib rebuild at D_R +0.06
+  (ten merges). The references differ, so these are not one cost axis.
+- **Closure's cross-to-intra found ratio** (`cluster/diag/gist_rerun/`, `cluster/diag/diagD_sift1m_*`): 0.16 (GIST1M),
+  0.17 (SIFT1M). For HM-port on GIST1M each edge class recovers about half.
+- **Query-driven links.** The query-link experiment summarised in the paper's Section 5 was run with separate code;
+  neither that code nor its result files are in this repository.
+
+## Design rules and parameters (paper Sections 6 and 7)
+
+- Re-insertion over ten merges costs 0.93 rebuilds' worth of distance computations (`cpu/f2_sift1m_sequential_R10_*`).
+- **Grid ranking** (`*/sweep/`): Closure's one exception on SIFT1M is M8/e64, where HM-port is worse (+0.54 vs
+  +0.50). At M16/e64 on GIST1M HM-port is the worst operator (H 1.58); it ties with HM at e400 on GIST1M and at
+  M16/e400 on SIFT1M. Closure against JoinPath and against HM-port flips with M on GIST1M. BigANN-10M order:
+  Closure > HM > HM-port > JoinPath > Ins-hnsw ≈ Ins-flat; nothing that erodes at 1M stops eroding at 10M (four
+  points, one run each).
+
+## Costs (paper Section 8)
+
+- **Whole-history cost on dedicated nodes** (`cluster/f2time/`, summarised by
+  `bench/third_party_merge/tools/f2time_summary.py`): the eroding published merges cost 0.10–0.47 of one rebuild over
+  5 (GIST1M) or 10 (SIFT1M) merges, the stable ones 0.84–2.3; HM: 1.7× on 64 threads at SIFT1M (wall-clock ratio
+  0.19–0.37 vs CPU 0.10–0.13). At equal parallelism on the `cpu` machine Closure merges in 0.2–0.5 of
+  insertion's wall-clock and pays 1.7–2.0× in search (`cpu/pc/`).
+- **Parallel Closure at 100M** (`cluster/pc_bigann100m_sequential_R2_closure.json`,
+  `cluster/pc64_bigann100m_sequential_R5_closure.json`, `cluster/job_job28/phases.json`): 0.16 W on the two-merge
+  history; on the five-merge history the merges take 0.061, 0.087, 0.112, 0.149 and 0.173 W (17–21× faster than
+  serial for 2.5–3.5× its CPU-seconds), 964 s for the whole history against 17,548 s serially.
+- **Break-even** (`results/derived/A_c5_breakeven_{0.9,0.95}.md`, written by `bench/driver/c5_breakeven.py`):
+  DEEP-100M 22 / 48, MS MARCO-100M 97; 1M with five merges 16–38; tiered at forty merges 7–20; unmerged 2.4 (ten
+  merges), 0.2–0.65 (forty), 0.16–0.65 (20–30% clustered deletes); GPU at recall 0.95 46–66 and 2.0–3.3. With
+  deletes: Closure vs insertion 5.6–12 (BigANN-10M), 8–23 (SIFT1M); JoinPath dominates hnswlib's delete path on
+  BigANN-10M and pays off above 4–11 on GIST1M. Merge vs search CPU per distance computation is about 70 vs 204 ns at
+  BigANN-100M. The break-even also falls merge by merge (the last merge's value is about half the cumulative one).
+
+## Platform
+
+`cluster`: 2× AMD EPYC 7513 (64 cores, no SMT), 515 GB. `cpu`: Intel Xeon W-2255 (10 cores / 20 threads), 188 GB.
+`gpu`: 2× Xeon Silver 4210 with a Quadro RTX 6000 24 GB (CPU timings there are indicative only). Every result JSON
+records its machine in the `platform` or `machine` field.
+
+## Software versions
+
+| Component | Version we ran |
+|---|---|
+| Python environment | Python 3.11, numpy 2.4.6, faiss-cpu 1.15.1, pybind11 3.1.0, cmake 4.4, ninja, h5py, matplotlib 3.11 |
+| OS and compiler | Ubuntu 20.04 (`cpu`, `gpu`), gcc 9.4 (`cpu`); RHEL 9.4, gcc 11.5 (`cluster`) |
+| hnswlib (Ins-hnsw, rebuild references) | 0.8.0 (PyPI sdist, headers checked against `third_party/hnswlib-0.8.0.sha256`) |
+| HNSW-Merger (HM, HM-port) | commit `88f6b7179f651cf5f284bd4e52249a4b1323b5af` + our patches |
+| FGIM (pg-fast-merging) | commit `ac608609c77055c7cf258674a7cefac23ba464ff` + our patch |
+| NVIDIA cuVS (CAGRA) | 26.10.00 (`cuvs-cu12` / `libcuvs-cu12` 26.10.0 wheels; recorded in every CAGRA JSON as `cuvs`) |
+| Lucene (JoinPath model) | re-implemented from apache/lucene `main` as read on 2026-11-07 (last commit 2026-10-26, the unreleased 11.0 line; latest release then 10.6.1). No Lucene code is used; the JSON field `hnsw.version` is a fixed label. |
+
+Lucene changes relevant to graph merging (CHANGES.txt entries): GITHUB#14226 (10.3.0), #15003 (10.4.0), #16400
+(10.5.1), #16552 (10.5.2), #16739 (10.6.0), #16794 (11.0.0).
+
+The patches to HNSW-Merger and FGIM and the build flags of each binary are described in
+`bench/third_party_merge/README.md`; the harness build behind each result file is listed in `HARNESS_VERSIONS.md`.
+
+## Layout notes
+
+- Figure script numbers (`plots/fig1_…` to `fig6_…`) do not follow the paper's figure numbers; `plots/README.md` gives
+  the map.
+- Published-code results (`f2ext_*`) are under `results/A/{cpu,cluster}/f2ext/`, with one `*_logs/` directory per run.
+- The launch scripts in `runs/` are the ones we ran. They use our directory layout (`~/mvi*` checkouts, a conda
+  environment named `mvi`, `${SHARED_ROOT}` on the cluster); `runs/COMMANDS.tsv` gives each command in a form that runs
+  from the repository root.

@@ -1,0 +1,5 @@
+loaded sift1m n=1000000 d=128 (source float32, harness float32) nq=1000 in 2.3s; sequential R=10 L=11 M=16 efc=100 lambda=4 threads=64 merge_threads=64 fresh_rounds=[] machine=cluster load=[56.7, 42.14, 47.11] harness=56c416019d05a89b
+history: r1:0+1->11(90910+90909) r2:11+2->12(181819+90909) r3:12+3->13(272728+90909) r4:13+4->14(363637+90909) r5:14+5->15(454546+90909) r6:15+6->16(545455+90909) r7:16+7->17(636364+90909) r8:17+8->18(727273+90909) r9:18+9->19(818182+90909) r10:19+10->20(909091+90909)
+input files ready in /tmp/mvi_f2time_job09/run (0.0s)
+rebuild_fgim: size=1000000 threads=64 build cpu=1874.4s wall=29.9s rss=2008MB recall@100=0.8525 -> /tmp/mvi_f2time_job09/out/f2time_sift1m_sequential_R10_t64_rep1_rebuild_fgim.json
+  [rebuild_fgim total 35s, rss=1463MB, load=[54.74, 43.47, 47.38]]

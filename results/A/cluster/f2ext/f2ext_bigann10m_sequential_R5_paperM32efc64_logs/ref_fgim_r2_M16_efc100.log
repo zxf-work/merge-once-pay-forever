@@ -1,0 +1,77 @@
+$ ${HOME}/mvi_ext/build/fgim/fgim_chain rebuild 16 100 64 /tmp/mvi_job06/f2run/ref_fgim_r2_M16_efc100 /tmp/mvi_job06/f2run/labelmap.i64 /tmp/mvi_job06/f2run/leaf_0.fvecs /tmp/mvi_job06/f2run/leaf_1.fvecs /tmp/mvi_job06/f2run/leaf_2.fvecs
+[Thread 0] Loading data from /tmp/mvi_job06/f2run/leaf_0.fvecs
+[Thread 0] Vector size: 1666667
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from /tmp/mvi_job06/f2run/leaf_1.fvecs
+[Thread 0] Vector size: 1666667
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from /tmp/mvi_job06/f2run/leaf_2.fvecs
+[Thread 0] Vector size: 1666667
+[Thread 0] Vector dimension: 128
+[Thread 0] Building HNSW index with parameters:
+[Thread 0] max_neighbors: 16
+[Thread 0] ef_construction: 100
+[Thread 0] dataset size: 5000001
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: 
+[Thread 0] Dataset Size: 5000001
+[Thread 38] Number of threads: 64
+[Thread 0] HNSW Index Info:
+[Thread 0] Max Neighbors: 16
+[Thread 0] Max Base Neighbors: 32
+[Thread 0] EF Construction: 100
+[Thread 0] Max Level: 6
+[Thread 17] Adding 100000 / 5000001
+[Thread 3] Adding 200000 / 5000001
+[Thread 34] Adding 300000 / 5000001
+[Thread 44] Adding 400000 / 5000001
+[Thread 19] Adding 500000 / 5000001
+[Thread 24] Adding 600000 / 5000001
+[Thread 50] Adding 700000 / 5000001
+[Thread 53] Adding 800000 / 5000001
+[Thread 15] Adding 900000 / 5000001
+[Thread 39] Adding 1000000 / 5000001
+[Thread 46] Adding 1100000 / 5000001
+[Thread 13] Adding 1200000 / 5000001
+[Thread 62] Adding 1300000 / 5000001
+[Thread 7] Adding 1400000 / 5000001
+[Thread 16] Adding 1500000 / 5000001
+[Thread 29] Adding 1600000 / 5000001
+[Thread 41] Adding 1700000 / 5000001
+[Thread 41] Adding 1800000 / 5000001
+[Thread 8] Adding 1900000 / 5000001
+[Thread 6] Adding 2000000 / 5000001
+[Thread 38] Adding 2100000 / 5000001
+[Thread 44] Adding 2200000 / 5000001
+[Thread 57] Adding 2300000 / 5000001
+[Thread 41] Adding 2400000 / 5000001
+[Thread 59] Adding 2500000 / 5000001
+[Thread 5] Adding 2600000 / 5000001
+[Thread 54] Adding 2700000 / 5000001
+[Thread 24] Adding 2800000 / 5000001
+[Thread 58] Adding 2900000 / 5000001
+[Thread 34] Adding 3000000 / 5000001
+[Thread 14] Adding 3100000 / 5000001
+[Thread 14] Adding 3200000 / 5000001
+[Thread 6] Adding 3300000 / 5000001
+[Thread 58] Adding 3400000 / 5000001
+[Thread 21] Adding 3500000 / 5000001
+[Thread 3] Adding 3600000 / 5000001
+[Thread 29] Adding 3700000 / 5000001
+[Thread 17] Adding 3800000 / 5000001
+[Thread 63] Adding 3900000 / 5000001
+[Thread 62] Adding 4000000 / 5000001
+[Thread 25] Adding 4100000 / 5000001
+[Thread 15] Adding 4200000 / 5000001
+[Thread 58] Adding 4300000 / 5000001
+[Thread 51] Adding 4400000 / 5000001
+[Thread 4] Adding 4500000 / 5000001
+[Thread 27] Adding 4600000 / 5000001
+[Thread 41] Adding 4700000 / 5000001
+[Thread 12] Adding 4800000 / 5000001
+[Thread 29] Adding 4900000 / 5000001
+[Thread 4] Adding 5000000 / 5000001
+[Thread 0] Indexing time: 188.464s
+l0csr: n=5000001 N=10000000 nnz=97971474 mean_deg=19.59 entry=7655320
+hnswlib export: n=5000001 maxlevel=5 entry=1275892 maxM=16 maxM0=32
+{"mode": "rebuild", "n": 5000001, "build_wall_s": 188.8143, "build_cpu_s": 11877.1785, "peak_rss_mb": 15712.8, "edges_l0": 97971474, "levels": 7, "entry": 1275892, "threads": 64, "M": 16, "efc": 100}

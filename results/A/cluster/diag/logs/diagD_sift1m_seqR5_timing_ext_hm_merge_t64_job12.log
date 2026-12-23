@@ -1,0 +1,10 @@
+loaded sift1m n=1000000 d=128 (source float32, harness float32) nq=1000 in 1.8s; sequential R=5 L=6 M=16 efc=100 lambda=4 threads=64 merge_threads=64 fresh_rounds=[] machine=cluster load=[13.48, 9.55, 8.56] harness=b8e2c31634a5120a
+history: r1:0+1->6(166667+166667) r2:6+2->7(333334+166667) r3:7+3->8(500001+166667) r4:8+4->9(666668+166666) r5:9+5->10(833334+166666)
+input files ready in /tmp/mvi_diagD_sift1m_job12/ext_t (0.0s)
+  hm_merge round 1: 0+1->6 size=333334 merge cpu=54.1s wall=1.7s rss=1016MB avgdeg=21.10  load=[13.48, 9.55, 8.56]
+  hm_merge round 2: 6+2->7 size=500001 merge cpu=61.7s wall=1.9s rss=1016MB avgdeg=21.69  load=[15.52, 10.04, 8.73]
+  hm_merge round 3: 7+3->8 size=666668 merge cpu=66.6s wall=2.1s rss=1218MB avgdeg=21.93  load=[14.36, 9.89, 8.69]
+  hm_merge round 4: 8+4->9 size=833334 merge cpu=69.9s wall=2.3s rss=1533MB avgdeg=22.07  load=[14.36, 9.89, 8.69]
+  hm_merge round 5: 9+5->10 size=1000000 merge cpu=72.8s wall=2.4s rss=1832MB avgdeg=22.15 dcs@0.9=  1967 dcs@0.95=   nan dcs@0.99=   nan R@100=0.9464 load=[13.29, 9.74, 8.64]
+hm_merge done -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_timing_ext_t64_hm_merge.json cum_merge_cpu=325.1s D_R={} slope=None
+  [hm_merge total 21s, rss=1563MB, load=[11.4, 9.45, 8.56]]

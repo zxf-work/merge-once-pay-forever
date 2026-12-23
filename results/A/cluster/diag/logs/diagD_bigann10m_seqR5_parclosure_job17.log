@@ -1,0 +1,12 @@
+[10:35:20]   seed search t=1: {'wall_s': 26.409556325001176, 'dcs': 212190482}
+[10:35:25]   seed search t=8: {'wall_s': 4.920164501003455, 'dcs': 212190482}
+[10:35:28]   seed search t=64: {'wall_s': 2.744827048998559, 'dcs': 212190482}
+[10:35:32]   prune t=1: {'wall_s': 1.9062456539832056, 'dcs': 43037024, 'vertices': 50000}
+[10:35:33]   prune t=8: {'wall_s': 0.1941409519931767, 'dcs': 43037024, 'vertices': 50000}
+[10:35:33]   prune t=64: {'wall_s': 0.10011539602419361, 'dcs': 43037024, 'vertices': 50000}
+[10:35:33]   est r1: {'round': 1, 'merge_wall_s': 195.9489824771881, 'phase_sum_s': 195.729019283, 'est_wall_t8_serial_rest': 69.46566736817957, 'est_wall_t8_all_parallel': 25.618995554819204, 'serial_rest_s_t8': 48.818584218999995, 'est_wall_t64_serial_rest': 59.99502365516997, 'est_wall_t64_all_parallel': 13.740375454706182, 'serial_rest_s_t64': 48.818584218999995}
+[10:35:33]   est r2: {'round': 2, 'merge_wall_s': 231.9654700756073, 'phase_sum_s': 231.729119893, 'est_wall_t8_serial_rest': 85.36766395057991, 'est_wall_t8_all_parallel': 29.335138645773696, 'serial_rest_s_t8': 62.38623007100001, 'est_wall_t64_serial_rest': 74.77108454201479, 'est_wall_t64_all_parallel': 15.661358796133447, 'serial_rest_s_t64': 62.38623007100001}
+[10:35:33]   est r3: {'round': 3, 'merge_wall_s': 316.83240938186646, 'phase_sum_s': 316.506767222, 'est_wall_t8_serial_rest': 109.8737379564153, 'est_wall_t8_all_parallel': 40.60441291454962, 'serial_rest_s_t8': 77.123992278, 'est_wall_t64_serial_rest': 94.79144235772361, 'est_wall_t64_all_parallel': 21.717976838299947, 'serial_rest_s_t64': 77.123992278}
+[10:35:33]   est r4: {'round': 4, 'merge_wall_s': 378.384938955307, 'phase_sum_s': 378.141829126, 'est_wall_t8_serial_rest': 121.74635520762098, 'est_wall_t8_all_parallel': 49.071918394890396, 'serial_rest_s_t8': 80.915220412, 'est_wall_t64_serial_rest': 102.95395061014207, 'est_wall_t64_all_parallel': 26.28837101384969, 'serial_rest_s_t64': 80.915220412}
+[10:35:33]   est r5: {'round': 5, 'merge_wall_s': 439.1545398235321, 'phase_sum_s': 438.906242098, 'est_wall_t8_serial_rest': 135.8330306828624, 'est_wall_t8_all_parallel': 56.376622675642814, 'serial_rest_s_t8': 88.46622071, 'est_wall_t64_serial_rest': 113.97916903630419, 'est_wall_t64_all_parallel': 30.159165199055355, 'serial_rest_s_t64': 88.46622071}
+[10:35:33] -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_bigann10m_seqR5_parclosure.json

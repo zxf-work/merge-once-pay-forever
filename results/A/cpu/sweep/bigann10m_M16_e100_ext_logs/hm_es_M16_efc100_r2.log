@@ -1,0 +1,17 @@
+$ ${HOME}/mvi_ext/build/hm/hm_merge es ${HOME}/mvi_sweep_run/bigann10m_M16_e100_ext/hm_M16_efc100/hm_es_r1.theirs.hnsw ${HOME}/mvi_sweep_run/bigann10m_M16_e100_ext/hm_M16_efc100/leaf_2.hnsw 128 ${HOME}/mvi_sweep_run/bigann10m_M16_e100_ext/hm_M16_efc100/hm_es_r2 --lambda 4 --labelmap ${HOME}/mvi_sweep_run/bigann10m_M16_e100_ext/labelmap.i64 --save_theirs ${HOME}/mvi_sweep_run/bigann10m_M16_e100_ext/hm_M16_efc100/hm_es_r2.theirs.hnsw
+loaded A n=3333334 maxlevel=5, B n=1666667 maxlevel=5, M=16 efc=100 threads=16
+time for new layer: 1.460895
+Join set size: 330061
+time for computeJoinSet: 6.247636
+Processing node 200000, time: 22.748141
+time for addPoint in join set: 37.537137
+Processing node 200000(123279), time: 16.837776
+Processing node 400000(253816), time: 37.052045
+Processing node 600000(389307), time: 59.720094
+Processing node 800000(533850), time: 85.350246
+Processing node 1000000(694462), time: 115.211930
+Processing node 1200000(875704), time: 150.069024
+Processing node 1400000(1070550), time: 188.369778
+Processing node 1600000(1269945), time: 228.462621
+time for addPoint in non-join set: 241.961458
+{"method": "es", "lambda": 4, "alpha": 1.050, "threads": 16, "merge_wall_s": 287.3077, "merge_cpu_s": 287.2897, "merge_dcs": 1703843494, "peak_rss_mb": 8622.6, "n": 5000001, "edges_l0": 104781971, "maxlevel": 5, "entry": 3421479, "n_a": 3333334, "n_b": 1666667}

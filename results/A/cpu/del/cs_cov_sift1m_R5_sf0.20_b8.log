@@ -1,0 +1,17 @@
+loaded sift1m n0=1000000 n_ext=1000000 d=128 dtype=float32 nq=1000 R=5 p=0.0 pattern=uniform update=none consolidate=fresh threads=16 machine=cpu load+simulate 0.3s
+  fresh[flat] r1 live=333334 build 15.0s dcs@0.9=652 @0.95=964
+closure r1: live=333334 merge 2.9s cpu/fresh=0.19 H@0.9=1.242 H@0.95=1.195 rss=1398MB
+  fresh[flat] r2 live=500001 build 24.6s dcs@0.9=757 @0.95=1104
+closure r2: live=500001 merge 4.8s cpu/fresh=0.19 H@0.9=1.280 H@0.95=1.267 rss=1723MB
+  fresh[flat] r3 live=666668 build 34.3s dcs@0.9=780 @0.95=1162
+closure r3: live=666668 merge 6.6s cpu/fresh=0.19 H@0.9=1.376 H@0.95=1.387 rss=2009MB
+  fresh[flat] r4 live=833334 build 43.2s dcs@0.9=826 @0.95=1205
+closure r4: live=833334 merge 8.4s cpu/fresh=0.19 H@0.9=1.385 H@0.95=1.417 rss=2316MB
+  fresh[flat] r5 live=1000000 build 52.6s dcs@0.9=838 @0.95=1227
+closure r5: live=1000000 merge 9.8s cpu/fresh=0.18 H@0.9=1.434 H@0.95=1.456 rss=2616MB
+closure_search r1: live=333334 merge 2.9s cpu/fresh=0.19 H@0.9=1.231 H@0.95=1.186 rss=2616MB
+closure_search r2: live=500001 merge 4.7s cpu/fresh=0.19 H@0.9=1.261 H@0.95=1.240 rss=2616MB
+closure_search r3: live=666668 merge 6.6s cpu/fresh=0.19 H@0.9=1.309 H@0.95=1.315 rss=2616MB
+closure_search r4: live=833334 merge 8.6s cpu/fresh=0.19 H@0.9=1.272 H@0.95=1.283 rss=2616MB
+closure_search r5: live=1000000 merge 10.1s cpu/fresh=0.19 H@0.9=1.267 H@0.95=1.310 rss=2616MB
+wrote results/A/cpu/del/cs_cov_sift1m_R5_sf0.20_b8.json

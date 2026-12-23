@@ -1,0 +1,40 @@
+loaded sift1m n=100000 d=128 nq=1000 in 1.9s; ratio 1:1 -> |A|=50000 |B|=50000; machine=cpu threads=8 load=[15.0, 10.33, 8.77] harness=56c416019d05a89b medoid=34776
+redo ['closure', 'hnsw_insert', 'hnsw_separate', 'insert', 'stitch_0.1', 'stitch_0.25'] into existing ${HOME}/mvi_ext/runs/f1/f1_sift1m_n100000_r1_lowload.json
+  flat leaves: dcs=752,919,021 wall=3.8s
+  reference[flat_fresh]: build_dcs=840,837,961 wall=6.8s cpu=54.1s edges=2,775,763 dcs@0.9=   476 dcs@0.95=   619 dcs@0.99=  1084
+  exported ref_flat_fresh.l0csr (n=100000 nnz=2,775,763 entry=34776)
+  insert: merge_dcs=465,537,717 wall=2.7s cpu=21.6s rss=576MB avgdeg=27.8 dcs@0.9=   464 dcs@0.95=   596 dcs@0.99=  1116 | H_1 @0.9=0.974 @0.95=0.962 @0.99=1.030 | H_med @0.9=0.974 @0.95=0.962 @0.99=1.030
+  exported insert.l0csr (n=100000 nnz=2,778,236 entry=34776)
+  [insert total 26s, rss=576MB, load=[14.07, 10.49, 8.87]]
+  closure: merge_dcs=95,480,808 wall=4.3s cpu=4.3s rss=576MB avgdeg=27.1 dcs@0.9=   586 dcs@0.95=   810 dcs@0.99=  1404 | H_1 @0.9=1.230 @0.95=1.307 @0.99=1.295 | H_med @0.9=1.240 @0.95=1.311 @0.99=1.290
+  exported closure.l0csr (n=100000 nnz=2,708,061 entry=34776)
+  [closure total 11s, rss=576MB, load=[13.75, 10.54, 8.9]]
+  stitch_0.1: merge_dcs=82,590,513 wall=4.5s cpu=4.5s rss=576MB avgdeg=28.0 dcs@0.9=   635 dcs@0.95=   823 dcs@0.99=  1387 | H_1 @0.9=1.334 @0.95=1.329 @0.99=1.280 | H_med @0.9=1.326 @0.95=1.322 @0.99=1.291
+  exported stitch_0.1.l0csr (n=100000 nnz=2,800,231 entry=34776)
+  [stitch_0.1 total 11s, rss=576MB, load=[12.77, 10.43, 8.89]]
+  stitch_0.25: merge_dcs=212,585,728 wall=9.4s cpu=9.4s rss=576MB avgdeg=28.5 dcs@0.9=   552 dcs@0.95=   730 dcs@0.99=  1341 | H_1 @0.9=1.159 @0.95=1.178 @0.99=1.237 | H_med @0.9=1.162 @0.95=1.186 @0.99=1.247
+  exported stitch_0.25.l0csr (n=100000 nnz=2,847,298 entry=34776)
+  [stitch_0.25 total 15s, rss=576MB, load=[10.9, 10.13, 8.81]]
+  hnsw leaves: dcs=131,711,954 wall=1.5s
+  reference[hnsw_fresh]: build_dcs=144,516,713 wall=3.0s cpu=23.7s edges=1,784,399 dcs@0.9=   459 dcs@0.95=   645 dcs@0.99=  1102
+  exported ref_hnsw_fresh.l0csr (n=100000 nnz=1,784,399 entry=81749)
+  hnsw_insert: merge_dcs=81,415,499 wall=1.2s cpu=9.3s rss=576MB avgdeg=17.8 dcs@0.9=   447 dcs@0.95=   637 dcs@0.99=  1111 | H_1 @0.9=0.975 @0.95=0.988 @0.99=1.008 | H_med @0.9=0.963 @0.95=0.966 @0.99=0.979
+  exported hnsw_insert.l0csr (n=100000 nnz=1,780,694 entry=63410)
+  [hnsw_insert total 15s, rss=576MB, load=[11.06, 10.21, 8.86]]
+  hnsw leaves: dcs=131,570,814 wall=2.4s
+  hnsw_separate: merge_dcs=0 wall=0.0s cpu=0.0s rss=576MB avgdeg=17.8 dcs@0.9=   719 dcs@0.95=   933 dcs@0.99=  1645 | H_1 @0.9=1.565 @0.95=1.446 @0.99=1.493
+  [hnsw_separate total 7s, rss=576MB, load=[11.56, 10.35, 8.92]]
+done -> ${HOME}/mvi_ext/runs/f1/f1_sift1m_n100000_r1_lowload.json
+  hm_two_merge   faithful         cpu=     3.5s wall=    0.6s dcs=11885788 H_1=1.099 1.096 1.203
+  hm_es          reimplementation cpu=     5.0s wall=    5.0s dcs=32313522 H_1=1.084 1.102 1.134
+  hm_ngm         reimplementation cpu=     9.3s wall=    9.3s dcs=84410497 H_1=0.912 0.911 1.043
+  hm_igtm        reimplementation cpu=     5.4s wall=    5.4s dcs=46390789 H_1=1.055 1.074 1.162
+  hm_cgtm        reimplementation cpu=     5.6s wall=    5.6s dcs=44885956 H_1=1.063 1.104 1.193
+  fgim_mgraph    faithful         cpu=    10.9s wall=    1.4s dcs=None H_1=0.926 0.935 0.966
+  fgim_flat      faithful         cpu=    12.6s wall=    1.6s dcs=None H_1=1.074 1.185 1.460
+  insert         reimplementation cpu=    21.6s wall=    2.7s dcs=465537717 H_1=0.974 0.962 1.030
+  closure        proxy            cpu=     4.3s wall=    4.3s dcs=95480808 H_1=1.230 1.307 1.295
+  stitch_0.1     proxy            cpu=     4.5s wall=    4.5s dcs=82590513 H_1=1.334 1.329 1.280
+  stitch_0.25    proxy            cpu=     9.4s wall=    9.4s dcs=212585728 H_1=1.159 1.178 1.237
+  hnsw_insert    faithful         cpu=     9.3s wall=    1.2s dcs=81415499 H_1=0.975 0.988 1.008
+  hnsw_separate  faithful         cpu=     0.0s wall=    0.0s dcs=0 H_1=1.565 1.446 1.493

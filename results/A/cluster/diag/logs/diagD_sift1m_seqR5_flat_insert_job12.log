@@ -1,0 +1,28 @@
+[23:41:10]   knn sift1m_live333334_33b8c28c: cached /tmp/mvi_diagD_sift1m_job12/knn/sift1m_live333334_33b8c28c_K100.npz
+[23:41:11] insert r1: live=333334 deg=29.0 edge_recall10=0.635 by_label={'build': (0.051, 0.171), 'search': (0.187, 0.245), 'reverse': (0.082, 0.309), 'build+surv': (0.294, 0.169), 'search+surv': (0.216, 0.206), 'reverse+surv': (0.17, 0.267)}
+[23:41:19]   r1: fresh dcs@(0.9, 0.95, 0.99)=[651, 966, 1873] H0={'0.9': 1.035, '0.95': 1.02, '0.99': 1.105} fresh edge_recall10=0.636
+[23:41:20]   anatomy fresh: ef=50 dcs=1132 nav=181 local=951
+[23:41:20]   anatomy merged: ef=50 dcs=1139 nav=188 local=951
+[23:41:20]   anatomy merged_at_fresh_ef: ef=50 dcs=1139 nav=188 local=951
+[23:41:20]   path enrichment: {'build': 0.22, 'search': 0.62, 'reverse': 1.0, 'build+surv': 1.13, 'search+surv': 0.93, 'reverse+surv': 1.49}
+[23:41:28] insert r2: live=500001 deg=29.1 edge_recall10=0.627 by_label={'build': (0.019, 0.134), 'search': (0.204, 0.241), 'reverse': (0.085, 0.293), 'build+surv': (0.164, 0.143), 'search+surv': (0.306, 0.194), 'reverse+surv': (0.221, 0.255)} kept=0.819 good_kept=0.932
+[23:41:29]   knn sift1m_live666668_a4896343: cached /tmp/mvi_diagD_sift1m_job12/knn/sift1m_live666668_a4896343_K100.npz
+[23:41:30] insert r3: live=666668 deg=29.1 edge_recall10=0.618 by_label={'build': (0.01, 0.113), 'search': (0.211, 0.236), 'reverse': (0.085, 0.293), 'build+surv': (0.108, 0.126), 'search+surv': (0.345, 0.185), 'reverse+surv': (0.242, 0.247)} kept=0.872 good_kept=0.949
+[23:41:37]   r3: fresh dcs@(0.9, 0.95, 0.99)=[781, 1164, 2765] H0={'0.9': 0.987, '0.95': 0.993, '0.99': 1.102} fresh edge_recall10=0.617
+[23:41:38]   anatomy fresh: ef=50 dcs=1239 nav=212 local=1027
+[23:41:38]   anatomy merged: ef=50 dcs=1231 nav=193 local=1038
+[23:41:38]   anatomy merged_at_fresh_ef: ef=50 dcs=1231 nav=193 local=1038
+[23:41:38]   path enrichment: {'build': 0.0, 'search': 0.46, 'reverse': 0.74, 'build+surv': 1.08, 'search+surv': 1.06, 'reverse+surv': 1.46}
+[23:42:01] insert r4: live=833334 deg=29.1 edge_recall10=0.608 by_label={'build': (0.006, 0.092), 'search': (0.212, 0.231), 'reverse': (0.084, 0.291), 'build+surv': (0.078, 0.115), 'search+surv': (0.368, 0.178), 'reverse+surv': (0.252, 0.24)} kept=0.900 good_kept=0.957
+[23:42:02]   knn sift1m_live1000000_4b3b1202: cached /tmp/mvi_diagD_sift1m_job12/knn/sift1m_live1000000_4b3b1202_K100.npz
+[23:42:04] insert r5: live=1000000 deg=29.1 edge_recall10=0.599 by_label={'build': (0.004, 0.076), 'search': (0.215, 0.229), 'reverse': (0.083, 0.29), 'build+surv': (0.059, 0.106), 'search+surv': (0.381, 0.172), 'reverse+surv': (0.257, 0.235)} kept=0.920 good_kept=0.964
+[23:42:10]   r5: fresh dcs@(0.9, 0.95, 0.99)=[840, 1229, 3094] H0={'0.9': 0.985, '0.95': 1.019, '0.99': 0.993} fresh edge_recall10=0.599
+[23:42:11]   anatomy fresh: ef=75 dcs=1646 nav=213 local=1433
+[23:42:11]   anatomy merged: ef=75 dcs=1642 nav=217 local=1426
+[23:42:11]   anatomy merged_at_fresh_ef: ef=75 dcs=1642 nav=217 local=1426
+[23:42:11]   path enrichment: {'build': 0.35, 'search': 0.46, 'reverse': 0.94, 'build+surv': 1.17, 'search+surv': 1.03, 'reverse+surv': 1.41}
+[23:42:17]   counters fresh_matched: ef=75 dcs/q=1646 ns/dcs=123.5 off=121.1 per_dcs={'cycles': 451.58, 'instructions': 336.66, 'l1d_read_miss': 18.4, 'cache_misses_generic': 18.11, 'dtlb_load_miss': 0.0}
+[23:42:17]   counters merged_matched: ef=75 dcs/q=1642 ns/dcs=123.9 off=123.5 per_dcs={'cycles': 452.96, 'instructions': 336.39, 'l1d_read_miss': 18.47, 'cache_misses_generic': 18.08, 'dtlb_load_miss': 0.0}
+[23:42:17]   counters fresh_common: ef=100 dcs/q=2046 ns/dcs=118.8 off=123.3 per_dcs={'cycles': 433.7, 'instructions': 337.75, 'l1d_read_miss': 18.52, 'cache_misses_generic': 18.31, 'dtlb_load_miss': 0.0}
+[23:42:17]   counters merged_common: ef=100 dcs/q=2043 ns/dcs=122.6 off=122.1 per_dcs={'cycles': 446.11, 'instructions': 337.53, 'l1d_read_miss': 18.55, 'cache_misses_generic': 18.24, 'dtlb_load_miss': 0.0}
+[23:42:17] -> ${SHARED_ROOT}/results/A/cluster/diag/diagD_sift1m_seqR5_flat_insert.json

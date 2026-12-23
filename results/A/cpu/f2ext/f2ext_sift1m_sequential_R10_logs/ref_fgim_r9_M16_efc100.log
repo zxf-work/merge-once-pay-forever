@@ -1,0 +1,57 @@
+$ ${HOME}/mvi_ext/build/fgim/fgim_chain rebuild 16 100 8 ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/ref_fgim_r9_M16_efc100 ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/labelmap.i64 ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_0.fvecs ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_1.fvecs ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_2.fvecs ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_3.fvecs ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_4.fvecs ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_5.fvecs ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_6.fvecs ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_7.fvecs ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_8.fvecs ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_9.fvecs
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_0.fvecs
+[Thread 0] Vector size: 90910
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_1.fvecs
+[Thread 0] Vector size: 90909
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_2.fvecs
+[Thread 0] Vector size: 90909
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_3.fvecs
+[Thread 0] Vector size: 90909
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_4.fvecs
+[Thread 0] Vector size: 90909
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_5.fvecs
+[Thread 0] Vector size: 90909
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_6.fvecs
+[Thread 0] Vector size: 90909
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_7.fvecs
+[Thread 0] Vector size: 90909
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_8.fvecs
+[Thread 0] Vector size: 90909
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from ${HOME}/mvi_ext/runs/f2ext/sift1m_R10/leaf_9.fvecs
+[Thread 0] Vector size: 90909
+[Thread 0] Vector dimension: 128
+[Thread 0] Building HNSW index with parameters:
+[Thread 0] max_neighbors: 16
+[Thread 0] ef_construction: 100
+[Thread 0] dataset size: 909091
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: 
+[Thread 0] Dataset Size: 909091
+[Thread 0] Number of threads: 8
+[Thread 0] HNSW Index Info:
+[Thread 0] Max Neighbors: 16
+[Thread 0] Max Base Neighbors: 32
+[Thread 0] EF Construction: 100
+[Thread 0] Max Level: 4
+[Thread 5] Adding 100000 / 909091
+[Thread 1] Adding 200000 / 909091
+[Thread 1] Adding 300000 / 909091
+[Thread 3] Adding 400000 / 909091
+[Thread 1] Adding 500000 / 909091
+[Thread 0] Adding 600000 / 909091
+[Thread 4] Adding 700000 / 909091
+[Thread 0] Adding 800000 / 909091
+[Thread 4] Adding 900000 / 909091
+[Thread 0] Indexing time: 49.0596s
+l0csr: n=909091 N=1000000 nnz=15494852 mean_deg=17.04 entry=102182
+hnswlib export: n=909091 maxlevel=4 entry=9427 maxM=16 maxM0=32
+{"mode": "rebuild", "n": 909091, "build_wall_s": 49.1495, "build_cpu_s": 392.4195, "peak_rss_mb": 1647.4, "edges_l0": 15494852, "levels": 5, "entry": 9427, "threads": 8, "M": 16, "efc": 100}

@@ -1,0 +1,12 @@
+loaded sift1m n0=1000000 n_ext=1000000 d=128 dtype=float32 nq=1000 R=5 p=0.0 pattern=uniform update=none consolidate=fresh threads=16 machine=cpu load+simulate 0.3s
+  fresh[flat] r1 live=333334 build 14.9s dcs@0.9=652 @0.95=965
+closure_search r1: live=333334 merge 4.8s cpu/fresh=0.32 H@0.9=1.002 H@0.95=0.989 rss=1481MB
+  fresh[flat] r2 live=500001 build 25.0s dcs@0.9=757 @0.95=1104
+closure_search r2: live=500001 merge 7.9s cpu/fresh=0.31 H@0.9=0.949 H@0.95=0.959 rss=1796MB
+  fresh[flat] r3 live=666668 build 33.8s dcs@0.9=781 @0.95=1163
+closure_search r3: live=666668 merge 10.5s cpu/fresh=0.30 H@0.9=0.996 H@0.95=1.002 rss=2148MB
+  fresh[flat] r4 live=833334 build 43.4s dcs@0.9=825 @0.95=1202
+closure_search r4: live=833334 merge 13.4s cpu/fresh=0.31 H@0.9=0.977 H@0.95=1.005 rss=2427MB
+  fresh[flat] r5 live=1000000 build 52.7s dcs@0.9=837 @0.95=1229
+closure_search r5: live=1000000 merge 15.9s cpu/fresh=0.30 H@0.9=0.983 H@0.95=0.992 rss=2707MB
+wrote results/A/cpu/del/cov1_sift1m_R5_cs_b32.json

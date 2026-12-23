@@ -1,0 +1,10 @@
+loaded gist1m n=1000000 d=960 (source float32, harness float32) nq=1000 in 2.2s; sequential R=5 L=6 M=16 efc=100 lambda=4 threads=64 merge_threads=64 fresh_rounds=[] machine=cluster load=[1.0, 1.03, 4.01] harness=56c416019d05a89b
+history: r1:0+1->6(166667+166667) r2:6+2->7(333334+166667) r3:7+3->8(500001+166667) r4:8+4->9(666668+166666) r5:9+5->10(833334+166666)
+input files ready in /tmp/mvi_f2time_job10/run (0.0s)
+  hm_merge round 1: 0+1->6 size=333334 merge cpu=172.8s wall=5.2s rss=7363MB avgdeg=12.84  load=[1.0, 1.03, 4.01]
+  hm_merge round 2: 6+2->7 size=500001 merge cpu=217.8s wall=6.4s rss=7363MB avgdeg=13.59  load=[2.52, 1.35, 4.09]
+  hm_merge round 3: 7+3->8 size=666668 merge cpu=211.5s wall=6.4s rss=7363MB avgdeg=13.96  load=[9.96, 2.97, 4.59]
+  hm_merge round 4: 8+4->9 size=833334 merge cpu=210.0s wall=6.3s rss=7363MB avgdeg=14.18  load=[9.54, 3.22, 4.65]
+  hm_merge round 5: 9+5->10 size=1000000 merge cpu=198.3s wall=6.4s rss=8182MB avgdeg=14.33 dcs@0.9=   nan dcs@0.95=   nan dcs@0.99=   nan R@100=0.7363 load=[11.17, 3.8, 4.82]
+hm_merge done -> /tmp/mvi_f2time_job10/out/f2time_gist1m_sequential_R5_t64_rep3_hm_merge.json cum_merge_cpu=1010.4s D_R={} slope=None
+  [hm_merge total 58s, rss=7654MB, load=[10.98, 4.12, 4.91]]

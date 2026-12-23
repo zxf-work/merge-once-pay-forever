@@ -1,0 +1,29 @@
+$ ${HOME}/mvi_ext/build/hm/builds /tmp/mvi_job03/f1run/hm_build_B.cfg
+loaded base vectors: 10000000 vectors of dimension 128
+Processed 5000000 items.
+Processed 5200000 items.
+Processed 5400000 items.
+Processed 5600000 items.
+Processed 5800000 items.
+Processed 6000000 items.
+Processed 6200000 items.
+Processed 6400000 items.
+Processed 6600000 items.
+Processed 6800000 items.
+Processed 7000000 items.
+Processed 7200000 items.
+Processed 7400000 items.
+Processed 7600000 items.
+Processed 7800000 items.
+Processed 8000000 items.
+Processed 8200000 items.
+Processed 8400000 items.
+Processed 8600000 items.
+Processed 8800000 items.
+Processed 9000000 items.
+Processed 9200000 items.
+Processed 9400000 items.
+Processed 9600000 items.
+Processed 9800000 items.
+[301.779 s] build index (dataset size = 5000000 - 10000000)
+distance calls = 9625930274

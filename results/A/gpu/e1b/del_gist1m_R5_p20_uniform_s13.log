@@ -1,0 +1,37 @@
+loaded gist1m n0=1000000 n_ext=1000000 d=960 dtype=float32 nq=1000 R=5 p=0.2 order_seed=13 seed_all=13 pattern=uniform update=none consolidate=fresh threads=16 machine=gpu load+simulate 9.2s
+  fresh[flat] r1 live=266668 build 74.8s dcs@0.9=2724 @0.95=5747
+insert r1: live=266668 merge 43.0s cpu/fresh=0.58 H@0.9=1.005 H@0.95=1.025 rss=7362MB
+  fresh[flat] r2 live=346668 build 101.2s dcs@0.9=3309 @0.95=6995
+insert r2: live=346668 merge 46.9s cpu/fresh=0.47 H@0.9=1.077 H@0.95=1.151 rss=7876MB
+  fresh[flat] r3 live=410668 build 121.4s dcs@0.9=3856 @0.95=8571
+insert r3: live=410668 merge 49.9s cpu/fresh=0.41 H@0.9=1.099 H@0.95=1.195 rss=8591MB
+  fresh[flat] r4 live=461867 build 136.0s dcs@0.9=3944 @0.95=8586
+insert r4: live=461867 merge 49.3s cpu/fresh=0.36 H@0.9=1.129 H@0.95=1.370 rss=9159MB
+  fresh[flat] r5 live=502827 build 153.1s dcs@0.9=4162 @0.95=9679
+insert r5: live=502827 merge 51.7s cpu/fresh=0.34 H@0.9=1.160 H@0.95=1.402 rss=9613MB
+closure r1: live=266668 merge 14.7s cpu/fresh=0.19 H@0.9=1.048 H@0.95=0.942 rss=9613MB
+closure r2: live=346668 merge 19.5s cpu/fresh=0.19 H@0.9=1.164 H@0.95=1.089 rss=9613MB
+closure r3: live=410668 merge 24.2s cpu/fresh=0.20 H@0.9=1.154 H@0.95=1.064 rss=9613MB
+closure r4: live=461867 merge 27.2s cpu/fresh=0.20 H@0.9=1.235 H@0.95=1.152 rss=9613MB
+closure r5: live=502827 merge 29.9s cpu/fresh=0.19 H@0.9=1.220 H@0.95=1.104 rss=9613MB
+  fresh[hnsw] r1 live=266668 build 40.6s dcs@0.9=2199 @0.95=3873
+hnsw_insert r1: live=266668 merge 25.8s cpu/fresh=0.64 H@0.9=1.124 H@0.95=1.224 rss=9613MB
+  fresh[hnsw] r2 live=346668 build 50.7s dcs@0.9=2562 @0.95=4621
+hnsw_insert r2: live=346668 merge 30.6s cpu/fresh=0.60 H@0.9=1.155 H@0.95=1.391 rss=9613MB
+  fresh[hnsw] r3 live=410668 build 61.8s dcs@0.9=2725 @0.95=4720
+hnsw_insert r3: live=410668 merge 33.4s cpu/fresh=0.54 H@0.9=1.317 H@0.95=1.818 rss=9613MB
+  fresh[hnsw] r4 live=461867 build 70.0s dcs@0.9=2844 @0.95=5019
+hnsw_insert r4: live=461867 merge 35.0s cpu/fresh=0.50 H@0.9=1.363 H@0.95=2.039 rss=9613MB
+  fresh[hnsw] r5 live=502827 build 77.0s dcs@0.9=3152 @0.95=5597
+hnsw_insert r5: live=502827 merge 38.4s cpu/fresh=0.50 H@0.9=1.318 H@0.95=2.134 rss=9613MB
+hnsw_separate r1: live=266668 merge 0.1s cpu/fresh=0.00 H@0.9=1.453 H@0.95=1.401 rss=9613MB
+hnsw_separate r2: live=346668 merge 0.3s cpu/fresh=0.00 H@0.9=1.834 H@0.95=1.741 rss=9613MB
+hnsw_separate r3: live=410668 merge 0.4s cpu/fresh=0.00 H@0.9=2.372 H@0.95=2.290 rss=9613MB
+hnsw_separate r4: live=461867 merge 0.3s cpu/fresh=0.00 H@0.9=2.853 H@0.95=2.722 rss=9613MB
+hnsw_separate r5: live=502827 merge 0.6s cpu/fresh=0.00 H@0.9=3.241 H@0.95=3.091 rss=9613MB
+lucene_rule r1: live=266668 merge 34.1s cpu/fresh=0.83 H@0.9=1.043 H@0.95=1.118 rss=9613MB
+lucene_rule r2: live=346668 merge 42.6s cpu/fresh=0.83 H@0.9=1.084 H@0.95=1.204 rss=9613MB
+lucene_rule r3: live=410668 merge 48.9s cpu/fresh=0.78 H@0.9=1.165 H@0.95=1.353 rss=9613MB
+lucene_rule r4: live=461867 merge 56.8s cpu/fresh=0.80 H@0.9=1.106 H@0.95=1.353 rss=9613MB
+lucene_rule r5: live=502827 merge 61.0s cpu/fresh=0.78 H@0.9=1.095 H@0.95=1.304 rss=9613MB
+wrote ${HOME}/mvi_r1/res/e1b/del_gist1m_R5_p20_uniform_s13.json

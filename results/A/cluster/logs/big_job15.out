@@ -1,0 +1,87 @@
+[01:31:23] job15 on node011; datasets: bigann100m
+Filesystem                 Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1              14T  100G   14T   1% /tmp
+shared-storage:/shared  900T   69T  832T   8% /shared
+[01:31:23] == stage bigann100m -> /tmp/mvi_job15/data/bigann100m  (n=100000000)
+[01:33:31] phase stage_bigann100m: 128s
+base header [100000000, 128] (n ignored, reading 100000000 rows)
+queries (10000, 128) gt (10000, 100) k 100
+  2,000,000/100,000,000 rows  27s
+  4,000,000/100,000,000 rows  55s
+  6,000,000/100,000,000 rows  85s
+  8,000,000/100,000,000 rows  113s
+  10,000,000/100,000,000 rows  141s
+  12,000,000/100,000,000 rows  165s
+  14,000,000/100,000,000 rows  193s
+  16,000,000/100,000,000 rows  219s
+  18,000,000/100,000,000 rows  249s
+  20,000,000/100,000,000 rows  279s
+  22,000,000/100,000,000 rows  303s
+  24,000,000/100,000,000 rows  333s
+  26,000,000/100,000,000 rows  361s
+  28,000,000/100,000,000 rows  386s
+  30,000,000/100,000,000 rows  416s
+  32,000,000/100,000,000 rows  443s
+  34,000,000/100,000,000 rows  468s
+  36,000,000/100,000,000 rows  499s
+  38,000,000/100,000,000 rows  528s
+  40,000,000/100,000,000 rows  552s
+  42,000,000/100,000,000 rows  583s
+  44,000,000/100,000,000 rows  610s
+  46,000,000/100,000,000 rows  633s
+  48,000,000/100,000,000 rows  664s
+  50,000,000/100,000,000 rows  691s
+  52,000,000/100,000,000 rows  715s
+  54,000,000/100,000,000 rows  744s
+  56,000,000/100,000,000 rows  773s
+  58,000,000/100,000,000 rows  800s
+  60,000,000/100,000,000 rows  830s
+  62,000,000/100,000,000 rows  858s
+  64,000,000/100,000,000 rows  885s
+  66,000,000/100,000,000 rows  914s
+  68,000,000/100,000,000 rows  946s
+  70,000,000/100,000,000 rows  969s
+  72,000,000/100,000,000 rows  1000s
+  74,000,000/100,000,000 rows  1029s
+  76,000,000/100,000,000 rows  1055s
+  78,000,000/100,000,000 rows  1085s
+  80,000,000/100,000,000 rows  1116s
+  82,000,000/100,000,000 rows  1142s
+  84,000,000/100,000,000 rows  1174s
+  86,000,000/100,000,000 rows  1202s
+  88,000,000/100,000,000 rows  1229s
+  90,000,000/100,000,000 rows  1257s
+  92,000,000/100,000,000 rows  1287s
+  94,000,000/100,000,000 rows  1310s
+  96,000,000/100,000,000 rows  1337s
+  98,000,000/100,000,000 rows  1363s
+  100,000,000/100,000,000 rows  1392s
+GT id overlap: top-k 0.999930  top-10 0.999880  max rel dist diff 0.00e+00
+VERDICT PASS
+[01:57:17] phase gate_bigann100m: 1426s
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   14T  112G   14T   1% /tmp
+0	/tmp/mvi_job15/data/bigann
+12G	/tmp/mvi_job15/data/bigann100m
+[01:57:17] CMD: MB_PYDIR=bench/python_phases python -m bench.driver.lifecycle --src bigann100m --n 100000000 --nq 1000 --order random --schedule sequential --R 2 --operators closure --seed_frac 0.05 --refine 0 --fresh_every 2 --eval_entries both --repeats 1 --data_root $WORK/data --out $WORK/out/pc_bigann100m_sequential_R2 --snapshot none --threads 64 --closure_threads 1,64 --phases --machine cluster
+loaded bigann100m n=100000000 d=128 dtype=uint8 nq=1000 in 11.4s; order=random schedule=sequential L=3 R=2; machine=cluster threads=64 openmp=True visit=bitset hnsw_external=False rss=14150MB harness=68919c211e775a92
+history: r1:0+1->3(33333334+33333333) r2:3+2->4(66666667+33333333)
+segment builds [flat]: 3 x ~33333334 dcs=1,582,319,464,836 wall=1720.7s
+    closure threads=64: merge 231.4s wall 12412 CPU-s (kept threads=1: 4951.7s) dcs_equal=True lists differ 0.00e+00 (as sets 0.00e+00)
+  closure round 1: 0+1->3 size=66666667 merge_dcs=72,837,273,566 wall=4951.7s avgdeg=30.4 rss=112376MB dcs@0.9=  2980 dcs@0.95=  5587 dcs@0.99= 21989
+    closure threads=64: merge 259.0s wall 15226 CPU-s (kept threads=1: 6040.7s) dcs_equal=True lists differ 0.00e+00 (as sets 0.00e+00)
+  fresh[flat]@round2: size=100000000 build_dcs=1,621,201,083,262 wall=1776.0s edges=3,032,134,303 dcs@0.9=  2781 dcs@0.95=  5452 dcs@0.99= 26157 rss=113350MB
+  closure round 2: 3+2->4 size=100000000 merge_dcs=107,504,412,596 wall=6040.7s avgdeg=30.5 rss=113350MB dcs@0.9=  3836 dcs@0.95=  7315 dcs@0.99= 33540 | H_own @0.9=1.380 @0.95=1.342 @0.99=1.282 / H_med @0.9=1.380 @0.95=1.334 @0.99=1.289
+closure done -> /tmp/mvi_job15/out/pc_bigann100m_sequential_R2_closure.json  cum_merge_dcs=180,341,686,162 wall=10992.4s  D_R={'D_r': {'0.9': 0.37952611960098026, '0.95': 0.3417458252630603, '0.99': 0.2822794647243081}, 'D_r_medoid': {'0.9': 0.3797477450600262, '0.95': 0.33421210523399436, '0.99': 0.28944573839025467}}
+[06:17:03] phase run: 15586s
+[06:17:03] CMD exit 0
+[06:17:03] cleanup (rc=0): du of everything
+12G	/tmp/mvi_job15/data
+44K	/tmp/mvi_job15/out
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   14T  112G   14T   1% /tmp
+[06:17:03] out size: 40760 B
+[06:17:03] phase copy_project: 0s
+[06:17:03] WARN cpu rsync failed (results are still in /shared if small)
+[06:17:03] phase copy_cpu: 0s
+[06:17:05] removed /tmp/mvi_job15

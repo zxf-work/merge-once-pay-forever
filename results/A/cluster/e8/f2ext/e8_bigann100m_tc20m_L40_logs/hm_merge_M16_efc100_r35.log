@@ -1,0 +1,7 @@
+$ ${HOME}/mvi_ext/build/hm/hm_merge two_merge /tmp/mvi_job38/f2run/hm_M16_efc100/hm_merge_r31.theirs.hnsw /tmp/mvi_job38/f2run/hm_M16_efc100/hm_merge_r34.theirs.hnsw 128 /tmp/mvi_job38/f2run/hm_M16_efc100/hm_merge_r35 --lambda 4 --labelmap /tmp/mvi_job38/f2run/labelmap.i64
+loaded A n=10000000 maxlevel=6, B n=10000000 maxlevel=6, M=16 efc=100 threads=64
+time for new layer: 6.214526
+mergeIndex1BasedOnIndex2Connection sum0: 122.746587
+mergeIndex1BasedOnIndex2Connection sum1: 33.510218
+mergeIndex1BasedOnIndex2Connection sum2: 156.256805
+{"method": "two_merge", "lambda": 4, "alpha": 1.050, "threads": 64, "merge_wall_s": 164.6969, "merge_cpu_s": 9232.2569, "merge_dcs": 5430984689, "peak_rss_mb": 73134.3, "n": 20000000, "edges_l0": 505963679, "maxlevel": 6, "entry": 68729698, "n_a": 10000000, "n_b": 10000000}

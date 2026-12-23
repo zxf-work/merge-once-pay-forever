@@ -1,0 +1,135 @@
+$ ${HOME}/mvi_ext/build/fgim/fgim_chain rebuild 16 100 64 /tmp/mvi_job06/f2run/ref_fgim_r5_M16_efc100 /tmp/mvi_job06/f2run/labelmap.i64 /tmp/mvi_job06/f2run/leaf_0.fvecs /tmp/mvi_job06/f2run/leaf_1.fvecs /tmp/mvi_job06/f2run/leaf_2.fvecs /tmp/mvi_job06/f2run/leaf_3.fvecs /tmp/mvi_job06/f2run/leaf_4.fvecs /tmp/mvi_job06/f2run/leaf_5.fvecs
+[Thread 0] Loading data from /tmp/mvi_job06/f2run/leaf_0.fvecs
+[Thread 0] Vector size: 1666667
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from /tmp/mvi_job06/f2run/leaf_1.fvecs
+[Thread 0] Vector size: 1666667
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from /tmp/mvi_job06/f2run/leaf_2.fvecs
+[Thread 0] Vector size: 1666667
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from /tmp/mvi_job06/f2run/leaf_3.fvecs
+[Thread 0] Vector size: 1666667
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from /tmp/mvi_job06/f2run/leaf_4.fvecs
+[Thread 0] Vector size: 1666666
+[Thread 0] Vector dimension: 128
+[Thread 0] Loading data from /tmp/mvi_job06/f2run/leaf_5.fvecs
+[Thread 0] Vector size: 1666666
+[Thread 0] Vector dimension: 128
+[Thread 0] Building HNSW index with parameters:
+[Thread 0] max_neighbors: 16
+[Thread 0] ef_construction: 100
+[Thread 0] dataset size: 10000000
+[Thread 0] Indexing settings:
+[Thread 0] Dataset: 
+[Thread 0] Dataset Size: 10000000
+[Thread 50] Number of threads: 64
+[Thread 0] HNSW Index Info:
+[Thread 0] Max Neighbors: 16
+[Thread 0] Max Base Neighbors: 32
+[Thread 0] EF Construction: 100
+[Thread 0] Max Level: 6
+[Thread 62] Adding 100000 / 10000000
+[Thread 31] Adding 200000 / 10000000
+[Thread 14] Adding 300000 / 10000000
+[Thread 20] Adding 400000 / 10000000
+[Thread 0] Adding 500000 / 10000000
+[Thread 27] Adding 600000 / 10000000
+[Thread 47] Adding 700000 / 10000000
+[Thread 53] Adding 800000 / 10000000
+[Thread 14] Adding 900000 / 10000000
+[Thread 50] Adding 1000000 / 10000000
+[Thread 61] Adding 1100000 / 10000000
+[Thread 42] Adding 1200000 / 10000000
+[Thread 50] Adding 1300000 / 10000000
+[Thread 4] Adding 1400000 / 10000000
+[Thread 45] Adding 1500000 / 10000000
+[Thread 26] Adding 1600000 / 10000000
+[Thread 11] Adding 1700000 / 10000000
+[Thread 22] Adding 1800000 / 10000000
+[Thread 31] Adding 1900000 / 10000000
+[Thread 45] Adding 2000000 / 10000000
+[Thread 59] Adding 2100000 / 10000000
+[Thread 25] Adding 2200000 / 10000000
+[Thread 4] Adding 2300000 / 10000000
+[Thread 26] Adding 2400000 / 10000000
+[Thread 7] Adding 2500000 / 10000000
+[Thread 23] Adding 2600000 / 10000000
+[Thread 1] Adding 2700000 / 10000000
+[Thread 30] Adding 2800000 / 10000000
+[Thread 11] Adding 2900000 / 10000000
+[Thread 62] Adding 3000000 / 10000000
+[Thread 34] Adding 3100000 / 10000000
+[Thread 45] Adding 3200000 / 10000000
+[Thread 21] Adding 3300000 / 10000000
+[Thread 48] Adding 3400000 / 10000000
+[Thread 28] Adding 3500000 / 10000000
+[Thread 61] Adding 3600000 / 10000000
+[Thread 15] Adding 3700000 / 10000000
+[Thread 28] Adding 3800000 / 10000000
+[Thread 60] Adding 3900000 / 10000000
+[Thread 35] Adding 4000000 / 10000000
+[Thread 48] Adding 4100000 / 10000000
+[Thread 24] Adding 4200000 / 10000000
+[Thread 50] Adding 4300000 / 10000000
+[Thread 28] Adding 4400000 / 10000000
+[Thread 6] Adding 4500000 / 10000000
+[Thread 24] Adding 4600000 / 10000000
+[Thread 12] Adding 4700000 / 10000000
+[Thread 55] Adding 4800000 / 10000000
+[Thread 25] Adding 4900000 / 10000000
+[Thread 15] Adding 5000000 / 10000000
+[Thread 3] Adding 5100000 / 10000000
+[Thread 39] Adding 5200000 / 10000000
+[Thread 2] Adding 5300000 / 10000000
+[Thread 19] Adding 5400000 / 10000000
+[Thread 54] Adding 5500000 / 10000000
+[Thread 55] Adding 5600000 / 10000000
+[Thread 11] Adding 5700000 / 10000000
+[Thread 61] Adding 5800000 / 10000000
+[Thread 5] Adding 5900000 / 10000000
+[Thread 1] Adding 6000000 / 10000000
+[Thread 26] Adding 6100000 / 10000000
+[Thread 29] Adding 6200000 / 10000000
+[Thread 54] Adding 6300000 / 10000000
+[Thread 36] Adding 6400000 / 10000000
+[Thread 15] Adding 6500000 / 10000000
+[Thread 38] Adding 6600000 / 10000000
+[Thread 35] Adding 6700000 / 10000000
+[Thread 52] Adding 6800000 / 10000000
+[Thread 14] Adding 6900000 / 10000000
+[Thread 40] Adding 7000000 / 10000000
+[Thread 31] Adding 7100000 / 10000000
+[Thread 34] Adding 7200000 / 10000000
+[Thread 6] Adding 7300000 / 10000000
+[Thread 45] Adding 7400000 / 10000000
+[Thread 29] Adding 7500000 / 10000000
+[Thread 47] Adding 7600000 / 10000000
+[Thread 14] Adding 7700000 / 10000000
+[Thread 48] Adding 7800000 / 10000000
+[Thread 46] Adding 7900000 / 10000000
+[Thread 61] Adding 8000000 / 10000000
+[Thread 39] Adding 8100000 / 10000000
+[Thread 2] Adding 8200000 / 10000000
+[Thread 53] Adding 8300000 / 10000000
+[Thread 6] Adding 8400000 / 10000000
+[Thread 29] Adding 8500000 / 10000000
+[Thread 60] Adding 8600000 / 10000000
+[Thread 3] Adding 8700000 / 10000000
+[Thread 47] Adding 8800000 / 10000000
+[Thread 35] Adding 8900000 / 10000000
+[Thread 7] Adding 9000000 / 10000000
+[Thread 44] Adding 9100000 / 10000000
+[Thread 22] Adding 9200000 / 10000000
+[Thread 36] Adding 9300000 / 10000000
+[Thread 42] Adding 9400000 / 10000000
+[Thread 21] Adding 9500000 / 10000000
+[Thread 1] Adding 9600000 / 10000000
+[Thread 30] Adding 9700000 / 10000000
+[Thread 6] Adding 9800000 / 10000000
+[Thread 24] Adding 9900000 / 10000000
+[Thread 0] Indexing time: 323.666s
+l0csr: n=10000000 N=10000000 nnz=195737251 mean_deg=19.57 entry=7655320
+hnswlib export: n=10000000 maxlevel=5 entry=1275892 maxM=16 maxM0=32
+{"mode": "rebuild", "n": 10000000, "build_wall_s": 324.3208, "build_cpu_s": 20219.5764, "peak_rss_mb": 23982.4, "edges_l0": 195737251, "levels": 7, "entry": 1275892, "threads": 64, "M": 16, "efc": 100}

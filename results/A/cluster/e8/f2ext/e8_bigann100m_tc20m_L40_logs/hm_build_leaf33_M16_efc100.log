@@ -1,0 +1,16 @@
+$ ${HOME}/mvi_ext/build/hm/builds /tmp/mvi_job38/f2run/logs/hm_build_leaf33_M16_efc100.cfg
+loaded base vectors: 100000000 vectors of dimension 128
+Processed 82600000 items.
+Processed 82800000 items.
+Processed 83000000 items.
+Processed 83200000 items.
+Processed 83400000 items.
+Processed 83600000 items.
+Processed 83800000 items.
+Processed 84000000 items.
+Processed 84200000 items.
+Processed 84400000 items.
+Processed 84600000 items.
+Processed 84800000 items.
+[187.314 s] build index (dataset size = 82500000 - 85000000)
+distance calls = 6196132952

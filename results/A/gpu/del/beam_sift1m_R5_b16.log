@@ -1,0 +1,12 @@
+loaded sift1m n0=1000000 n_ext=1000000 d=128 dtype=float32 nq=1000 R=5 p=0.0 pattern=uniform update=none consolidate=fresh threads=16 machine=gpu load+simulate 0.6s
+  fresh[hnsw] r1 live=333334 build 8.5s dcs@0.9=669 @0.95=952
+lucene_rule r1: live=333334 merge 2.7s cpu/fresh=0.28 H@0.9=1.160 H@0.95=1.247 rss=1403MB
+  fresh[hnsw] r2 live=500001 build 14.8s dcs@0.9=759 @0.95=1119
+lucene_rule r2: live=500001 merge 3.1s cpu/fresh=0.17 H@0.9=1.183 H@0.95=1.225 rss=1760MB
+  fresh[hnsw] r3 live=666668 build 20.1s dcs@0.9=811 @0.95=1187
+lucene_rule r3: live=666668 merge 3.4s cpu/fresh=0.13 H@0.9=1.170 H@0.95=1.282 rss=2107MB
+  fresh[hnsw] r4 live=833334 build 26.1s dcs@0.9=819 @0.95=1195
+lucene_rule r4: live=833334 merge 3.5s cpu/fresh=0.10 H@0.9=1.221 H@0.95=1.377 rss=2473MB
+  fresh[hnsw] r5 live=1000000 build 32.1s dcs@0.9=857 @0.95=1261
+lucene_rule r5: live=1000000 merge 3.6s cpu/fresh=0.08 H@0.9=1.202 H@0.95=1.350 rss=2808MB
+wrote results/A/gpu/del/beam_sift1m_R5_b16.json

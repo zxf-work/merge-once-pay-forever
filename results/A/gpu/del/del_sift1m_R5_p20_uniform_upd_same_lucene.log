@@ -1,0 +1,5 @@
+loaded sift1m n0=1000000 n_ext=1500001 d=128 dtype=float32 nq=1000 R=5 p=0.2 pattern=uniform update=same consolidate=fresh threads=16 machine=gpu load+simulate 2.2s
+  fresh[hnsw] r1 live=333334 build 8.5s dcs@0.9=663 @0.95=977
+lucene_rule r1: live=333334 merge 6.8s cpu/fresh=0.76 H@0.9=1.035 H@0.95=1.028 rss=2298MB
+  fresh[hnsw] r2 live=500001 build 14.7s dcs@0.9=760 @0.95=1089
+lucene_rule r2: live=500001 merge 11.2s cpu/fresh=0.71 H@0.9=1.025 H@0.95=1.052 rss=2298MB

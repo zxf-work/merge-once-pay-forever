@@ -1,0 +1,45 @@
+bigann10m n=10000000 d=128 R=5 leaves=[1666667, 1666667, 1666667, 1666667, 1666666, 1666666] nq=10000
+{"params": {"mode": "fastener", "graph_degree": 64, "intermediate_graph_degree": 128, "build_algo": "auto", "merge_levels": 2, "root_fanout": 2, "lower_fanout": 3, "leader_fraction": 0.02, "max_leaders": 1024, "leaf_size": 256, "leaf_degree": 4, "n": 10000000, "d": 128}}
+{"round": 0, "n": 1666667, "build_s": 8.438478}
+{"verify": "fastener", "round": 1, "ok": true, "size": 3333334, "expect": 3333334, "dims": 128, "graph_shape": [3333334, 64], "dataset_shape": [3333334, 128], "dataset_row_stride": 128, "dataset_on_device": true, "rows_checked": 10, "rows_mismatch": 0}
+{"round": 1, "n": 3333334, "deg": 64, "build_B_s": 8.301531, "merge_s": 2.167479, "merged_dataset_on_device": true, "gpu_mem_used_mb": 8329.8}
+{"verify": "fastener", "round": 2, "ok": true, "size": 5000001, "expect": 5000001, "dims": 128, "graph_shape": [5000001, 64], "dataset_shape": [5000001, 128], "dataset_row_stride": 128, "dataset_on_device": true, "rows_checked": 10, "rows_mismatch": 0}
+{"round": 2, "n": 5000001, "deg": 64, "build_B_s": 7.840356, "merge_s": 3.302312, "merged_dataset_on_device": true, "gpu_mem_used_mb": 11583.8}
+{"verify": "fastener", "round": 3, "ok": true, "size": 6666668, "expect": 6666668, "dims": 128, "graph_shape": [6666668, 64], "dataset_shape": [6666668, 128], "dataset_row_stride": 128, "dataset_on_device": true, "rows_checked": 10, "rows_mismatch": 0}
+{"round": 3, "n": 6666668, "deg": 64, "build_B_s": 8.308174, "merge_s": 4.468921, "merged_dataset_on_device": true, "gpu_mem_used_mb": 14023.8}
+ [3615562][02:48:43:738461][warning] IVF-PQ FP16 distance produced non-finite results on a probe search for this dataset -> switching 'internal_distance_dtype' and 'coarse_search_dtype' to FP32
+[3615562][02:48:51:426723][warning] The new dataset dimension (128) does not match the index dimension (0)
+[cagra_chain] build B round 1
+[3615562][02:48:51:801808][warning] IVF-PQ FP16 distance produced non-finite results on a probe search for this dataset -> switching 'internal_distance_dtype' and 'coarse_search_dtype' to FP32
+[3615562][02:48:59:728249][warning] The new dataset dimension (128) does not match the index dimension (0)
+[cagra_chain] merge round 1
+[3615562][02:49:01:893171][warning] The new dataset dimension (128) does not match the index dimension (0)
+[cagra_chain] merge round 1 done
+[cagra_chain] build B round 2
+[3615562][02:49:03:792927][warning] IVF-PQ FP16 distance produced non-finite results on a probe search for this dataset -> switching 'internal_distance_dtype' and 'coarse_search_dtype' to FP32
+[3615562][02:49:11:213781][warning] The new dataset dimension (128) does not match the index dimension (0)
+[cagra_chain] merge round 2
+[3615562][02:49:14:513473][warning] The new dataset dimension (128) does not match the index dimension (0)
+[cagra_chain] merge round 2 done
+[cagra_chain] build B round 3
+[3615562][02:49:16:926690][warning] IVF-PQ FP16 distance produced non-finite results on a probe search for this dataset -> switching 'internal_distance_dtype' and 'coarse_search_dtype' to FP32
+[3615562][02:49:24:780009][warning] The new dataset dimension (128) does not match the index dimension (0)
+[cagra_chain] merge round 3
+[3615562][02:49:29:245779][warning] The new dataset dimension (128) does not match the index dimension (0)
+[cagra_chain] merge round 3 done
+[cagra_chain] build B round 4
+[3615562][02:49:32:431191][warning] IVF-PQ FP16 distance produced non-finite results on a probe search for this dataset -> switching 'internal_distance_dtype' and 'coarse_search_dtype' to FP32
+[3615562][02:49:40:342167][warning] The new dataset dimension (128) does not match the index dimension (0)
+[cagra_chain] merge round 4
+cuVS error at cagra_chain_v2.cpp:259: RAFT failure at file=/__w/cuvs/cuvs/c/src/neighbors/cagra.cpp line=206 function={anonymous}::merge_indices_for_layout<float, cuvs::neighbors::dataset_view<cuvs::neighbors::standard_dataset_container, float, long int, raft::host_device_accessor<cuda::std::__4::default_accessor<const float>, raft::memory_type::device> > >(raft::resources*, const cuvs::neighbors::cagra::index_params&, std::vector<cuvs::neighbors::cagra::index<float, unsigned int, cuvs::neighbors::dataset_view<cuvs::neighbors::standard_dataset_container, float, long int, raft::host_device_accessor<cuda::std::__4::default_accessor<const float>, raft::memory_type::device> > >*, std::allocator<cuvs::neighbors::cagra::index<float, unsigned int, cuvs::neighbors::dataset_view<cuvs::neighbors::standard_dataset_container, float, long int, raft::host_device_accessor<cuda::std::__4::default_accessor<const float>, raft::memory_type::device> > >*> >&, cuvsFilter, const cuvs::neighbors::cagra::merge_params&, cuvsDataset_t, cuvsCagraIndex_t)::<lambda(const auto:45&)> [with auto:45 = cuvs::neighbors::filtering::none_sample_filter]: FASTENER cagra::merge could not allocate device memory: std::bad_alloc: out_of_memory: CUDA error (failed to allocate 3932160000 bytes) at: /__w/rmm/rmm/cpp/src/mr/cuda_memory_resource.cpp:26: cudaErrorMemoryAllocation out of memory
+Obtained 7 stack frames
+#1 in ${HOME}/miniconda3/envs/mvi/lib/python3.11/site-packages/libcuvs/lib64/libcuvs_c.so(+0xb7a21) [0x7f9e40a9ba21]
+#2 in ${HOME}/miniconda3/envs/mvi/lib/python3.11/site-packages/libcuvs/lib64/libcuvs_c.so(+0x8ecb4) [0x7f9e40a72cb4]
+#3 in ${HOME}/miniconda3/envs/mvi/lib/python3.11/site-packages/libcuvs/lib64/libcuvs_c.so(+0x10a0f7) [0x7f9e40aee0f7]
+#4 in ${HOME}/miniconda3/envs/mvi/lib/python3.11/site-packages/libcuvs/lib64/libcuvs_c.so: cuvsCagraMergeWithParams +0x4c [0x7f9e40aefbbc]
+#5 in ${HOME}/mvi_gpu/bench/gpu/cagra_chain(+0x3324) [0x564e79dc8324]
+#6 in /lib/x86_64-linux-gnu/libc.so.6: __libc_start_main +0xf3 [0x7f9e40335083]
+#7 in ${HOME}/mvi_gpu/bench/gpu/cagra_chain(+0x3a5e) [0x564e79dc8a5e]
+
+
+cagra_chain fastener failed (2)

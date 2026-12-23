@@ -1,0 +1,20 @@
+{
+ "job": "job36",
+ "host": "node010",
+ "dataset": "bigann100m",
+ "cmd": "python bench/driver/lifecycle_ext.py --src bigann100m --n 100000000 --R 5 --threads 64 --merge_threads 64 --operators hm_merge --fresh_every proto --nq 1000 --data_root $WORK/data --machine cluster --per_query $WORK/out/pq --time_curve --time_reps 3 --qps_threads 64 --run_dir $WORK/f2run --hm_lambda_schedule size --out $WORK/out/f2ext/f2ext_bigann100m_sequential_R5_lsize && python bench/driver/lifecycle_ext.py --src bigann100m --n 100000000 --R 5 --threads 64 --merge_threads 64 --operators hm_merge --fresh_every proto --nq 1000 --data_root $WORK/data --machine cluster --per_query $WORK/out/pq --time_curve --time_reps 3 --qps_threads 64 --run_dir $WORK/f2run --hm_lambda 8 --out $WORK/out/f2ext/f2ext_bigann100m_sequential_R5_lam8 && python bench/driver/lifecycle_ext.py --src bigann100m --n 100000000 --R 5 --threads 64 --merge_threads 64 --operators hm_merge --fresh_every proto --nq 1000 --data_root $WORK/data --machine cluster --per_query $WORK/out/pq --time_curve --time_reps 3 --qps_threads 64 --run_dir $WORK/f2run --hm_lambda 20 --out $WORK/out/f2ext/f2ext_bigann100m_sequential_R5_lam20",
+ "written": "2026-11-18 15:27:53",
+ "bytes": {
+  "work_data": 12809280427,
+  "work_out": 1540263,
+  "results_dir": 4235873005,
+  "tmp_free_now": 14867418243072
+ },
+ "phases_s": {
+  "stage_bigann100m": 136,
+  "gate_bigann100m": 1408,
+  "run": 43946,
+  "copy_project": 0,
+  "copy_cpu": 0
+ }
+}

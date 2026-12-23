@@ -1,0 +1,17 @@
+[00:54:18]   knn gist1m_live333334_33b8c28c: cached /tmp/mvi_diagD_gist1m_job13/knn/gist1m_live333334_33b8c28c_K100.npz
+[00:54:18] insert r1: live=333334 deg=19.9 edge_recall10=0.349 by_label={'build': (0.181, 0.138), 'search': (0.275, 0.264), 'reverse': (0.079, 0.142), 'build+surv': (0.26, 0.113), 'search+surv': (0.12, 0.192), 'reverse+surv': (0.085, 0.159)}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "${HOME}/mvi4/bench/driver/diag2.py", line 1143, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "${HOME}/mvi4/bench/driver/diag2.py", line 1138, in main
+    {'flat': run_flat, 'ext': run_ext, 'parclosure': run_parclosure}[a.mode](a)
+  File "${HOME}/mvi4/bench/driver/diag2.py", line 751, in run_flat
+    log(f'  r{r}: fresh dcs@{T}={[round(ev_f["cost"][str(t)]) for t in T]} H0={fmt(H0)} fresh edge_recall10={fq["edge_recall10"]:.3f}')
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${HOME}/mvi4/bench/driver/diag2.py", line 751, in <listcomp>
+    log(f'  r{r}: fresh dcs@{T}={[round(ev_f["cost"][str(t)]) for t in T]} H0={fmt(H0)} fresh edge_recall10={fq["edge_recall10"]:.3f}')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: cannot convert float NaN to integer

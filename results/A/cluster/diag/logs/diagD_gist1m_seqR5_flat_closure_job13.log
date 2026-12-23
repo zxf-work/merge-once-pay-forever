@@ -1,0 +1,19 @@
+[00:48:59]     knn gist1m_live333334_33b8c28c: 65536/333334 (63s)
+[00:53:08]     knn gist1m_live333334_33b8c28c: 327680/333334 (312s)
+[00:53:14]   knn gist1m_live333334_33b8c28c: 333334 x K=100 in 318s
+[00:53:14] closure r1: live=333334 deg=20.6 edge_recall10=0.253 by_label={'build': (0.202, 0.153), 'search': (0.021, 0.236), 'prop': (0.068, 0.132), 'reverse': (0.03, 0.099), 'build+surv': (0.664, 0.109), 'search+surv': (0.008, 0.188), 'prop+surv': (0.003, 0.123), 'reverse+surv': (0.005, 0.128)}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "${HOME}/mvi4/bench/driver/diag2.py", line 1143, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "${HOME}/mvi4/bench/driver/diag2.py", line 1138, in main
+    {'flat': run_flat, 'ext': run_ext, 'parclosure': run_parclosure}[a.mode](a)
+  File "${HOME}/mvi4/bench/driver/diag2.py", line 751, in run_flat
+    log(f'  r{r}: fresh dcs@{T}={[round(ev_f["cost"][str(t)]) for t in T]} H0={fmt(H0)} fresh edge_recall10={fq["edge_recall10"]:.3f}')
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${HOME}/mvi4/bench/driver/diag2.py", line 751, in <listcomp>
+    log(f'  r{r}: fresh dcs@{T}={[round(ev_f["cost"][str(t)]) for t in T]} H0={fmt(H0)} fresh edge_recall10={fq["edge_recall10"]:.3f}')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: cannot convert float NaN to integer
