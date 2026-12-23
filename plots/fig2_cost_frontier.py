@@ -1,7 +1,7 @@
 """Paper Figure 5 (script number 2): raising HM's lambda buys back quality only at close to a rebuild's cost.
 D_R at recall 0.9 against the CPU of all R merges of a history / the CPU of one rebuild of the final index
 (cum_merge_cpu_s / fresh_build_cpu_s, which the runs also store as rounds[-1].cum_cpu_over_ref_build_cpu), for
-lambda = 4 (released), 8, 20 and a size-scaled schedule, on BigANN-100M R=5 (cluster/e3; lambda 4: cluster/f2ext and
+lambda = 4 (released), 8 and 20, on BigANN-100M R=5 (cluster/e3; lambda 4: cluster/f2ext and
 cluster/r1), SIFT1M and GIST1M R=5/R=10 (cpu/r1/e3; lambda 4: cpu/f2ext seed 11 and cpu/r1/e1 seeds 12/13).
 lambda = 4 with three order seeds: marker = seed 11, bars = min-max in x and y. GIST1M R=10 lambda = 4 has seeds 12
 and 13 only: both drawn hollow, the line goes to seed 12. CPU seconds are used rather than distance computations
@@ -45,7 +45,7 @@ def lam_point(path):
             dr, ['DR', R, ['rounds'], 'H_r'], d.get('hm_lambda'), d.get('hm_lambda_schedule'))
 
 
-cfgs = [  # (label, lambda-4 files [seed 11, 12, 13] (or [12, 13]), {lambda: file}, size-scaled file, (src, R))
+cfgs = [  # (label, lambda-4 files [seed 11, 12, 13] (or [12, 13]), {lambda: file}, unused size-schedule file, (src, R))
     ('BigANN-100M R=5',
      [f'{B}/f2ext/f2ext_bigann100m_sequential_R5_hm_merge.json'] +
      [f'{B}/r1/f2ext_bigann100m_sequential_R5_s{s}_hm_merge.json' for s in (12, 13)],
@@ -94,10 +94,6 @@ for ci, (lab, f4, fl, fsize, key) in enumerate(cfgs):
         ys.append(V.rec(f'{lab} | lambda {lam} | D_R', y, ys_))
         b.plot([x], [y], marker=MK['hm_merge'], ms=3.4, mfc='white', mec=c, mew=0.8, ls='none', zorder=3)
     b.plot(xs, ys, color=c, ls=ls, lw=0.9, zorder=2)
-    x, xs_, y, ys_, l_, sch = lam_point(fsize); assert sch == 'size', fsize
-    V.rec(f'{lab} | size-scaled lambda | cum merge CPU / rebuild CPU', x, xs_)
-    V.rec(f'{lab} | size-scaled lambda | D_R', y, ys_)
-    b.plot([x], [y], marker='o', ms=3.0, mfc='white', mec=c, mew=0.8, ls='none', zorder=3)
     off_, ha_ = lab_at[lab]
     b.annotate(lab, (xs[0], ys[0]), xytext=off_, textcoords='offset points', ha=ha_, va='center', fontsize=5.8,
                arrowprops=dict(arrowstyle='-', color=c, lw=0.6, shrinkA=1, shrinkB=2.5))
@@ -128,5 +124,5 @@ b.set_xticks([0.1, 0.2, 0.5, 1, 2]); b.set_xticklabels(['0.1', '0.2', '0.5', '1'
 b.xaxis.set_minor_formatter(NullFormatter())
 b.set_xlabel('cumulative merge CPU / rebuild CPU')
 b.set_ylabel(f'HM $D_R$ at recall {T}')
-b.set_title('HM: λ=4 (filled), 8, 20 (◇), size-scaled (○), published rule (★)', loc='left', fontsize=6.3, pad=2)
+b.set_title('HM: λ=4 (filled), 8 and 20 (◇), published dynamic rule (★)', loc='left', fontsize=6.3, pad=2)
 save(fig, out, 'fig2_cost_frontier', V)

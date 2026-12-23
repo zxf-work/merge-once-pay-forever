@@ -83,9 +83,9 @@ for R, ls in ((5, '-'), (10, '--')):
     a.plot([x * dx for x in px], py, ls=ls, lw=0.7, color=COL['hm_es'], marker=MK['hm_es'], ms=3.6, mfc='white', mec=COL['hm_es'],
            mew=0.8, label=f'HM-port R={R}')
 a.axhline(KNEE, **REF); a.axhline(0, color='#bbbbbb', lw=0.4)
-a.text(100, KNEE + 0.012, 'criterion 0.05', fontsize=6, va='bottom', ha='right', color='#333333')
+a.text(4.6, KNEE + 0.012, 'criterion 0.05', fontsize=6, va='bottom', ha='left', color='#333333')
 a.set_xscale('log'); a.set_xticks(beams); a.set_xticklabels([str(x) for x in beams]); a.minorticks_off()
-a.set_xlabel('merge width $b$ (search width per incoming vertex)'); a.set_ylabel(f'$D_R$ at recall {T}')
+a.set_xlabel('merge width $b$'); a.set_ylabel(f'$D_R$ at recall {T}')
 a.legend(loc='upper right', fontsize=6, handlelength=2.4)
 a.set_title('(a) SIFT1M', loc='left', fontsize=6.5, pad=2)
 
@@ -98,7 +98,7 @@ for bm in gb:
     files = [base] + sf if all(os.path.exists(f) for f in sf) else [base]
     pts.append(seeded(f'(b) GIST1M JoinPath b{bm}', files))
 col, mk, ls = JSH['GIST1M']; draw(b, gb, pts, col, mk, ls)
-b.annotate('GIST1M', (64, pts[5][0]), xytext=(3, 5), textcoords='offset points', ha='left', va='bottom', fontsize=6.3)
+b.annotate('GIST1M\n($ef_c$=200)', (64, pts[5][0]), xytext=(1, 5), textcoords='offset points', ha='left', va='bottom', fontsize=6.3)
 p10 = seeded('(b) BigANN-10M JoinPath b48', [f'{G}/sweep/bigann10m_M16_e100_del.json'] +
              [f'{G}/e1b/bigann10m_M16_e100_del_s{s}.json' for s in (12, 13)], op='lucene_rule')
 col, mk, ls = JSH['BigANN-10M']; draw(b, [48 * 0.93], [p10], col, mk, ls)
@@ -112,7 +112,7 @@ col, mk, ls = JSH['BigANN-100M']; draw(b, [48 * 1.07, 96 * 1.07], p100, col, mk,
 b.annotate('BigANN-100M', (68, 0.0), xytext=(0, -3), textcoords='offset points', ha='right', va='top', fontsize=6.3)
 b.set_ylim(-0.085, 0.49); b.axhline(KNEE, **REF); b.axhline(0, color='#bbbbbb', lw=0.4)
 b.set_xscale('log'); b.set_xticks(gb); b.set_xticklabels([str(x) for x in gb]); b.minorticks_off()
-b.set_xlabel('merge width $b$ (search width per incoming vertex)'); b.set_ylabel(f'$D_R$ at recall {T}')
+b.set_xlabel('merge width $b$'); b.set_ylabel(f'$D_R$ at recall {T}')
 b.set_title('(b) JoinPath by dataset, R=5', loc='left', fontsize=6.5, pad=2)
 
 # (c) coverage and candidate source (Closure family)
