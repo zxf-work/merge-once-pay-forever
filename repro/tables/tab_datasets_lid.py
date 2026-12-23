@@ -15,8 +15,8 @@ ROWS = [
     ('BigANN-10M / 100M', '10M / 100M', 'uint8', 'L2',
      ['datasets/bigann10m_n10000000_lid.json', 'datasets/bigann100m_n100000000_lid.json']),
     ('DEEP-100M', '100M', 'fp32', 'L2', ['datasets/deep100m_n100000000_lid.json']),
-    # MS MARCO: one LID from a 200K-passage source sample, shown once for the 10M / 100M row
-    ('MS MARCO-10M / 100M', '10M / 100M', 'fp16', 'cosine', ['datasets/msmarco21_cohere1024_n200000.json']),
+    # MS MARCO: one LID from a 200K-passage source sample
+    ('MS MARCO-100M', '100M', 'fp16', 'cosine', ['datasets/msmarco21_cohere1024_n200000.json']),
 ]
 
 

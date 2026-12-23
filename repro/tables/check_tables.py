@@ -16,7 +16,7 @@ EXPECTED = {}
 # Table 3 (datasets): d and LID
 for name, d, lid in [('SIFT1M', '128', '19.5'), ('GIST1M', '960', '39.2'), ('DEEP1M', '96', '19.5'),
                      ('GloVe-100', '100', '36.5'), ('BigANN-10M / 100M', '128', '18.8 / 18.9'),
-                     ('DEEP-100M', '96', '19.5'), ('MS MARCO-10M / 100M', '1024', '26.7')]:
+                     ('DEEP-100M', '96', '19.5'), ('MS MARCO-100M', '1024', '26.7')]:
     EXPECTED[('datasets', name, 'd')] = d
     EXPECTED[('datasets', name, 'LID')] = lid
 
