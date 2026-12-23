@@ -158,7 +158,7 @@ records its machine in the `platform` or `machine` field.
 | HNSW-Merger (HM, HM-port) | commit `88f6b7179f651cf5f284bd4e52249a4b1323b5af` + our patches |
 | FGIM (pg-fast-merging) | commit `ac608609c77055c7cf258674a7cefac23ba464ff` + our patch |
 | NVIDIA cuVS (CAGRA) | 26.10.00 (`cuvs-cu12` / `libcuvs-cu12` 26.10.0 wheels; recorded in every CAGRA JSON as `cuvs`) |
-| Lucene (JoinPath model) | re-implemented from apache/lucene `main` as read on 2026-11-07 (last change to the merge code: pull request #16794, merged 2026-10-26 for the unreleased 11.0 line; latest release then 10.6.0). No Lucene code is used; the JSON field `hnsw.version` is a fixed label. |
+| Lucene (JoinPath model) | re-implemented from apache/lucene `main` at commit f794ff5 (2026-11-06). The merge code (`IncrementalHnswGraphMerger`) last changed there in pull request #16794 (commit c50bc95, merged 2026-10-26 for the unreleased 11.0 line), after #16739 (0ff1bf1) and #16627 (d8468fd). No Lucene code is used; the JSON field `hnsw.version` is a fixed label. |
 
 Lucene changes relevant to graph merging (CHANGES.txt entries): GITHUB#14226 (10.3.0), #15003 (10.4.0), #16400
 (10.5.1), #16552 (10.5.2), #16618 and #16739 (10.6.0), #16794 (11.0.0, unreleased).
