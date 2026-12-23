@@ -28,7 +28,7 @@ result of a long chain of merges. Merge algorithms, however, are evaluated on on
   for **0.60** of one rebuild's distance computations (insertion: 0.96). At BigANN-100M Lucene's default width of 48
   leaves 6–11% extra work and 96 removes it, for 0.84 of a rebuild (insertion: 0.86); on GIST1M no width up to 96 is
   enough.
-- **Insertion is safe but expensive.** It stays within 8% of a rebuild at 100M on BigANN and DEEP (14% on MS MARCO
+- **Insertion is safe but expensive.** It stays within 6% of a rebuild at 100M on BigANN and DEEP at recall 0.9 (14% on MS MARCO
   text), and its five merges use 0.77–0.90 of the distance computations of one rebuild of the final index. In a
   simple workload model our cheap merge (Closure) costs less in total than insertion on BigANN-100M only below about
   **10** queries per inserted vector.
