@@ -81,7 +81,7 @@ bash repro/make_figures.sh figures
 ```
 
 This redraws Figures 1–6 into `figures/`, prints every plotted value and checks each one against the result JSONs.
-Expected last line: `check_figures: 566 passed, 0 failed`.
+Expected last line: `check_figures: 571 passed, 0 failed`.
 
 To trace one number, open `runs/RUN_MAP.md`: it maps every figure, table and text result to its result files.
 

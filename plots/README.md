@@ -27,6 +27,9 @@ exits non-zero on any mismatch.
 Seeds: where three order seeds exist (seed 11 = the base file, seeds 12/13 = `*_s12` / `*_s13` in `r1/`, `e1/`,
 `e1b/`), the marker or line is seed 11 and the bar or band is the min-max over the three; single runs are hollow
 markers. Figure 5 accepts `--dynamic=DIR` to add the published dynamic-lambda HM runs (`make_figures.sh` passes it).
+Figure 5 divides every point on a line by one rebuild CPU, the median of `fresh_build_cpu_s` over the runs drawn on
+that line, because repeated rebuilds of the same index differ in CPU time; each run's ratio to its own rebuild stays
+in its file (`rounds[-1].cum_cpu_over_ref_build_cpu`).
 In Figure 2(c) the x axis is the distance computations of the ten merges over those of one flat rebuild of the final
 index.
 `runs/RUN_MAP.md` lists the input files and launch scripts per figure.

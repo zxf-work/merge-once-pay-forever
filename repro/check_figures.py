@@ -9,6 +9,7 @@ Spec language (file paths are relative to the results root, recall target 0.9):
   ['get', file, [k1, k2, ...]]          json[k1][k2]...  (list indices are ints)
   ['ratio', specA, specB]               A / B
   ['min', [spec, ...]], ['max', [...]]  min / max over the specs (seed ranges)
+  ['median', [spec, ...]]               median over the specs (mean of the two middle values for an even count)
   ['DR', file, [path to rounds], key]   mean over rounds of (round[key]['0.9'] - 1), rounds without a finite value skipped
   ['cumdcs_del', file, op, fam]         sum(op rounds merge_dcs) / sum(fresh['<fam>_r<round>'].build_dcs)
   ['cumdcs_del_final', file, op, fam]   sum(op rounds merge_dcs) / fresh['<fam>_r<last round>'].build_dcs
@@ -79,6 +80,9 @@ def ev(spec):
         return min(ev(s) for s in spec[1])
     if op == 'max':
         return max(ev(s) for s in spec[1])
+    if op == 'median':
+        v = sorted(ev(s) for s in spec[1]); n = len(v)
+        return v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2.0
     if op == 'DR':
         rounds = walk(js(spec[1]), spec[2]); key = spec[3]
         hs = [r[key][T] for r in rounds if isinstance(r.get(key), dict) and finite(r[key].get(T))]

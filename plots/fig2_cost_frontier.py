@@ -1,11 +1,15 @@
 """Paper Figure 5 (script number 2): raising HM's lambda buys back quality only at close to a rebuild's cost.
-D_R at recall 0.9 against the CPU of all R merges of a history / the CPU of one rebuild of the final index
-(cum_merge_cpu_s / fresh_build_cpu_s, which the runs also store as rounds[-1].cum_cpu_over_ref_build_cpu), for
+D_R at recall 0.9 against the CPU of all R merges of a history / the CPU of one rebuild of the final index, for
 lambda = 4 (released), 8 and 20, on BigANN-100M R=5 (cluster/e3; lambda 4: cluster/f2ext and
 cluster/r1), SIFT1M and GIST1M R=5/R=10 (cpu/r1/e3; lambda 4: cpu/f2ext seed 11 and cpu/r1/e1 seeds 12/13).
 lambda = 4 with three order seeds: marker = seed 11, bars = min-max in x and y. GIST1M R=10 lambda = 4 has seeds 12
 and 13 only: both drawn hollow, the line goes to seed 12. CPU seconds are used rather than distance computations
 because HM's merge counts and the rebuild's counts come from different code.
+Rebuild CPU: every run stores the CPU of its own rebuild (fresh_build_cpu_s), and repeated rebuilds of the same
+index differ in CPU time (240-385 s on SIFT1M, 105-121 thousand s on BigANN-100M) for the same number of distance
+computations. Every point on a line is therefore divided by one value, the median of fresh_build_cpu_s over the runs
+drawn on that line (dataset and number of merges); a run's own ratio stays in its file as
+rounds[-1].cum_cpu_over_ref_build_cpu. The published-rule runs count towards the median only with --dynamic.
 Published dynamic lambda (HM paper Sec. 7; cpu/r1/dl, three order seeds each on SIFT1M and GIST1M R=5/R=10):
 --dynamic=DIR (make_figures.sh passes results/A/cpu/r1/dl); every *.json in DIR with hm_lambda_schedule 'published'
 on a (src, R) line is drawn as a star at seed 11 with bars = min-max over its three seeds.
@@ -13,6 +17,7 @@ The per-operator cost of one merge at BigANN-100M is paper Table 8 (repro/tables
 Input files: runs/RUN_MAP.md."""
 import glob
 import os
+import statistics
 import sys
 from matplotlib.ticker import NullFormatter
 from style import COL_W, HM_SHADES, MK, REF, T, Values, load, plt, save
@@ -35,13 +40,18 @@ fig.subplots_adjust(left=0.15, right=0.97, bottom=0.2, top=0.93)
 CPU = os.path.join(root, 'cpu')
 
 
-def lam_point(path):
+def rebuild_cpu(lab, files):
+    """One rebuild CPU per line: the median of fresh_build_cpu_s over the runs drawn on it (value, spec)."""
+    spec = ['median', [['get', rel(f), ['fresh_build_cpu_s']] for f in files]]
+    med = statistics.median(load(f)['fresh_build_cpu_s'] for f in files)
+    return V.rec(f'{lab} | rebuild CPU, median of {len(files)} runs', med, spec), spec
+
+
+def lam_point(path, den):
     d = load(path); rs = d['rounds']; R = rel(path)
     H = [r['H_r'][T] for r in rs if r.get('H_r') and r['H_r'].get(T) is not None]
     dr = sum(h - 1 for h in H) / len(H)
-    cx = d['cum_merge_cpu_s'] / d['fresh_build_cpu_s']
-    assert abs(cx - rs[-1]['cum_cpu_over_ref_build_cpu']) < 1e-9, path
-    return (cx, ['ratio', ['get', R, ['cum_merge_cpu_s']], ['get', R, ['fresh_build_cpu_s']]],
+    return (d['cum_merge_cpu_s'] / den[0], ['ratio', ['get', R, ['cum_merge_cpu_s']], den[1]],
             dr, ['DR', R, ['rounds'], 'H_r'], d.get('hm_lambda'), d.get('hm_lambda_schedule'))
 
 
@@ -68,7 +78,13 @@ lab_at = {'BigANN-100M R=5': ((7, 2), 'left'), 'SIFT1M R=5': ((0, 13), 'center')
           'SIFT1M R=10': ((-7, 9), 'right'), 'GIST1M R=5': ((-3, 6), 'left'), 'GIST1M R=10': ((0, 22), 'center')}
 for ci, (lab, f4, fl, fsize, key) in enumerate(cfgs):
     c = HM_SHADES[ci]; ls = LSTY[ci]
-    p4 = [lam_point(f) for f in f4]
+    P = {}   # published dynamic-lambda runs on this line: order seed -> file
+    for f in sorted(glob.glob(os.path.join(DYN, '*.json'))) if DYN else []:
+        d = load(f)
+        if d.get('hm_lambda_schedule') == 'published' and (d['args']['src'], d['args']['R']) == key:
+            P[d['order_seed']] = f
+    den = rebuild_cpu(lab, f4 + [fl[8], fl[20]] + [P[s] for s in sorted(P)])
+    p4 = [lam_point(f, den) for f in f4]
     for p, f in zip(p4, f4):
         assert p[4] == 4 and p[5] in (None, 'fixed'), f
     tag = 'seed11' if len(f4) == 3 else 'seed12'
@@ -89,7 +105,7 @@ for ci, (lab, f4, fl, fsize, key) in enumerate(cfgs):
                 V.rec(f'{lab} | lambda 4 | D_R seed13', p[2], p[3])
             b.plot([p[0]], [p[2]], marker=MK['hm_merge'], ms=3.4, mfc='white', mec=c, mew=0.8, ls='none', zorder=3)
     for lam in (8, 20):
-        x, xs_, y, ys_, l_, sch = lam_point(fl[lam]); assert l_ == lam and sch == 'fixed', fl[lam]
+        x, xs_, y, ys_, l_, sch = lam_point(fl[lam], den); assert l_ == lam and sch == 'fixed', fl[lam]
         xs.append(V.rec(f'{lab} | lambda {lam} | cum merge CPU / rebuild CPU', x, xs_))
         ys.append(V.rec(f'{lab} | lambda {lam} | D_R', y, ys_))
         b.plot([x], [y], marker=MK['hm_merge'], ms=3.4, mfc='white', mec=c, mew=0.8, ls='none', zorder=3)
@@ -100,24 +116,17 @@ for ci, (lab, f4, fl, fsize, key) in enumerate(cfgs):
     lam_off = {'BigANN-100M R=5': [(4, 3), (4, 3)], 'GIST1M R=10': [(4, -1), (4, 2)]}
     for (xx, yy, t), off in zip(zip(xs[1:], ys[1:], ['λ=8', 'λ=20']), lam_off.get(lab, [])):
         b.annotate(t, (xx, yy), xytext=off, textcoords='offset points', ha='left', va='bottom', fontsize=5.8)
-    if DYN:   # published dynamic-lambda runs (validated 2026-12-23: 90/90 rounds recomputed from per-query data)
-        P = {}
-        for f in sorted(glob.glob(os.path.join(DYN, '*.json'))):
-            d = load(f)
-            if d.get('hm_lambda_schedule') != 'published' or (d['args']['src'], d['args']['R']) != key:
-                continue
-            P[d['order_seed']] = (f, lam_point(f))
-        if P:
-            assert sorted(P) == [11, 12, 13], (lab, sorted(P))
-            ps = [P[s][1] for s in (11, 12, 13)]
-            x = V.rec(f'{lab} | published dynamic lambda | cum merge CPU / rebuild CPU seed11', ps[0][0], ps[0][1])
-            y = V.rec(f'{lab} | published dynamic lambda | D_R seed11', ps[0][2], ps[0][3])
-            xlo = V.rec(f'{lab} | published dynamic lambda | cum CPU min of 3 seeds', min(p[0] for p in ps), ['min', [p[1] for p in ps]])
-            xhi = V.rec(f'{lab} | published dynamic lambda | cum CPU max of 3 seeds', max(p[0] for p in ps), ['max', [p[1] for p in ps]])
-            ylo = V.rec(f'{lab} | published dynamic lambda | D_R min of 3 seeds', min(p[2] for p in ps), ['min', [p[3] for p in ps]])
-            yhi = V.rec(f'{lab} | published dynamic lambda | D_R max of 3 seeds', max(p[2] for p in ps), ['max', [p[3] for p in ps]])
-            b.errorbar([x], [y], xerr=[[x - xlo], [xhi - x]], yerr=[[y - ylo], [yhi - y]], color=c, lw=0.6, capsize=1.3,
-                       capthick=0.6, ls='none', marker='*', ms=5.5, mfc=c, mec=c, zorder=4)
+    if P:   # published dynamic-lambda runs (validated 2026-12-23: 90/90 rounds recomputed from per-query data)
+        assert sorted(P) == [11, 12, 13], (lab, sorted(P))
+        ps = [lam_point(P[s], den) for s in (11, 12, 13)]
+        x = V.rec(f'{lab} | published dynamic lambda | cum merge CPU / rebuild CPU seed11', ps[0][0], ps[0][1])
+        y = V.rec(f'{lab} | published dynamic lambda | D_R seed11', ps[0][2], ps[0][3])
+        xlo = V.rec(f'{lab} | published dynamic lambda | cum CPU min of 3 seeds', min(p[0] for p in ps), ['min', [p[1] for p in ps]])
+        xhi = V.rec(f'{lab} | published dynamic lambda | cum CPU max of 3 seeds', max(p[0] for p in ps), ['max', [p[1] for p in ps]])
+        ylo = V.rec(f'{lab} | published dynamic lambda | D_R min of 3 seeds', min(p[2] for p in ps), ['min', [p[3] for p in ps]])
+        yhi = V.rec(f'{lab} | published dynamic lambda | D_R max of 3 seeds', max(p[2] for p in ps), ['max', [p[3] for p in ps]])
+        b.errorbar([x], [y], xerr=[[x - xlo], [xhi - x]], yerr=[[y - ylo], [yhi - y]], color=c, lw=0.6, capsize=1.3,
+                   capthick=0.6, ls='none', marker='*', ms=5.5, mfc=c, mec=c, zorder=4)
 b.axvline(1.0, **REF); b.axhline(0, **REF)
 b.set_xscale('log'); b.set_xlim(0.1, 3.3); b.set_ylim(-0.07, 0.84)
 b.set_xticks([0.1, 0.2, 0.5, 1, 2]); b.set_xticklabels(['0.1', '0.2', '0.5', '1', '2'])
