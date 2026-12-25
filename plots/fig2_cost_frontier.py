@@ -162,7 +162,7 @@ for ci, (lab, f4, fl, fsize, key) in enumerate(cfgs):
         up = RNSM_TAG_UP[lab]   # tag: dataset initial and number of merges, above or below the square
         b.annotate(f'{lab[0]}{key[1]}', (x, y), xytext=(0, 5 if up else -5), textcoords='offset points', ha='center',
                    va='bottom' if up else 'top', fontsize=5.6, color=c)
-b.text(0.985, 0.975, 'RNSM (■): S, G = SIFT1M, GIST1M;\n5, 10 = merges', transform=b.transAxes, ha='right', va='top',
+b.text(0.985, 0.975, 'RNSM squares: S, G = SIFT1M, GIST1M;\n5, 10 = merges', transform=b.transAxes, ha='right', va='top',
        fontsize=5.6, linespacing=1.15)
 b.axvline(1.0, **REF); b.axhline(0, **REF)
 b.set_xscale('log'); b.set_xlim(0.1, 4.3); b.set_ylim(-0.07, 0.84)
