@@ -1,4 +1,5 @@
-"""Paper Figure 5 (script number 2): raising HM's lambda buys back quality only at close to a rebuild's cost.
+"""Paper Figure 5 (script number 2): raising HM's lambda buys back quality only at close to a rebuild's cost; RNSM
+pays more for less overhead.
 D_R at recall 0.9 against the CPU of all R merges of a history / the CPU of one rebuild of the final index, for
 lambda = 4 (released), 8 and 20, on BigANN-100M R=5 (cluster/e3; lambda 4: cluster/f2ext and
 cluster/r1), SIFT1M and GIST1M R=5/R=10 (cpu/r1/e3; lambda 4: cpu/f2ext seed 11 and cpu/r1/e1 seeds 12/13).
@@ -10,6 +11,10 @@ index differ in CPU time (240-385 s on SIFT1M, 105-121 thousand s on BigANN-100M
 computations. Every point on a line is therefore divided by one value, the median of fresh_build_cpu_s over the runs
 drawn on that line (dataset and number of merges); a run's own ratio stays in its file as
 rounds[-1].cum_cpu_over_ref_build_cpu. The published-rule runs count towards the median only with --dynamic.
+RNSM (cpu/rnsm, method RGTM; SIFT1M and GIST1M, R=5/R=10): a square at input-order seed 11 with bars = min-max in x
+and y over every run on the line, i.e. the three order seeds and, where they exist, the identical reruns in
+cpu/rnsm_rerun (same graphs, CPU time only differs). Its D_R is the common-entry one (H_r_flat: RNSM writes a bottom
+layer only, compared with the bottom layer of a shuffled hnswlib rebuild from the vertex nearest the centroid).
 Published dynamic lambda (HM paper Sec. 7; cpu/r1/dl, three order seeds each on SIFT1M and GIST1M R=5/R=10):
 --dynamic=DIR (make_figures.sh passes results/A/cpu/r1/dl); every *.json in DIR with hm_lambda_schedule 'published'
 on a (src, R) line is drawn as a star at seed 11 with bars = min-max over its three seeds.
@@ -47,6 +52,21 @@ def rebuild_cpu(lab, files):
     return V.rec(f'{lab} | rebuild CPU, median of {len(files)} runs', med, spec), spec
 
 
+def rnsm_files(ds, R):
+    """RNSM runs on a line: order seeds 11, 12, 13, then the reruns of the same configurations."""
+    fs = [f'{CPU}/rnsm/f2ext_{ds}_sequential_R{R}_rnsm.json'] + \
+         [f'{CPU}/rnsm/f2ext_{ds}_sequential_R{R}_s{s}_rnsm.json' for s in (12, 13)]
+    return fs + sorted(glob.glob(f'{CPU}/rnsm_rerun/f2ext_{ds}_sequential_R{R}_rnsm.json') +
+                       glob.glob(f'{CPU}/rnsm_rerun/f2ext_{ds}_sequential_R{R}_s1[23]_rnsm.json'))
+
+
+def rnsm_point(path, den):
+    d = load(path); R = rel(path); assert d['operator'] == 'rnsm' and d['rnsm_params']['method'] == 'RGTM', path
+    H = [r['H_r_flat'][T] for r in d['rounds'] if r.get('H_r_flat') and r['H_r_flat'].get(T) is not None]
+    return (d['cum_merge_cpu_s'] / den[0], ['ratio', ['get', R, ['cum_merge_cpu_s']], den[1]],
+            sum(h - 1 for h in H) / len(H), ['DR', R, ['rounds'], 'H_r_flat'])
+
+
 def lam_point(path, den):
     d = load(path); rs = d['rounds']; R = rel(path)
     H = [r['H_r'][T] for r in rs if r.get('H_r') and r['H_r'].get(T) is not None]
@@ -75,7 +95,7 @@ LSTY = ['-', '--', ':', '-.', (0, (5, 1.2, 1, 1.2, 1, 1.2))]
 # where each dataset label sits: (index of the point it is attached to: 0 = lambda 4, 1 = 8, 2 = 20), offset, ha
 # every label sits at the left end (lambda = 4 point) of its own line; a short leader in the line's shade joins them
 lab_at = {'BigANN-100M R=5': ((7, 2), 'left'), 'SIFT1M R=5': ((0, 13), 'center'),
-          'SIFT1M R=10': ((-7, 9), 'right'), 'GIST1M R=5': ((-3, 6), 'left'), 'GIST1M R=10': ((0, 22), 'center')}
+          'SIFT1M R=10': ((-7, 9), 'right'), 'GIST1M R=5': ((-17, -25), 'left'), 'GIST1M R=10': ((0, 22), 'center')}
 for ci, (lab, f4, fl, fsize, key) in enumerate(cfgs):
     c = HM_SHADES[ci]; ls = LSTY[ci]
     P = {}   # published dynamic-lambda runs on this line: order seed -> file
@@ -83,7 +103,8 @@ for ci, (lab, f4, fl, fsize, key) in enumerate(cfgs):
         d = load(f)
         if d.get('hm_lambda_schedule') == 'published' and (d['args']['src'], d['args']['R']) == key:
             P[d['order_seed']] = f
-    den = rebuild_cpu(lab, f4 + [fl[8], fl[20]] + [P[s] for s in sorted(P)])
+    rn = rnsm_files(*key) if key[0] != 'bigann100m' else []
+    den = rebuild_cpu(lab, f4 + [fl[8], fl[20]] + [P[s] for s in sorted(P)] + rn)
     p4 = [lam_point(f, den) for f in f4]
     for p, f in zip(p4, f4):
         assert p[4] == 4 and p[5] in (None, 'fixed'), f
@@ -113,7 +134,7 @@ for ci, (lab, f4, fl, fsize, key) in enumerate(cfgs):
     off_, ha_ = lab_at[lab]
     b.annotate(lab, (xs[0], ys[0]), xytext=off_, textcoords='offset points', ha=ha_, va='center', fontsize=5.8,
                arrowprops=dict(arrowstyle='-', color=c, lw=0.6, shrinkA=1, shrinkB=2.5))
-    lam_off = {'BigANN-100M R=5': [(4, 3), (4, 3)], 'GIST1M R=10': [(4, -1), (4, 2)]}
+    lam_off = {'BigANN-100M R=5': [(4, 3), (4, 3)], 'GIST1M R=10': [(4, 2), (4, 2)]}
     for (xx, yy, t), off in zip(zip(xs[1:], ys[1:], ['λ=8', 'λ=20']), lam_off.get(lab, [])):
         b.annotate(t, (xx, yy), xytext=off, textcoords='offset points', ha='left', va='bottom', fontsize=5.8)
     if P:   # published dynamic-lambda runs (validated 2026-12-23: 90/90 rounds recomputed from per-query data)
@@ -127,11 +148,21 @@ for ci, (lab, f4, fl, fsize, key) in enumerate(cfgs):
         yhi = V.rec(f'{lab} | published dynamic lambda | D_R max of 3 seeds', max(p[2] for p in ps), ['max', [p[3] for p in ps]])
         b.errorbar([x], [y], xerr=[[x - xlo], [xhi - x]], yerr=[[y - ylo], [yhi - y]], color=c, lw=0.6, capsize=1.3,
                    capthick=0.6, ls='none', marker='*', ms=5.5, mfc=c, mec=c, zorder=4)
+    if rn:   # RNSM: square at order seed 11, bars over all its runs on this line
+        ps = [rnsm_point(f, den) for f in rn]; n = len(ps)
+        x = V.rec(f'{lab} | RNSM | cum merge CPU / rebuild CPU seed11', ps[0][0], ps[0][1])
+        y = V.rec(f'{lab} | RNSM | D_R common entry seed11', ps[0][2], ps[0][3])
+        xlo = V.rec(f'{lab} | RNSM | cum CPU min of {n} runs', min(p[0] for p in ps), ['min', [p[1] for p in ps]])
+        xhi = V.rec(f'{lab} | RNSM | cum CPU max of {n} runs', max(p[0] for p in ps), ['max', [p[1] for p in ps]])
+        ylo = V.rec(f'{lab} | RNSM | D_R min of {n} runs', min(p[2] for p in ps), ['min', [p[3] for p in ps]])
+        yhi = V.rec(f'{lab} | RNSM | D_R max of {n} runs', max(p[2] for p in ps), ['max', [p[3] for p in ps]])
+        b.errorbar([x], [y], xerr=[[x - xlo], [xhi - x]], yerr=[[y - ylo], [yhi - y]], color=c, lw=0.6, capsize=1.3,
+                   capthick=0.6, ls='none', marker='s', ms=3.0, mfc=c, mec=c, zorder=4)
 b.axvline(1.0, **REF); b.axhline(0, **REF)
-b.set_xscale('log'); b.set_xlim(0.1, 3.3); b.set_ylim(-0.07, 0.84)
-b.set_xticks([0.1, 0.2, 0.5, 1, 2]); b.set_xticklabels(['0.1', '0.2', '0.5', '1', '2'])
+b.set_xscale('log'); b.set_xlim(0.1, 4.3); b.set_ylim(-0.07, 0.84)
+b.set_xticks([0.1, 0.2, 0.5, 1, 2, 4]); b.set_xticklabels(['0.1', '0.2', '0.5', '1', '2', '4'])
 b.xaxis.set_minor_formatter(NullFormatter())
 b.set_xlabel('cumulative merge CPU / rebuild CPU')
-b.set_ylabel(f'HM $D_R$ at recall {T}')
-b.set_title('HM: λ=4 (filled), 8 and 20 (◇), published dynamic rule (★)', loc='left', fontsize=6.3, pad=2)
+b.set_ylabel(f'$D_R$ at recall {T}')
+b.set_title('HM: λ=4 (filled), 8, 20 (◇), published rule (★); RNSM (■)', loc='left', fontsize=6.3, pad=2)
 save(fig, out, 'fig2_cost_frontier', V)
