@@ -56,6 +56,6 @@ On SIFT1M, H_deg is within 0.07 of H for both methods: search cost barely depend
    0.05–0.07. RGTM is the cheaper merge there (0.79× a rebuild at R5), but by R10 its cumulative work (1.51×) already
    exceeds a rebuild.
 4. **What RNSM loses by dropping the upper layers is a good entry point.** On SIFT1M, the gap between H and H_flat
-   (0.08–0.09 in D_R) comes from the entry vertex: RNSM's exported entry costs 3–12% more to start from than the
-   centroid vertex, while the hierarchy of the reference is worth −2% to +5% at 1M. On GIST1M both are noise
-   (D_R and D_R_flat agree within 0.01).
+   (0.08–0.09 in D_R) comes from the entry vertex: RNSM's exported entry costs 1–12% more to start from than the
+   centroid vertex per checkpoint, about 7% on average, while the hierarchy of the reference is worth −2% to +5% at
+   1M. On GIST1M both are noise (D_R and D_R_flat agree within 0.01).
