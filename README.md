@@ -10,33 +10,38 @@ This repository holds the code, run commands and result files of the paper
 
 ## Key findings
 
-Vector stores such as Lucene and Elasticsearch merge per-segment graphs at every compaction, so a live index is the
-result of a long chain of merges. Merge algorithms, however, are evaluated on one merge. We ran nine merge operators
-(including HNSW-Merger, FGIM, RNSM and cuVS CAGRA's fast merge) over up to 40 merges at 1M vectors and up to 10 merges at
-100M (BigANN, DEEP, 1024-d MS MARCO), and compared each merged graph with a rebuild at equal recall.
+Vector databases such as Lucene and Elasticsearch merge per-segment graph indexes during compaction, so a live index
+is the result of a chain of merges. Published merge algorithms are judged on a single merge or on the final graph,
+but queries are served by every graph along the way. We ran nine merge operators (including HNSW-Merger, FGIM, RNSM and
+cuVS CAGRA's fast merge) over histories of up to 40 merges at 1M vectors and up to 10 merges at 100M (BigANN, DEEP,
+1024-d MS MARCO). At every checkpoint we compared the merged graph with a fresh index of the same vectors at equal recall.
 
-- **Cheap merges need more search work as merges accumulate.** After five merges at BigANN-100M, HNSW-Merger with
-  the fixed setting of its public code needs **1.8×** a rebuild's search work at recall 0.9, up from 1.4× after two
-  (2.0× after ten merges on SIFT1M). Recall targets are still reached; the loss shows up as extra search work, which
-  a single-merge evaluation does not show.
+- **Judge the whole history, not the final graph.** In one ten-merge SIFT1M history RNSM ends only **1%** above a
+  fresh index, yet averages **5.8%** extra search work over the ten merges, above our 5% tolerance
+  (`results/A/cpu/rnsm/README.md`). In one BigANN-100M input order, HNSW-Merger with its released settings needs
+  **44%** more search work than a fresh index after two merges and **80%** more after five.
+- **The extra work comes from missing edges between segments.** In five tests, replacing cross-segment edges with
+  links to the exact nearest neighbours removes **51–95%** of the excess; adding random edges makes it worse. A
+  cheaper fix is to spend the same merge work differently: giving every incoming vertex a short search of its own cut
+  mean overhead from **37% to about 5%** in one SIFT1M history, at the same cumulative merge cost.
+- **Choose the operator and the compaction schedule together.** On BigANN-100M at recall 0.9, a merge that shares
+  candidate neighbours among vertices (Closure) beats one-at-a-time insertion only below **9.9** queries per inserted
+  vector over five merges, and below **6.1** over ten. At eight queries per vector it uses fewer distance
+  computations over five merges but more over ten.
+
+Other results:
+
+- **Insertion stays close to a fresh index but costs nearly a full build.** Both insertion methods keep the search
+  cost ratio between 0.93 and 1.06 on BigANN-100M and DEEP-100M. On MS MARCO-100M hnswlib insertion ends at 0.94 but
+  flat-graph insertion at 1.16. Five merges use 77–86% of one rebuild's distance computations.
 - **Not merging is worse.** Searching six unmerged segments independently costs **2.6–5.3×** a rebuild's search work.
-- **The extra work sits in the edges between segments.** Adding random edges up to a rebuild's degree makes search
-  costlier; exact cross-segment neighbours remove 51–95% of the excess. What a merge needs is a search of its own
-  for every incoming vertex, with a wide enough search width (`beam` in the file names).
-- **A merge cheaper than insertion can stay near a rebuild, at a price that depends on the data.** Our
-  reimplementation of Lucene's merge path stays within **2–4%** of a rebuild on average over ten merges on SIFT1M
-  for **0.60** of one rebuild's distance computations (insertion: 0.96). At BigANN-100M Lucene's default width of 48
-  leaves 6–11% extra work and 96 removes it, for 0.84 of a rebuild (insertion: 0.86); on GIST1M no width up to 96 is
-  enough. RNSM, which searches from about a third of the growing index's vertices, stays within 4–7% on SIFT1M for
-  0.79 (five merges) and 1.51 (ten) of a rebuild's distance computations (`results/A/cpu/rnsm/README.md`). In one run
-  at BigANN-100M it ends 10% above a rebuild for 0.75; its baseline CM, where every vertex searches, ends 3% above
-  for 1.19 (`results/A/cluster/rnsm100m/README.md`).
-- **Insertion is safe but expensive.** It stays within 6% of a rebuild at 100M on BigANN and DEEP at recall 0.9 (16% on MS MARCO
-  text), and its five merges use 0.77–0.86 of the distance computations of one rebuild of the final index. In a
-  simple workload model our cheap merge (Closure) costs less in total than insertion on BigANN-100M only below about
-  **10** queries per inserted vector.
-- **One configuration is not enough to rank merges.** Across 27 build settings insertion stays within ±0.03 of a
-  rebuild and HNSW-Merger always needs extra search work, but the operators in between change order.
+- **Cheaper merges can work, at a price that depends on the data.** Our reimplementation of Lucene's merge path
+  (JoinPath) averages 2–4% overhead over ten SIFT1M merges for 0.60 of a build (insertion: 0.96). On BigANN-100M
+  Lucene's default width of 48 leaves 6–11% overhead; width 96 removes it but costs 0.84 of a build (insertion: 0.86).
+  In one BigANN-100M run RNSM ends 10% above a fresh index for 0.75 of a build; its full-search control CM ends 3%
+  above for 1.19 (`results/A/cluster/rnsm100m/README.md`).
+- **One configuration is not enough to rank merges.** Across 27 build settings insertion stays within about ±2.4% of
+  a fresh index and HNSW-Merger always needs 19–59% extra search work, but the operators in between change order.
 
 Two terms are used throughout:
 
