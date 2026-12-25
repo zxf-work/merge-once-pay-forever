@@ -91,6 +91,15 @@ vertex nearest the centroid of the live vectors.
   values are the common-entry ones (`H_r_flat`); from RNSM's exported entry vertex the same graphs cost 7% more on
   average (1–12% per checkpoint, SIFT1M). The note also covers the runs that the paper does not report: the incoming
   segment searching instead, L = 5 and 30, the authors' build settings, and the full-search baseline `rnsm_ngm`.
+- **RNSM at BigANN-100M** (`cluster/rnsm100m/`, with a results note): one run per method, one input order, five
+  merges, one reference at merge 5. The paper's H is the merged graph's cost over the mean of the fourteen
+  dataset-order hnswlib rebuilds of the 100M vectors (`pools.json`; they span 4%): RNSM 1.10 (1.09–1.13 over the
+  fourteen), CM 1.03 (1.01–1.05). On layer 0 from the common entry vertex against the run's shuffled rebuild
+  (`H_r_flat`, the convention of the 1M runs) the values are 1.10 and 1.01; against each run's own hnswlib rebuild
+  1.14 and 1.05. After two merges, against the three rebuilds of the 50M live set: 1.23 and 1.08. Merge work over
+  the five merges: 0.75 and 1.19 of a rebuild's distance computations (0.81 and 1.24 of its CPU). Layer-0 degree
+  after merge 5: 18.5 and 19.7, against 21.8 for every rebuild (15% and 10% fewer edges). The equal-edge comparison
+  of the 1M runs is not repeated at 100M.
 - **Equal-edge comparison** (`cpu/controls/matched_ref_{sift1m,gist1m,deep1m}.json`, `repro/refcheck/matched_ref.py`):
   each merged graph's cost over that of a rebuild with as many edges per vertex (`H_deg`), interpolated in
   `ef_construction` sweeps of the reference. GIST1M after the last merge, recall 0.9: RNSM 1.12–1.19 (H 0.92–1.00,

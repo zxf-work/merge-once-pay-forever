@@ -28,7 +28,9 @@ result of a long chain of merges. Merge algorithms, however, are evaluated on on
   for **0.60** of one rebuild's distance computations (insertion: 0.96). At BigANN-100M Lucene's default width of 48
   leaves 6–11% extra work and 96 removes it, for 0.84 of a rebuild (insertion: 0.86); on GIST1M no width up to 96 is
   enough. RNSM, which searches from about a third of the growing index's vertices, stays within 4–7% on SIFT1M for
-  0.79 (five merges) and 1.51 (ten) of a rebuild's distance computations (`results/A/cpu/rnsm/README.md`).
+  0.79 (five merges) and 1.51 (ten) of a rebuild's distance computations (`results/A/cpu/rnsm/README.md`). In one run
+  at BigANN-100M it ends 10% above a rebuild for 0.75; its baseline CM, where every vertex searches, ends 3% above
+  for 1.19 (`results/A/cluster/rnsm100m/README.md`).
 - **Insertion is safe but expensive.** It stays within 6% of a rebuild at 100M on BigANN and DEEP at recall 0.9 (16% on MS MARCO
   text), and its five merges use 0.77–0.86 of the distance computations of one rebuild of the final index. In a
   simple workload model our cheap merge (Closure) costs less in total than insertion on BigANN-100M only below about
@@ -163,7 +165,7 @@ The shipped value is +0.016; three order seeds give +0.02 to +0.04 in the paper.
 
 Operator names in commands and file names: `insert` = Ins-flat, `hnsw_insert` = Ins-hnsw, `closure` = Closure,
 `lucene_rule` = JoinPath, `hm_merge` = HM, `hm_es` = HM-port, `fgim_mgraph` = FGIM, `rnsm` = RNSM (`rnsm_ngm`: its
-full-search baseline, not in the paper), `hnsw_separate` = unmerged segments.
+baseline CM, where every vertex searches; in the paper at BigANN-100M only), `hnsw_separate` = unmerged segments.
 The scripts in `runs/` are the launchers we used, kept as run; they show thread counts and job sizes but use our
 directory layout. For the 100M runs start from `runs/README_staging.md`.
 
