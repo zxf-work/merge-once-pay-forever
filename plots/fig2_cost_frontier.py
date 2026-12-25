@@ -94,6 +94,7 @@ for ds, DS in (('sift1m', 'SIFT1M'), ('gist1m', 'GIST1M')):
 LSTY = ['-', '--', ':', '-.', (0, (5, 1.2, 1, 1.2, 1, 1.2))]
 # where each dataset label sits: (index of the point it is attached to: 0 = lambda 4, 1 = 8, 2 = 20), offset, ha
 # every label sits at the left end (lambda = 4 point) of its own line; a short leader in the line's shade joins them
+RNSM_TAG_UP = {'SIFT1M R=5': True, 'SIFT1M R=10': False, 'GIST1M R=5': False, 'GIST1M R=10': True}
 lab_at = {'BigANN-100M R=5': ((7, 2), 'left'), 'SIFT1M R=5': ((0, 13), 'center'),
           'SIFT1M R=10': ((-7, 9), 'right'), 'GIST1M R=5': ((-17, -25), 'left'), 'GIST1M R=10': ((0, 22), 'center')}
 for ci, (lab, f4, fl, fsize, key) in enumerate(cfgs):
@@ -134,7 +135,7 @@ for ci, (lab, f4, fl, fsize, key) in enumerate(cfgs):
     off_, ha_ = lab_at[lab]
     b.annotate(lab, (xs[0], ys[0]), xytext=off_, textcoords='offset points', ha=ha_, va='center', fontsize=5.8,
                arrowprops=dict(arrowstyle='-', color=c, lw=0.6, shrinkA=1, shrinkB=2.5))
-    lam_off = {'BigANN-100M R=5': [(4, 3), (4, 3)], 'GIST1M R=10': [(4, 2), (4, 2)]}
+    lam_off = {'BigANN-100M R=5': [(4, 3), (4, 3)]}   # lambda tags on one line only; the order is the same on all
     for (xx, yy, t), off in zip(zip(xs[1:], ys[1:], ['λ=8', 'λ=20']), lam_off.get(lab, [])):
         b.annotate(t, (xx, yy), xytext=off, textcoords='offset points', ha='left', va='bottom', fontsize=5.8)
     if P:   # published dynamic-lambda runs (validated 2026-12-23: 90/90 rounds recomputed from per-query data)
@@ -158,11 +159,16 @@ for ci, (lab, f4, fl, fsize, key) in enumerate(cfgs):
         yhi = V.rec(f'{lab} | RNSM | D_R max of {n} runs', max(p[2] for p in ps), ['max', [p[3] for p in ps]])
         b.errorbar([x], [y], xerr=[[x - xlo], [xhi - x]], yerr=[[y - ylo], [yhi - y]], color=c, lw=0.6, capsize=1.3,
                    capthick=0.6, ls='none', marker='s', ms=3.0, mfc=c, mec=c, zorder=4)
+        up = RNSM_TAG_UP[lab]   # tag: dataset initial and number of merges, above or below the square
+        b.annotate(f'{lab[0]}{key[1]}', (x, y), xytext=(0, 5 if up else -5), textcoords='offset points', ha='center',
+                   va='bottom' if up else 'top', fontsize=5.6, color=c)
+b.text(0.985, 0.975, 'RNSM (■): S, G = SIFT1M, GIST1M;\n5, 10 = merges', transform=b.transAxes, ha='right', va='top',
+       fontsize=5.6, linespacing=1.15)
 b.axvline(1.0, **REF); b.axhline(0, **REF)
 b.set_xscale('log'); b.set_xlim(0.1, 4.3); b.set_ylim(-0.07, 0.84)
 b.set_xticks([0.1, 0.2, 0.5, 1, 2, 4]); b.set_xticklabels(['0.1', '0.2', '0.5', '1', '2', '4'])
 b.xaxis.set_minor_formatter(NullFormatter())
 b.set_xlabel('cumulative merge CPU / rebuild CPU')
 b.set_ylabel(f'$D_R$ at recall {T}')
-b.set_title('HM: λ=4 (filled), 8, 20 (◇), published rule (★); RNSM (■)', loc='left', fontsize=6.3, pad=2)
+b.set_title('HM: λ=4 (filled), 8 and 20 (◇), published dynamic rule (★)', loc='left', fontsize=6.3, pad=2)
 save(fig, out, 'fig2_cost_frontier', V)

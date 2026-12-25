@@ -30,7 +30,8 @@ markers. Figure 5 accepts `--dynamic=DIR` to add the published dynamic-lambda HM
 Figure 5 divides every point on a line by one rebuild CPU, the median of `fresh_build_cpu_s` over the runs drawn on
 that line, because repeated rebuilds of the same index differ in CPU time; each run's ratio to its own rebuild stays
 in its file (`rounds[-1].cum_cpu_over_ref_build_cpu`). RNSM is a square at seed 11 with bars over its three order
-seeds and the identical reruns in `cpu/rnsm_rerun/`; its D_R is the common-entry one (`H_r_flat`).
+seeds and the identical reruns in `cpu/rnsm_rerun/`, tagged with the dataset's initial and the number of merges; its
+D_R is the common-entry one (`H_r_flat`).
 In Figure 1(f) each MS MARCO-100M run is divided by the mean of two rebuilds of the same live vectors: two shuffled
 hnswlib rebuilds for Ins-hnsw and the unmerged segments (`ref_shuffled_msmarco100m_r{2,5}.json`), and the flat
 rebuilds of the Ins-flat and Closure runs for those two; `results/A/cluster/rebase/rebased_refs.json` lists the same
