@@ -5,7 +5,8 @@ fresh_refs['5']; HNSW: fresh_refs['5'] or fresh.hnsw_r5). The same build takes 8
 jobs, so a rebuild from another job is not a usable time baseline.
 Columns:
   threads  merge threads: lifecycle runs = args.threads (64), except Closure: rounds[4].closure_threads_used when the
-           harness recorded it (64), else 1 (the serial Closure run; its merge CPU-s equals its wall-clock);
+           harness recorded it (64), else 1 (a serial Closure run, cluster/big/; not a row of the table, see
+           docs/DETAILS.md, Costs);
            HM / HM-port: rounds[4].threads; JoinPath: args.threads (concurrent join).
   wall     merge_wall_s of the fifth merge / wall-clock of the same job's own-family rebuild.
   dcs      merge_dcs / the same rebuild's distance computations (flat about 1,621 G; HNSW about 331 G).
@@ -23,7 +24,6 @@ ROWS = [  # (row label, file, format, family)
     ('Ins-hnsw', B + 'big/big_bigann100m_sequential_R5_hnsw_insert.json', 'life', 'hnsw'),
     ('Ins-flat', B + 'big/big_bigann100m_sequential_R5_insert.json', 'life', 'flat'),
     ('Closure', B + 'pc64_bigann100m_sequential_R5_closure.json', 'life', 'flat'),
-    ('Closure, serial', B + 'big/big_bigann100m_sequential_R5_closure.json', 'life', 'flat'),
     ('HM', B + 'f2ext/f2ext_bigann100m_sequential_R5_hm_merge.json', 'ext', 'hnsw'),
     ('HM-port (serial)', B + 'f2ext/f2ext_bigann100m_sequential_R5_hm_es.json', 'ext', 'hnsw'),
 ]

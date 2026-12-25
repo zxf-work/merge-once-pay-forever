@@ -3,7 +3,8 @@
 Method and result details that complement the paper. Each item names the result files it comes from (paths under
 `results/A/`) or the `runs/RUN_MAP.md` row that lists them. Job names (`job02`, ...) are the aliases used in the result
 directory names. Operator names in file names: `insert` = Ins-flat, `hnsw_insert` = Ins-hnsw, `closure` = Closure,
-`lucene_rule` = JoinPath, `hm_merge` = HM, `hm_es` = HM-port, `fgim_mgraph` = FGIM, `hnsw_separate` = unmerged segments.
+`lucene_rule` = JoinPath, `hm_merge` = HM, `hm_es` = HM-port, `fgim_mgraph` = FGIM, `rnsm` = RNSM, `hnsw_separate` =
+unmerged segments.
 Words in file names and below: `beam` = the paper's merge width b (the search width for an incoming vertex); order
 seed = the paper's input order (seed 11 is the base file, 12 and 13 the repeats); round = merge; medoid = the entry
 vertex nearest the centroid of the live vectors.
@@ -57,10 +58,44 @@ vertex nearest the centroid of the live vectors.
 - **Fresh-reference cost** (`fresh_refs` in `cluster/big/` and `cluster/msmarco100m/`): a fresh flat 100M build takes
   up to about 1.5 h (92 min on MS MARCO).
 - **Entry vertex.** At 20K vectors an entry 3% farther from the data mean costs 35% more
-  (`cpu/entry_check_sift1m_n20000.json`); at 100M Closure's H is 1.25 from its own entry vs 1.15 from the shared
-  medoid (`cluster/msmarco100m/`).
+  (`cpu/entry_check_sift1m_n20000.json`); at 100M Closure's H after two merges is 1.26 from its own entry vs 1.16
+  from the shared medoid (`cluster/msmarco100m/`, against the mean of the two flat rebuilds; 1.25 vs 1.15 against
+  its own job's rebuild).
+- **Insertion order.** The input order of a run is a random permutation of the data cut into segments. Within a
+  segment, an insertion merge or a rebuild, `lifecycle.py` and `lifecycle_ext.py` (Ins-hnsw, HM, HM-port, the FGIM
+  segments and their hnswlib reference) insert in ascending dataset id; `lifecycle_del.py` (JoinPath, the delete and
+  capped studies) inserts in a seeded shuffle; the flat builder shuffles its input itself. An operator and its
+  reference therefore use the same order. `repro/refcheck/` rebuilds the hnswlib reference of the five-merge SIFT1M
+  and GIST1M histories in sorted, shuffled and segment-by-segment order (`cpu/controls/refcheck_{sift1m,gist1m}.json`):
+  sorted over shuffled is +1.5% to +2.2% (SIFT1M) and −2.0% to +0.9% (GIST1M) in search cost at recall 0.9 and 0.95
+  after merges 4 and 5; repeated builds differ by up to 2%. The segment-by-segment order costs 3.6–6.6% more than
+  shuffled on GIST1M.
+- **MS MARCO is the exception.** Its consecutive ids are similar passages, and a dataset-order hnswlib rebuild costs
+  more to search than a shuffled one: 11–13% at 1M (`cpu/controls/refcheck_msmarco.json`) and, at 100M, 11% after
+  merge 2 and 9% after merge 5 on the mean of the builds (single builds: 1–19%;
+  `cluster/msmarco100m/ref_shuffled_msmarco100m_r{2,5}.json`, which also hold one more dataset-order rebuild). The
+  paper therefore divides Ins-hnsw and the unmerged segments on MS MARCO-100M by the mean of two shuffled rebuilds:
+  Ins-hnsw 0.97 after two merges and 0.94 (0.92–0.97) after five, unmerged 2.8 and 5.3; against the dataset-order
+  rebuild of their own jobs, as stored in the run files (`H_r`), they are 0.89 and 0.93, and 2.45 and 5.0. The three
+  dataset-order builds of the final index differ by 17% in search cost at recall 0.9, the two shuffled ones by 6%.
+  The hnswlib-family values in `cluster/msmarco10m_diag/` are against dataset-order references and were not
+  re-measured. `cluster/rebase/rebased_refs.json` (`repro/refcheck/rebase_refs.py`) re-computes every 10M and 100M H
+  against the mean of all reference builds of its live set: no BigANN or DEEP value moves by more than 2.7% at
+  recall 0.9.
 
 ## Repeated compaction (paper Section 4)
+
+- **RNSM** (`cpu/rnsm/`, `cpu/rnsm_rerun/`; results note: `cpu/rnsm/README.md`): the vertices of the growing index
+  search in every merge (`direction: acc_first`), 30–33% of them as pivots. One merge costs 0.18–0.27 of a rebuild of
+  its output on SIFT1M and 0.48–0.69 on GIST1M, in distance computations, rising along the history. The paper's
+  values are the common-entry ones (`H_r_flat`); from RNSM's exported entry vertex the same graphs cost 7% more on
+  average (1–12% per checkpoint, SIFT1M). The note also covers the runs that the paper does not report: the incoming
+  segment searching instead, L = 5 and 30, the authors' build settings, and the full-search baseline `rnsm_ngm`.
+- **Equal-edge comparison** (`cpu/controls/matched_ref_{sift1m,gist1m,deep1m}.json`, `repro/refcheck/matched_ref.py`):
+  each merged graph's cost over that of a rebuild with as many edges per vertex (`H_deg`), interpolated in
+  `ef_construction` sweeps of the reference. GIST1M after the last merge, recall 0.9: RNSM 1.12–1.19 (H 0.92–1.00,
+  25–30% more edges); HM 1.79 (H 1.37, 46% more edges); JoinPath at widths 48 and 96: 0.94–1.01 (H 1.08–1.33, 15–26%
+  fewer edges).
 
 - **Ingestion order** (`cluster/diag/diagD_sift1m_seqR5_local20_*`, `cluster/diag/diagD_sift1m_seqR5_flat_closure.json`):
   Closure's H at recall 0.95 after five merges is 1.315 with the clustered `local20` order vs 1.89 with random order.
@@ -113,6 +148,10 @@ vertex nearest the centroid of the live vectors.
 
 ## Costs (paper Section 7)
 
+- **Serial Closure** (`cluster/big/big_bigann100m_sequential_R5_closure.json`; not a row of Table 8): on one thread
+  the fifth merge at BigANN-100M takes 2.77 of the wall-clock of the 64-thread rebuild of the same job for 0.044 of
+  its CPU and 0.060 of its distance computations; H after five merges is 1.73, as for the 64-thread run.
+
 - **Whole-history cost on dedicated nodes** (`cluster/f2time/`, summarised by
   `bench/third_party_merge/tools/f2time_summary.py`): the published merges with a search overhead cost 0.10–0.47 of one
   rebuild's CPU over 5 (GIST1M) or 10 (SIFT1M) merges, the ones without 0.84–2.3; HM: 1.7× on 64 threads at SIFT1M (wall-clock ratio
@@ -157,6 +196,7 @@ records its machine in the `platform` or `machine` field.
 | hnswlib (Ins-hnsw, rebuild references) | 0.8.0 (PyPI sdist, headers checked against `third_party/hnswlib-0.8.0.sha256`) |
 | HNSW-Merger (HM, HM-port) | commit `88f6b7179f651cf5f284bd4e52249a4b1323b5af` + our patches |
 | FGIM (pg-fast-merging) | commit `ac608609c77055c7cf258674a7cefac23ba464ff` + our patch |
+| RNSM (hnsw-merge) | commit `854e68eb8065b2fc70dbade3384030fcf5808476`; merge code unpatched |
 | NVIDIA cuVS (CAGRA) | 26.10.00 (`cuvs-cu12` / `libcuvs-cu12` 26.10.0 wheels; recorded in every CAGRA JSON as `cuvs`) |
 | Lucene (JoinPath model) | re-implemented from apache/lucene `main` at commit f794ff5 (2026-11-06). The merge code (`IncrementalHnswGraphMerger`) last changed there in pull request #16794 (commit c50bc95, merged 2026-10-26 for the unreleased 11.0 line), after #16739 (0ff1bf1) and #16627 (d8468fd). No Lucene code is used; the JSON field `hnsw.version` is a fixed label. |
 

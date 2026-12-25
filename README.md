@@ -11,15 +11,15 @@ This repository holds the code, run commands and result files of the paper
 ## Key findings
 
 Vector stores such as Lucene and Elasticsearch merge per-segment graphs at every compaction, so a live index is the
-result of a long chain of merges. Merge algorithms, however, are evaluated on one merge. We ran eight merge operators
-(including HNSW-Merger, FGIM and cuVS CAGRA's fast merge) over up to 40 merges at 1M vectors and up to 10 merges at
+result of a long chain of merges. Merge algorithms, however, are evaluated on one merge. We ran nine merge operators
+(including HNSW-Merger, FGIM, RNSM and cuVS CAGRA's fast merge) over up to 40 merges at 1M vectors and up to 10 merges at
 100M (BigANN, DEEP, 1024-d MS MARCO), and compared each merged graph with a rebuild at equal recall.
 
 - **Cheap merges need more search work as merges accumulate.** After five merges at BigANN-100M, HNSW-Merger with
   the fixed setting of its public code needs **1.8×** a rebuild's search work at recall 0.9, up from 1.4× after two
   (2.0× after ten merges on SIFT1M). Recall targets are still reached; the loss shows up as extra search work, which
   a single-merge evaluation does not show.
-- **Not merging is worse.** Searching six unmerged segments independently costs **2.6–5.0×** a rebuild's search work.
+- **Not merging is worse.** Searching six unmerged segments independently costs **2.6–5.3×** a rebuild's search work.
 - **The extra work sits in the edges between segments.** Adding random edges up to a rebuild's degree makes search
   costlier; exact cross-segment neighbours remove 51–95% of the excess. What a merge needs is a search of its own
   for every incoming vertex, with a wide enough search width (`beam` in the file names).
@@ -27,9 +27,10 @@ result of a long chain of merges. Merge algorithms, however, are evaluated on on
   reimplementation of Lucene's merge path stays within **2–4%** of a rebuild on average over ten merges on SIFT1M
   for **0.60** of one rebuild's distance computations (insertion: 0.96). At BigANN-100M Lucene's default width of 48
   leaves 6–11% extra work and 96 removes it, for 0.84 of a rebuild (insertion: 0.86); on GIST1M no width up to 96 is
-  enough.
-- **Insertion is safe but expensive.** It stays within 6% of a rebuild at 100M on BigANN and DEEP at recall 0.9 (14% on MS MARCO
-  text), and its five merges use 0.77–0.90 of the distance computations of one rebuild of the final index. In a
+  enough. RNSM, which searches from about a third of the growing index's vertices, stays within 4–7% on SIFT1M for
+  0.79 (five merges) and 1.51 (ten) of a rebuild's distance computations (`results/A/cpu/rnsm/README.md`).
+- **Insertion is safe but expensive.** It stays within 6% of a rebuild at 100M on BigANN and DEEP at recall 0.9 (16% on MS MARCO
+  text), and its five merges use 0.77–0.86 of the distance computations of one rebuild of the final index. In a
   simple workload model our cheap merge (Closure) costs less in total than insertion on BigANN-100M only below about
   **10** queries per inserted vector.
 - **One configuration is not enough to rank merges.** Across 27 build settings insertion stays within ±0.03 of a
@@ -49,12 +50,12 @@ bench/          the benchmark harness
   cpp/            C++17 core: flat graph, merge operators, hnswlib wrapper, counters (Python module `mergebench`)
   driver/         Python drivers (lifecycle*.py), histories, metrics, dataset loaders, summaries
   gpu/            cuVS CAGRA driver
-  third_party_merge/  patches and wrappers for HNSW-Merger and FGIM (their code is fetched, not included)
+  third_party_merge/  patches and wrappers for HNSW-Merger, FGIM and RNSM (their code is fetched, not included)
   tests/          parity test against the Python prototype in mvi/, break-even regression test
 exp/            two small protocols on the harness (E5 lifecycle, entry-vertex check)
 mvi/            the pure-Python prototype the harness is checked against
 data/           dataset download script and checksums (no data)
-third_party/    fetch script for hnswlib, HNSW-Merger and FGIM
+third_party/    fetch script for hnswlib, HNSW-Merger, FGIM and RNSM
 runs/           launch scripts as run, RUN_MAP.md (paper result -> files) and COMMANDS.tsv (command per result file)
 results/A/      result JSONs and logs behind every number in the paper, by machine (cpu/, gpu/, cluster/)
 plots/          one script per paper figure
@@ -73,7 +74,7 @@ python3 repro/tables/check_tables.py results/A     # Python 3 standard library o
 ```
 
 This recomputes every cell of the numeric tables from the result JSONs and compares it with the paper. Expected last
-line: `138/138 cells OK, 0 not OK`.
+line: `133/133 cells OK, 0 not OK`.
 
 ```bash
 pip install numpy matplotlib
@@ -92,12 +93,12 @@ Linux with gcc ≥ 9.4 (OpenMP) is needed for everything beyond step 1.
 ```bash
 conda create -n mvi python=3.11 && conda activate mvi
 pip install numpy==2.4.6 faiss-cpu==1.15.1 pybind11==3.1.0 cmake ninja h5py matplotlib
-third_party/fetch_third_party.sh                       # hnswlib headers, HNSW-Merger and FGIM at the commits we ran
+third_party/fetch_third_party.sh                       # hnswlib headers, HNSW-Merger, FGIM and RNSM at the commits we ran
 PYTHON=$(which python) bench/build.sh                  # the harness module `mergebench`
-bench/third_party_merge/tools/build_third_party.sh     # HNSW-Merger and FGIM binaries (about 2 min)
+bench/third_party_merge/tools/build_third_party.sh     # HNSW-Merger, FGIM and RNSM binaries (about 3 min)
 ```
 
-The last line is only needed for the published merge codes (HM, HM-port, FGIM). For the GPU runs see `bench/gpu/`:
+The last line is only needed for the published merge codes (HM, HM-port, FGIM, RNSM). For the GPU runs see `bench/gpu/`:
 `pip install cuvs-cu12==26.10.0 libcuvs-cu12==26.10.0`, then `bench/gpu/build_gpu.sh`.
 
 ### 3. Smoke run on SIFT1M (about 15 minutes)
@@ -161,7 +162,8 @@ EOF
 The shipped value is +0.016; three order seeds give +0.02 to +0.04 in the paper.
 
 Operator names in commands and file names: `insert` = Ins-flat, `hnsw_insert` = Ins-hnsw, `closure` = Closure,
-`lucene_rule` = JoinPath, `hm_merge` = HM, `hm_es` = HM-port, `fgim_mgraph` = FGIM, `hnsw_separate` = unmerged segments.
+`lucene_rule` = JoinPath, `hm_merge` = HM, `hm_es` = HM-port, `fgim_mgraph` = FGIM, `rnsm` = RNSM (`rnsm_ngm`: its
+full-search baseline, not in the paper), `hnsw_separate` = unmerged segments.
 The scripts in `runs/` are the launchers we used, kept as run; they show thread counts and job sizes but use our
 directory layout. For the 100M runs start from `runs/README_staging.md`.
 
@@ -230,9 +232,11 @@ Fetched by `third_party/fetch_third_party.sh` and used under their own licences;
 | [hnswlib](https://github.com/nmslib/hnswlib) | 0.8.0 | Apache-2.0 |
 | [HNSW-Merger](https://github.com/Kimchuls/HNSWMerger) | commit `88f6b71` | Apache-2.0 |
 | [FGIM](https://github.com/Mingle-2012/pg-fast-merging) (pg-fast-merging) | commit `ac60860` | MIT |
+| [RNSM](https://github.com/JingLiuchang/hnsw-merge) (hnsw-merge) | commit `854e68e` | Apache-2.0 |
 | [NVIDIA cuVS](https://github.com/rapidsai/cuvs) | 26.10.0 wheels | Apache-2.0 |
 
-Our patches to HNSW-Merger and FGIM fix three crashes and add one environment switch; their algorithms are unchanged
+Our patches to HNSW-Merger and FGIM fix three crashes and add one environment switch; their algorithms are unchanged,
+and RNSM's merge code runs unpatched
 (`bench/third_party_merge/README.md`). Full commit hashes are in `docs/DETAILS.md`.
 
 ## Licence

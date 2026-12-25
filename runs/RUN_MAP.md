@@ -28,7 +28,7 @@ an experiment, take its command from `COMMANDS.tsv`, where `$DATA_ROOT`, `$WORK`
 | Table 8 (one merge at BigANN-100M) | `repro/tables/tab_cost.py` | `cluster/big/big_bigann100m_sequential_R5_{insert,hnsw_insert,closure}.json`, `cluster/pc64_bigann100m_sequential_R5_closure.json`, `cluster/big_bigann100m_sequential_R5_lucene_rule{,_b96}.json`, `cluster/f2ext/f2ext_bigann100m_sequential_R5_{hm_merge,hm_es}.json` | `big_cluster.sbatch`, `f2time_cluster.sbatch` |
 
 `bash repro/make_figures.sh` regenerates all six figures; `python3 repro/tables/check_tables.py results/A` recomputes
-Tables 3–6 and 8 and compares every cell with the paper (138/138 cells).
+Tables 3–6 and 8 and compares every cell with the paper (133/133 cells).
 
 ## Text results by section
 

@@ -9,7 +9,7 @@ python3 repro/tables/tab_gpu.py results/A
 python3 repro/tables/tab_capped.py results/A
 python3 repro/tables/tab_interventions.py results/A
 python3 repro/tables/tab_cost.py results/A          # --latex prints the table as LaTeX
-python3 repro/tables/check_tables.py results/A   # compares every cell with the paper (138 cells), prints OK/MISMATCH/MISSING
+python3 repro/tables/check_tables.py results/A   # compares every cell with the paper (133 cells), prints OK/MISMATCH/MISSING
 ```
 
 All H values are recomputed from the stored recall/cost curves with the matched-recall interpolation of
