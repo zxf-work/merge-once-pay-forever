@@ -1,6 +1,6 @@
 # Result-to-paper map
 
-Every result file under `results/A/` records the command that wrote it; `runs/COMMANDS.tsv` lists them all (786 files,
+Every result file under `results/A/` records the command that wrote it; `runs/COMMANDS.tsv` lists them all (820 files,
 regenerate with `python3 repro/list_commands.py results/A`). The scripts in `runs/` are the launchers we used: they
 call those commands in sequence with the thread counts and machine roles of the paper. They are kept as run, so they
 use our directory layout (`~/mvi*` checkouts, a conda environment `mvi`, `${SHARED_ROOT}` on the cluster); to re-run
@@ -38,11 +38,15 @@ Tables 3–6 and 8 and compares every cell with the paper (138/138 cells).
 | §3 interpolation and tail checks | per-query traces (release asset, see README step 5); `cpu/tail/`, `gpu/tail/` | `bench/driver/tail_erosion.py` |
 | §3 tail check: per-query cost-to-reach | per-query traces (release asset); outputs `local_mac/tail/tail_reach.{json,txt}` | `bench/driver/tail_reach.py` |
 | §3 noise, own vs common entry vertex (MS MARCO-100M) | `cluster/msmarco100m/` | `big_cluster.sbatch` |
+| §3.3 reference insertion order (sorted vs shuffled vs leaf-blocked ids; hnswlib references; MS MARCO shard s00 1M) | `cpu/controls/refcheck_{sift1m,gist1m,msmarco}.json`, `cpu/controls/refcheck_msmarco_inshnsw.json` (Ins-hnsw vs sorted and shuffled references) | `repro/refcheck/refcheck_build.py` then `repro/refcheck/refcheck_export.py`; `repro/refcheck/refcheck_inshnsw.py` after `bench/driver/lifecycle.py` hnsw_insert (SIFT/GIST hnswlib builds by an earlier copy of the same build logic) |
+| §3.3 MS MARCO-100M references in shuffled order (merges 2 and 5; one extra dataset-order rebuild at merge 5) | `cluster/msmarco100m/ref_shuffled_msmarco100m_r{2,5}.json` | `runs/msm100_refs.sh` in `big_cluster.sbatch`, then `repro/refcheck/make_ref_shuffled.py` |
+| §3.3 density-matched references (H against a rebuild of equal layer-0 degree or equal build work; SIFT1M, GIST1M, DEEP1M) | `cpu/controls/matched_ref_{sift1m,gist1m,deep1m}.json`; raw `ef_construction` sweeps in `cpu/controls/raw/` | `repro/refcheck/refcheck_build.py --M --efc` (sweeps), then `repro/refcheck/matched_ref_all.sh` (`matched_ref.py`) |
+| §3 reference spread at 10M and 100M: every H re-based on the mean of all reference builds of its live set, family and insertion order (robustness check) | `cluster/rebase/rebased_refs.json` | `python3 repro/refcheck/rebase_refs.py results/A results/A/cluster/rebase/rebased_refs.json` |
 | §3 dcs vs time, per-computation cost | `cluster/diag/`, `cluster/numa_val/` | `diag_cluster.sbatch`, `numa_validate_cluster.sbatch`, `readback_probe_cluster.sbatch` |
 | §3 / §4 spread over input orders and query-bootstrap intervals (E1/E2) | `cluster/r1/`, `cpu/r1/`, `gpu/r1/`, `cpu/e1b/`, `gpu/e1b/` (`ci_*.json`) | `r1_cluster_submit.sh`, `e1_cpu.sh`, `e1_gpu.sh`, `e1b_cpu.sh`, `e1b_gpu.sh`; `bench/driver/ci.py` |
 | §4 1M operator matrix (sequential / tiered / leveled, R up to 40) | `cluster/f2_*`, `cpu/f2_sift1m_*`, `summary/f2_rounds.csv` | `f2_cluster_submit.sh` + `f2_cluster.sbatch`, `f2_cpu_matrix.sh`; `bench/driver/collect.py` |
 | §4 100M histories (BigANN, DEEP, MS MARCO) | `cluster/big/`, `cluster/msmarco100m/`, `cluster/msmarco10m_diag/` | `big_submit.sh`, `big_cluster.sbatch` |
-| §4 published merges (HM, HM-port, FGIM) | `cpu/f2ext/`, `cluster/f2ext/`, `cluster/f2time/`, `cpu/f1/`, `cluster/f1/` | `f2ext_cpu.sh`, `f2time_cluster.sbatch`, `f1_build_and_100k.sh`, `f1_chain2.sh`, `f1_lowload.sh`, `f1_export.sh`, `big_cluster.sbatch` (100M, 10M); drivers `bench/driver/lifecycle_ext.py`, `bench/driver/oneshot.py` |
+| §4 published merges (HM, HM-port, FGIM, RNSM) | `cpu/rnsm/` (RNSM: RGTM `rnsm`, CM `rnsm_ngm`; `ci_rnsm_1m.json`), `cpu/rnsm_rerun/` (identical reruns, CPU-time noise control, `cpu/rnsm/CPU_NOISE.md`), `cpu/f2ext/`, `cluster/f2ext/`, `cluster/f2time/`, `cpu/f1/`, `cluster/f1/` | `f2ext_cpu.sh`, `f2time_cluster.sbatch`, `f1_build_and_100k.sh`, `f1_chain2.sh`, `f1_lowload.sh`, `f1_export.sh`, `big_cluster.sbatch` (100M, 10M); drivers `bench/driver/lifecycle_ext.py`, `bench/driver/oneshot.py` |
 | §4 HM λ schedules (E3) | `cluster/e3/`, `cpu/r1/e3/` | `r1_cluster_submit.sh` (e3), `e1_cpu.sh` |
 | §4 HM published dynamic λ (1M, three input orders) | `cpu/r1/dl/` (`ci_dl.json`) | `dl_cpu.sh`; `bench/driver/ci.py` |
 | §4 unmerged search, shared bound (E4; not used in the paper's text) | `cpu/e4/` | `e4_cpu.sh` |

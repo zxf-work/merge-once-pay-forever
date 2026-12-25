@@ -1,0 +1,277 @@
+{
+ "builder": {
+  "tool": "FGIM (Mingle-2012/pg-fast-merging) hnsw::HNSW via fgim_chain rebuild",
+  "commit": "ac608609c77055c7cf258674a7cefac23ba464ff",
+  "binary": "${HOME}/mvi_ext/build/fgim/fgim_chain",
+  "build_wall_s": 52.65456199645996,
+  "log_tail": "[Thread 0] Loading data from ${HOME}/mvi_rnsm/runs/controls/gist1m_fgim/segment.fvecs\n[Thread 0] Vector size: 166667\n[Thread 0] Vector dimension: 960\n[Thread 0] Building HNSW index with parameters:\n[Thread 0] max_neighbors: 16\n[Thread 0] ef_construction: 100\n[Thread 0] dataset size: 166667\n[Thread 0] Indexing settings:\n[Thread 0] Dataset: segment\n[Thread 0] Dataset Size: 166667\n[Thread 6] Number of threads: 8\n[Thread 0] HNSW Index Info:\n[Thread 0] Max Neighbors: 16\n[Thread 0] Max Base Neighbors: 32\n[Thread 0] EF Construction: 100\n[Thread 0] Max Level: 4\n[Thread 4] Adding 100000 / 166667\n[Thread 0] Indexing time: 51.0925s\n{\"mode\": \"rebuild\", \"n\": 166667, \"build_wall_s\": 51.1632, \"build_cpu_s\": 276.6876, \"peak_rss_mb\": 7361.7, \"edges_l0\": 1276148, \"levels\": 5, \"entry\": 9427, \"threads\": 8, \"M\": 16, \"efc\": 100}\n"
+ },
+ "src": "gist1m",
+ "n": 166667,
+ "n_source": 1000000,
+ "R": 5,
+ "leaf": 0,
+ "order": "random",
+ "order_seed": 11,
+ "hnsw": {
+  "M": 16,
+  "ef_construction": 100
+ },
+ "nq": 1000,
+ "k": 10,
+ "efs": [
+  10,
+  20,
+  30,
+  50,
+  75,
+  100,
+  150,
+  200,
+  300,
+  400
+ ],
+ "recall_ceiling": 0.995,
+ "ef_max": 3000,
+ "threads": 8,
+ "search": "harness hnswlib search through the hierarchy from the graph entry point (as lifecycle_ext.py)",
+ "reference": "stock_graph = mergebench HnswIndex (hnswlib 0.8.0), seed 100, add_items over the same vectors",
+ "started": "2026-12-24 19:05:23",
+ "builder_graph": {
+  "curve": [
+   [
+    10,
+    0.4366,
+    297.065,
+    123.25074599999999
+   ],
+   [
+    20,
+    0.5697,
+    432.193,
+    188.500082
+   ],
+   [
+    30,
+    0.644,
+    551.519,
+    247.69444399999998
+   ],
+   [
+    50,
+    0.7335,
+    769.801,
+    360.75793699999997
+   ],
+   [
+    75,
+    0.7938,
+    1025.828,
+    491.010207
+   ],
+   [
+    100,
+    0.8273,
+    1265.334,
+    614.795157
+   ],
+   [
+    150,
+    0.8639,
+    1714.089,
+    836.909901
+   ],
+   [
+    200,
+    0.8866,
+    2130.688,
+    1079.649263
+   ],
+   [
+    300,
+    0.9105,
+    2882.499,
+    1477.4192930000002
+   ],
+   [
+    400,
+    0.9259,
+    3568.634,
+    1898.490666
+   ],
+   [
+    600,
+    0.9398,
+    4795.394,
+    2658.7046320000004
+   ],
+   [
+    900,
+    0.9504,
+    6402.821,
+    3681.2614470000003
+   ],
+   [
+    1350,
+    0.9588,
+    8494.38,
+    4900.037568
+   ],
+   [
+    2025,
+    0.9638,
+    11193.457,
+    5970.076015
+   ],
+   [
+    3000,
+    0.967,
+    14537.83,
+    7750.961713000001
+   ]
+  ],
+  "cost": {
+   "0.9": 2552.2054644351465,
+   "0.95": 6342.16337735848,
+   "0.99": null
+  },
+  "cost_us": {
+   "0.9": 1302.6667693598329,
+   "0.95": 3642.6743973773523,
+   "0.99": null
+  },
+  "recall_max": 0.967,
+  "ef_at_recall_max": 3000,
+  "last_ef": 3000,
+  "recall_at_last_ef": 0.967,
+  "avg_degree": 7.656872686254627
+ },
+ "stock_graph": {
+  "build_dcs": 305617950,
+  "build_wall_s": 23.508357763290405,
+  "curve": [
+   [
+    10,
+    0.496,
+    355.42,
+    150.851533
+   ],
+   [
+    20,
+    0.6413,
+    530.671,
+    237.33500899999999
+   ],
+   [
+    30,
+    0.7161,
+    685.349,
+    317.740757
+   ],
+   [
+    50,
+    0.8047,
+    977.577,
+    459.392826
+   ],
+   [
+    75,
+    0.8647,
+    1321.425,
+    547.2750550000001
+   ],
+   [
+    100,
+    0.8977,
+    1649.335,
+    678.8141069999999
+   ],
+   [
+    150,
+    0.932,
+    2260.168,
+    1060.882982
+   ],
+   [
+    200,
+    0.9506,
+    2825.422,
+    1264.67298
+   ],
+   [
+    300,
+    0.9687,
+    3856.984,
+    1721.1654569999998
+   ],
+   [
+    400,
+    0.9768,
+    4798.561,
+    2130.9159959999997
+   ],
+   [
+    600,
+    0.9837,
+    6488.986,
+    2950.5870449999998
+   ],
+   [
+    900,
+    0.9892,
+    8719.804,
+    4033.941566
+   ],
+   [
+    1350,
+    0.9922,
+    11624.42,
+    5486.067368
+   ],
+   [
+    2025,
+    0.9949,
+    15362.6,
+    7507.918264000001
+   ],
+   [
+    3000,
+    0.9955,
+    19973.982,
+    10004.757538
+   ]
+  ],
+  "cost": {
+   "0.9": 1690.2946472303202,
+   "0.95": 2807.1879999999987,
+   "0.99": 9494.368266666688
+  },
+  "cost_us": {
+   "0.9": 704.4338857900871,
+   "0.95": 1258.0991090967736,
+   "0.99": 4421.175113200011
+  },
+  "recall_max": 0.9955,
+  "ef_at_recall_max": 3000,
+  "last_ef": 3000,
+  "recall_at_last_ef": 0.9955,
+  "avg_degree": 10.068189863620272
+ },
+ "H": {
+  "0.9": 1.5099174978854335,
+  "0.95": 2.2592585097109574,
+  "0.99": null
+ },
+ "H_us": {
+  "0.9": 1.8492392198009795,
+  "0.95": 2.8953795222003897,
+  "0.99": null
+ },
+ "H_vs_own_family": {
+  "0.9": 1.0,
+  "0.95": 1.0,
+  "0.99": null
+ },
+ "own_family_note": "FGIM's own-family reference in lifecycle_ext.py is `fgim_chain rebuild` over the live set, the same builder as builder_graph, so H against it is 1 by construction; H above is vs stock hnswlib",
+ "finished": "2026-12-24 19:06:58"
+}

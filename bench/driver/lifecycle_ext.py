@@ -8,6 +8,10 @@ by the authors' own tools on their own index files:
                edges + rebuilt upper layers)
   hnsw_insert  ours, for comparison: stock hnswlib 0.8.0 add_items of the incoming leaf into the accumulated index
                (identical to lifecycle.py's hnsw_insert)
+  rnsm         RNSM two-way merge (JingLiuchang/hnsw-merge @ 854e68e, mergealg.h MergeHierarchicalNSW::mgraph_merge,
+               method RGTM: reverse-neighbour blocks, global search for block heads, local sliding for members)
+  rnsm_ngm     the CM baseline shipped with the RNSM code (method NGM: every node of the searched-from graph searches
+               the other graph with ef = --rnsm_global_ef)
 Leaves: histories.build_history(n, --order, 'sequential', n_merges=R) -> L = R+1 seeded leaf segments (lifecycle.py's
 split). The leaves are written as contiguous row ranges of X_perm (rows = leaf 0 ids, leaf 1 ids, ...; labelmap.i64 =
 row -> global id) and built by each method's own builder: HNSW-Merger's `builds` (their hnswlib 0.8.0 fork, M/ef_c,
@@ -16,12 +20,37 @@ HnswIndex (seed 100+i) for hnsw_insert. Round r merges the accumulated index wit
   hm_*   child `hm_merge <method> acc leaf_r ... --save_theirs` (their file format carries the merged index to round r+1);
   fgim   one child `fgim_chain chain` runs all R rounds (their MGraph.Combine on {acc HNSW, leaf HNSW}; the merged
          hierarchical graph is wrapped as their hnsw::HNSW for the next round) and exports every round;
+  rnsm*  leaves built by `rnsm_merge build` (their hnswlib HierarchicalNSW, seed 100, labels = global ids; one set of
+         leaves shared by rnsm and rnsm_ngm), then child `rnsm_merge merge RGTM|NGM acc leaf_r ...` per round; the
+         merged file (their saveIndex = stock layout, global-id labels) is evaluated and carried to round r+1. Their
+         merge writes layer 0 only (merged graphs are flat: maxlevel 0, one entry point), and it is directional: the
+         nodes of the searched-from graph G1 search the other graph and get new lists, the other graph's nodes get
+         reverse edges only. --rnsm_direction acc_first (default; what their code does with the inputs in the order
+         (accumulated, leaf)) makes the accumulated index G1, leaf_first the incoming leaf. Parameters:
+         --rnsm_global_ef (default: the authors' scripts/test_RGTM_merge.sh value for the dataset family, sift 40,
+         gist 200), --rnsm_local_ef 10, --rnsm_self_ef 3, ET 0, ratio 1.0; their merge-order selection (unweighted-graph
+         for rnsm, path for rnsm_ngm) only decides the graph pair, which the wrapper aligns with --rnsm_direction.
+         Merged M = --hnsw_M. merge_dcs = every distance call of the merge (counting wrapper, as hm_merge's counter);
+         merge_dcs_theirs = their metric_distance_computations (upper-level hops only: it misses the layer-0 searches);
+         tool_meta n_pivots / n_followers = nodes of G1 that run a global / a local search (see rnsm_merge.cpp);
+         flat protocol (rnsm* only, secondary): their merged graph is layer 0 only. H_r_flat = the merged graph's layer 0
+         against the layer 0 of a fresh hnswlib graph over the live set (mergebench HnswIndex, --hnsw_M / --hnsw_efc,
+         seed 100, add_items at --ref_threads) whose ids are inserted in a fully shuffled order (fixed-seed permutation,
+         --flat_shuffle_seed, default 12345). Inserting the ids in ascending order (as the hierarchical reference does)
+         can leave hnswlib's layer 0 hard to navigate without its upper layers on datasets whose id order is locally
+         correlated (e.g. SIFT), so the flat reference is built shuffled. Both graphs are searched on layer 0 from the
+         vertex nearest the live set's centroid (exact medoid, centroid_nearest_id), same ef sweep, adaptive extension
+         and per-query output (per_query_npz_flat, fresh_per_query_npz_flat). Per round H_r_flat, fresh_cost_flat,
+         cost_flat, D_R_flat at top level, flat_reference = its description and parameters. Before each flat search the
+         driver checks that the entry id maps to the centroid-nearest vector (flat_entry_check; for the merged graph also
+         read back from its file). Per round also entry (the exported entry) and entry_is_centroid_nearest.
+         H_r stays the primary measure;
 and every merged graph is exported (stock hnswlib file + layer-0 CSR, global-id labels) and evaluated in the harness
 through its hierarchy (hnswlib searchKnn from the exported entry point; the policy for HNSW-family outputs),
 nq queries, exact GT on the live set, the configured ef sweep + adaptive extension to --recall_ceiling / --ef_max.
 H_r = dcs (and µs) at recall 0.9/0.95/0.99 / the same for a fresh reference built on exactly the live set L_r:
   ref 'hnsw'  mergebench HnswIndex (hnswlib 0.8.0, M/ef_c as the leaves, seed 100, add_items at --threads) - the
-              primary reference of hm_merge, hm_es, hnsw_insert and the comparison reference of fgim_mgraph;
+              primary reference of hm_merge, hm_es, hnsw_insert, rnsm, rnsm_ngm and the comparison reference of fgim_mgraph;
   ref 'fgim'  FGIM's own hnsw::HNSW build over the aggregated leaves 0..r (fgim_chain rebuild) - the primary reference
               of fgim_mgraph (H_r), FGIM's HNSW implementation differs from hnswlib.
 References are built at --fresh_every rounds (auto: all for n <= 2M, proto = {R//2, R} above), shared by all operators of
@@ -78,13 +107,23 @@ from bench.driver import capped, datasets, histories, metrics  # noqa: E402
 from bench.driver.version import harness_version, machine_name  # noqa: E402
 
 T = metrics.TARGETS
-OPERATORS = ('hm_merge', 'hm_es', 'fgim_mgraph', 'hnsw_insert')
+OPERATORS = ('hm_merge', 'hm_es', 'fgim_mgraph', 'hnsw_insert', 'rnsm', 'rnsm_ngm')
 TIMING_OPERATORS = ('rebuild_hnsw', 'rebuild_fgim')   # --timing_only only
-LABELS = {'hm_merge': 'faithful', 'hm_es': 'reimplementation', 'fgim_mgraph': 'faithful', 'hnsw_insert': 'faithful'}
+LABELS = {'hm_merge': 'faithful', 'hm_es': 'reimplementation', 'fgim_mgraph': 'faithful', 'hnsw_insert': 'faithful',
+          'rnsm': 'faithful', 'rnsm_ngm': 'faithful'}
 DESC = {'hm_merge': 'HNSW-Merger two-index merge (their tool on their index files; lambda forward search + lazy backward direct-connect)',
         'hm_es': 'Lucene/Elasticsearch-style graph-reuse merge as ported by the HNSW-Merger authors (baseline.h, single-threaded)',
         'fgim_mgraph': 'FGIM MGraph (their tool): cross-query + NN-descent refinement + prune + reverse edges + rebuilt upper layers',
-        'hnsw_insert': 'hnswlib 0.8.0 add_items of the incoming leaf into the accumulated index (lifecycle.py hnsw_insert)'}
+        'hnsw_insert': 'hnswlib 0.8.0 add_items of the incoming leaf into the accumulated index (lifecycle.py hnsw_insert)',
+        'rnsm': 'RNSM two-way merge (their mergealg.h, method RGTM): reverse-neighbour blocks of the searched-from graph, '
+                'global search per block head + local sliding per member, prune + reverse edges; layer 0 only',
+        'rnsm_ngm': 'CM baseline of the RNSM code (method NGM): every node of the searched-from graph searches the other graph, '
+                    'prune + reverse edges; layer 0 only'}
+RNSM_METHOD = {'rnsm': 'RGTM', 'rnsm_ngm': 'NGM'}
+RNSM_COMMIT = '854e68eb8065b2fc70dbade3384030fcf5808476'   # JingLiuchang/hnsw-merge, as fetched by third_party/fetch_third_party.sh
+RNSM_ORDER = {'rnsm': 'unweighted-graph', 'rnsm_ngm': 'path'}   # the authors' scripts/test_RGTM_merge.sh choices
+# global_ef ("ef" for NGM) per dataset family in the authors' scripts/test_RGTM_merge.sh; other datasets fall back to 40
+RNSM_GLOBAL_EF = (('sift', 40), ('bigann', 40), ('deep', 40), ('gist', 200), ('glove', 200), ('msong', 30), ('msmarco', 50))
 HOME = os.path.expanduser('~')
 # HM / FGIM binaries from bench/third_party_merge/tools/build_third_party.sh (default output <package>/third_party/build)
 EXT = os.environ.get('MVI_EXT_BUILD') or os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
@@ -157,6 +196,18 @@ def parse_args(argv=None):
                     help='their build_index.cpp binary (default $MVI_EXT_BUILD/hm/builds_faithful if present, else .../builds)')
     ap.add_argument('--hm_merge', default=f'{EXT}/hm/hm_merge', help='tools/hm_merge.cpp binary (beam sweep: $MVI_EXT_BUILD/hm_beam/hm_merge)')
     ap.add_argument('--fgim_chain', default=f'{EXT}/fgim/fgim_chain')
+    ap.add_argument('--rnsm_merge', default=f'{EXT}/rnsm/rnsm_merge', help='tools/rnsm_merge.cpp binary (rnsm, rnsm_ngm)')
+    ap.add_argument('--rnsm_global_ef', type=int, default=None,
+                    help="rnsm/rnsm_ngm global_ef (NGM: ef); default the authors' value for the dataset family (sift 40, gist 200)")
+    ap.add_argument('--rnsm_local_ef', type=int, default=10, help='rnsm local sliding ef (authors sweep 5/10/20/30 for sift)')
+    ap.add_argument('--rnsm_self_ef', type=int, default=3, help='rnsm block construction ef')
+    ap.add_argument('--rnsm_et', type=int, default=0, help='their early termination flag (authors: 0)')
+    ap.add_argument('--rnsm_ratio', type=float, default=1.0, help='their early termination ratio (authors: 1.0)')
+    ap.add_argument('--flat_shuffle_seed', type=int, default=12345,
+                    help='rnsm*: seed of the shuffled insertion order of the flat fresh reference (see the docstring)')
+    ap.add_argument('--rnsm_direction', default='acc_first', choices=('acc_first', 'leaf_first'),
+                    help='which input searches the other (G1 of their merge_into_later): the accumulated index (default, '
+                         'their pair for the inputs in the order accumulated, leaf) or the incoming leaf')
     ap.add_argument('--time_bin', default='/usr/bin/time')
     ap.add_argument('--perfwrap', default=None, help='bench/tools/perfwrap binary: every child (merge, chain, rebuild) runs under '
                     'hardware counters (whole child process, inherit=1); the counts go into tool_meta / chain_child as perf_child. '
@@ -395,7 +446,7 @@ def main(argv=None):
     t0 = time.time()
     if not os.path.exists(MAP):
         perm.tofile(MAP)
-    if any(o.startswith('hm_') for o in ops) and not os.path.exists(HX):
+    if any(o.startswith(('hm_', 'rnsm')) for o in ops) and not os.path.exists(HX):
         write_rows(HX, X, perm, hm_fmt)
     if 'fgim_mgraph' in ops or 'rebuild_fgim' in ops:
         for i in range(L):
@@ -439,7 +490,7 @@ def main(argv=None):
     def fmt_cost(ev):
         return ' '.join(f'dcs@{t}={ev["cost"][str(t)]:6.0f}' for t in T) + f' R@{ev["last_ef"]}={ev["recall_at_last_ef"]:.4f}'
 
-    def eval_export(prefix, gid, mode='full', npz=None, keep=False):
+    def eval_export(prefix, gid, mode='full', npz=None, keep=False, flat_npz=None):
         """mode: 'full' (default protocol), 'quick' (one ef), 'none' (graph statistics only, export deleted).
         keep: keep the .hnswlib export (E8 final segments, loaded again by the final stage)."""
         if mode == 'none':
@@ -447,6 +498,8 @@ def main(argv=None):
         else:
             g = mb.HnswIndex.load(sp, prefix + '.hnswlib', a.hnsw_kernel)
             ev = evaluate(g, gid, quick=(mode == 'quick'), npz=npz)
+            if flat_npz is not None and mode == 'full':   # rnsm*: flat protocol (see the module docstring)
+                ev['flat'] = evaluate_flat(g, gid, centroid_nearest(gid), flat_npz, prefix + '.hnswlib')
             del g
         nn, ip, ix, entry, lv = read_l0csr(prefix + '.l0csr')
         present = int((lv >= 0).sum())
@@ -484,9 +537,60 @@ def main(argv=None):
                 refs[kind] = {int(r): v for r, v in j['refs'].items()}
                 print(f'reference[{kind}] rounds {sorted(refs[kind])} reused from {ref_path(kind)}', flush=True)
 
+    RN_OPS = [o for o in ops if o in RNSM_METHOD]
+    FLAT_REF_DESC = ('fresh hnswlib graph over the live set, ids inserted in a fixed-seed shuffled order; '
+                     'layer-0 search from the centroid-nearest vertex')
+    flat_params = {'tool': 'mergebench HnswIndex (hnswlib 0.8.0), add_items', 'M': M, 'ef_construction': efc,
+                   'seed': sd(100), 'threads': a.ref_threads, 'insertion_order': 'shuffled',
+                   'shuffle_seed': a.flat_shuffle_seed, 'search': 'layer 0 only',
+                   'entry': 'centroid-nearest vertex (exact medoid of the live set)'}
+    centroid_cache = {}
+
+    def centroid_nearest(gid):   # exact medoid (nearest point to the mean) of the live set, as lifecycle.py's policy
+        if gid not in centroid_cache:
+            from bench.driver.lifecycle import blocked_medoid
+            centroid_cache[gid] = int(blocked_medoid(X, np.asarray(out_ids[gid], dtype=np.int64)))
+        return centroid_cache[gid]
+
+    def file_vector_check(path, label):
+        """Read a stock-layout hnswlib file directly: the element carrying `label` must store X[label]."""
+        with open(path, 'rb') as f:
+            h = np.fromfile(f, np.uint64, 6)
+        cur, size, lab_off, data_off = int(h[2]), int(h[3]), int(h[4]), int(h[5])
+        mm = np.memmap(path, np.uint8, 'r', offset=96, shape=(cur, size))
+        labels = np.ascontiguousarray(mm[:, lab_off:lab_off + 8]).view(np.uint64).ravel()
+        hit = np.nonzero(labels == label)[0]
+        if len(hit) != 1:
+            return {'file_internal_id': None, 'file_vector_equal': False}
+        vec = np.frombuffer(mm[hit[0], data_off:data_off + 4 * X.shape[1]].tobytes(), np.float32)
+        return {'file_internal_id': int(hit[0]), 'file_vector_equal': bool(np.array_equal(vec, X[label]))}
+
+    def evaluate_flat(g, gid, entry, npz, path=None):
+        """Layer-0 search from vertex `entry` (lifecycle.py's common-entry path: search_batch with entries=[label])."""
+        ent = np.array([entry], dtype=np.int64)
+        ids_, d_, _, _ = g.search_batch(np.ascontiguousarray(X[entry][None], dtype=np.float32), 1, 1, ent, 1)
+        chk = {'entry': int(entry), 'search_returns_entry': int(ids_[0, 0]) == entry, 'search_distance_zero': float(d_[0, 0]) == 0.0}
+        if path:
+            chk.update(file_vector_check(path, entry))
+        if not (chk['search_returns_entry'] and chk['search_distance_zero'] and chk.get('file_vector_equal', True)):
+            raise RuntimeError(f'flat entry check failed: {chk}')
+        pq = {} if (a.per_query and npz) else None
+        curve = metrics.eval_curve(g, Q, gt_for(gid), a.k, efs, entries=ent, repeats=a.repeats,
+                                   recall_ceiling=a.recall_ceiling, ef_max=a.ef_max, pq=pq)
+        cost, cost_us = metrics.costs_at(curve, T)
+        out = {'entry': int(entry), 'entry_check': chk, 'curve': curve, 'cost': cost, 'cost_us': cost_us,
+               'efs_used': [c[0] for c in curve], 'recall_max': max(c[1] for c in curve)}
+        out.update(metrics.extended_eval(g, Q, gt_for(gid), curve, a, a.k, ent, pq, T))
+        if pq is not None:
+            metrics.save_per_query(npz, {'flat': pq}, {'gid': int(gid), 'size': int(len(out_ids[gid])), 'entry': int(entry),
+                                                       'order_seed': a.order_seed, 'efs': list(efs)})
+            out['per_query_npz'] = npz
+        return out
+
     def get_ref(kind, e):
         r, gid = e['round'], e['output_id']
-        if r in refs[kind]:
+        if r in refs[kind] and not (kind == 'hnsw' and RN_OPS and
+                                    (refs[kind][r].get('flat') or {}).get('params') != flat_params):
             return refs[kind][r]
         ids = out_ids[gid]
         la = loadavg()
@@ -501,6 +605,18 @@ def main(argv=None):
             ref = {'kind': 'hnsw', 'tool': f'mergebench HnswIndex (hnswlib 0.8.0), seed {sd(100)}, add_items', 'build_dcs': dcs, 'build_wall_s': wall,
                    'build_cpu_s': cpu, 'threads': a.ref_threads, 'edges': int(g.n_edges()), 'avg_degree': g.n_edges() / len(ids), **ev}
             del g
+            if RN_OPS:   # flat protocol of the rnsm operators (module docstring): shuffled hnswlib build, layer 0 from the medoid
+                sh = np.asarray(ids)[np.random.default_rng(a.flat_shuffle_seed).permutation(len(ids))]
+                t0, u0 = time.time(), cpu_s()
+                fg = mb.HnswIndex(sp, M, efc, len(ids), sd(100), a.hnsw_kernel, False)
+                mb.set_num_threads(a.ref_threads)
+                fd = int(fg.add_items(sh, a.ref_threads))
+                fb = {'build_dcs': fd, 'build_wall_s': time.time() - t0, 'build_cpu_s': cpu_s() - u0,
+                      'edges': int(fg.n_edges()), 'avg_degree': fg.n_edges() / len(ids)}
+                mb.set_num_threads(a.threads)
+                ref['flat'] = {**evaluate_flat(fg, gid, centroid_nearest(gid), pq_path('ref', r, 'fresh_hnsw_flat')), **fb,
+                               'reference': FLAT_REF_DESC, 'params': flat_params}
+                del fg
         else:
             prefix = os.path.join(a.run_dir, f'ref_fgim_r{r}_M{M}_efc{efc}')
             m, txt = run_child([a.fgim_chain, 'rebuild', str(M), str(efc), str(a.ref_threads), prefix, MAP] + leaf_f[:r + 1],
@@ -549,6 +665,34 @@ def main(argv=None):
             print(f'  hm leaf {i}: size={hi-lo} wall={bw}s cpu={m.get("child_cpu_s")}s', flush=True)
         json.dump({'key': skey, 'rows': rows}, open(side, 'w'))
         hm_builds.update(rows)
+        save_logs()
+
+    # ---- RNSM leaves (their hnswlib HierarchicalNSW via rnsm_merge build; shared by rnsm and rnsm_ngm) ----
+    rn_dir = os.path.join(a.run_dir, f'rnsm_M{M}_efc{efc}')
+    rn_leaf = [os.path.join(rn_dir, f'leaf_{i}.hnswlib') for i in range(L)]
+    rn_builds = {}
+    rn_gef = a.rnsm_global_ef or next((v for k, v in RNSM_GLOBAL_EF if k in a.src), 40)
+
+    def rn_leaves():
+        os.makedirs(rn_dir, exist_ok=True)
+        side = os.path.join(rn_dir, 'leaves.json')
+        skey = {**fkey, 'M': M, 'efc': efc, 'format': hm_fmt, 'builder': a.rnsm_merge}
+        if os.path.exists(side) and json.load(open(side)).get('key') == skey and all(os.path.exists(p) for p in rn_leaf):
+            rn_builds.update(json.load(open(side))['rows'])
+            return
+        rows = {}
+        for i in range(L):
+            lo, hi = int(offs[i]), int(offs[i + 1])
+            la = loadavg()
+            m, txt = run_child([a.rnsm_merge, 'build', HX, str(lo), str(hi), str(M), str(efc), str(a.threads), MAP, rn_leaf[i]],
+                               os.path.join(logs, f'rnsm_build_leaf{i}_M{M}_efc{efc}.log'),
+                               {'OMP_NUM_THREADS': str(a.threads), 'OMP_DYNAMIC': 'false'}, a.time_bin)
+            meta = json_lines(txt)[-1]
+            rows[str(i)] = {'size': hi - lo, 'build_wall_s': meta['build_wall_s'], 'build_cpu_s': meta['build_cpu_s'],
+                            'build_dcs': meta['build_dcs'], 'maxlevel': meta['maxlevel'], 'threads': a.threads, 'load_avg': la, **m}
+            print(f'  rnsm leaf {i}: size={hi-lo} wall={meta["build_wall_s"]:.1f}s cpu={meta["build_cpu_s"]:.1f}s', flush=True)
+        json.dump({'key': skey, 'rows': rows}, open(side, 'w'))
+        rn_builds.update(rows)
         save_logs()
 
     # ---- timing-only reference operators: one rebuild over the final live set ----
@@ -620,6 +764,15 @@ def main(argv=None):
                'load_avg_start': loadavg()}
         if a.timing_only:
             res.update({'timing_only': True, 'check_ef': a.check_ef})
+        if op in RNSM_METHOD:   # only for these operators, so the other operators' JSON keys are unchanged
+            res['tools']['rnsm_merge'] = a.rnsm_merge
+            res['rnsm_params'] = {'G': rn_gef, 'L': a.rnsm_local_ef if op == 'rnsm' else None,
+                                  'S': a.rnsm_self_ef if op == 'rnsm' else None, 'ET': a.rnsm_et, 'ratio': a.rnsm_ratio,
+                                  'merge_order': RNSM_ORDER[op], 'repo_commit': RNSM_COMMIT, 'method': RNSM_METHOD[op],
+                                  'direction': a.rnsm_direction, 'M': M, 'leaf_M': M, 'leaf_efc': efc,
+                                  'merged_graph': 'layer 0 only (their mgraph_merge), single entry point',
+                                  'flat_reference_order': 'shuffled', 'flat_reference_shuffle_seed': a.flat_shuffle_seed}
+            res['flat_reference'] = {'description': FLAT_REF_DESC, **flat_params}
 
         def dump():
             res['finished'] = time.strftime('%Y-%m-%d %H:%M:%S')
@@ -630,6 +783,12 @@ def main(argv=None):
         if op.startswith('hm_'):
             hm_leaves()
             res['segment_builds'] = {'tool': 'HNSW-Merger builds (their hnswlib 0.8.0 fork addPoint)', **hm_builds}
+        elif op in RNSM_METHOD:
+            rn_leaves()
+            res['segment_builds'] = {'tool': 'RNSM code hnswlib HierarchicalNSW addPoint (rnsm_merge build, seed 100)', **rn_builds}
+            rn_tag = (f'{op}_G{rn_gef}' + (f'_L{a.rnsm_local_ef}_S{a.rnsm_self_ef}' if op == 'rnsm' else '')
+                      + (f'_et{a.rnsm_et}_{a.rnsm_ratio:g}' if (a.rnsm_et, a.rnsm_ratio) != (0, 1.0) else '')
+                      + ('' if a.rnsm_direction == 'acc_first' else '_leaffirst'))
         elif op == 'fgim_mgraph':
             fdir = os.path.join(a.run_dir, f'fgim_M{M}_efc{efc}')
             os.makedirs(fdir, exist_ok=True)
@@ -695,6 +854,27 @@ def main(argv=None):
                     row['phases'] = meta['phases']
                 ev = eval_export(prefix, gid, eval_mode(r), npz=pq_path(op, r, 'merged'),
                                  keep=CAPPED and r in final_of_round)
+            elif op in RNSM_METHOD:
+                prefix = os.path.join(rn_dir, f'{rn_tag}_r{r}')
+                A = rn_leaf[0] if r == 1 else os.path.join(rn_dir, f'{rn_tag}_r{r-1}.hnswlib')
+                cmd = [a.rnsm_merge, 'merge', RNSM_METHOD[op], A, rn_leaf[inc], str(d), prefix, '--M', str(M),
+                       '--global_ef', str(rn_gef), '--local_ef', str(a.rnsm_local_ef), '--self_ef', str(a.rnsm_self_ef),
+                       '--et', str(a.rnsm_et), '--ratio', str(a.rnsm_ratio), '--order', RNSM_ORDER[op],
+                       '--direction', a.rnsm_direction, '--threads', str(mt)]
+                m, txt = run_child(cmd, os.path.join(logs, f'{rn_tag}_M{M}_efc{efc}_r{r}.log'),
+                                   {'OMP_NUM_THREADS': str(mt), 'OMP_DYNAMIC': 'false'}, a.time_bin)
+                save_logs()
+                meta = json_lines(txt)[-1]
+                if r > 1 and os.path.exists(A):
+                    os.remove(A)
+                row.update({'merge_dcs': meta['merge_dcs'], 'merge_dcs_theirs': meta['merge_dcs_theirs'],
+                            'merge_cpu_s': meta['merge_cpu_s'], 'merge_wall_s': meta['merge_wall_s'],
+                            'peak_rss_mb': meta['peak_rss_mb'], 'child_peak_rss_mb': m.get('child_peak_rss_mb'),
+                            'child_cpu_s': m.get('child_cpu_s'), 'threads': meta['threads'], 'tool_meta': {**meta, **m},
+                            'phases': meta['phases']})
+                # the merged file is the next round's input: kept until then (the last one as eval_export decides)
+                ev = eval_export(prefix, gid, eval_mode(r), npz=pq_path(op, r, 'merged'), keep=r < R,
+                                 flat_npz=pq_path(op, r, 'merged_flat') or '')
             elif op == 'fgim_mgraph':
                 meta = merged.get(r)
                 if meta is None:
@@ -754,7 +934,23 @@ def main(argv=None):
                     (res['fresh_refs'] if kind == 'hnsw' else res['fresh_refs_fgim'])[str(r)] = keep
                 ref0 = refs[kinds[0]][r]
                 row['cum_cpu_over_ref_build_cpu'] = cum['cpu'] / ref0['build_cpu_s'] if ref0['build_cpu_s'] else None
-            for kh, kd in (('H_r', 'D_r'), ('H_r_hnswlib', 'D_r_hnswlib')):
+                if op in RNSM_METHOD and 'flat' in ev:   # secondary: flat protocol, both graphs from the centroid-nearest vertex
+                    fl, rfl = ev['flat'], refs['hnsw'][r].get('flat')
+                    cn = centroid_nearest(gid)
+                    row.update({'centroid_nearest_id': cn, 'entry_is_centroid_nearest': ev['entry'] == cn, 'flat_entry': cn,
+                                'flat_entry_check': {'merged': fl['entry_check'], 'fresh': rfl['entry_check'] if rfl else None},
+                                'cost_flat': fl['cost'], 'cost_us_flat': fl['cost_us'], 'curve_flat': fl['curve']})
+                    if fl.get('per_query_npz'):
+                        row['per_query_npz_flat'] = fl['per_query_npz']
+                    if rfl:
+                        row['H_r_flat'] = h_ratio(fl['cost'], rfl['cost'])
+                        row['H_r_us_flat'] = h_ratio(fl['cost_us'], rfl['cost_us'])
+                        if 'cost_time' in fl and 'cost_time' in rfl:
+                            row['H_r_time_flat'] = h_ratio(fl['cost_time'], rfl['cost_time'])
+                        row['fresh_cost_flat'] = rfl['cost']
+                        if rfl.get('per_query_npz'):
+                            row['fresh_per_query_npz_flat'] = rfl['per_query_npz']
+            for kh, kd in (('H_r', 'D_r'), ('H_r_hnswlib', 'D_r_hnswlib')) + ((('H_r_flat', 'D_r_flat'),) if op in RNSM_METHOD else ()):
                 hs = [x[kh] for x in res['rounds'] + [row] if kh in x]
                 if hs:
                     row[kd] = {str(t): float(np.mean([h[str(t)] - 1 for h in hs])) for t in T}
@@ -818,7 +1014,7 @@ def main(argv=None):
             res['final_live_set'] = fe
         # summary: H trajectories, slopes, D_R, final configs
         last = res['rounds'][-1]
-        for kh in ('H_r', 'H_r_hnswlib'):
+        for kh in ('H_r', 'H_r_hnswlib') + (('H_r_flat',) if op in RNSM_METHOD else ()):
             pts = [x for x in res['rounds'] if kh in x]
             if not pts:
                 continue
@@ -829,6 +1025,8 @@ def main(argv=None):
                                                           'last_half': slope([x['round'] for x in half], [x[kh][str(t)] for x in half])}
                                                  for t in T}
         res['D_R'] = {k: last[k] for k in ('D_r', 'D_r_hnswlib') if k in last}
+        if 'D_r_flat' in last:
+            res['D_R_flat'] = last['D_r_flat']
         rk = 'fgim' if op == 'fgim_mgraph' else 'hnsw'
         fref = refs[rk].get(R)
         if fref:

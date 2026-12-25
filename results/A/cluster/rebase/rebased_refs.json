@@ -1,0 +1,6427 @@
+{
+ "description": "Robustness check: recompute H against the mean of every reference build of the same live set.",
+ "recalls": [
+  "0.9",
+  "0.95"
+ ],
+ "reference_pools": {
+  "bigann100m | all vectors | flat | flat": {
+   "builds": [
+    {
+     "source": "cluster/big/big_bigann100m_sequential_R10_closure.json",
+     "cost": {
+      "0.9": 2779.882718750002,
+      "0.95": 5441.6589775280845
+     },
+     "build_seed": 11
+    },
+    {
+     "source": "cluster/big/big_bigann100m_sequential_R2_insert.json",
+     "cost": {
+      "0.9": 2779.1380000000017,
+      "0.95": 5431.307893258422
+     },
+     "build_seed": 11
+    },
+    {
+     "source": "cluster/big/big_bigann100m_sequential_R5_closure.json",
+     "cost": {
+      "0.9": 2776.577319444447,
+      "0.95": 5431.234117977524
+     },
+     "build_seed": 11
+    },
+    {
+     "source": "cluster/big/big_bigann100m_tiered_R5_closure.json",
+     "cost": {
+      "0.9": 2779.3735501730125,
+      "0.95": 5431.381595505613
+     },
+     "build_seed": 11
+    },
+    {
+     "source": "cluster/pc64_bigann100m_sequential_R5_closure.json",
+     "cost": {
+      "0.9": 2779.8925937500017,
+      "0.95": 5441.704292134826
+     },
+     "build_seed": 11
+    },
+    {
+     "source": "cluster/pc_bigann100m_sequential_R2_closure.json",
+     "cost": {
+      "0.9": 2780.560672473869,
+      "0.95": 5451.644331460668
+     },
+     "build_seed": 11
+    },
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_s12_closure.json",
+     "cost": {
+      "0.9": 2801.9329999999995,
+      "0.95": 5399.063926829263
+     },
+     "build_seed": 12
+    },
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_s13_closure.json",
+     "cost": {
+      "0.9": 2862.8839391891897,
+      "0.95": 5669.13958620689
+     },
+     "build_seed": 13
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 2814.684804984804,
+     "min": 2776.577319444447,
+     "max": 2862.8839391891897,
+     "n": 8,
+     "n_independent": 3
+    },
+    "0.95": {
+     "mean": 5502.119571449003,
+     "min": 5399.063926829263,
+     "max": 5669.13958620689,
+     "n": 8,
+     "n_independent": 3
+    }
+   }
+  },
+  "bigann100m | all vectors | hnswlib M16 efc100 | dataset": {
+   "builds": [
+    {
+     "source": "cluster/big/big_bigann100m_sequential_R10_hnsw_insert.json",
+     "cost": {
+      "0.9": 2451.0364725848563,
+      "0.95": 4218.645384615378
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/big/big_bigann100m_sequential_R2_hnsw_insert.json",
+     "cost": {
+      "0.9": 2469.222000000001,
+      "0.95": 4347.0416751268995
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/big/big_bigann100m_sequential_R5_hnsw_insert.json",
+     "cost": {
+      "0.9": 2400.4841099744253,
+      "0.95": 3972.0653833333263
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/big/big_bigann100m_tiered_R5_hnsw_insert.json",
+     "cost": {
+      "0.9": 2447.249706632653,
+      "0.95": 4122.239523560204
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/e3/f2ext/f2ext_bigann100m_sequential_R5_lam20_hm_merge.json",
+     "cost": {
+      "0.9": 2452.535251366121,
+      "0.95": 4358.188601990045
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/e8/e8_bigann100m_tc10m_L40_hnsw_insert.json",
+     "cost": {
+      "0.9": 2406.6480025575447,
+      "0.95": 4055.930149999993
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/e8/e8_bigann100m_tc20m_L40_hnsw_insert.json",
+     "cost": {
+      "0.9": 2468.8851096256694,
+      "0.95": 4299.710693877545
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/e8/f2ext/e8_bigann100m_tc10m_L40_hm_merge.json",
+     "cost": {
+      "0.9": 2491.3960952380953,
+      "0.95": 4332.112411764703
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/e8/f2ext/e8_bigann100m_tc20m_L40_hm_merge.json",
+     "cost": {
+      "0.9": 2495.594117948718,
+      "0.95": 4206.09678947368
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/f2ext/f2ext_bigann100m_sequential_R5_hm_es.json",
+     "cost": {
+      "0.9": 2474.1456716417924,
+      "0.95": 4178.571755319148
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_s12_hnsw_insert.json",
+     "cost": {
+      "0.9": 2484.525135869565,
+      "0.95": 4314.945749999993
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_s13_hnsw_insert.json",
+     "cost": {
+      "0.9": 2458.347195187165,
+      "0.95": 4330.554836734691
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/r1/f2ext_bigann100m_sequential_R5_s12_hm_es.json",
+     "cost": {
+      "0.9": 2430.3066361185993,
+      "0.95": 4180.582474860335
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/r1/f2ext_bigann100m_sequential_R5_s13_hm_es.json",
+     "cost": {
+      "0.9": 2464.289474489796,
+      "0.95": 4203.038375634513
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 2456.7617842310715,
+     "min": 2400.4841099744253,
+     "max": 2495.594117948718,
+     "n": 14,
+     "n_independent": 14
+    },
+    "0.95": {
+     "mean": 4222.837414735032,
+     "min": 3972.0653833333263,
+     "max": 4358.188601990045,
+     "n": 14,
+     "n_independent": 14
+    }
+   }
+  },
+  "bigann100m | all vectors | hnswlib M16 efc100 | shuffled": {
+   "builds": [
+    {
+     "source": "cluster/big_bigann100m_sequential_R5_lucene_rule.json",
+     "cost": {
+      "0.9": 2450.5780508905864,
+      "0.95": 4068.3273589743585
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/big_bigann100m_sequential_R5_lucene_rule_b96.json",
+     "cost": {
+      "0.9": 2407.1503777777784,
+      "0.95": 4132.930734374993
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/e8/e8_bigann100m_tc10m_L40_lucene_rule_b48.json",
+     "cost": {
+      "0.9": 2419.122147138966,
+      "0.95": 4174.255983783782
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/e8/e8_bigann100m_tc20m_L40_lucene_rule_b48.json",
+     "cost": {
+      "0.9": 2408.7619116022106,
+      "0.95": 4204.35474074074
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s12.json",
+     "cost": {
+      "0.9": 2456.366271708683,
+      "0.95": 4319.495999999996
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s13.json",
+     "cost": {
+      "0.9": 2416.019132653061,
+      "0.95": 4019.338925925922
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b96_s12.json",
+     "cost": {
+      "0.9": 2473.5986557377055,
+      "0.95": 4268.030787128709
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b96_s13.json",
+     "cost": {
+      "0.9": 2473.80806451613,
+      "0.95": 4173.807039024387
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 2438.1755765031403,
+     "min": 2407.1503777777784,
+     "max": 2473.80806451613,
+     "n": 8,
+     "n_independent": 8
+    },
+    "0.95": {
+     "mean": 4170.067696244111,
+     "min": 4019.338925925922,
+     "max": 4319.495999999996,
+     "n": 8,
+     "n_independent": 8
+    }
+   }
+  },
+  "bigann100m | sequential R10 order s11 merge 5 | flat | flat": {
+   "builds": [
+    {
+     "source": "cluster/big/big_bigann100m_sequential_R10_closure.json",
+     "cost": {
+      "0.9": 2358.286978723405,
+      "0.95": 4283.937427480913
+     },
+     "build_seed": 11
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 2358.286978723405,
+     "min": 2358.286978723405,
+     "max": 2358.286978723405,
+     "n": 1,
+     "n_independent": 1
+    },
+    "0.95": {
+     "mean": 4283.937427480913,
+     "min": 4283.937427480913,
+     "max": 4283.937427480913,
+     "n": 1,
+     "n_independent": 1
+    }
+   }
+  },
+  "bigann100m | sequential R10 order s11 merge 5 | hnswlib M16 efc100 | dataset": {
+   "builds": [
+    {
+     "source": "cluster/big/big_bigann100m_sequential_R10_hnsw_insert.json",
+     "cost": {
+      "0.9": 1986.1589834437084,
+      "0.95": 3352.805453333329
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 1986.1589834437084,
+     "min": 1986.1589834437084,
+     "max": 1986.1589834437084,
+     "n": 1,
+     "n_independent": 1
+    },
+    "0.95": {
+     "mean": 3352.805453333329,
+     "min": 3352.805453333329,
+     "max": 3352.805453333329,
+     "n": 1,
+     "n_independent": 1
+    }
+   }
+  },
+  "bigann100m | sequential R2 order s11 merge 1 | flat | flat": {
+   "builds": [
+    {
+     "source": "cluster/big/big_bigann100m_sequential_R2_insert.json",
+     "cost": {
+      "0.9": 2423.9513680000005,
+      "0.95": 4568.507333333328
+     },
+     "build_seed": 11
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 2423.9513680000005,
+     "min": 2423.9513680000005,
+     "max": 2423.9513680000005,
+     "n": 1,
+     "n_independent": 1
+    },
+    "0.95": {
+     "mean": 4568.507333333328,
+     "min": 4568.507333333328,
+     "max": 4568.507333333328,
+     "n": 1,
+     "n_independent": 1
+    }
+   }
+  },
+  "bigann100m | sequential R2 order s11 merge 1 | hnswlib M16 efc100 | dataset": {
+   "builds": [
+    {
+     "source": "cluster/big/big_bigann100m_sequential_R2_hnsw_insert.json",
+     "cost": {
+      "0.9": 2220.7707868852463,
+      "0.95": 3752.009983333332
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 2220.7707868852463,
+     "min": 2220.7707868852463,
+     "max": 2220.7707868852463,
+     "n": 1,
+     "n_independent": 1
+    },
+    "0.95": {
+     "mean": 3752.009983333332,
+     "min": 3752.009983333332,
+     "max": 3752.009983333332,
+     "n": 1,
+     "n_independent": 1
+    }
+   }
+  },
+  "bigann100m | sequential R5 order s11 merge 1 | hnswlib M16 efc100 | shuffled": {
+   "builds": [
+    {
+     "source": "cluster/big_bigann100m_sequential_R5_lucene_rule.json",
+     "cost": {
+      "0.9": 1822.68219205298,
+      "0.95": 3085.35051006711
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/big_bigann100m_sequential_R5_lucene_rule_b96.json",
+     "cost": {
+      "0.9": 1824.9385228758172,
+      "0.95": 2977.6519705882297
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 1823.8103574643987,
+     "min": 1822.68219205298,
+     "max": 1824.9385228758172,
+     "n": 2,
+     "n_independent": 2
+    },
+    "0.95": {
+     "mean": 3031.5012403276696,
+     "min": 2977.6519705882297,
+     "max": 3085.35051006711,
+     "n": 2,
+     "n_independent": 2
+    }
+   }
+  },
+  "bigann100m | sequential R5 order s11 merge 2 | flat | flat": {
+   "builds": [
+    {
+     "source": "cluster/big/big_bigann100m_sequential_R5_closure.json",
+     "cost": {
+      "0.9": 2182.6622500000003,
+      "0.95": 4267.279555555553
+     },
+     "build_seed": 11
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 2182.6622500000003,
+     "min": 2182.6622500000003,
+     "max": 2182.6622500000003,
+     "n": 1,
+     "n_independent": 1
+    },
+    "0.95": {
+     "mean": 4267.279555555553,
+     "min": 4267.279555555553,
+     "max": 4267.279555555553,
+     "n": 1,
+     "n_independent": 1
+    }
+   }
+  },
+  "bigann100m | sequential R5 order s11 merge 2 | hnswlib M16 efc100 | dataset": {
+   "builds": [
+    {
+     "source": "cluster/big/big_bigann100m_sequential_R5_hnsw_insert.json",
+     "cost": {
+      "0.9": 1988.4514267100978,
+      "0.95": 3344.4019005847917
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/e3/f2ext/f2ext_bigann100m_sequential_R5_lam20_hm_merge.json",
+     "cost": {
+      "0.9": 1976.1142203389836,
+      "0.95": 3298.3168
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/f2ext/f2ext_bigann100m_sequential_R5_hm_es.json",
+     "cost": {
+      "0.9": 1973.4322176870755,
+      "0.95": 3278.9929041916143
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 1979.332621578719,
+     "min": 1973.4322176870755,
+     "max": 1988.4514267100978,
+     "n": 3,
+     "n_independent": 3
+    },
+    "0.95": {
+     "mean": 3307.2372015921355,
+     "min": 3278.9929041916143,
+     "max": 3344.4019005847917,
+     "n": 3,
+     "n_independent": 3
+    }
+   }
+  },
+  "bigann100m | sequential R5 order s11 merge 2 | hnswlib M16 efc100 | shuffled": {
+   "builds": [
+    {
+     "source": "cluster/big_bigann100m_sequential_R5_lucene_rule.json",
+     "cost": {
+      "0.9": 2051.198026845638,
+      "0.95": 3546.078235294118
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/big_bigann100m_sequential_R5_lucene_rule_b96.json",
+     "cost": {
+      "0.9": 2045.7396831683168,
+      "0.95": 3662.533199999998
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 2048.4688550069777,
+     "min": 2045.7396831683168,
+     "max": 2051.198026845638,
+     "n": 2,
+     "n_independent": 2
+    },
+    "0.95": {
+     "mean": 3604.305717647058,
+     "min": 3546.078235294118,
+     "max": 3662.533199999998,
+     "n": 2,
+     "n_independent": 2
+    }
+   }
+  },
+  "bigann100m | sequential R5 order s11 merge 3 | hnswlib M16 efc100 | shuffled": {
+   "builds": [
+    {
+     "source": "cluster/big_bigann100m_sequential_R5_lucene_rule.json",
+     "cost": {
+      "0.9": 2257.941735632184,
+      "0.95": 3900.8556376811525
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/big_bigann100m_sequential_R5_lucene_rule_b96.json",
+     "cost": {
+      "0.9": 2274.533226628896,
+      "0.95": 3834.652
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 2266.23748113054,
+     "min": 2257.941735632184,
+     "max": 2274.533226628896,
+     "n": 2,
+     "n_independent": 2
+    },
+    "0.95": {
+     "mean": 3867.753818840576,
+     "min": 3834.652,
+     "max": 3900.8556376811525,
+     "n": 2,
+     "n_independent": 2
+    }
+   }
+  },
+  "bigann100m | sequential R5 order s11 merge 4 | hnswlib M16 efc100 | shuffled": {
+   "builds": [
+    {
+     "source": "cluster/big_bigann100m_sequential_R5_lucene_rule.json",
+     "cost": {
+      "0.9": 2287.563571830985,
+      "0.95": 3916.802515957442
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/big_bigann100m_sequential_R5_lucene_rule_b96.json",
+     "cost": {
+      "0.9": 2307.564972067039,
+      "0.95": 3862.7683535353503
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 2297.564271949012,
+     "min": 2287.563571830985,
+     "max": 2307.564972067039,
+     "n": 2,
+     "n_independent": 2
+    },
+    "0.95": {
+     "mean": 3889.7854347463963,
+     "min": 3862.7683535353503,
+     "max": 3916.802515957442,
+     "n": 2,
+     "n_independent": 2
+    }
+   }
+  },
+  "bigann100m | sequential R5 order s12 merge 1 | hnswlib M16 efc100 | shuffled": {
+   "builds": [
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s12.json",
+     "cost": {
+      "0.9": 1885.909392739274,
+      "0.95": 3135.0788709677377
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b96_s12.json",
+     "cost": {
+      "0.9": 1860.845852760736,
+      "0.95": 3071.1842435897393
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 1873.377622750005,
+     "min": 1860.845852760736,
+     "max": 1885.909392739274,
+     "n": 2,
+     "n_independent": 2
+    },
+    "0.95": {
+     "mean": 3103.1315572787385,
+     "min": 3071.1842435897393,
+     "max": 3135.0788709677377,
+     "n": 2,
+     "n_independent": 2
+    }
+   }
+  },
+  "bigann100m | sequential R5 order s12 merge 2 | flat | flat": {
+   "builds": [
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_s12_closure.json",
+     "cost": {
+      "0.9": 2247.893148148148,
+      "0.95": 4053.2383208955202
+     },
+     "build_seed": 12
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 2247.893148148148,
+     "min": 2247.893148148148,
+     "max": 2247.893148148148,
+     "n": 1,
+     "n_independent": 1
+    },
+    "0.95": {
+     "mean": 4053.2383208955202,
+     "min": 4053.2383208955202,
+     "max": 4053.2383208955202,
+     "n": 1,
+     "n_independent": 1
+    }
+   }
+  },
+  "bigann100m | sequential R5 order s12 merge 2 | hnswlib M16 efc100 | dataset": {
+   "builds": [
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_s12_hnsw_insert.json",
+     "cost": {
+      "0.9": 2038.2062517006807,
+      "0.95": 3390.543234285711
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/r1/f2ext_bigann100m_sequential_R5_s12_hm_es.json",
+     "cost": {
+      "0.9": 2024.7486550632916,
+      "0.95": 3361.004742331286
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 2031.4774533819862,
+     "min": 2024.7486550632916,
+     "max": 2038.2062517006807,
+     "n": 2,
+     "n_independent": 2
+    },
+    "0.95": {
+     "mean": 3375.7739883084987,
+     "min": 3361.004742331286,
+     "max": 3390.543234285711,
+     "n": 2,
+     "n_independent": 2
+    }
+   }
+  },
+  "bigann100m | sequential R5 order s12 merge 2 | hnswlib M16 efc100 | shuffled": {
+   "builds": [
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s12.json",
+     "cost": {
+      "0.9": 2106.4577586206897,
+      "0.95": 3724.2140848484814
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b96_s12.json",
+     "cost": {
+      "0.9": 2084.184095890412,
+      "0.95": 3678.8757288135566
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 2095.320927255551,
+     "min": 2084.184095890412,
+     "max": 2106.4577586206897,
+     "n": 2,
+     "n_independent": 2
+    },
+    "0.95": {
+     "mean": 3701.544906831019,
+     "min": 3678.8757288135566,
+     "max": 3724.2140848484814,
+     "n": 2,
+     "n_independent": 2
+    }
+   }
+  },
+  "bigann100m | sequential R5 order s12 merge 3 | hnswlib M16 efc100 | shuffled": {
+   "builds": [
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s12.json",
+     "cost": {
+      "0.9": 2094.155182389937,
+      "0.95": 3563.0167453416107
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b96_s12.json",
+     "cost": {
+      "0.9": 2090.8958421052635,
+      "0.95": 3538.449560975609
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 2092.5255122476,
+     "min": 2090.8958421052635,
+     "max": 2094.155182389937,
+     "n": 2,
+     "n_independent": 2
+    },
+    "0.95": {
+     "mean": 3550.7331531586096,
+     "min": 3538.449560975609,
+     "max": 3563.0167453416107,
+     "n": 2,
+     "n_independent": 2
+    }
+   }
+  },
+  "bigann100m | sequential R5 order s12 merge 4 | hnswlib M16 efc100 | shuffled": {
+   "builds": [
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s12.json",
+     "cost": {
+      "0.9": 2359.466093333335,
+      "0.95": 4177.451567567564
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b96_s12.json",
+     "cost": {
+      "0.9": 2414.762452631579,
+      "0.95": 4121.597132653061
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 2387.114272982457,
+     "min": 2359.466093333335,
+     "max": 2414.762452631579,
+     "n": 2,
+     "n_independent": 2
+    },
+    "0.95": {
+     "mean": 4149.524350110312,
+     "min": 4121.597132653061,
+     "max": 4177.451567567564,
+     "n": 2,
+     "n_independent": 2
+    }
+   }
+  },
+  "bigann100m | sequential R5 order s13 merge 1 | hnswlib M16 efc100 | shuffled": {
+   "builds": [
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s13.json",
+     "cost": {
+      "0.9": 1792.9031428571434,
+      "0.95": 2911.9308350168335
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b96_s13.json",
+     "cost": {
+      "0.9": 1792.6945319148933,
+      "0.95": 3030.8392025316443
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 1792.7988373860185,
+     "min": 1792.6945319148933,
+     "max": 1792.9031428571434,
+     "n": 2,
+     "n_independent": 2
+    },
+    "0.95": {
+     "mean": 2971.385018774239,
+     "min": 2911.9308350168335,
+     "max": 3030.8392025316443,
+     "n": 2,
+     "n_independent": 2
+    }
+   }
+  },
+  "bigann100m | sequential R5 order s13 merge 2 | flat | flat": {
+   "builds": [
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_s13_closure.json",
+     "cost": {
+      "0.9": 2246.5220717703364,
+      "0.95": 4161.010810218976
+     },
+     "build_seed": 13
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 2246.5220717703364,
+     "min": 2246.5220717703364,
+     "max": 2246.5220717703364,
+     "n": 1,
+     "n_independent": 1
+    },
+    "0.95": {
+     "mean": 4161.010810218976,
+     "min": 4161.010810218976,
+     "max": 4161.010810218976,
+     "n": 1,
+     "n_independent": 1
+    }
+   }
+  },
+  "bigann100m | sequential R5 order s13 merge 2 | hnswlib M16 efc100 | dataset": {
+   "builds": [
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_s13_hnsw_insert.json",
+     "cost": {
+      "0.9": 1991.3363333333334,
+      "0.95": 3330.8384134078174
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/r1/f2ext_bigann100m_sequential_R5_s13_hm_es.json",
+     "cost": {
+      "0.9": 1980.7909340659344,
+      "0.95": 3345.6590677966087
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 1986.063633699634,
+     "min": 1980.7909340659344,
+     "max": 1991.3363333333334,
+     "n": 2,
+     "n_independent": 2
+    },
+    "0.95": {
+     "mean": 3338.248740602213,
+     "min": 3330.8384134078174,
+     "max": 3345.6590677966087,
+     "n": 2,
+     "n_independent": 2
+    }
+   }
+  },
+  "bigann100m | sequential R5 order s13 merge 2 | hnswlib M16 efc100 | shuffled": {
+   "builds": [
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s13.json",
+     "cost": {
+      "0.9": 2005.5542500000001,
+      "0.95": 3366.635022346365
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b96_s13.json",
+     "cost": {
+      "0.9": 1995.9830128617364,
+      "0.95": 3310.8497307692287
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 2000.7686314308683,
+     "min": 1995.9830128617364,
+     "max": 2005.5542500000001,
+     "n": 2,
+     "n_independent": 2
+    },
+    "0.95": {
+     "mean": 3338.742376557797,
+     "min": 3310.8497307692287,
+     "max": 3366.635022346365,
+     "n": 2,
+     "n_independent": 2
+    }
+   }
+  },
+  "bigann100m | sequential R5 order s13 merge 3 | hnswlib M16 efc100 | shuffled": {
+   "builds": [
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s13.json",
+     "cost": {
+      "0.9": 2119.94912811388,
+      "0.95": 3792.5960625
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b96_s13.json",
+     "cost": {
+      "0.9": 2237.3708947368427,
+      "0.95": 3819.3986698564568
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 2178.6600114253615,
+     "min": 2119.94912811388,
+     "max": 2237.3708947368427,
+     "n": 2,
+     "n_independent": 2
+    },
+    "0.95": {
+     "mean": 3805.9973661782283,
+     "min": 3792.5960625,
+     "max": 3819.3986698564568,
+     "n": 2,
+     "n_independent": 2
+    }
+   }
+  },
+  "bigann100m | sequential R5 order s13 merge 4 | hnswlib M16 efc100 | shuffled": {
+   "builds": [
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s13.json",
+     "cost": {
+      "0.9": 2280.8014553314124,
+      "0.95": 3883.2588333333324
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b96_s13.json",
+     "cost": {
+      "0.9": 2284.6188446601955,
+      "0.95": 4250.071616580307
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 2282.710149995804,
+     "min": 2280.8014553314124,
+     "max": 2284.6188446601955,
+     "n": 2,
+     "n_independent": 2
+    },
+    "0.95": {
+     "mean": 4066.6652249568197,
+     "min": 3883.2588333333324,
+     "max": 4250.071616580307,
+     "n": 2,
+     "n_independent": 2
+    }
+   }
+  },
+  "bigann100m | tiered R5 order s11 merge 2 | flat | flat": {
+   "builds": [
+    {
+     "source": "cluster/big/big_bigann100m_tiered_R5_closure.json",
+     "cost": {
+      "0.9": 2074.9637665198247,
+      "0.95": 3811.425749999998
+     },
+     "build_seed": 11
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 2074.9637665198247,
+     "min": 2074.9637665198247,
+     "max": 2074.9637665198247,
+     "n": 1,
+     "n_independent": 1
+    },
+    "0.95": {
+     "mean": 3811.425749999998,
+     "min": 3811.425749999998,
+     "max": 3811.425749999998,
+     "n": 1,
+     "n_independent": 1
+    }
+   }
+  },
+  "bigann100m | tiered R5 order s11 merge 2 | hnswlib M16 efc100 | dataset": {
+   "builds": [
+    {
+     "source": "cluster/big/big_bigann100m_tiered_R5_hnsw_insert.json",
+     "cost": {
+      "0.9": 1875.666662251656,
+      "0.95": 3048.067976744183
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 1875.666662251656,
+     "min": 1875.666662251656,
+     "max": 1875.666662251656,
+     "n": 1,
+     "n_independent": 1
+    },
+    "0.95": {
+     "mean": 3048.067976744183,
+     "min": 3048.067976744183,
+     "max": 3048.067976744183,
+     "n": 1,
+     "n_independent": 1
+    }
+   }
+  },
+  "bigann10m | all vectors | fgim_mgraph | own": {
+   "builds": [
+    {
+     "source": "cluster/f2ext/f2ext_bigann10m_sequential_R5_fgim_mgraph.json",
+     "cost": {
+      "0.9": 1501.2517468354436,
+      "0.95": 2643.338777777777
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 1501.2517468354436,
+     "min": 1501.2517468354436,
+     "max": 1501.2517468354436,
+     "n": 1,
+     "n_independent": 1
+    },
+    "0.95": {
+     "mean": 2643.338777777777,
+     "min": 2643.338777777777,
+     "max": 2643.338777777777,
+     "n": 1,
+     "n_independent": 1
+    }
+   }
+  },
+  "bigann10m | all vectors | hnswlib M16 efc100 | dataset": {
+   "builds": [
+    {
+     "source": "cluster/f2ext/f2ext_bigann10m_sequential_R5_hm_es.json",
+     "cost": {
+      "0.9": 1389.7282432432432,
+      "0.95": 2248.8853620689642
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 1389.7282432432432,
+     "min": 1389.7282432432432,
+     "max": 1389.7282432432432,
+     "n": 1,
+     "n_independent": 1
+    },
+    "0.95": {
+     "mean": 2248.8853620689642,
+     "min": 2248.8853620689642,
+     "max": 2248.8853620689642,
+     "n": 1,
+     "n_independent": 1
+    }
+   }
+  },
+  "bigann10m | all vectors | hnswlib M32 efc64 | dataset": {
+   "builds": [
+    {
+     "source": "cluster/f2ext/f2ext_bigann10m_sequential_R5_paperM32efc64_hm_merge.json",
+     "cost": {
+      "0.9": 1499.4552622107976,
+      "0.95": 2355.206362162161
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 1499.4552622107976,
+     "min": 1499.4552622107976,
+     "max": 1499.4552622107976,
+     "n": 1,
+     "n_independent": 1
+    },
+    "0.95": {
+     "mean": 2355.206362162161,
+     "min": 2355.206362162161,
+     "max": 2355.206362162161,
+     "n": 1,
+     "n_independent": 1
+    }
+   }
+  },
+  "bigann10m | sequential R5 order s11 merge 2 | fgim_mgraph | own": {
+   "builds": [
+    {
+     "source": "cluster/f2ext/f2ext_bigann10m_sequential_R5_fgim_mgraph.json",
+     "cost": {
+      "0.9": 1245.4338367346943,
+      "0.95": 2131.759724999999
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 1245.4338367346943,
+     "min": 1245.4338367346943,
+     "max": 1245.4338367346943,
+     "n": 1,
+     "n_independent": 1
+    },
+    "0.95": {
+     "mean": 2131.759724999999,
+     "min": 2131.759724999999,
+     "max": 2131.759724999999,
+     "n": 1,
+     "n_independent": 1
+    }
+   }
+  },
+  "bigann10m | sequential R5 order s11 merge 2 | hnswlib M16 efc100 | dataset": {
+   "builds": [
+    {
+     "source": "cluster/f2ext/f2ext_bigann10m_sequential_R5_hm_es.json",
+     "cost": {
+      "0.9": 1180.180414285715,
+      "0.95": 1816.5816874999996
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 1180.180414285715,
+     "min": 1180.180414285715,
+     "max": 1180.180414285715,
+     "n": 1,
+     "n_independent": 1
+    },
+    "0.95": {
+     "mean": 1816.5816874999996,
+     "min": 1816.5816874999996,
+     "max": 1816.5816874999996,
+     "n": 1,
+     "n_independent": 1
+    }
+   }
+  },
+  "bigann10m | sequential R5 order s11 merge 2 | hnswlib M32 efc64 | dataset": {
+   "builds": [
+    {
+     "source": "cluster/f2ext/f2ext_bigann10m_sequential_R5_paperM32efc64_hm_merge.json",
+     "cost": {
+      "0.9": 1295.3363803056031,
+      "0.95": 1905.171768292681
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 1295.3363803056031,
+     "min": 1295.3363803056031,
+     "max": 1295.3363803056031,
+     "n": 1,
+     "n_independent": 1
+    },
+    "0.95": {
+     "mean": 1905.171768292681,
+     "min": 1905.171768292681,
+     "max": 1905.171768292681,
+     "n": 1,
+     "n_independent": 1
+    }
+   }
+  },
+  "deep100m | all vectors | flat | flat": {
+   "builds": [
+    {
+     "source": "cluster/big/big_deep100m_sequential_R5_closure.json",
+     "cost": {
+      "0.9": 3411.6617764705875,
+      "0.95": 8951.89155645161
+     },
+     "build_seed": 11
+    },
+    {
+     "source": "cluster/big/big_deep100m_tiered_R5_closure.json",
+     "cost": {
+      "0.9": 3404.9488359375,
+      "0.95": 8940.005319999986
+     },
+     "build_seed": 11
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 3408.3053062040435,
+     "min": 3404.9488359375,
+     "max": 3411.6617764705875,
+     "n": 2,
+     "n_independent": 1
+    },
+    "0.95": {
+     "mean": 8945.948438225798,
+     "min": 8940.005319999986,
+     "max": 8951.89155645161,
+     "n": 2,
+     "n_independent": 1
+    }
+   }
+  },
+  "deep100m | all vectors | hnswlib M16 efc100 | dataset": {
+   "builds": [
+    {
+     "source": "cluster/big/big_deep100m_sequential_R5_hnsw_insert.json",
+     "cost": {
+      "0.9": 2635.6644281249996,
+      "0.95": 5006.554883720924
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/big/big_deep100m_tiered_R5_hnsw_insert.json",
+     "cost": {
+      "0.9": 2691.8592679558005,
+      "0.95": 5030.490227074235
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 2663.7618480404,
+     "min": 2635.6644281249996,
+     "max": 2691.8592679558005,
+     "n": 2,
+     "n_independent": 2
+    },
+    "0.95": {
+     "mean": 5018.52255539758,
+     "min": 5006.554883720924,
+     "max": 5030.490227074235,
+     "n": 2,
+     "n_independent": 2
+    }
+   }
+  },
+  "deep100m | sequential R5 order s11 merge 2 | flat | flat": {
+   "builds": [
+    {
+     "source": "cluster/big/big_deep100m_sequential_R5_closure.json",
+     "cost": {
+      "0.9": 2826.20303030303,
+      "0.95": 6409.958057471262
+     },
+     "build_seed": 11
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 2826.20303030303,
+     "min": 2826.20303030303,
+     "max": 2826.20303030303,
+     "n": 1,
+     "n_independent": 1
+    },
+    "0.95": {
+     "mean": 6409.958057471262,
+     "min": 6409.958057471262,
+     "max": 6409.958057471262,
+     "n": 1,
+     "n_independent": 1
+    }
+   }
+  },
+  "deep100m | sequential R5 order s11 merge 2 | hnswlib M16 efc100 | dataset": {
+   "builds": [
+    {
+     "source": "cluster/big/big_deep100m_sequential_R5_hnsw_insert.json",
+     "cost": {
+      "0.9": 2211.8921854304635,
+      "0.95": 4158.472522727272
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 2211.8921854304635,
+     "min": 2211.8921854304635,
+     "max": 2211.8921854304635,
+     "n": 1,
+     "n_independent": 1
+    },
+    "0.95": {
+     "mean": 4158.472522727272,
+     "min": 4158.472522727272,
+     "max": 4158.472522727272,
+     "n": 1,
+     "n_independent": 1
+    }
+   }
+  },
+  "deep100m | tiered R5 order s11 merge 2 | flat | flat": {
+   "builds": [
+    {
+     "source": "cluster/big/big_deep100m_tiered_R5_closure.json",
+     "cost": {
+      "0.9": 2292.6939090909086,
+      "0.95": 4995.857664429525
+     },
+     "build_seed": 11
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 2292.6939090909086,
+     "min": 2292.6939090909086,
+     "max": 2292.6939090909086,
+     "n": 1,
+     "n_independent": 1
+    },
+    "0.95": {
+     "mean": 4995.857664429525,
+     "min": 4995.857664429525,
+     "max": 4995.857664429525,
+     "n": 1,
+     "n_independent": 1
+    }
+   }
+  },
+  "deep100m | tiered R5 order s11 merge 2 | hnswlib M16 efc100 | dataset": {
+   "builds": [
+    {
+     "source": "cluster/big/big_deep100m_tiered_R5_hnsw_insert.json",
+     "cost": {
+      "0.9": 1944.5566956521743,
+      "0.95": 3635.652878048775
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 1944.5566956521743,
+     "min": 1944.5566956521743,
+     "max": 1944.5566956521743,
+     "n": 1,
+     "n_independent": 1
+    },
+    "0.95": {
+     "mean": 3635.652878048775,
+     "min": 3635.652878048775,
+     "max": 3635.652878048775,
+     "n": 1,
+     "n_independent": 1
+    }
+   }
+  },
+  "msmarco100m | all vectors | flat | flat": {
+   "builds": [
+    {
+     "source": "cluster/msmarco100m/big_msmarco100m_sequential_R5_closure.json",
+     "cost": {
+      "0.9": 1077.4635149253734,
+      "0.95": 1682.825409638552
+     },
+     "build_seed": 11
+    },
+    {
+     "source": "cluster/msmarco100m/big_msmarco100m_sequential_R5_insert.json",
+     "cost": {
+      "0.9": 1116.1548505747126,
+      "0.95": 2004.1317948717922
+     },
+     "build_seed": 11
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 1096.809182750043,
+     "min": 1077.4635149253734,
+     "max": 1116.1548505747126,
+     "n": 2,
+     "n_independent": 1
+    },
+    "0.95": {
+     "mean": 1843.478602255172,
+     "min": 1682.825409638552,
+     "max": 2004.1317948717922,
+     "n": 2,
+     "n_independent": 1
+    }
+   }
+  },
+  "msmarco100m | all vectors | hnswlib M16 efc100 | dataset": {
+   "builds": [
+    {
+     "source": "cluster/msmarco100m/big_msmarco100m_sequential_R5_hnsw_insert.json",
+     "cost": {
+      "0.9": 622.5457562326872,
+      "0.95": 1040.917380281689
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/msmarco100m/big_msmarco100m_sequential_R5_hnsw_separate.json",
+     "cost": {
+      "0.9": 651.9235167464116,
+      "0.95": 1032.5461141304338
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 637.2346364895493,
+     "min": 622.5457562326872,
+     "max": 651.9235167464116,
+     "n": 2,
+     "n_independent": 2
+    },
+    "0.95": {
+     "mean": 1036.7317472060613,
+     "min": 1032.5461141304338,
+     "max": 1040.917380281689,
+     "n": 2,
+     "n_independent": 2
+    }
+   }
+  },
+  "msmarco100m | sequential R5 order s11 merge 2 | flat | flat": {
+   "builds": [
+    {
+     "source": "cluster/msmarco100m/big_msmarco100m_sequential_R5_closure.json",
+     "cost": {
+      "0.9": 1060.3112654155495,
+      "0.95": 1757.7765254237281
+     },
+     "build_seed": 11
+    },
+    {
+     "source": "cluster/msmarco100m/big_msmarco100m_sequential_R5_insert.json",
+     "cost": {
+      "0.9": 1046.6724685138538,
+      "0.95": 1681.628260869563
+     },
+     "build_seed": 11
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 1053.4918669647018,
+     "min": 1046.6724685138538,
+     "max": 1060.3112654155495,
+     "n": 2,
+     "n_independent": 1
+    },
+    "0.95": {
+     "mean": 1719.7023931466456,
+     "min": 1681.628260869563,
+     "max": 1757.7765254237281,
+     "n": 2,
+     "n_independent": 1
+    }
+   }
+  },
+  "msmarco100m | sequential R5 order s11 merge 2 | hnswlib M16 efc100 | dataset": {
+   "builds": [
+    {
+     "source": "cluster/msmarco100m/big_msmarco100m_sequential_R5_hnsw_insert.json",
+     "cost": {
+      "0.9": 648.3410225352113,
+      "0.95": 1034.4144561403505
+     },
+     "build_seed": null
+    },
+    {
+     "source": "cluster/msmarco100m/big_msmarco100m_sequential_R5_hnsw_separate.json",
+     "cost": {
+      "0.9": 680.3605086705207,
+      "0.95": 1130.664051428571
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 664.350765602866,
+     "min": 648.3410225352113,
+     "max": 680.3605086705207,
+     "n": 2,
+     "n_independent": 2
+    },
+    "0.95": {
+     "mean": 1082.5392537844607,
+     "min": 1034.4144561403505,
+     "max": 1130.664051428571,
+     "n": 2,
+     "n_independent": 2
+    }
+   }
+  },
+  "msmarco100m | sequential R5 order s11 merge 2 | hnswlib M16 efc100 | shuffled": {
+   "builds": [
+    {
+     "source": "ref_shuffled_msmarco100m_r2.json build 1",
+     "cost": {
+      "0.9": 591.1907454545455,
+      "0.95": 1075.9359838709668
+     },
+     "build_seed": null
+    },
+    {
+     "source": "ref_shuffled_msmarco100m_r2.json build 2",
+     "cost": {
+      "0.9": 602.83933976834,
+      "0.95": 1015.000542168674
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 597.0150426114428,
+     "min": 591.1907454545455,
+     "max": 602.83933976834,
+     "n": 2,
+     "n_independent": 2
+    },
+    "0.95": {
+     "mean": 1045.4682630198204,
+     "min": 1015.000542168674,
+     "max": 1075.9359838709668,
+     "n": 2,
+     "n_independent": 2
+    }
+   }
+  },
+  "msmarco100m | all vectors | hnswlib M16 efc100 | shuffled": {
+   "builds": [
+    {
+     "source": "ref_shuffled_msmarco100m_r5.json build 1",
+     "cost": {
+      "0.9": 632.0078023952095,
+      "0.95": 1413.7814150943382
+     },
+     "build_seed": null
+    },
+    {
+     "source": "ref_shuffled_msmarco100m_r5.json build 2",
+     "cost": {
+      "0.9": 598.3400386473431,
+      "0.95": 1093.3439999999991
+     },
+     "build_seed": null
+    }
+   ],
+   "summary": {
+    "0.9": {
+     "mean": 615.1739205212764,
+     "min": 598.3400386473431,
+     "max": 632.0078023952095,
+     "n": 2,
+     "n_independent": 2
+    },
+    "0.95": {
+     "mean": 1253.5627075471687,
+     "min": 1093.3439999999991,
+     "max": 1413.7814150943382,
+     "n": 2,
+     "n_independent": 2
+    }
+   }
+  }
+ },
+ "operators": [
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R10_closure.json",
+   "operator": "closure",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 10,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "bigann100m | sequential R10 order s11 merge 5 | flat | flat",
+   "0.9": {
+    "H_own": 1.6928167709099096,
+    "H_mean": 1.6928167709099096,
+    "H_lo": 1.6928167709099096,
+    "H_hi": 1.6928167709099096,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 1.6819144458982431,
+    "H_mean": 1.6819144458982431,
+    "H_lo": 1.6819144458982431,
+    "H_hi": 1.6819144458982431,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R10_closure.json",
+   "operator": "closure",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 10,
+   "order_seed": 11,
+   "round": 10,
+   "reference_pool": "bigann100m | all vectors | flat | flat",
+   "0.9": {
+    "H_own": 1.990039068664292,
+    "H_mean": 1.9654332900152491,
+    "H_lo": 1.932343515882791,
+    "H_hi": 1.9924081270404175,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": -0.01236447014357267
+   },
+   "0.95": {
+    "H_own": 1.8553189092839584,
+    "H_mean": 1.8349315509738813,
+    "H_lo": 1.7808721491787627,
+    "H_hi": 1.8699561508640636,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": -0.01098860050854833
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R10_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 10,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "bigann100m | sequential R10 order s11 merge 5 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.0216200819584516,
+    "H_mean": 1.0216200819584516,
+    "H_lo": 1.0216200819584516,
+    "H_hi": 1.0216200819584516,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 1.0772229997888507,
+    "H_mean": 1.0772229997888507,
+    "H_lo": 1.0772229997888507,
+    "H_hi": 1.0772229997888507,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R10_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 10,
+   "order_seed": 11,
+   "round": 10,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 0.9786965562884463,
+    "H_mean": 0.9764157723606782,
+    "H_lo": 0.961222395021478,
+    "H_hi": 0.9993071585388401,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": -0.002330430114536819
+   },
+   "0.95": {
+    "H_own": 1.0007951752740911,
+    "H_mean": 0.9998016813015991,
+    "H_lo": 0.9687510873640313,
+    "H_hi": 1.0629230739329658,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": -0.0009927045983409988
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R10_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 10,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "bigann100m | sequential R10 order s11 merge 5 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 2.945016295510945,
+    "H_mean": 2.945016295510945,
+    "H_lo": 2.945016295510945,
+    "H_hi": 2.945016295510945,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 2.728355311354382,
+    "H_mean": 2.728355311354382,
+    "H_lo": 2.728355311354382,
+    "H_hi": 2.728355311354382,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R10_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 10,
+   "order_seed": 11,
+   "round": 10,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 3.8091178240957655,
+    "H_mean": 3.800240941208674,
+    "H_lo": 3.741107838042933,
+    "H_hi": 3.8893349372478276,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": -0.002330430114536708
+   },
+   "0.95": {
+    "H_own": 3.4004525362347424,
+    "H_mean": 3.3970768913655816,
+    "H_lo": 3.291574713182438,
+    "H_hi": 3.611547649185947,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": -0.0009927045983411098
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R10_insert.json",
+   "operator": "insert",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 10,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "bigann100m | sequential R10 order s11 merge 5 | flat | flat",
+   "0.9": {
+    "H_own": 1.0362082178736558,
+    "H_mean": 1.0362082178736558,
+    "H_lo": 1.0362082178736558,
+    "H_hi": 1.0362082178736558,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 1.0307456546367957,
+    "H_mean": 1.0307456546367957,
+    "H_lo": 1.0307456546367957,
+    "H_hi": 1.0307456546367957,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R10_insert.json",
+   "operator": "insert",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 10,
+   "order_seed": 11,
+   "round": 10,
+   "reference_pool": "bigann100m | all vectors | flat | flat",
+   "0.9": {
+    "H_own": 1.025320139449536,
+    "H_mean": 1.0126425991977084,
+    "H_lo": 0.9955938827367709,
+    "H_hi": 1.0265407402421642,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": -0.01236447014357267
+   },
+   "0.95": {
+    "H_own": 1.0588668290552878,
+    "H_mean": 1.0472313644790459,
+    "H_lo": 1.016378605380334,
+    "H_hi": 1.0672205894252633,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": -0.01098860050854844
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R2_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 2,
+   "order_seed": 11,
+   "round": 1,
+   "reference_pool": "bigann100m | sequential R2 order s11 merge 1 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 0.9478161660179272,
+    "H_mean": 0.9478161660179272,
+    "H_lo": 0.9478161660179272,
+    "H_hi": 0.9478161660179272,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 0.9578590891636363,
+    "H_mean": 0.9578590891636363,
+    "H_lo": 0.9578590891636363,
+    "H_hi": 0.9578590891636363,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R2_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 2,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 0.9709480926347286,
+    "H_mean": 0.9758725516572976,
+    "H_lo": 0.960687627025805,
+    "H_hi": 0.9987512024052738,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": 0.0050718046205808776
+   },
+   "0.95": {
+    "H_own": 0.91401798710659,
+    "H_mean": 0.9409015530419743,
+    "H_lo": 0.9116802058436992,
+    "H_hi": 1.0003043500843904,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": 0.029412513008072017
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R2_insert.json",
+   "operator": "insert",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 2,
+   "order_seed": 11,
+   "round": 1,
+   "reference_pool": "bigann100m | sequential R2 order s11 merge 1 | flat | flat",
+   "0.9": {
+    "H_own": 0.982102032049747,
+    "H_mean": 0.982102032049747,
+    "H_lo": 0.982102032049747,
+    "H_hi": 0.982102032049747,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 0.980923687925582,
+    "H_mean": 0.980923687925582,
+    "H_lo": 0.980923687925582,
+    "H_hi": 0.980923687925582,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R2_insert.json",
+   "operator": "insert",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 2,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "bigann100m | all vectors | flat | flat",
+   "0.9": {
+    "H_own": 1.041144788339448,
+    "H_mean": 1.0279961151073682,
+    "H_lo": 1.010688908889403,
+    "H_hi": 1.0421049774169673,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": -0.012629053498938392
+   },
+   "0.95": {
+    "H_own": 1.0421189460034812,
+    "H_mean": 1.0287069889417644,
+    "H_lo": 0.9983999813505907,
+    "H_hi": 1.0483426263979936,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": -0.012869890824988461
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R5_closure.json",
+   "operator": "closure",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s11 merge 2 | flat | flat",
+   "0.9": {
+    "H_own": 1.4387787426199572,
+    "H_mean": 1.4387787426199572,
+    "H_lo": 1.4387787426199572,
+    "H_hi": 1.4387787426199572,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 1.3596658212224744,
+    "H_mean": 1.3596658212224744,
+    "H_lo": 1.3596658212224744,
+    "H_hi": 1.3596658212224744,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R5_closure.json",
+   "operator": "closure",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | flat | flat",
+   "0.9": {
+    "H_own": 1.731382133022675,
+    "H_mean": 1.7079412775911373,
+    "H_lo": 1.6791866048204558,
+    "H_hi": 1.731382133022675,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": -0.013538810979072724
+   },
+   "0.95": {
+    "H_own": 1.650522157890037,
+    "H_mean": 1.629257986854229,
+    "H_lo": 1.581257988111762,
+    "H_hi": 1.6603567540410304,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": -0.012883299345094135
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R5_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s11 merge 2 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.0137760662391444,
+    "H_mean": 1.018446542688685,
+    "H_lo": 1.0137760662391444,
+    "H_hi": 1.0214916160841898,
+    "n_builds": 3,
+    "n_independent": 3,
+    "rel_change": 0.004607009974961107
+   },
+   "0.95": {
+    "H_own": 1.0372521496293499,
+    "H_mean": 1.0489081517757646,
+    "H_lo": 1.0372521496293499,
+    "H_hi": 1.0579431435095725,
+    "n_builds": 3,
+    "n_independent": 3,
+    "rel_change": 0.011237385384623932
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R5_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.0032180561633592,
+    "H_mean": 0.9802370820471332,
+    "H_lo": 0.9649842437675838,
+    "H_hi": 1.0032180561633592,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": -0.022907257275764037
+   },
+   "0.95": {
+    "H_own": 1.0204259544687002,
+    "H_mean": 0.9598282415176329,
+    "H_lo": 0.9300190928288907,
+    "H_hi": 1.0204259544687002,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": -0.05938472329686906
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R5_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s11 merge 2 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.7749473313914974,
+    "H_mean": 1.7831245314522484,
+    "H_lo": 1.7749473313914974,
+    "H_hi": 1.7884559306411179,
+    "n_builds": 3,
+    "n_independent": 3,
+    "rel_change": 0.004607009974960885
+   },
+   "0.95": {
+    "H_own": 1.6566905711909934,
+    "H_mean": 1.6753074416025395,
+    "H_lo": 1.6566905711909934,
+    "H_hi": 1.6897380558187034,
+    "n_builds": 3,
+    "n_independent": 3,
+    "rel_change": 0.011237385384624154
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R5_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 2.7257335503462103,
+    "H_mean": 2.663294470643248,
+    "H_lo": 2.6218526596818603,
+    "H_hi": 2.7257335503462103,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": -0.022907257275764037
+   },
+   "0.95": {
+    "H_own": 2.4819220928435115,
+    "H_mean": 2.3345338361156136,
+    "H_lo": 2.262030795228176,
+    "H_hi": 2.4819220928435115,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": -0.059384723296868946
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R5_insert.json",
+   "operator": "insert",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s11 merge 2 | flat | flat",
+   "0.9": {
+    "H_own": 1.060627393457633,
+    "H_mean": 1.060627393457633,
+    "H_lo": 1.060627393457633,
+    "H_hi": 1.060627393457633,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 1.001368765235054,
+    "H_mean": 1.001368765235054,
+    "H_lo": 1.001368765235054,
+    "H_hi": 1.001368765235054,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R5_insert.json",
+   "operator": "insert",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | flat | flat",
+   "0.9": {
+    "H_own": 1.0320004972126469,
+    "H_mean": 1.018028437550576,
+    "H_lo": 1.0008890458296256,
+    "H_hi": 1.0320004972126469,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": -0.013538810979072613
+   },
+   "0.95": {
+    "H_own": 1.0358019522078215,
+    "H_mean": 1.022457405595295,
+    "H_lo": 0.9923345186254054,
+    "H_hi": 1.0419737529580742,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": -0.012883299345094246
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_tiered_R5_closure.json",
+   "operator": "closure",
+   "dataset": "bigann100m",
+   "schedule": "tiered",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "bigann100m | tiered R5 order s11 merge 2 | flat | flat",
+   "0.9": {
+    "H_own": 1.164663679551876,
+    "H_mean": 1.164663679551876,
+    "H_lo": 1.164663679551876,
+    "H_hi": 1.164663679551876,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 1.13563663293883,
+    "H_mean": 1.13563663293883,
+    "H_lo": 1.13563663293883,
+    "H_hi": 1.13563663293883,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_tiered_R5_closure.json",
+   "operator": "closure",
+   "dataset": "bigann100m",
+   "schedule": "tiered",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | flat | flat",
+   "0.9": {
+    "H_own": 1.8672586558815607,
+    "H_mean": 1.8438332101333952,
+    "H_lo": 1.8127906788141226,
+    "H_hi": 1.8691391315287509,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": -0.01254536733536038
+   },
+   "0.95": {
+    "H_own": 1.799563624221492,
+    "H_mean": 1.7764275424432376,
+    "H_lo": 1.7240917426550193,
+    "H_hi": 1.810335436105512,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": -0.012856495578623006
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_tiered_R5_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "dataset": "bigann100m",
+   "schedule": "tiered",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "bigann100m | tiered R5 order s11 merge 2 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 0.9878883099060547,
+    "H_mean": 0.9878883099060547,
+    "H_lo": 0.9878883099060547,
+    "H_hi": 0.9878883099060547,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 0.9601651356780453,
+    "H_mean": 0.9601651356780453,
+    "H_lo": 0.9601651356780453,
+    "H_hi": 0.9601651356780453,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_tiered_R5_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "dataset": "bigann100m",
+   "schedule": "tiered",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 0.98816628056282,
+    "H_mean": 0.9843403034570275,
+    "H_lo": 0.9690236175902601,
+    "H_hi": 1.0074174747348799,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": -0.0038717948396431723
+   },
+   "0.95": {
+    "H_own": 0.9968505836485223,
+    "H_mean": 0.9731032648004132,
+    "H_lo": 0.9428818369915472,
+    "H_hi": 1.0345390819200313,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": -0.023822345332028316
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_tiered_R5_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "dataset": "bigann100m",
+   "schedule": "tiered",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "bigann100m | tiered R5 order s11 merge 2 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.4067020956013017,
+    "H_mean": 1.4067020956013017,
+    "H_lo": 1.4067020956013017,
+    "H_hi": 1.4067020956013017,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 1.3360718838559256,
+    "H_mean": 1.3360718838559256,
+    "H_lo": 1.3360718838559256,
+    "H_hi": 1.3360718838559256,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_tiered_R5_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "dataset": "bigann100m",
+   "schedule": "tiered",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 2.677000902703624,
+    "H_mean": 2.666636104422816,
+    "H_lo": 2.625142296449111,
+    "H_hi": 2.729153526397052,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": -0.0038717948396430613
+   },
+   "0.95": {
+    "H_own": 2.364277347846346,
+    "H_mean": 2.307954716405258,
+    "H_lo": 2.236277136675547,
+    "H_hi": 2.4536649292946526,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": -0.023822345332028427
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_tiered_R5_insert.json",
+   "operator": "insert",
+   "dataset": "bigann100m",
+   "schedule": "tiered",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "bigann100m | tiered R5 order s11 merge 2 | flat | flat",
+   "0.9": {
+    "H_own": 0.9272385767195138,
+    "H_mean": 0.9272385767195138,
+    "H_lo": 0.9272385767195138,
+    "H_hi": 0.9272385767195138,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 0.8861434114501346,
+    "H_mean": 0.8861434114501346,
+    "H_lo": 0.8861434114501346,
+    "H_hi": 0.8861434114501346,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/big/big_bigann100m_tiered_R5_insert.json",
+   "operator": "insert",
+   "dataset": "bigann100m",
+   "schedule": "tiered",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | flat | flat",
+   "0.9": {
+    "H_own": 1.0191728948921726,
+    "H_mean": 1.0063869965475076,
+    "H_lo": 0.9894435985829084,
+    "H_hi": 1.0201992817845746,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": -0.01254536733536038
+   },
+   "0.95": {
+    "H_own": 1.0016589026474219,
+    "H_mean": 0.9887810793942469,
+    "H_lo": 0.9596503395418449,
+    "H_hi": 1.0076546235688977,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": -0.012856495578623006
+   }
+  },
+  {
+   "file": "cluster/big/big_deep100m_sequential_R5_closure.json",
+   "operator": "closure",
+   "dataset": "deep100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "deep100m | sequential R5 order s11 merge 2 | flat | flat",
+   "0.9": {
+    "H_own": 1.2650351830984443,
+    "H_mean": 1.2650351830984443,
+    "H_lo": 1.2650351830984443,
+    "H_hi": 1.2650351830984443,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 1.2267981332236062,
+    "H_mean": 1.2267981332236062,
+    "H_lo": 1.2267981332236062,
+    "H_hi": 1.2267981332236062,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/big/big_deep100m_sequential_R5_closure.json",
+   "operator": "closure",
+   "dataset": "deep100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "deep100m | all vectors | flat | flat",
+   "0.9": {
+    "H_own": 1.6100031519553195,
+    "H_mean": 1.6115886694553931,
+    "H_lo": 1.6100031519553195,
+    "H_hi": 1.6131773128422875,
+    "n_builds": 2,
+    "n_independent": 1,
+    "rel_change": 0.000984791550344477
+   },
+   "0.95": {
+    "H_own": 1.3350077772606226,
+    "H_mean": 1.3358946713789406,
+    "H_lo": 1.3350077772606226,
+    "H_hi": 1.3367827446725298,
+    "n_builds": 2,
+    "n_independent": 1,
+    "rel_change": 0.0006643362933345109
+   }
+  },
+  {
+   "file": "cluster/big/big_deep100m_sequential_R5_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "dataset": "deep100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "deep100m | sequential R5 order s11 merge 2 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 0.958139029321093,
+    "H_mean": 0.958139029321093,
+    "H_lo": 0.958139029321093,
+    "H_hi": 0.958139029321093,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 0.9513183775322447,
+    "H_mean": 0.9513183775322447,
+    "H_lo": 0.9513183775322447,
+    "H_hi": 0.9513183775322447,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/big/big_deep100m_sequential_R5_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "dataset": "deep100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "deep100m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 0.9435485410316845,
+    "H_mean": 0.933595969788338,
+    "H_lo": 0.9238511668906779,
+    "H_hi": 0.9435485410316845,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.010548022502863796
+   },
+   "0.95": {
+    "H_own": 0.9679246166210674,
+    "H_mean": 0.9656164066067446,
+    "H_lo": 0.9633191791799492,
+    "H_hi": 0.9679246166210674,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.002384700187066824
+   }
+  },
+  {
+   "file": "cluster/big/big_deep100m_sequential_R5_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "dataset": "deep100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "deep100m | sequential R5 order s11 merge 2 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.7485401826224076,
+    "H_mean": 1.7485401826224076,
+    "H_lo": 1.7485401826224076,
+    "H_hi": 1.7485401826224076,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 1.612662636702893,
+    "H_mean": 1.612662636702893,
+    "H_lo": 1.612662636702893,
+    "H_hi": 1.612662636702893,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/big/big_deep100m_sequential_R5_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "dataset": "deep100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "deep100m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 2.5618559479829868,
+    "H_mean": 2.534833433794567,
+    "H_lo": 2.508375037453881,
+    "H_hi": 2.5618559479829868,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.010548022502863796
+   },
+   "0.95": {
+    "H_own": 2.3165517021527515,
+    "H_mean": 2.311027420875278,
+    "H_lo": 2.3055294244255626,
+    "H_hi": 2.3165517021527515,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.002384700187066824
+   }
+  },
+  {
+   "file": "cluster/big/big_deep100m_sequential_R5_insert.json",
+   "operator": "insert",
+   "dataset": "deep100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "deep100m | sequential R5 order s11 merge 2 | flat | flat",
+   "0.9": {
+    "H_own": 0.953435398693948,
+    "H_mean": 0.953435398693948,
+    "H_lo": 0.953435398693948,
+    "H_hi": 0.953435398693948,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 0.9966185815341941,
+    "H_mean": 0.9966185815341941,
+    "H_lo": 0.9966185815341941,
+    "H_hi": 0.9966185815341941,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/big/big_deep100m_sequential_R5_insert.json",
+   "operator": "insert",
+   "dataset": "deep100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "deep100m | all vectors | flat | flat",
+   "0.9": {
+    "H_own": 0.9894469999092725,
+    "H_mean": 0.9904213989542969,
+    "H_lo": 0.9894469999092725,
+    "H_hi": 0.991397719051049,
+    "n_builds": 2,
+    "n_independent": 1,
+    "rel_change": 0.000984791550344477
+   },
+   "0.95": {
+    "H_own": 0.9502429895455627,
+    "H_mean": 0.9508742704510046,
+    "H_lo": 0.9502429895455627,
+    "H_hi": 0.9515063906796728,
+    "n_builds": 2,
+    "n_independent": 1,
+    "rel_change": 0.0006643362933345109
+   }
+  },
+  {
+   "file": "cluster/big/big_deep100m_tiered_R5_closure.json",
+   "operator": "closure",
+   "dataset": "deep100m",
+   "schedule": "tiered",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "deep100m | tiered R5 order s11 merge 2 | flat | flat",
+   "0.9": {
+    "H_own": 1.2652270512211972,
+    "H_mean": 1.2652270512211972,
+    "H_lo": 1.2652270512211972,
+    "H_hi": 1.2652270512211972,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 1.164805656359795,
+    "H_mean": 1.164805656359795,
+    "H_lo": 1.164805656359795,
+    "H_hi": 1.164805656359795,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/big/big_deep100m_tiered_R5_closure.json",
+   "operator": "closure",
+   "dataset": "deep100m",
+   "schedule": "tiered",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "deep100m | all vectors | flat | flat",
+   "0.9": {
+    "H_own": 1.6874103773186522,
+    "H_mean": 1.6857486298371054,
+    "H_lo": 1.6840901520853133,
+    "H_hi": 1.6874103773186522,
+    "n_builds": 2,
+    "n_independent": 1,
+    "rel_change": -0.000984791550344366
+   },
+   "0.95": {
+    "H_own": 1.4407336206521792,
+    "H_mean": 1.4397764890189528,
+    "H_lo": 1.438820628256004,
+    "H_hi": 1.4407336206521792,
+    "n_builds": 2,
+    "n_independent": 1,
+    "rel_change": -0.0006643362933345109
+   }
+  },
+  {
+   "file": "cluster/big/big_deep100m_tiered_R5_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "dataset": "deep100m",
+   "schedule": "tiered",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "deep100m | tiered R5 order s11 merge 2 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.0166818921070895,
+    "H_mean": 1.0166818921070895,
+    "H_lo": 1.0166818921070895,
+    "H_hi": 1.0166818921070895,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 0.9539363838231383,
+    "H_mean": 0.9539363838231383,
+    "H_lo": 0.9539363838231383,
+    "H_hi": 0.9539363838231383,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/big/big_deep100m_tiered_R5_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "dataset": "deep100m",
+   "schedule": "tiered",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "deep100m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 0.9464475621438313,
+    "H_mean": 0.9564307123271052,
+    "H_lo": 0.9464475621438313,
+    "H_hi": 0.9666267126439427,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.010548022502864018
+   },
+   "0.95": {
+    "H_own": 0.9687258372783115,
+    "H_mean": 0.9710359579636855,
+    "H_lo": 0.9687258372783115,
+    "H_hi": 0.9733571228766923,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.002384700187066713
+   }
+  },
+  {
+   "file": "cluster/big/big_deep100m_tiered_R5_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "dataset": "deep100m",
+   "schedule": "tiered",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "deep100m | tiered R5 order s11 merge 2 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.459289987687392,
+    "H_mean": 1.459289987687392,
+    "H_lo": 1.459289987687392,
+    "H_hi": 1.459289987687392,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 1.352626793564728,
+    "H_mean": 1.352626793564728,
+    "H_lo": 1.352626793564728,
+    "H_hi": 1.352626793564728,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/big/big_deep100m_tiered_R5_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "dataset": "deep100m",
+   "schedule": "tiered",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "deep100m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 2.5783465632227394,
+    "H_mean": 2.6055430207917945,
+    "H_lo": 2.5783465632227394,
+    "H_hi": 2.6333193323668262,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.010548022502863796
+   },
+   "0.95": {
+    "H_own": 2.29642589927007,
+    "H_mean": 2.3019021865416445,
+    "H_lo": 2.29642589927007,
+    "H_hi": 2.3074046548537126,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.002384700187066713
+   }
+  },
+  {
+   "file": "cluster/big/big_deep100m_tiered_R5_insert.json",
+   "operator": "insert",
+   "dataset": "deep100m",
+   "schedule": "tiered",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "deep100m | tiered R5 order s11 merge 2 | flat | flat",
+   "0.9": {
+    "H_own": 1.021200991510499,
+    "H_mean": 1.021200991510499,
+    "H_lo": 1.021200991510499,
+    "H_hi": 1.021200991510499,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 1.0260496847849077,
+    "H_mean": 1.0260496847849077,
+    "H_lo": 1.0260496847849077,
+    "H_hi": 1.0260496847849077,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/big/big_deep100m_tiered_R5_insert.json",
+   "operator": "insert",
+   "dataset": "deep100m",
+   "schedule": "tiered",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "deep100m | all vectors | flat | flat",
+   "0.9": {
+    "H_own": 0.9862058213103042,
+    "H_mean": 0.9852346141505774,
+    "H_lo": 0.9842653179821316,
+    "H_hi": 0.9862058213103042,
+    "n_builds": 2,
+    "n_independent": 1,
+    "rel_change": -0.000984791550344366
+   },
+   "0.95": {
+    "H_own": 0.9001828722252543,
+    "H_mean": 0.899584848072597,
+    "H_lo": 0.8989876179707207,
+    "H_hi": 0.9001828722252543,
+    "n_builds": 2,
+    "n_independent": 1,
+    "rel_change": -0.0006643362933345109
+   }
+  },
+  {
+   "file": "cluster/big_bigann100m_sequential_R5_lucene_rule.json",
+   "operator": "lucene_rule_b48",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 1,
+   "reference_pool": "bigann100m | sequential R5 order s11 merge 1 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 1.0682647552339262,
+    "H_mean": 1.0676039522386147,
+    "H_lo": 1.0669439662517382,
+    "H_hi": 1.0682647552339262,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.0006185760524943795
+   },
+   "0.95": {
+    "H_own": 1.0634555868392295,
+    "H_mean": 1.0823459986226107,
+    "H_lo": 1.0634555868392295,
+    "H_hi": 1.1019196567287053,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.017763235265448873
+   }
+  },
+  {
+   "file": "cluster/big_bigann100m_sequential_R5_lucene_rule.json",
+   "operator": "lucene_rule_b48",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s11 merge 2 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 1.05933212822122,
+    "H_mean": 1.0607434747521,
+    "H_lo": 1.05933212822122,
+    "H_hi": 1.0621585869695318,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.0013322984296246787
+   },
+   "0.95": {
+    "H_own": 1.0699560598490372,
+    "H_mean": 1.0526709424162264,
+    "H_lo": 1.0359354275755708,
+    "H_hi": 1.0699560598490372,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.01615497877104377
+   }
+  },
+  {
+   "file": "cluster/big_bigann100m_sequential_R5_lucene_rule.json",
+   "operator": "lucene_rule_b48",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 3,
+   "reference_pool": "bigann100m | sequential R5 order s11 merge 3 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 1.0705854494770546,
+    "H_mean": 1.0666664848949872,
+    "H_lo": 1.062776107042196,
+    "H_hi": 1.0705854494770546,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.0036605808382522698
+   },
+   "0.95": {
+    "H_own": 1.0999844206288343,
+    "H_mean": 1.109398537122429,
+    "H_lo": 1.0999844206288343,
+    "H_hi": 1.1189751843378288,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.00855840893474924
+   }
+  },
+  {
+   "file": "cluster/big_bigann100m_sequential_R5_lucene_rule.json",
+   "operator": "lucene_rule_b48",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 4,
+   "reference_pool": "bigann100m | sequential R5 order s11 merge 4 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 1.08260820057103,
+    "H_mean": 1.0778958884536227,
+    "H_lo": 1.073224421487636,
+    "H_hi": 1.08260820057103,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.004352740090941221
+   },
+   "0.95": {
+    "H_own": 1.1678267661013468,
+    "H_mean": 1.1759380799795762,
+    "H_lo": 1.1678267661013468,
+    "H_hi": 1.1841628586093618,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.006945648202008714
+   }
+  },
+  {
+   "file": "cluster/big_bigann100m_sequential_R5_lucene_rule.json",
+   "operator": "lucene_rule_b48",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 1.0753174516803998,
+    "H_mean": 1.080787360115775,
+    "H_lo": 1.0652198052976332,
+    "H_hi": 1.0947173758459956,
+    "n_builds": 8,
+    "n_independent": 8,
+    "rel_change": 0.005086784769304353
+   },
+   "0.95": {
+    "H_own": 1.1858374486118326,
+    "H_mean": 1.156905663624856,
+    "H_lo": 1.1168837603933128,
+    "H_hi": 1.2002906508742586,
+    "n_builds": 8,
+    "n_independent": 8,
+    "rel_change": -0.02439776633875479
+   }
+  },
+  {
+   "file": "cluster/big_bigann100m_sequential_R5_lucene_rule_b96.json",
+   "operator": "lucene_rule_b96",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 1,
+   "reference_pool": "bigann100m | sequential R5 order s11 merge 1 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 1.0177311960023907,
+    "H_mean": 1.018360740148114,
+    "H_lo": 1.0177311960023907,
+    "H_hi": 1.0189910636177737,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.0006185760524941575
+   },
+   "0.95": {
+    "H_own": 1.0078954129441542,
+    "H_mean": 0.9899919296010605,
+    "H_lo": 0.9727133927596185,
+    "H_hi": 1.0078954129441542,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.017763235265448762
+   }
+  },
+  {
+   "file": "cluster/big_bigann100m_sequential_R5_lucene_rule_b96.json",
+   "operator": "lucene_rule_b96",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s11 merge 2 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 0.9890029430540317,
+    "H_mean": 0.9876852959861065,
+    "H_lo": 0.9863711552449468,
+    "H_hi": 0.9890029430540317,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.0013322984296247897
+   },
+   "0.95": {
+    "H_own": 0.9569015360653692,
+    "H_mean": 0.9723602600664845,
+    "H_lo": 0.9569015360653692,
+    "H_hi": 0.988326656216519,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.01615497877104377
+   }
+  },
+  {
+   "file": "cluster/big_bigann100m_sequential_R5_lucene_rule_b96.json",
+   "operator": "lucene_rule_b96",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 3,
+   "reference_pool": "bigann100m | sequential R5 order s11 merge 3 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 0.9382904066185728,
+    "H_mean": 0.9417250945017569,
+    "H_lo": 0.9382904066185728,
+    "H_hi": 0.9451850206770505,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.003660580838252603
+   },
+   "0.95": {
+    "H_own": 0.9692849520634463,
+    "H_mean": 0.9609894150693885,
+    "H_lo": 0.9528346663475803,
+    "H_hi": 0.9692849520634463,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.00855840893474924
+   }
+  },
+  {
+   "file": "cluster/big_bigann100m_sequential_R5_lucene_rule_b96.json",
+   "operator": "lucene_rule_b96",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 4,
+   "reference_pool": "bigann100m | sequential R5 order s11 merge 4 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 0.9662396643576683,
+    "H_mean": 0.9704454544821757,
+    "H_lo": 0.9662396643576683,
+    "H_hi": 0.9746880180946966,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.004352740090941332
+   },
+   "0.95": {
+    "H_own": 0.9960043411331716,
+    "H_mean": 0.9890864453719872,
+    "H_lo": 0.982263985288669,
+    "H_hi": 0.9960043411331716,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.006945648202008603
+   }
+  },
+  {
+   "file": "cluster/big_bigann100m_sequential_R5_lucene_rule_b96.json",
+   "operator": "lucene_rule_b96",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 0.9719362018153516,
+    "H_mean": 0.9595685470408982,
+    "H_lo": 0.9457470160820021,
+    "H_hi": 0.9719362018153516,
+    "n_builds": 8,
+    "n_independent": 8,
+    "rel_change": -0.012724759867317914
+   },
+   "0.95": {
+    "H_own": 1.0155900819104664,
+    "H_mean": 1.006545641173801,
+    "H_lo": 0.9717252806934392,
+    "H_hi": 1.0442919943824471,
+    "n_builds": 8,
+    "n_independent": 8,
+    "rel_change": -0.008905601677058117
+   }
+  },
+  {
+   "file": "cluster/e3/f2ext/f2ext_bigann100m_sequential_R5_lam20_hm_merge.json",
+   "operator": "hm_merge",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s11 merge 2 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.0896865336180492,
+    "H_mean": 1.0879146997926044,
+    "H_lo": 1.0829256505185245,
+    "H_hi": 1.0911674774005204,
+    "n_builds": 3,
+    "n_independent": 3,
+    "rel_change": -0.0016260032319220796
+   },
+   "0.95": {
+    "H_own": 1.1238173415140276,
+    "H_mean": 1.120786140124032,
+    "H_lo": 1.1083313931256025,
+    "H_hi": 1.1304402680800818,
+    "n_builds": 3,
+    "n_independent": 3,
+    "rel_change": -0.002697236711004858
+   }
+  },
+  {
+   "file": "cluster/e3/f2ext/f2ext_bigann100m_sequential_R5_lam20_hm_merge.json",
+   "operator": "hm_merge",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.1723237558962147,
+    "H_mean": 1.1703069283330132,
+    "H_lo": 1.1520965355186334,
+    "H_hi": 1.1977439573136897,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": -0.0017203673925891838
+   },
+   "0.95": {
+    "H_own": 1.1097656742038728,
+    "H_mean": 1.1453360944749027,
+    "H_lo": 1.1097656742038728,
+    "H_hi": 1.2176456441248977,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": 0.03205219002340054
+   }
+  },
+  {
+   "file": "cluster/e3/f2ext/f2ext_bigann100m_sequential_R5_lam8_hm_merge.json",
+   "operator": "hm_merge",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s11 merge 2 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.256439116807921,
+    "H_mean": 1.2543961427432782,
+    "H_lo": 1.248643629088894,
+    "H_hi": 1.2581466864994655,
+    "n_builds": 3,
+    "n_independent": 3,
+    "rel_change": -0.0016260032319219686
+   },
+   "0.95": {
+    "H_own": 1.3246034119329846,
+    "H_mean": 1.3210306429827965,
+    "H_lo": 1.3063506769781288,
+    "H_hi": 1.3324096192251396,
+    "n_builds": 3,
+    "n_independent": 3,
+    "rel_change": -0.002697236711004969
+   }
+  },
+  {
+   "file": "cluster/e3/f2ext/f2ext_bigann100m_sequential_R5_lam8_hm_merge.json",
+   "operator": "hm_merge",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.5070276342933475,
+    "H_mean": 1.5044349930915784,
+    "H_lo": 1.4810254485314007,
+    "H_hi": 1.539705421306331,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": -0.0017203673925891838
+   },
+   "0.95": {
+    "H_own": 1.430621575213643,
+    "H_mean": 1.4764761297939673,
+    "H_lo": 1.430621575213643,
+    "H_hi": 1.5696918457129847,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": 0.03205219002340054
+   }
+  },
+  {
+   "file": "cluster/e3/f2ext/f2ext_bigann100m_sequential_R5_lsize_hm_merge.json",
+   "operator": "hm_merge",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s11 merge 2 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.4494170415853074,
+    "H_mean": 1.447060284791287,
+    "H_lo": 1.4404242359680068,
+    "H_hi": 1.4513868788639388,
+    "n_builds": 3,
+    "n_independent": 3,
+    "rel_change": -0.0016260032319218576
+   },
+   "0.95": {
+    "H_own": 1.4914290749490888,
+    "H_mean": 1.487406337696276,
+    "H_lo": 1.4708775201487843,
+    "H_hi": 1.5002184260980564,
+    "n_builds": 3,
+    "n_independent": 3,
+    "rel_change": -0.002697236711004858
+   }
+  },
+  {
+   "file": "cluster/e3/f2ext/f2ext_bigann100m_sequential_R5_lsize_hm_merge.json",
+   "operator": "hm_merge",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.5987741516400993,
+    "H_mean": 1.5960236727215031,
+    "H_lo": 1.5711889756709554,
+    "H_hi": 1.6334413335950317,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": -0.0017203673925891838
+   },
+   "0.95": {
+    "H_own": 1.4722891264332265,
+    "H_mean": 1.5194792172830505,
+    "H_lo": 1.4722891264332265,
+    "H_hi": 1.6154098863978112,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": 0.03205219002340032
+   }
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann100m_sequential_R5_hm_es.json",
+   "operator": "hm_es",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s11 merge 2 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.4130043121076334,
+    "H_mean": 1.4087921367252974,
+    "H_lo": 1.4023315811427697,
+    "H_hi": 1.4130043121076334,
+    "n_builds": 3,
+    "n_independent": 3,
+    "rel_change": -0.0029810067430390275
+   },
+   "0.95": {
+    "H_own": 1.4550211142549352,
+    "H_mean": 1.442595017615943,
+    "H_lo": 1.426564166303298,
+    "H_hi": 1.4550211142549352,
+    "n_builds": 3,
+    "n_independent": 3,
+    "rel_change": -0.008540148673619186
+   }
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann100m_sequential_R5_hm_es.json",
+   "operator": "hm_es",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.620091570278803,
+    "H_mean": 1.6315552333956564,
+    "H_lo": 1.6061676526002384,
+    "H_hi": 1.6698059069057365,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": 0.00707593529104078
+   },
+   "0.95": {
+    "H_own": 1.727674340383784,
+    "H_mean": 1.7095640897579523,
+    "H_lo": 1.6564705799608739,
+    "H_hi": 1.8174955607248875,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": -0.010482444638153732
+   }
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann100m_sequential_R5_hm_merge.json",
+   "operator": "hm_merge",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s11 merge 2 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.436207397929507,
+    "H_mean": 1.4319260539918763,
+    "H_lo": 1.4253594089768156,
+    "H_hi": 1.436207397929507,
+    "n_builds": 3,
+    "n_independent": 3,
+    "rel_change": -0.0029810067430391385
+   },
+   "0.95": {
+    "H_own": 1.4450518208226573,
+    "H_mean": 1.4327108634317476,
+    "H_lo": 1.4167898498796268,
+    "H_hi": 1.4450518208226573,
+    "n_builds": 3,
+    "n_independent": 3,
+    "rel_change": -0.008540148673619186
+   }
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann100m_sequential_R5_hm_merge.json",
+   "operator": "hm_merge",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.7953126543351434,
+    "H_mean": 1.8080161705044056,
+    "H_lo": 1.779882794650147,
+    "H_hi": 1.8504038475032256,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": 0.00707593529104078
+   },
+   "0.95": {
+    "H_own": 1.8068204740984168,
+    "H_mean": 1.7878805785075973,
+    "H_lo": 1.732354812857923,
+    "H_hi": 1.9007564758826188,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": -0.010482444638153843
+   }
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann10m_sequential_R5_fgim_mgraph.json",
+   "operator": "fgim_mgraph",
+   "dataset": "bigann10m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "bigann10m | sequential R5 order s11 merge 2 | fgim_mgraph | own",
+   "0.9": {
+    "H_own": 0.911101408407449,
+    "H_mean": 0.911101408407449,
+    "H_lo": 0.911101408407449,
+    "H_hi": 0.911101408407449,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 0.8246722083090295,
+    "H_mean": 0.8246722083090295,
+    "H_lo": 0.8246722083090295,
+    "H_hi": 0.8246722083090295,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann10m_sequential_R5_fgim_mgraph.json",
+   "operator": "fgim_mgraph",
+   "dataset": "bigann10m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "bigann10m | all vectors | fgim_mgraph | own",
+   "0.9": {
+    "H_own": 0.8901490800023822,
+    "H_mean": 0.8901490800023822,
+    "H_lo": 0.8901490800023822,
+    "H_hi": 0.8901490800023822,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 0.7919091090162206,
+    "H_mean": 0.7919091090162206,
+    "H_lo": 0.7919091090162206,
+    "H_hi": 0.7919091090162206,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann10m_sequential_R5_hm_es.json",
+   "operator": "hm_es",
+   "dataset": "bigann10m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "bigann10m | sequential R5 order s11 merge 2 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.2595791845695614,
+    "H_mean": 1.2595791845695614,
+    "H_lo": 1.2595791845695614,
+    "H_hi": 1.2595791845695614,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 1.3335260360175665,
+    "H_mean": 1.3335260360175665,
+    "H_lo": 1.3335260360175665,
+    "H_hi": 1.3335260360175665,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann10m_sequential_R5_hm_es.json",
+   "operator": "hm_es",
+   "dataset": "bigann10m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "bigann10m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.5645863838268153,
+    "H_mean": 1.5645863838268153,
+    "H_lo": 1.5645863838268153,
+    "H_hi": 1.5645863838268153,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 1.5707733453896484,
+    "H_mean": 1.5707733453896484,
+    "H_lo": 1.5707733453896484,
+    "H_hi": 1.5707733453896484,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann10m_sequential_R5_hm_merge.json",
+   "operator": "hm_merge",
+   "dataset": "bigann10m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "bigann10m | sequential R5 order s11 merge 2 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.3328558151130483,
+    "H_mean": 1.3328558151130483,
+    "H_lo": 1.3328558151130483,
+    "H_hi": 1.3328558151130483,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 1.4024713638840967,
+    "H_mean": 1.4024713638840967,
+    "H_lo": 1.4024713638840967,
+    "H_hi": 1.4024713638840967,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann10m_sequential_R5_hm_merge.json",
+   "operator": "hm_merge",
+   "dataset": "bigann10m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "bigann10m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.8287960628823345,
+    "H_mean": 1.8287960628823345,
+    "H_lo": 1.8287960628823345,
+    "H_hi": 1.8287960628823345,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 1.771357393097126,
+    "H_mean": 1.771357393097126,
+    "H_lo": 1.771357393097126,
+    "H_hi": 1.771357393097126,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann10m_sequential_R5_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "dataset": "bigann10m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "bigann10m | sequential R5 order s11 merge 2 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 0.9752257036304098,
+    "H_mean": 0.9752257036304098,
+    "H_lo": 0.9752257036304098,
+    "H_hi": 0.9752257036304098,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 1.002370832036132,
+    "H_mean": 1.002370832036132,
+    "H_lo": 1.002370832036132,
+    "H_hi": 1.002370832036132,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann10m_sequential_R5_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "dataset": "bigann10m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "bigann10m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 0.9924973146056523,
+    "H_mean": 0.9924973146056523,
+    "H_lo": 0.9924973146056523,
+    "H_hi": 0.9924973146056523,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 0.9884313848182292,
+    "H_mean": 0.9884313848182292,
+    "H_lo": 0.9884313848182292,
+    "H_hi": 0.9884313848182292,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann10m_sequential_R5_paperM32efc64_hm_merge.json",
+   "operator": "hm_merge",
+   "dataset": "bigann10m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "bigann10m | sequential R5 order s11 merge 2 | hnswlib M32 efc64 | dataset",
+   "0.9": {
+    "H_own": 1.38412118548913,
+    "H_mean": 1.38412118548913,
+    "H_lo": 1.38412118548913,
+    "H_hi": 1.38412118548913,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 1.4275551386030876,
+    "H_mean": 1.4275551386030876,
+    "H_lo": 1.4275551386030876,
+    "H_hi": 1.4275551386030876,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann10m_sequential_R5_paperM32efc64_hm_merge.json",
+   "operator": "hm_merge",
+   "dataset": "bigann10m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "bigann10m | all vectors | hnswlib M32 efc64 | dataset",
+   "0.9": {
+    "H_own": 1.8101031823608476,
+    "H_mean": 1.8101031823608476,
+    "H_lo": 1.8101031823608476,
+    "H_hi": 1.8101031823608476,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 1.8021030884081302,
+    "H_mean": 1.8021030884081302,
+    "H_lo": 1.8021030884081302,
+    "H_hi": 1.8021030884081302,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/msmarco100m/big_msmarco100m_sequential_R5_closure.json",
+   "operator": "closure",
+   "dataset": "msmarco100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "msmarco100m | sequential R5 order s11 merge 2 | flat | flat",
+   "0.9": {
+    "H_own": 1.1513376583268875,
+    "H_mean": 1.1587904261078277,
+    "H_lo": 1.1513376583268875,
+    "H_hi": 1.1663403081142567,
+    "n_builds": 2,
+    "n_independent": 1,
+    "rel_change": 0.0064731382032361395
+   },
+   "0.95": {
+    "H_own": 1.1234509463360476,
+    "H_mean": 1.1483240988699261,
+    "H_lo": 1.1234509463360476,
+    "H_hi": 1.1743235689399205,
+    "n_builds": 2,
+    "n_independent": 1,
+    "rel_change": 0.022139954232090142
+   }
+  },
+  {
+   "file": "cluster/msmarco100m/big_msmarco100m_sequential_R5_closure.json",
+   "operator": "closure",
+   "dataset": "msmarco100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "msmarco100m | all vectors | flat | flat",
+   "0.9": {
+    "H_own": 1.475330594709045,
+    "H_mean": 1.4493085153303407,
+    "H_lo": 1.4241884873175528,
+    "H_hi": 1.475330594709045,
+    "n_builds": 2,
+    "n_independent": 1,
+    "rel_change": -0.017638134443918374
+   },
+   "0.95": {
+    "H_own": 1.7039233551849549,
+    "H_mean": 1.555431950592782,
+    "H_lo": 1.430746982568205,
+    "H_hi": 1.7039233551849549,
+    "n_builds": 2,
+    "n_independent": 1,
+    "rel_change": -0.08714676287540801
+   }
+  },
+  {
+   "file": "cluster/msmarco100m/big_msmarco100m_sequential_R5_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "dataset": "msmarco100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "msmarco100m | sequential R5 order s11 merge 2 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 0.8946037153621562,
+    "H_mean": 0.9715136909191552,
+    "H_lo": 0.9621274679993279,
+    "H_hi": 0.9810848563533445,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.085970999489829
+   },
+   "0.95": {
+    "H_own": 0.8990423805410567,
+    "H_mean": 0.8895367444519664,
+    "H_lo": 0.8643473673671952,
+    "H_hi": 0.9162383629150392,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.010573067849559692
+   }
+  },
+  {
+   "file": "cluster/msmarco100m/big_msmarco100m_sequential_R5_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "dataset": "msmarco100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "msmarco100m | all vectors | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 0.928951885486629,
+    "H_mean": 0.9400838279425281,
+    "H_lo": 0.9150441685408496,
+    "H_hi": 0.9665324342349557,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.011983335875428658
+   },
+   "0.95": {
+    "H_own": 0.9337492486859528,
+    "H_mean": 0.7753547675999326,
+    "H_lo": 0.6874866308221494,
+    "H_hi": 0.8889753104075003,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.16963278022330475
+   }
+  },
+  {
+   "file": "cluster/msmarco100m/big_msmarco100m_sequential_R5_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "dataset": "msmarco100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "msmarco100m | sequential R5 order s11 merge 2 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 2.4540847796506364,
+    "H_mean": 2.7966839188847064,
+    "H_lo": 2.7696639201504505,
+    "H_hi": 2.8242363092472735,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.1396036282344093
+   },
+   "0.95": {
+    "H_own": 2.4290504587253943,
+    "H_mean": 2.6269951273832355,
+    "H_lo": 2.552605428164817,
+    "H_hi": 2.705850803703784,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.0814905544455875
+   }
+  },
+  {
+   "file": "cluster/msmarco100m/big_msmarco100m_sequential_R5_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "dataset": "msmarco100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "msmarco100m | all vectors | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 5.0126515897501065,
+    "H_mean": 5.312100112835258,
+    "H_lo": 5.170609350437902,
+    "H_hi": 5.461552364107183,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.05973854709899751
+   },
+   "0.95": {
+    "H_own": 5.3329013675172305,
+    "H_mean": 4.392653475505211,
+    "H_lo": 3.8948500279326135,
+    "H_hi": 5.0363532283259405,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.17631075979373645
+   }
+  },
+  {
+   "file": "cluster/msmarco100m/big_msmarco100m_sequential_R5_insert.json",
+   "operator": "insert",
+   "dataset": "msmarco100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "msmarco100m | sequential R5 order s11 merge 2 | flat | flat",
+   "0.9": {
+    "H_own": 1.0145201800179156,
+    "H_mean": 1.0079530506826873,
+    "H_lo": 1.0014703944132013,
+    "H_hi": 1.0145201800179156,
+    "n_builds": 2,
+    "n_independent": 1,
+    "rel_change": -0.006473138203236473
+   },
+   "0.95": {
+    "H_own": 0.9703914382497651,
+    "H_mean": 0.9489070162197033,
+    "H_lo": 0.9283533162859239,
+    "H_hi": 0.9703914382497651,
+    "n_builds": 2,
+    "n_independent": 1,
+    "rel_change": -0.02213995423209003
+   }
+  },
+  {
+   "file": "cluster/msmarco100m/big_msmarco100m_sequential_R5_insert.json",
+   "operator": "insert",
+   "dataset": "msmarco100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "msmarco100m | all vectors | flat | flat",
+   "0.9": {
+    "H_own": 1.1352689760802643,
+    "H_mean": 1.1552930029103778,
+    "H_lo": 1.1352689760802643,
+    "H_hi": 1.1760360854972782,
+    "n_builds": 2,
+    "n_independent": 1,
+    "rel_change": 0.017638134443918485
+   },
+   "0.95": {
+    "H_own": 0.9289720996051655,
+    "H_mean": 1.0099290108873267,
+    "H_lo": 0.9289720996051655,
+    "H_hi": 1.1063432431575912,
+    "n_builds": 2,
+    "n_independent": 1,
+    "rel_change": 0.0871467628754079
+   }
+  },
+  {
+   "file": "cluster/pc64_bigann100m_sequential_R5_closure.json",
+   "operator": "closure_partitioned",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 11,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | flat | flat",
+   "0.9": {
+    "H_own": 1.7293191012668436,
+    "H_mean": 1.7079430539889746,
+    "H_lo": 1.6791883513110948,
+    "H_hi": 1.7313839338009083,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": -0.01236096175784418
+   },
+   "0.95": {
+    "H_own": 1.6473495426570253,
+    "H_mean": 1.6292610439511537,
+    "H_lo": 1.581260955142749,
+    "H_hi": 1.6603598694908657,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": -0.010980364663043196
+   }
+  },
+  {
+   "file": "cluster/pc_bigann100m_sequential_R2_closure.json",
+   "operator": "closure_partitioned",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 2,
+   "order_seed": 11,
+   "round": 2,
+   "reference_pool": "bigann100m | all vectors | flat | flat",
+   "0.9": {
+    "H_own": 1.3797477450600262,
+    "H_mean": 1.3630202255876118,
+    "H_lo": 1.3400725978905577,
+    "H_hi": 1.3817271685472219,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": -0.012123607037811568
+   },
+   "0.95": {
+    "H_own": 1.3342121052339944,
+    "H_mean": 1.321972335572047,
+    "H_lo": 1.2830253603495703,
+    "H_hi": 1.3472057302971672,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": -0.009173781000735848
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s12.json",
+   "operator": "lucene_rule_b48",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 12,
+   "round": 1,
+   "reference_pool": "bigann100m | sequential R5 order s12 merge 1 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 1.0172843507119795,
+    "H_mean": 1.0240893714093504,
+    "H_lo": 1.0172843507119795,
+    "H_hi": 1.0309860482253892,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.0066893987827574275
+   },
+   "0.95": {
+    "H_own": 1.0648952392660653,
+    "H_mean": 1.0758585328379913,
+    "H_lo": 1.0648952392660653,
+    "H_hi": 1.0870499128749596,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.01029518507330529
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s12.json",
+   "operator": "lucene_rule_b48",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 12,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s12 merge 2 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 0.9967522754068038,
+    "H_mean": 1.0020501091942817,
+    "H_lo": 0.9967522754068038,
+    "H_hi": 1.0074045608991575,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.005315095754675703
+   },
+   "0.95": {
+    "H_own": 0.9698505378700002,
+    "H_mean": 0.9757901428313591,
+    "H_lo": 0.9698505378700002,
+    "H_hi": 0.9818029473091725,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.006124247736567279
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s12.json",
+   "operator": "lucene_rule_b48",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 12,
+   "round": 3,
+   "reference_pool": "bigann100m | sequential R5 order s12 merge 3 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 1.1243565821030346,
+    "H_mean": 1.1252322370666032,
+    "H_lo": 1.1243565821030346,
+    "H_hi": 1.1261092570228415,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.0007788053874606682
+   },
+   "0.95": {
+    "H_own": 1.1343537135715123,
+    "H_mean": 1.1382779562019083,
+    "H_lo": 1.1343537135715123,
+    "H_hi": 1.1422294445484111,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.003459452359035886
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s12.json",
+   "operator": "lucene_rule_b48",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 12,
+   "round": 4,
+   "reference_pool": "bigann100m | sequential R5 order s12 merge 4 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 1.057014536564198,
+    "H_mean": 1.0447719187182802,
+    "H_lo": 1.0328096481977984,
+    "H_hi": 1.057014536564198,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.01158226062407075
+   },
+   "0.95": {
+    "H_own": 1.0251302093475996,
+    "H_mean": 1.032029562589782,
+    "H_lo": 1.0251302093475996,
+    "H_hi": 1.0390224134408317,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.006730221370193634
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s12.json",
+   "operator": "lucene_rule_b48",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 12,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 1.0853727987726265,
+    "H_mean": 1.0934705280572323,
+    "H_lo": 1.077720286135704,
+    "H_hi": 1.1075640141752956,
+    "n_builds": 8,
+    "n_independent": 8,
+    "rel_change": 0.007460781487948598
+   },
+   "0.95": {
+    "H_own": 1.0775410922450261,
+    "H_mean": 1.1161532082513108,
+    "H_lo": 1.0775410922450261,
+    "H_hi": 1.158009942322988,
+    "n_builds": 8,
+    "n_independent": 8,
+    "rel_change": 0.03583354387519222
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s13.json",
+   "operator": "lucene_rule_b48",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 13,
+   "round": 1,
+   "reference_pool": "bigann100m | sequential R5 order s13 merge 1 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 1.063454791692342,
+    "H_mean": 1.0635166637500177,
+    "H_lo": 1.063454791692342,
+    "H_hi": 1.063578543007575,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 5.81802425068112e-05
+   },
+   "0.95": {
+    "H_own": 1.1176002354491128,
+    "H_mean": 1.0952382697846559,
+    "H_lo": 1.0737536270838726,
+    "H_hi": 1.1176002354491128,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.02000891280724426
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s13.json",
+   "operator": "lucene_rule_b48",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 13,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s13 merge 2 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 1.101154684292009,
+    "H_mean": 1.1037885252178663,
+    "H_lo": 1.101154684292009,
+    "H_hi": 1.1064349960688902,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.002391890043632383
+   },
+   "0.95": {
+    "H_own": 1.1059637237263187,
+    "H_mean": 1.1152032070172422,
+    "H_lo": 1.1059637237263187,
+    "H_hi": 1.1245983685513117,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.008354237207521598
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s13.json",
+   "operator": "lucene_rule_b48",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 13,
+   "round": 3,
+   "reference_pool": "bigann100m | sequential R5 order s13 merge 3 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 1.14742920142585,
+    "H_mean": 1.1165080932218094,
+    "H_lo": 1.08720978754899,
+    "H_hi": 1.14742920142585,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.026948162174726398
+   },
+   "0.95": {
+    "H_own": 1.1185889554735846,
+    "H_mean": 1.1146502900355506,
+    "H_lo": 1.1107392641587068,
+    "H_hi": 1.1185889554735846,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.0035211016689919994
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s13.json",
+   "operator": "lucene_rule_b48",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 13,
+   "round": 4,
+   "reference_pool": "bigann100m | sequential R5 order s13 merge 4 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 1.1229888180863479,
+    "H_mean": 1.1220498277527498,
+    "H_lo": 1.121112406386197,
+    "H_hi": 1.1229888180863479,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.0008361528792407702
+   },
+   "0.95": {
+    "H_own": 1.1801013521589876,
+    "H_mean": 1.126878842122702,
+    "H_lo": 1.0782498304551587,
+    "H_hi": 1.1801013521589876,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.04509994835521147
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s13.json",
+   "operator": "lucene_rule_b48",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 13,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 1.12354535280614,
+    "H_mean": 1.1133353540831732,
+    "H_lo": 1.0972989811616685,
+    "H_hi": 1.1276848733019473,
+    "n_builds": 8,
+    "n_independent": 8,
+    "rel_change": -0.00908730448438655
+   },
+   "0.95": {
+    "H_own": 1.2152559064766553,
+    "H_mean": 1.1713299940579855,
+    "H_lo": 1.1308090966777182,
+    "H_hi": 1.2152559064766553,
+    "n_builds": 8,
+    "n_independent": 8,
+    "rel_change": -0.03614540129742916
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b96_s12.json",
+   "operator": "lucene_rule_b96",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 12,
+   "round": 1,
+   "reference_pool": "bigann100m | sequential R5 order s12 merge 1 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 1.0142853855662355,
+    "H_mean": 1.00750042614266,
+    "H_lo": 1.0008056381252086,
+    "H_hi": 1.0142853855662355,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.0066893987827574275
+   },
+   "0.95": {
+    "H_own": 0.9998462222009751,
+    "H_mean": 0.9895526202985707,
+    "H_lo": 0.9794688076502812,
+    "H_hi": 0.9998462222009751,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.010295185073305513
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b96_s12.json",
+   "operator": "lucene_rule_b96",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 12,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s12 merge 2 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 0.9580126943340037,
+    "H_mean": 0.9529207651294238,
+    "H_lo": 0.9478826779320169,
+    "H_hi": 0.9580126943340037,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.005315095754675481
+   },
+   "0.95": {
+    "H_own": 0.8899027967590027,
+    "H_mean": 0.8844528115701865,
+    "H_lo": 0.8790691741699898,
+    "H_hi": 0.8899027967590027,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.006124247736567279
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b96_s12.json",
+   "operator": "lucene_rule_b96",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 12,
+   "round": 3,
+   "reference_pool": "bigann100m | sequential R5 order s12 merge 3 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 1.0213553945232123,
+    "H_mean": 1.0205599574394462,
+    "H_lo": 1.0197657583728774,
+    "H_hi": 1.0213553945232123,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.0007788053874601131
+   },
+   "0.95": {
+    "H_own": 1.0007415877719916,
+    "H_mean": 0.9972795699253887,
+    "H_lo": 0.9938414228705318,
+    "H_hi": 1.0007415877719916,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.003459452359035664
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b96_s12.json",
+   "operator": "lucene_rule_b96",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 12,
+   "round": 4,
+   "reference_pool": "bigann100m | sequential R5 order s12 merge 4 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 0.9188144038225117,
+    "H_mean": 0.9294563517127343,
+    "H_lo": 0.9188144038225117,
+    "H_hi": 0.9403477038965102,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.011582260624070972
+   },
+   "0.95": {
+    "H_own": 0.9105321845207596,
+    "H_mean": 0.9044041013542488,
+    "H_lo": 0.8983579534578036,
+    "H_hi": 0.9105321845207596,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.006730221370193745
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b96_s12.json",
+   "operator": "lucene_rule_b96",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 12,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 0.9473097806568647,
+    "H_mean": 0.9610727884333653,
+    "H_lo": 0.9472295905294241,
+    "H_hi": 0.9734598310236208,
+    "n_builds": 8,
+    "n_independent": 8,
+    "rel_change": 0.014528518608725172
+   },
+   "0.95": {
+    "H_own": 0.9019492948255305,
+    "H_mean": 0.9231378575008737,
+    "H_lo": 0.8912028993068629,
+    "H_hi": 0.9577563449336598,
+    "n_builds": 8,
+    "n_independent": 8,
+    "rel_change": 0.023491966562756428
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b96_s13.json",
+   "operator": "lucene_rule_b96",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 13,
+   "round": 1,
+   "reference_pool": "bigann100m | sequential R5 order s13 merge 1 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 1.0021498629698447,
+    "H_mean": 1.002091557647789,
+    "H_lo": 1.002033259109774,
+    "H_hi": 1.0021498629698447,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -5.81802425068112e-05
+   },
+   "0.95": {
+    "H_own": 1.013808479747168,
+    "H_mean": 1.034093685221674,
+    "H_lo": 1.013808479747168,
+    "H_hi": 1.0552072347758779,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.02000891280724426
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b96_s13.json",
+   "operator": "lucene_rule_b96",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 13,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s13 merge 2 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 0.9992925509956896,
+    "H_mean": 0.9969023530922868,
+    "H_lo": 0.9945235620859754,
+    "H_hi": 0.9992925509956896,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.002391890043632605
+   },
+   "0.95": {
+    "H_own": 1.0113796750968875,
+    "H_mean": 1.0029303693842622,
+    "H_lo": 0.9946210690418875,
+    "H_hi": 1.0113796750968875,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.008354237207521487
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b96_s13.json",
+   "operator": "lucene_rule_b96",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 13,
+   "round": 3,
+   "reference_pool": "bigann100m | sequential R5 order s13 merge 3 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 0.9506661067995508,
+    "H_mean": 0.9762848112196005,
+    "H_lo": 0.9506661067995508,
+    "H_hi": 1.0033225089030737,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.026948162174726065
+   },
+   "0.95": {
+    "H_own": 0.9426091149933041,
+    "H_mean": 0.9459281375213139,
+    "H_lo": 0.9426091149933041,
+    "H_hi": 0.9492706158711828,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.0035211016689917773
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b96_s13.json",
+   "operator": "lucene_rule_b96",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 13,
+   "round": 4,
+   "reference_pool": "bigann100m | sequential R5 order s13 merge 4 | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 0.9979819007062246,
+    "H_mean": 0.9988163661459304,
+    "H_lo": 0.9979819007062246,
+    "H_hi": 0.9996522282348086,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.0008361528792408812
+   },
+   "0.95": {
+    "H_own": 0.8909689082697202,
+    "H_mean": 0.9311515600187839,
+    "H_lo": 0.8909689082697202,
+    "H_hi": 0.975129866644055,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.045099948355211694
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b96_s13.json",
+   "operator": "lucene_rule_b96",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 13,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | shuffled",
+   "0.9": {
+    "H_own": 0.9579412367306176,
+    "H_mean": 0.97194097898212,
+    "H_lo": 0.9579412367306176,
+    "H_hi": 0.9844680991407205,
+    "n_builds": 8,
+    "n_independent": 8,
+    "rel_change": 0.014614406097896326
+   },
+   "0.95": {
+    "H_own": 0.9350741193078101,
+    "H_mean": 0.9359126099299663,
+    "H_lo": 0.9035357229585285,
+    "H_hi": 0.971010161895563,
+    "n_builds": 8,
+    "n_independent": 8,
+    "rel_change": 0.0008967103300612234
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s12_closure.json",
+   "operator": "closure",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 12,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s12 merge 2 | flat | flat",
+   "0.9": {
+    "H_own": 1.4145181492167611,
+    "H_mean": 1.4145181492167611,
+    "H_lo": 1.4145181492167611,
+    "H_hi": 1.4145181492167611,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 1.3701094798185254,
+    "H_mean": 1.3701094798185254,
+    "H_lo": 1.3701094798185254,
+    "H_hi": 1.3701094798185254,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s12_closure.json",
+   "operator": "closure",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 12,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | flat | flat",
+   "0.9": {
+    "H_own": 1.7195519870129377,
+    "H_mean": 1.7117616328102971,
+    "H_lo": 1.6829426410459616,
+    "H_hi": 1.7352549211887776,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": -0.00453045575910338
+   },
+   "0.95": {
+    "H_own": 1.6321266840914412,
+    "H_mean": 1.6015566709636047,
+    "H_lo": 1.5543727879858869,
+    "H_hi": 1.6321266840914412,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": -0.018730171760444003
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s12_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 12,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s12 merge 2 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.01423627395943,
+    "H_mean": 1.017595696592261,
+    "H_lo": 1.01423627395943,
+    "H_hi": 1.0209774478013398,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.003312268274251684
+   },
+   "0.95": {
+    "H_own": 1.011725446600061,
+    "H_mean": 1.0161518157924274,
+    "H_lo": 1.011725446600061,
+    "H_hi": 1.0206170865278743,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.004375069548009813
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s12_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 12,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 0.9844181219465922,
+    "H_mean": 0.9955428254706918,
+    "H_lo": 0.9800518243696541,
+    "H_hi": 1.0188826320570297,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": 0.011300791072498484
+   },
+   "0.95": {
+    "H_own": 0.9455430717346878,
+    "H_mean": 0.9661672136812618,
+    "H_lo": 0.9361611970993009,
+    "H_hi": 1.0271651307511087,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": 0.02181195395862523
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s12_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 12,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s12 merge 2 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.791093126593014,
+    "H_mean": 1.797025707532458,
+    "H_lo": 1.791093126593014,
+    "H_hi": 1.802997719677895,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.003312268274251684
+   },
+   "0.95": {
+    "H_own": 1.7017489950639735,
+    "H_mean": 1.7091942652706344,
+    "H_lo": 1.7017489950639735,
+    "H_hi": 1.7167049689029994,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.0043750695480100354
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s12_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 12,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 2.6222197759634267,
+    "H_mean": 2.651852933797763,
+    "H_lo": 2.610589157226596,
+    "H_hi": 2.714023774656356,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": 0.011300791072498484
+   },
+   "0.95": {
+    "H_own": 2.2688430891791485,
+    "H_mean": 2.318330990179669,
+    "H_lo": 2.2463311570775346,
+    "H_hi": 2.4646962978375706,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": 0.02181195395862523
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s12_insert.json",
+   "operator": "insert",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 12,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s12 merge 2 | flat | flat",
+   "0.9": {
+    "H_own": 1.0402640051569088,
+    "H_mean": 1.0402640051569088,
+    "H_lo": 1.0402640051569088,
+    "H_hi": 1.0402640051569088,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 1.0383919391816305,
+    "H_mean": 1.0383919391816305,
+    "H_lo": 1.0383919391816305,
+    "H_hi": 1.0383919391816305,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s12_insert.json",
+   "operator": "insert",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 12,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | flat | flat",
+   "0.9": {
+    "H_own": 1.0114508304995216,
+    "H_mean": 1.006868497259435,
+    "H_lo": 0.9899169928127266,
+    "H_hi": 1.020687390913739,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": -0.00453045575910338
+   },
+   "0.95": {
+    "H_own": 1.0160822887179701,
+    "H_mean": 0.9970508929275377,
+    "H_lo": 0.9676765139201331,
+    "H_hi": 1.0160822887179701,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": -0.01873017176044378
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s13_closure.json",
+   "operator": "closure",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 13,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s13 merge 2 | flat | flat",
+   "0.9": {
+    "H_own": 1.4506607855678864,
+    "H_mean": 1.4506607855678864,
+    "H_lo": 1.4506607855678864,
+    "H_hi": 1.4506607855678864,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 1.3701390259563948,
+    "H_mean": 1.3701390259563948,
+    "H_lo": 1.3701390259563948,
+    "H_hi": 1.3701390259563948,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s13_closure.json",
+   "operator": "closure",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 13,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | flat | flat",
+   "0.9": {
+    "H_own": 1.678339993623952,
+    "H_mean": 1.707080168882654,
+    "H_lo": 1.678339993623952,
+    "H_hi": 1.7305092059191383,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": 0.017124167551203273
+   },
+   "0.95": {
+    "H_own": 1.546237245974562,
+    "H_mean": 1.5931741698796624,
+    "H_lo": 1.546237245974562,
+    "H_hi": 1.6235841804469737,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": 0.030355577080616092
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s13_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 13,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s13 merge 2 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.0129724382213967,
+    "H_mean": 1.015661727382796,
+    "H_lo": 1.0129724382213967,
+    "H_hi": 1.0183653338693934,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.002654849292959227
+   },
+   "0.95": {
+    "H_own": 1.0521774225482639,
+    "H_mean": 1.0498417730585161,
+    "H_lo": 1.0475164700664716,
+    "H_hi": 1.0521774225482639,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.0022198247554970907
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s13_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 13,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 0.9775751728297102,
+    "H_mean": 0.9782060269887732,
+    "H_lo": 0.9629847926496475,
+    "H_hi": 1.001139384436971,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": 0.0006453254712237566
+   },
+   "0.95": {
+    "H_own": 0.9673741001266403,
+    "H_mean": 0.9920501730939012,
+    "H_lo": 0.9612403158326788,
+    "H_hi": 1.0546821826783956,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": 0.025508304350954303
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s13_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 13,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s13 merge 2 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.7701497056952429,
+    "H_mean": 1.7748491863898397,
+    "H_lo": 1.7701497056952429,
+    "H_hi": 1.7795736863327694,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.002654849292959005
+   },
+   "0.95": {
+    "H_own": 1.6939926628144388,
+    "H_mean": 1.690232295965893,
+    "H_lo": 1.6864885868509378,
+    "H_hi": 1.6939926628144388,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.0022198247554969797
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s13_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 13,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 2.6017102469321247,
+    "H_mean": 2.603389196823214,
+    "H_lo": 2.562879533268208,
+    "H_hi": 2.6644238391994346,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": 0.0006453254712237566
+   },
+   "0.95": {
+    "H_own": 2.2182401354335983,
+    "H_mean": 2.2748236799317407,
+    "H_lo": 2.2041750426208213,
+    "H_hi": 2.418442200837975,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": 0.025508304350954303
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s13_insert.json",
+   "operator": "insert",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 13,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s13 merge 2 | flat | flat",
+   "0.9": {
+    "H_own": 0.9908258680334653,
+    "H_mean": 0.9908258680334653,
+    "H_lo": 0.9908258680334653,
+    "H_hi": 0.9908258680334653,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   },
+   "0.95": {
+    "H_own": 0.9810638744488,
+    "H_mean": 0.9810638744488,
+    "H_lo": 0.9810638744488,
+    "H_hi": 0.9810638744488,
+    "n_builds": 1,
+    "n_independent": 1,
+    "rel_change": 0.0
+   }
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s13_insert.json",
+   "operator": "insert",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 13,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | flat | flat",
+   "0.9": {
+    "H_own": 1.0187885315844682,
+    "H_mean": 1.036234437098565,
+    "H_lo": 1.0187885315844682,
+    "H_hi": 1.0504563672971647,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": 0.017124167551203273
+   },
+   "0.95": {
+    "H_own": 1.0218793239281412,
+    "H_mean": 1.05289906051273,
+    "H_lo": 1.0218793239281412,
+    "H_hi": 1.0729964686692548,
+    "n_builds": 8,
+    "n_independent": 3,
+    "rel_change": 0.030355577080616314
+   }
+  },
+  {
+   "file": "cluster/r1/f2ext_bigann100m_sequential_R5_s12_hm_es.json",
+   "operator": "hm_es",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 12,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s12 merge 2 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.4012951434334373,
+    "H_mean": 1.3966536779869798,
+    "H_lo": 1.3920428585900735,
+    "H_hi": 1.4012951434334373,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.003312268274251684
+   },
+   "0.95": {
+    "H_own": 1.4711126319000092,
+    "H_mean": 1.4646764118224906,
+    "H_lo": 1.4582962642448165,
+    "H_hi": 1.4711126319000092,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.004375069548009924
+   }
+  },
+  {
+   "file": "cluster/r1/f2ext_bigann100m_sequential_R5_s12_hm_es.json",
+   "operator": "hm_es",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 12,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.6895963068881084,
+    "H_mean": 1.6714022268450563,
+    "H_lo": 1.6453946126330892,
+    "H_hi": 1.7105870853006373,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": -0.010768300077881765
+   },
+   "0.95": {
+    "H_own": 1.7264770473739137,
+    "H_mean": 1.7092014156914643,
+    "H_lo": 1.6561191693733148,
+    "H_hi": 1.817109989625342,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": -0.01000629096617689
+   }
+  },
+  {
+   "file": "cluster/r1/f2ext_bigann100m_sequential_R5_s12_hm_merge.json",
+   "operator": "hm_merge",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 12,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s12 merge 2 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.4190021933007637,
+    "H_mean": 1.4143020773548,
+    "H_lo": 1.4096329947080903,
+    "H_hi": 1.4190021933007637,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.003312268274251684
+   },
+   "0.95": {
+    "H_own": 1.4129120149098005,
+    "H_mean": 1.406730426579351,
+    "H_lo": 1.4006026923910104,
+    "H_hi": 1.4129120149098005,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.0043750695480101465
+   }
+  },
+  {
+   "file": "cluster/r1/f2ext_bigann100m_sequential_R5_s12_hm_merge.json",
+   "operator": "hm_merge",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 12,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.8181158942499658,
+    "H_mean": 1.7985378767243159,
+    "H_lo": 1.7705519864986274,
+    "H_hi": 1.8407033417419574,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": -0.010768300077881765
+   },
+   "0.95": {
+    "H_own": 1.7989674915661968,
+    "H_mean": 1.7809664994068921,
+    "H_lo": 1.7256554626045713,
+    "H_hi": 1.8934058839116492,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": -0.01000629096617689
+   }
+  },
+  {
+   "file": "cluster/r1/f2ext_bigann100m_sequential_R5_s13_hm_es.json",
+   "operator": "hm_es",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 13,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s13 merge 2 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.3905267033135145,
+    "H_mean": 1.3868350644783816,
+    "H_lo": 1.3831629752315409,
+    "H_hi": 1.3905267033135145,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.002654849292959338
+   },
+   "0.95": {
+    "H_own": 1.4471778131327808,
+    "H_mean": 1.4503902942679792,
+    "H_lo": 1.4471778131327808,
+    "H_hi": 1.4536170694236987,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.0022198247554972017
+   }
+  },
+  {
+   "file": "cluster/r1/f2ext_bigann100m_sequential_R5_s13_hm_es.json",
+   "operator": "hm_es",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 13,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.592908894728374,
+    "H_mean": 1.5977896792011896,
+    "H_lo": 1.5729275024605458,
+    "H_hi": 1.6352487428638414,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": 0.003064070072662739
+   },
+   "0.95": {
+    "H_own": 1.607399230837142,
+    "H_mean": 1.5998628383370566,
+    "H_lo": 1.5501762932170917,
+    "H_hi": 1.700868440011518,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": -0.004688562962768428
+   }
+  },
+  {
+   "file": "cluster/r1/f2ext_bigann100m_sequential_R5_s13_hm_merge.json",
+   "operator": "hm_merge",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 13,
+   "round": 2,
+   "reference_pool": "bigann100m | sequential R5 order s13 merge 2 | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.4503351577781565,
+    "H_mean": 1.446484736509975,
+    "H_lo": 1.4426547056846042,
+    "H_hi": 1.4503351577781565,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": -0.002654849292959338
+   },
+   "0.95": {
+    "H_own": 1.4650858641769855,
+    "H_mean": 1.4683380980472143,
+    "H_lo": 1.4650858641769855,
+    "H_hi": 1.4716048028188198,
+    "n_builds": 2,
+    "n_independent": 2,
+    "rel_change": 0.0022198247554969797
+   }
+  },
+  {
+   "file": "cluster/r1/f2ext_bigann100m_sequential_R5_s13_hm_merge.json",
+   "operator": "hm_merge",
+   "dataset": "bigann100m",
+   "schedule": "sequential",
+   "R": 5,
+   "order_seed": 13,
+   "round": 5,
+   "reference_pool": "bigann100m | all vectors | hnswlib M16 efc100 | dataset",
+   "0.9": {
+    "H_own": 1.7688140503575476,
+    "H_mean": 1.7742338205533539,
+    "H_lo": 1.7466261101018266,
+    "H_hi": 1.8158294939399569,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": 0.003064070072662961
+   },
+   "0.95": {
+    "H_own": 1.746342059528243,
+    "H_mean": 1.738154224827614,
+    "H_lo": 1.6841727982653703,
+    "H_hi": 1.8478907029023257,
+    "n_builds": 14,
+    "n_independent": 14,
+    "rel_change": -0.004688562962768539
+   }
+  }
+ ],
+ "D_R": [
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R10_closure.json",
+   "operator": "closure",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.8414279197871007,
+   "D_R_mean": 0.8291250304625793,
+   "D_R_lo": 0.8125801433963503,
+   "D_R_hi": 0.8426124489751635
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R10_closure.json",
+   "operator": "closure",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.7686166775911007,
+   "D_R_mean": 0.7584229984360622,
+   "D_R_lo": 0.7313932975385029,
+   "D_R_hi": 0.7759352983811534
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R10_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.00015831912344893562,
+   "D_R_mean": -0.000982072840435111,
+   "D_R_lo": -0.008578761510035227,
+   "D_R_hi": 0.010463620248645833
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R10_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.03900908753147092,
+   "D_R_mean": 0.0385123405452249,
+   "D_R_lo": 0.02298704357644099,
+   "D_R_hi": 0.07007303686090827
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R10_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 2.3770670598033554,
+   "D_R_mean": 2.3726286183598093,
+   "D_R_lo": 2.343062066776939,
+   "D_R_hi": 2.417175616379386
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R10_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 2.064403923794562,
+   "D_R_mean": 2.0627161013599817,
+   "D_R_lo": 2.00996501226841,
+   "D_R_hi": 2.1699514802701643
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R10_insert.json",
+   "operator": "insert",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.030764178661595865,
+   "D_R_mean": 0.02442540853568209,
+   "D_R_lo": 0.015901050305213327,
+   "D_R_hi": 0.03137447905791002
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R10_insert.json",
+   "operator": "insert",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.04480624184604176,
+   "D_R_mean": 0.03898850955792077,
+   "D_R_lo": 0.023562130008564885,
+   "D_R_hi": 0.0489831220310295
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R2_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": -0.04061787067367212,
+   "D_R_mean": -0.03815564116238762,
+   "D_R_lo": -0.045748103478133906,
+   "D_R_hi": -0.026716315788399503
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R2_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": -0.06406146186488687,
+   "D_R_mean": -0.05061967889719471,
+   "D_R_lo": -0.06523035249633224,
+   "D_R_hi": -0.020918280375986642
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R2_insert.json",
+   "operator": "insert",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.011623410194597505,
+   "D_R_mean": 0.005049073578557606,
+   "D_R_lo": -0.003604529530424949,
+   "D_R_hi": 0.01210350473335714
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R2_insert.json",
+   "operator": "insert",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.011521316964531625,
+   "D_R_mean": 0.004815338433673211,
+   "D_R_lo": -0.01033816536191362,
+   "D_R_hi": 0.014633157161787813
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R5_closure.json",
+   "operator": "closure",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.5850804378213161,
+   "D_R_mean": 0.5733600101055473,
+   "D_R_lo": 0.5589826737202065,
+   "D_R_hi": 0.5850804378213161
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R5_closure.json",
+   "operator": "closure",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.5050939895562557,
+   "D_R_mean": 0.49446190403835166,
+   "D_R_lo": 0.47046190466711824,
+   "D_R_hi": 0.5100112876317524
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R5_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.008497061201251821,
+   "D_R_mean": -0.0006581876320908564,
+   "D_R_lo": -0.010619844996635874,
+   "D_R_hi": 0.012354836123774526
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R5_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.028839052049025038,
+   "D_R_mean": 0.004368196646698741,
+   "D_R_lo": -0.016364378770879706,
+   "D_R_hi": 0.03918454898913637
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R5_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 1.2503404408688539,
+   "D_R_mean": 1.2232095010477482,
+   "D_R_lo": 1.1983999955366789,
+   "D_R_hi": 1.257094740493664
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R5_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 1.0693063320172524,
+   "D_R_mean": 1.0049206388590766,
+   "D_R_lo": 0.9593606832095847,
+   "D_R_hi": 1.0858300743311076
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R5_insert.json",
+   "operator": "insert",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.04631394533513988,
+   "D_R_mean": 0.039327915504104416,
+   "D_R_lo": 0.030758219643629237,
+   "D_R_hi": 0.04631394533513988
+  },
+  {
+   "file": "cluster/big/big_bigann100m_sequential_R5_insert.json",
+   "operator": "insert",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.01858535872143774,
+   "D_R_mean": 0.011913085415174551,
+   "D_R_lo": -0.003148358069770263,
+   "D_R_hi": 0.02167125909656409
+  },
+  {
+   "file": "cluster/big/big_bigann100m_tiered_R5_closure.json",
+   "operator": "closure",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.5159611677167184,
+   "D_R_mean": 0.5042484448426356,
+   "D_R_lo": 0.48872717918299935,
+   "D_R_hi": 0.5169014055403135
+  },
+  {
+   "file": "cluster/big/big_bigann100m_tiered_R5_closure.json",
+   "operator": "closure",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.4676001285801611,
+   "D_R_mean": 0.45603208769103387,
+   "D_R_lo": 0.4298641877969247,
+   "D_R_hi": 0.47298603452217103
+  },
+  {
+   "file": "cluster/big/big_bigann100m_tiered_R5_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": -0.01197270476556267,
+   "D_R_mean": -0.013885693318458903,
+   "D_R_lo": -0.02154403625184259,
+   "D_R_hi": -0.002347107679532723
+  },
+  {
+   "file": "cluster/big/big_bigann100m_tiered_R5_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": -0.021492140336716203,
+   "D_R_mean": -0.033365799760770753,
+   "D_R_lo": -0.04847651366520378,
+   "D_R_hi": -0.002647891200961705
+  },
+  {
+   "file": "cluster/big/big_bigann100m_tiered_R5_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 1.0418514991524628,
+   "D_R_mean": 1.036669100012059,
+   "D_R_lo": 1.0159221960252063,
+   "D_R_hi": 1.0679278109991768
+  },
+  {
+   "file": "cluster/big/big_bigann100m_tiered_R5_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.8501746158511357,
+   "D_R_mean": 0.8220133001305917,
+   "D_R_lo": 0.7861745102657364,
+   "D_R_hi": 0.8948684065752891
+  },
+  {
+   "file": "cluster/big/big_bigann100m_tiered_R5_insert.json",
+   "operator": "insert",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": -0.026794264194156814,
+   "D_R_mean": -0.03318721336648928,
+   "D_R_lo": -0.04165891234878888,
+   "D_R_hi": -0.02628107074795577
+  },
+  {
+   "file": "cluster/big/big_bigann100m_tiered_R5_insert.json",
+   "operator": "insert",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": -0.05609884295122175,
+   "D_R_mean": -0.06253775457780925,
+   "D_R_lo": -0.07710312450401025,
+   "D_R_hi": -0.05310098249048384
+  },
+  {
+   "file": "cluster/big/big_deep100m_sequential_R5_closure.json",
+   "operator": "closure",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.4375191675268819,
+   "D_R_mean": 0.43831192627691873,
+   "D_R_lo": 0.4375191675268819,
+   "D_R_hi": 0.4391062479703659
+  },
+  {
+   "file": "cluster/big/big_deep100m_sequential_R5_closure.json",
+   "operator": "closure",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.2809029552421144,
+   "D_R_mean": 0.2813464023012734,
+   "D_R_lo": 0.2809029552421144,
+   "D_R_hi": 0.281790438948068
+  },
+  {
+   "file": "cluster/big/big_deep100m_sequential_R5_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": -0.049156214823611266,
+   "D_R_mean": -0.054132500445284504,
+   "D_R_lo": -0.05900490189411456,
+   "D_R_hi": -0.049156214823611266
+  },
+  {
+   "file": "cluster/big/big_deep100m_sequential_R5_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": -0.04037850292334394,
+   "D_R_mean": -0.04153260793050534,
+   "D_R_lo": -0.04268122164390303,
+   "D_R_hi": -0.04037850292334394
+  },
+  {
+   "file": "cluster/big/big_deep100m_sequential_R5_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 1.1551980653026972,
+   "D_R_mean": 1.1416868082084872,
+   "D_R_lo": 1.1284576100381443,
+   "D_R_hi": 1.1551980653026972
+  },
+  {
+   "file": "cluster/big/big_deep100m_sequential_R5_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.9646071694278222,
+   "D_R_mean": 0.9618450287890854,
+   "D_R_lo": 0.9590960305642278,
+   "D_R_hi": 0.9646071694278222
+  },
+  {
+   "file": "cluster/big/big_deep100m_sequential_R5_insert.json",
+   "operator": "insert",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": -0.02855880069838973,
+   "D_R_mean": -0.028071601175877536,
+   "D_R_lo": -0.02855880069838973,
+   "D_R_hi": -0.027583441127501496
+  },
+  {
+   "file": "cluster/big/big_deep100m_sequential_R5_insert.json",
+   "operator": "insert",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": -0.02656921446012156,
+   "D_R_mean": -0.026253574007400637,
+   "D_R_lo": -0.02656921446012156,
+   "D_R_hi": -0.025937513893066533
+  },
+  {
+   "file": "cluster/big/big_deep100m_tiered_R5_closure.json",
+   "operator": "closure",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.47631871426992467,
+   "D_R_mean": 0.4754878405291513,
+   "D_R_lo": 0.47465860165325524,
+   "D_R_hi": 0.47631871426992467
+  },
+  {
+   "file": "cluster/big/big_deep100m_tiered_R5_closure.json",
+   "operator": "closure",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.30276963850598715,
+   "D_R_mean": 0.30229107268937394,
+   "D_R_lo": 0.3018131423078996,
+   "D_R_hi": 0.30276963850598715
+  },
+  {
+   "file": "cluster/big/big_deep100m_tiered_R5_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": -0.01843527287453961,
+   "D_R_mean": -0.013443697782902664,
+   "D_R_lo": -0.01843527287453961,
+   "D_R_hi": -0.008345697624483894
+  },
+  {
+   "file": "cluster/big/big_deep100m_tiered_R5_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": -0.0386688894492751,
+   "D_R_mean": -0.037513829106588126,
+   "D_R_lo": -0.0386688894492751,
+   "D_R_hi": -0.036353246650084714
+  },
+  {
+   "file": "cluster/big/big_deep100m_tiered_R5_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 1.0188182754550656,
+   "D_R_mean": 1.0324165042395932,
+   "D_R_lo": 1.0188182754550656,
+   "D_R_hi": 1.046304660027109
+  },
+  {
+   "file": "cluster/big/big_deep100m_tiered_R5_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.8245263464173991,
+   "D_R_mean": 0.8272644900531863,
+   "D_R_lo": 0.8245263464173991,
+   "D_R_hi": 0.8300157242092203
+  },
+  {
+   "file": "cluster/big/big_deep100m_tiered_R5_insert.json",
+   "operator": "insert",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.0037034064104015663,
+   "D_R_mean": 0.0032178028305381856,
+   "D_R_lo": 0.0027331547463152472,
+   "D_R_hi": 0.0037034064104015663
+  },
+  {
+   "file": "cluster/big/big_deep100m_tiered_R5_insert.json",
+   "operator": "insert",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": -0.03688372149491903,
+   "D_R_mean": -0.037182733571247684,
+   "D_R_lo": -0.03748134862218583,
+   "D_R_hi": -0.03688372149491903
+  },
+  {
+   "file": "cluster/big_bigann100m_sequential_R5_lucene_rule.json",
+   "operator": "lucene_rule_b48",
+   "recall": "0.9",
+   "checkpoints": 5,
+   "D_R_own": 0.07122159703672612,
+   "D_R_mean": 0.07073943209101992,
+   "D_R_lo": 0.06549928566008467,
+   "D_R_hi": 0.07566687361950764
+  },
+  {
+   "file": "cluster/big_bigann100m_sequential_R5_lucene_rule.json",
+   "operator": "lucene_rule_b48",
+   "recall": "0.95",
+   "checkpoints": 5,
+   "D_R_own": 0.11741205640605608,
+   "D_R_mean": 0.11545184435313968,
+   "D_R_lo": 0.09681719230765884,
+   "D_R_hi": 0.13506088207983832
+  },
+  {
+   "file": "cluster/big_bigann100m_sequential_R5_lucene_rule_b96.json",
+   "operator": "lucene_rule_b96",
+   "recall": "0.9",
+   "checkpoints": 5,
+   "D_R_own": -0.023359917630397,
+   "D_R_mean": -0.024442973568189717,
+   "D_R_lo": -0.02912411233888388,
+   "D_R_hi": -0.020039350548219193
+  },
+  {
+   "file": "cluster/big_bigann100m_sequential_R5_lucene_rule_b96.json",
+   "operator": "lucene_rule_b96",
+   "recall": "0.95",
+   "checkpoints": 5,
+   "D_R_own": -0.010864735176678453,
+   "D_R_mean": -0.016205261743455667,
+   "D_R_lo": -0.03271222776906475,
+   "D_R_hi": 0.0011606713479476616
+  },
+  {
+   "file": "cluster/e3/f2ext/f2ext_bigann100m_sequential_R5_lam20_hm_merge.json",
+   "operator": "hm_merge",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.13100514475713199,
+   "D_R_mean": 0.12911081406280878,
+   "D_R_lo": 0.11751109301857898,
+   "D_R_hi": 0.14445571735710505
+  },
+  {
+   "file": "cluster/e3/f2ext/f2ext_bigann100m_sequential_R5_lam20_hm_merge.json",
+   "operator": "hm_merge",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.1167915078589502,
+   "D_R_mean": 0.13306111729946735,
+   "D_R_lo": 0.10904853366473766,
+   "D_R_hi": 0.17404295610248977
+  },
+  {
+   "file": "cluster/e3/f2ext/f2ext_bigann100m_sequential_R5_lam8_hm_merge.json",
+   "operator": "hm_merge",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.38173337555063425,
+   "D_R_mean": 0.37941556791742825,
+   "D_R_lo": 0.3648345388101474,
+   "D_R_hi": 0.39892605390289826
+  },
+  {
+   "file": "cluster/e3/f2ext/f2ext_bigann100m_sequential_R5_lam8_hm_merge.json",
+   "operator": "hm_merge",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.37761249357331383,
+   "D_R_mean": 0.39875338638838187,
+   "D_R_lo": 0.36848612609588594,
+   "D_R_hi": 0.45105073246906213
+  },
+  {
+   "file": "cluster/e3/f2ext/f2ext_bigann100m_sequential_R5_lsize_hm_merge.json",
+   "operator": "hm_merge",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.5240955966127033,
+   "D_R_mean": 0.5215419787563951,
+   "D_R_lo": 0.5058066058194811,
+   "D_R_hi": 0.5424141062294853
+  },
+  {
+   "file": "cluster/e3/f2ext/f2ext_bigann100m_sequential_R5_lsize_hm_merge.json",
+   "operator": "hm_merge",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.48185910069115767,
+   "D_R_mean": 0.5034427774896633,
+   "D_R_lo": 0.4715833232910054,
+   "D_R_hi": 0.5578141562479338
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann100m_sequential_R5_hm_es.json",
+   "operator": "hm_es",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.5165479411932182,
+   "D_R_mean": 0.5201736850604769,
+   "D_R_lo": 0.504249616871504,
+   "D_R_hi": 0.541405109506685
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann100m_sequential_R5_hm_es.json",
+   "operator": "hm_es",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.5913477273193596,
+   "D_R_mean": 0.5760795536869476,
+   "D_R_lo": 0.5415173731320859,
+   "D_R_hi": 0.6362583374899113
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann100m_sequential_R5_hm_merge.json",
+   "operator": "hm_merge",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.6157600261323252,
+   "D_R_mean": 0.6199711122481409,
+   "D_R_lo": 0.6026211018134813,
+   "D_R_hi": 0.6433056227163663
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann100m_sequential_R5_hm_merge.json",
+   "operator": "hm_merge",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.625936147460537,
+   "D_R_mean": 0.6102957209696724,
+   "D_R_lo": 0.5745723313687748,
+   "D_R_hi": 0.672904148352638
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann10m_sequential_R5_fgim_mgraph.json",
+   "operator": "fgim_mgraph",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": -0.09937475579508437,
+   "D_R_mean": -0.09937475579508437,
+   "D_R_lo": -0.09937475579508437,
+   "D_R_hi": -0.09937475579508437
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann10m_sequential_R5_fgim_mgraph.json",
+   "operator": "fgim_mgraph",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": -0.19170934133737494,
+   "D_R_mean": -0.19170934133737494,
+   "D_R_lo": -0.19170934133737494,
+   "D_R_hi": -0.19170934133737494
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann10m_sequential_R5_hm_es.json",
+   "operator": "hm_es",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.41208278419818833,
+   "D_R_mean": 0.41208278419818833,
+   "D_R_lo": 0.41208278419818833,
+   "D_R_hi": 0.41208278419818833
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann10m_sequential_R5_hm_es.json",
+   "operator": "hm_es",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.45214969070360744,
+   "D_R_mean": 0.45214969070360744,
+   "D_R_lo": 0.45214969070360744,
+   "D_R_hi": 0.45214969070360744
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann10m_sequential_R5_hm_merge.json",
+   "operator": "hm_merge",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.5808259389976914,
+   "D_R_mean": 0.5808259389976914,
+   "D_R_lo": 0.5808259389976914,
+   "D_R_hi": 0.5808259389976914
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann10m_sequential_R5_hm_merge.json",
+   "operator": "hm_merge",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.5869143784906113,
+   "D_R_mean": 0.5869143784906113,
+   "D_R_lo": 0.5869143784906113,
+   "D_R_hi": 0.5869143784906113
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann10m_sequential_R5_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": -0.016138490881968948,
+   "D_R_mean": -0.016138490881968948,
+   "D_R_lo": -0.016138490881968948,
+   "D_R_hi": -0.016138490881968948
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann10m_sequential_R5_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": -0.004598891572819397,
+   "D_R_mean": -0.004598891572819397,
+   "D_R_lo": -0.004598891572819397,
+   "D_R_hi": -0.004598891572819397
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann10m_sequential_R5_paperM32efc64_hm_merge.json",
+   "operator": "hm_merge",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.5971121839249888,
+   "D_R_mean": 0.5971121839249888,
+   "D_R_lo": 0.5971121839249888,
+   "D_R_hi": 0.5971121839249888
+  },
+  {
+   "file": "cluster/f2ext/f2ext_bigann10m_sequential_R5_paperM32efc64_hm_merge.json",
+   "operator": "hm_merge",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.6148291135056089,
+   "D_R_mean": 0.6148291135056089,
+   "D_R_lo": 0.6148291135056089,
+   "D_R_hi": 0.6148291135056089
+  },
+  {
+   "file": "cluster/msmarco100m/big_msmarco100m_sequential_R5_closure.json",
+   "operator": "closure",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.3133341265179662,
+   "D_R_mean": 0.30404947071908417,
+   "D_R_lo": 0.28776307282222013,
+   "D_R_hi": 0.3208354514116508
+  },
+  {
+   "file": "cluster/msmarco100m/big_msmarco100m_sequential_R5_closure.json",
+   "operator": "closure",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.4136871507605012,
+   "D_R_mean": 0.3518780247313541,
+   "D_R_lo": 0.27709896445212634,
+   "D_R_hi": 0.4391234620624377
+  },
+  {
+   "file": "cluster/msmarco100m/big_msmarco100m_sequential_R5_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": -0.0882221995756074,
+   "D_R_mean": -0.04420124056915836,
+   "D_R_lo": -0.061414181729911255,
+   "D_R_hi": -0.02619135470584988
+  },
+  {
+   "file": "cluster/msmarco100m/big_msmarco100m_sequential_R5_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": -0.08360418538649528,
+   "D_R_mean": -0.1675542439740505,
+   "D_R_lo": -0.22408300090532768,
+   "D_R_hi": -0.09739316333873022
+  },
+  {
+   "file": "cluster/msmarco100m/big_msmarco100m_sequential_R5_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 2.7333681847003715,
+   "D_R_mean": 3.0543920158599818,
+   "D_R_lo": 2.970136635294176,
+   "D_R_hi": 3.1428943366772284
+  },
+  {
+   "file": "cluster/msmarco100m/big_msmarco100m_sequential_R5_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 2.880975913121312,
+   "D_R_mean": 2.5098243014442234,
+   "D_R_lo": 2.2237277280487153,
+   "D_R_hi": 2.871102016014862
+  },
+  {
+   "file": "cluster/msmarco100m/big_msmarco100m_sequential_R5_insert.json",
+   "operator": "insert",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.07489457804908994,
+   "D_R_mean": 0.08162302679653255,
+   "D_R_lo": 0.06836968524673281,
+   "D_R_hi": 0.09527813275759689
+  },
+  {
+   "file": "cluster/msmarco100m/big_msmarco100m_sequential_R5_insert.json",
+   "operator": "insert",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": -0.05031823107253469,
+   "D_R_mean": -0.020581986446485012,
+   "D_R_lo": -0.07133729205445533,
+   "D_R_hi": 0.0383673407036782
+  },
+  {
+   "file": "cluster/pc64_bigann100m_sequential_R5_closure.json",
+   "operator": "closure_partitioned",
+   "recall": "0.9",
+   "checkpoints": 1,
+   "D_R_own": 0.7293191012668436,
+   "D_R_mean": 0.7079430539889746,
+   "D_R_lo": 0.6791883513110948,
+   "D_R_hi": 0.7313839338009083
+  },
+  {
+   "file": "cluster/pc64_bigann100m_sequential_R5_closure.json",
+   "operator": "closure_partitioned",
+   "recall": "0.95",
+   "checkpoints": 1,
+   "D_R_own": 0.6473495426570253,
+   "D_R_mean": 0.6292610439511537,
+   "D_R_lo": 0.581260955142749,
+   "D_R_hi": 0.6603598694908657
+  },
+  {
+   "file": "cluster/pc_bigann100m_sequential_R2_closure.json",
+   "operator": "closure_partitioned",
+   "recall": "0.9",
+   "checkpoints": 1,
+   "D_R_own": 0.3797477450600262,
+   "D_R_mean": 0.3630202255876118,
+   "D_R_lo": 0.34007259789055766,
+   "D_R_hi": 0.3817271685472219
+  },
+  {
+   "file": "cluster/pc_bigann100m_sequential_R2_closure.json",
+   "operator": "closure_partitioned",
+   "recall": "0.95",
+   "checkpoints": 1,
+   "D_R_own": 0.33421210523399436,
+   "D_R_mean": 0.32197233557204696,
+   "D_R_lo": 0.28302536034957027,
+   "D_R_hi": 0.34720573029716717
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s12.json",
+   "operator": "lucene_rule_b48",
+   "recall": "0.9",
+   "checkpoints": 5,
+   "D_R_own": 0.05615610871172849,
+   "D_R_mean": 0.05792283288914959,
+   "D_R_lo": 0.049784628511064064,
+   "D_R_hi": 0.06581568337737638
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s12.json",
+   "operator": "lucene_rule_b48",
+   "recall": "0.95",
+   "checkpoints": 5,
+   "D_R_own": 0.0543541584600407,
+   "D_R_mean": 0.06762188054247029,
+   "D_R_lo": 0.0543541584600407,
+   "D_R_hi": 0.08162293209927256
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s13.json",
+   "operator": "lucene_rule_b48",
+   "recall": "0.9",
+   "checkpoints": 5,
+   "D_R_own": 0.1117145696605378,
+   "D_R_mean": 0.10383969280512328,
+   "D_R_lo": 0.09404613021624128,
+   "D_R_hi": 0.1136232863781221
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s13.json",
+   "operator": "lucene_rule_b48",
+   "recall": "0.95",
+   "checkpoints": 5,
+   "D_R_own": 0.1475020346569318,
+   "D_R_mean": 0.12466012060362726,
+   "D_R_lo": 0.09990310842035499,
+   "D_R_hi": 0.1512289636219304
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b96_s12.json",
+   "operator": "lucene_rule_b96",
+   "recall": "0.9",
+   "checkpoints": 5,
+   "D_R_own": -0.028044468219434425,
+   "D_R_mean": -0.025697942228474057,
+   "D_R_lo": -0.03310038624359226,
+   "D_R_hi": -0.018507798131283493
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b96_s12.json",
+   "operator": "lucene_rule_b96",
+   "recall": "0.95",
+   "checkpoints": 5,
+   "D_R_own": -0.059405582784348085,
+   "D_R_mean": -0.06023460787014632,
+   "D_R_lo": -0.07161194850890615,
+   "D_R_hi": -0.048244172762722234
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b96_s13.json",
+   "operator": "lucene_rule_b96",
+   "recall": "0.9",
+   "checkpoints": 5,
+   "D_R_own": -0.018393668359614555,
+   "D_R_mean": -0.010792786582454684,
+   "D_R_lo": -0.019370786913571525,
+   "D_R_hi": -0.0022229499511725813
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b96_s13.json",
+   "operator": "lucene_rule_b96",
+   "recall": "0.95",
+   "checkpoints": 5,
+   "D_R_own": -0.04123194051702199,
+   "D_R_mean": -0.029996727584799966,
+   "D_R_lo": -0.05089134099787833,
+   "D_R_hi": -0.007600489143286771
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s12_closure.json",
+   "operator": "closure",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.5670350681148494,
+   "D_R_mean": 0.5631398910135291,
+   "D_R_lo": 0.5487303951313613,
+   "D_R_hi": 0.5748865352027693
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s12_closure.json",
+   "operator": "closure",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.5011180819549833,
+   "D_R_mean": 0.485833075391065,
+   "D_R_lo": 0.4622411339022061,
+   "D_R_hi": 0.5011180819549833
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s12_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": -0.0006728020469889406,
+   "D_R_mean": 0.0065692610314764255,
+   "D_R_lo": -0.0028559508354579766,
+   "D_R_hi": 0.01993003992918474
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s12_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": -0.021365740832625657,
+   "D_R_mean": -0.008840485263155395,
+   "D_R_lo": -0.02605667815031909,
+   "D_R_hi": 0.02389110863949151
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s12_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 1.2066564512782203,
+   "D_R_mean": 1.2244393206651105,
+   "D_R_lo": 1.2008411419098048,
+   "D_R_hi": 1.2585107471671255
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s12_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.985296042121561,
+   "D_R_mean": 1.0137626277251517,
+   "D_R_lo": 0.974040076070754,
+   "D_R_hi": 1.090700633370285
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s12_insert.json",
+   "operator": "insert",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.025857417828215157,
+   "D_R_mean": 0.023566251208171907,
+   "D_R_lo": 0.01509049898481768,
+   "D_R_hi": 0.030475698035323906
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s12_insert.json",
+   "operator": "insert",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.02723711394980033,
+   "D_R_mean": 0.017721416054584105,
+   "D_R_lo": 0.0030342265508818134,
+   "D_R_hi": 0.02723711394980033
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s13_closure.json",
+   "operator": "closure",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.5645003895959192,
+   "D_R_mean": 0.5788704772252702,
+   "D_R_lo": 0.5645003895959192,
+   "D_R_hi": 0.5905849957435123
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s13_closure.json",
+   "operator": "closure",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.45818813596547836,
+   "D_R_mean": 0.4816565979180286,
+   "D_R_lo": 0.45818813596547836,
+   "D_R_hi": 0.49686160320168427
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s13_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": -0.0047261944744465545,
+   "D_R_mean": -0.0030661228142154218,
+   "D_R_lo": -0.012021384564477877,
+   "D_R_hi": 0.009752359153182177
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s13_hnsw_insert.json",
+   "operator": "hnsw_insert",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.00977576133745206,
+   "D_R_mean": 0.020945973076208657,
+   "D_R_lo": 0.004378392949575205,
+   "D_R_hi": 0.05342980261332975
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s13_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 1.185929976313684,
+   "D_R_mean": 1.189119191606527,
+   "D_R_lo": 1.1665146194817253,
+   "D_R_hi": 1.221998762766102
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s13_hnsw_separate.json",
+   "operator": "hnsw_separate",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.9561163991240186,
+   "D_R_mean": 0.9825279879488169,
+   "D_R_lo": 0.9453318147358796,
+   "D_R_hi": 1.056217431826207
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s13_insert.json",
+   "operator": "insert",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.004807199808966767,
+   "D_R_mean": 0.013530152566015141,
+   "D_R_lo": 0.004807199808966767,
+   "D_R_hi": 0.020641117665315012
+  },
+  {
+   "file": "cluster/r1/big_bigann100m_sequential_R5_s13_insert.json",
+   "operator": "insert",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.001471599188470618,
+   "D_R_mean": 0.01698146748076501,
+   "D_R_lo": 0.001471599188470618,
+   "D_R_hi": 0.027030171559027427
+  },
+  {
+   "file": "cluster/r1/f2ext_bigann100m_sequential_R5_s12_hm_es.json",
+   "operator": "hm_es",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.5454457251607728,
+   "D_R_mean": 0.5340279524160181,
+   "D_R_lo": 0.5187187356115813,
+   "D_R_hi": 0.5559411143670373
+  },
+  {
+   "file": "cluster/r1/f2ext_bigann100m_sequential_R5_s12_hm_es.json",
+   "operator": "hm_es",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.5987948396369615,
+   "D_R_mean": 0.5869389137569775,
+   "D_R_lo": 0.5572077168090657,
+   "D_R_hi": 0.6441113107626756
+  },
+  {
+   "file": "cluster/r1/f2ext_bigann100m_sequential_R5_s12_hm_merge.json",
+   "operator": "hm_merge",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.6185590437753647,
+   "D_R_mean": 0.606419977039558,
+   "D_R_lo": 0.5900924906033589,
+   "D_R_hi": 0.6298527675213605
+  },
+  {
+   "file": "cluster/r1/f2ext_bigann100m_sequential_R5_s12_hm_merge.json",
+   "operator": "hm_merge",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.6059397532379986,
+   "D_R_mean": 0.5938484629931216,
+   "D_R_lo": 0.5631290774977908,
+   "D_R_hi": 0.6531589494107248
+  },
+  {
+   "file": "cluster/r1/f2ext_bigann100m_sequential_R5_s13_hm_es.json",
+   "operator": "hm_es",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.49171779902094426,
+   "D_R_mean": 0.4923123718397856,
+   "D_R_lo": 0.47804523884604333,
+   "D_R_hi": 0.5128877230886779
+  },
+  {
+   "file": "cluster/r1/f2ext_bigann100m_sequential_R5_s13_hm_es.json",
+   "operator": "hm_es",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.5272885219849615,
+   "D_R_mean": 0.5251265663025179,
+   "D_R_lo": 0.49867705317493627,
+   "D_R_hi": 0.5772427547176083
+  },
+  {
+   "file": "cluster/r1/f2ext_bigann100m_sequential_R5_s13_hm_merge.json",
+   "operator": "hm_merge",
+   "recall": "0.9",
+   "checkpoints": 2,
+   "D_R_own": 0.609574604067852,
+   "D_R_mean": 0.6103592785316645,
+   "D_R_lo": 0.5946404078932154,
+   "D_R_hi": 0.6330823258590567
+  },
+  {
+   "file": "cluster/r1/f2ext_bigann100m_sequential_R5_s13_hm_merge.json",
+   "operator": "hm_merge",
+   "recall": "0.95",
+   "checkpoints": 2,
+   "D_R_own": 0.6057139618526143,
+   "D_R_mean": 0.6032461614374142,
+   "D_R_lo": 0.5746293312211779,
+   "D_R_hi": 0.6597477528605727
+  }
+ ],
+ "summary": {
+  "0.9": {
+   "largest_rel_move_all_same_order": [
+    0.026948162174726398,
+    "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s13.json",
+    "lucene_rule_b48",
+    3
+   ],
+   "largest_rel_move_bigann_deep": [
+    0.026948162174726398,
+    "cluster/r1/big_bigann100m_sequential_R5_lucene_rule_b48_s13.json",
+    "lucene_rule_b48",
+    3
+   ],
+   "largest_rel_move_msmarco": [
+    0.017638134443918485,
+    "cluster/msmarco100m/big_msmarco100m_sequential_R5_insert.json",
+    "insert",
+    5
+   ]
+  },
+  "0.95": {
+   "largest_rel_move_all_same_order": [
+    0.08714676287540801,
+    "cluster/msmarco100m/big_msmarco100m_sequential_R5_closure.json",
+    "closure",
+    5
+   ],
+   "largest_rel_move_bigann_deep": [
+    0.05938472329686906,
+    "cluster/big/big_bigann100m_sequential_R5_hnsw_insert.json",
+    "hnsw_insert",
+    5
+   ],
+   "largest_rel_move_msmarco": [
+    0.08714676287540801,
+    "cluster/msmarco100m/big_msmarco100m_sequential_R5_closure.json",
+    "closure",
+    5
+   ]
+  }
+ }
+}

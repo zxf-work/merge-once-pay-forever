@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the HNSW-Merger (HM, HM-port) and FGIM binaries that bench/driver/lifecycle_ext.py, oneshot.py and diag2.py call.
+# Build the HNSW-Merger (HM, HM-port), FGIM and RNSM binaries that bench/driver/lifecycle_ext.py, oneshot.py and diag2.py call.
 # Usage (from anywhere): bench/third_party_merge/tools/build_third_party.sh [SRC] [OUT]
 #   SRC  sources fetched by third_party/fetch_third_party.sh   (default: <package>/third_party/src)
 #   OUT  output directory for the binaries                    (default: <package>/third_party/build)
@@ -14,15 +14,18 @@
 #   OUT/fgim/src/libfgim.a   FGIM via their CMake as shipped (no CMAKE_BUILD_TYPE: their -Ofast stays effective)
 #   OUT/fgim/fgim_bench      tools/fgim_bench.cpp (oneshot.py)
 #   OUT/fgim/fgim_chain      tools/fgim_chain.cpp (lifecycle_ext.py fgim_mgraph)
+#   OUT/rnsm/rnsm_merge      tools/rnsm_merge.cpp on hnsw-merge (lifecycle_ext.py rnsm, rnsm_ngm), -O3 -march=native
+#   OUT/rnsm/theirs/         their CMake examples test_RGTM_merge, test_NGM_merge, test_hnsw_index, test_hnsw_search
+#                            (CMAKE_BUILD_TYPE=Release: their flags + -O3 -DNDEBUG); not used by our drivers
 # The drivers find OUT through $MVI_EXT_BUILD (default <package>/third_party/build).
 set -euo pipefail
 T="$(cd "$(dirname "$0")" && pwd)"                    # bench/third_party_merge/tools
 PKG="$(cd "$T/../../.." && pwd)"
 SRC="${1:-$PKG/third_party/src}"; OUT="${2:-$PKG/third_party/build}"
 mkdir -p "$OUT"; SRC="$(cd "$SRC" && pwd)"; OUT="$(cd "$OUT" && pwd)"
-HM="$SRC/HNSWMerger/HNSW-Merger"; HMB="$SRC/HNSWMerger_beam/HNSW-Merger"; FG="$SRC/pg-fast-merging"
-for d in "$HM" "$HMB" "$FG"; do [ -d "$d" ] || { echo "missing $d: run third_party/fetch_third_party.sh first" >&2; exit 1; }; done
-mkdir -p "$OUT/hm" "$OUT/hm_beam" "$OUT/fgim"
+HM="$SRC/HNSWMerger/HNSW-Merger"; HMB="$SRC/HNSWMerger_beam/HNSW-Merger"; FG="$SRC/pg-fast-merging"; RN="$SRC/hnsw-merge"
+for d in "$HM" "$HMB" "$FG" "$RN"; do [ -d "$d" ] || { echo "missing $d: run third_party/fetch_third_party.sh first" >&2; exit 1; }; done
+mkdir -p "$OUT/hm" "$OUT/hm_beam" "$OUT/fgim" "$OUT/rnsm"
 CXX="${CXX:-g++}"
 F="-Wno-write-strings -Wno-unused-result -Wno-format -O3 -fopenmp"
 FGF="-std=c++17 -Ofast -march=native -msse4.2 -mavx2 -mfma -fopenmp -DNDEBUG -DHAVE_CXX0X"
@@ -44,5 +47,11 @@ step "fgim make"     "$OUT/fgim/make.log"  make -C "$OUT/fgim" -j"${JOBS:-8}" fg
 LIB="$OUT/fgim/src/libfgim.a"
 step fgim_bench      "$OUT/fgim/fgim_bench.log" $CXX $FGF -I"$FG/src/include" -I"$FG/src" "$T/fgim_bench.cpp" "$LIB" -o "$OUT/fgim/fgim_bench"
 step fgim_chain      "$OUT/fgim/fgim_chain.log" $CXX $FGF -I"$FG/src/include" -I"$FG/src" "$T/fgim_chain.cpp" "$LIB" -o "$OUT/fgim/fgim_chain"
-ls -l "$OUT"/hm/{builds,builds_faithful,exps,hm_merge,hm_export} "$OUT/hm_beam/hm_merge" "$OUT"/fgim/{fgim_bench,fgim_chain}
+# RNSM (header-only; tools/shim provides tbb/parallel_sort.h, see the shim header)
+step rnsm_merge      "$OUT/rnsm/rnsm_merge.log" $CXX -O3 -march=native -fopenmp -std=c++17 -DNDEBUG -I "$T/shim" -I "$RN" \
+                     "$T/rnsm_merge.cpp" -o "$OUT/rnsm/rnsm_merge"
+step "rnsm cmake"    "$OUT/rnsm/cmake.log" cmake -S "$RN" -B "$OUT/rnsm/theirs" -DCMAKE_BUILD_TYPE=Release \
+                     "-DCMAKE_CXX_FLAGS_RELEASE=-O3 -DNDEBUG -I$T/shim"
+step "rnsm make"     "$OUT/rnsm/make.log"  make -C "$OUT/rnsm/theirs" -j"${JOBS:-8}" test_RGTM_merge test_NGM_merge test_hnsw_index test_hnsw_search
+ls -l "$OUT"/hm/{builds,builds_faithful,exps,hm_merge,hm_export} "$OUT/hm_beam/hm_merge" "$OUT"/fgim/{fgim_bench,fgim_chain} "$OUT/rnsm/rnsm_merge"
 echo "third-party binaries ready under $OUT (export MVI_EXT_BUILD=$OUT if you used a non-default OUT)"

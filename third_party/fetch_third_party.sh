@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Fetch the third-party code used by the benchmark (not redistributed here). usage: third_party/fetch_third_party.sh [DEST]
-# DEST (default: third_party/src) receives the HNSW-Merger and FGIM clones; hnswlib headers go to bench/third_party/hnswlib
+# DEST (default: third_party/src) receives the HNSW-Merger, FGIM and RNSM (hnsw-merge) clones; hnswlib headers go to bench/third_party/hnswlib
 # (the include path bench/CMakeLists.txt expects). cuVS is a pip wheel, see README, Quick start step 2.
 # PYTHON=... picks the interpreter whose pip downloads the hnswlib sdist (default python3).
 set -euo pipefail
@@ -35,4 +35,7 @@ fi
 # 3. FGIM, repository pg-fast-merging (MIT), plus our patch.
 clone https://github.com/Mingle-2012/pg-fast-merging "$DEST/pg-fast-merging" ac608609c77055c7cf258674a7cefac23ba464ff
 git -C "$DEST/pg-fast-merging" diff --quiet && git -C "$DEST/pg-fast-merging" apply "$REPO"/bench/third_party_merge/patches/fgim_0001_*.patch
+# 4. RNSM code, repository hnsw-merge (Apache-2.0), plus our patch to their RGTM example driver (not used by our wrapper).
+clone https://github.com/JingLiuchang/hnsw-merge "$DEST/hnsw-merge" 854e68eb8065b2fc70dbade3384030fcf5808476
+git -C "$DEST/hnsw-merge" diff --quiet && git -C "$DEST/hnsw-merge" apply "$REPO"/bench/third_party_merge/patches/rnsm_0001_*.patch
 echo "third-party code ready under $DEST and $HL"

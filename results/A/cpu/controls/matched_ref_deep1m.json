@@ -1,0 +1,979 @@
+{
+ "dataset": "deep1m",
+ "n": 1000000,
+ "targets": [
+  "0.9",
+  "0.95"
+ ],
+ "method": "H_deg: reference cost linear in layer-0 mean out-degree; H_dcs: linear in log build distance computations; bracketing M16 rebuild points of the run's insertion-order family only, no extrapolation; one build per point",
+ "status_legend": {
+  "in_range": "interpolated between two rebuild points of the run's order family",
+  "below_range": "value below the family's lowest rebuild point; not extrapolated (NaN)",
+  "above_range": "value above the family's highest rebuild point; not extrapolated (NaN)",
+  "no_points": "no rebuild points in the run's order family",
+  "not_applicable": "no merge work (unmerged) or FlatGraph operator (no degree sweep)"
+ },
+ "references": [],
+ "rows": [
+  {
+   "op": "closure",
+   "R": 5,
+   "seed": null,
+   "n": 1000000,
+   "deg": 29.90541,
+   "ref_deg": 29.425641,
+   "ref_kind": "flat",
+   "family": "sorted",
+   "ref_efc": null,
+   "mdcs": 3233582400.0,
+   "cost": {
+    "0.9": 1394.3789466019423,
+    "0.95": 2122.0847243243243
+   },
+   "H_own": {
+    "0.9": 1.6698385316337174,
+    "0.95": 1.6224325947642677
+   },
+   "finished": true,
+   "file": "f2_deep1m_sequential_R5_closure.json",
+   "label": "Closure",
+   "deg_ratio": 1.0163044536565915,
+   "H_deg": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "H_dcs": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "deg_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   },
+   "dcs_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   }
+  },
+  {
+   "op": "hnsw_insert",
+   "R": 5,
+   "seed": null,
+   "n": 1000000,
+   "deg": 19.794149,
+   "ref_deg": 19.796969,
+   "ref_kind": "hnsw",
+   "family": "sorted",
+   "ref_efc": 100,
+   "mdcs": 1768859832.0,
+   "cost": {
+    "0.9": 833.578,
+    "0.95": 1248.7038771929824
+   },
+   "H_own": {
+    "0.9": 0.9963513813632006,
+    "0.95": 0.9882935696962538
+   },
+   "finished": true,
+   "file": "f2_deep1m_sequential_R5_hnsw_insert.json",
+   "label": "Ins-hnsw",
+   "deg_ratio": 0.9998575539518196,
+   "H_deg": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "H_dcs": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "deg_status": {
+    "0.9": "no_points",
+    "0.95": "no_points"
+   },
+   "dcs_status": {
+    "0.9": "no_points",
+    "0.95": "no_points"
+   }
+  },
+  {
+   "op": "hnsw_separate",
+   "R": 5,
+   "seed": null,
+   "n": 1000000,
+   "deg": 19.578786,
+   "ref_deg": 19.796969,
+   "ref_kind": "hnsw",
+   "family": "sorted",
+   "ref_efc": 100,
+   "mdcs": NaN,
+   "cost": {
+    "0.9": 2331.9221238938053,
+    "0.95": 3117.957876106193
+   },
+   "H_own": {
+    "0.9": 2.7872782503532982,
+    "0.95": 2.467724955308449
+   },
+   "finished": true,
+   "file": "f2_deep1m_sequential_R5_hnsw_separate.json",
+   "label": "unmerged",
+   "deg_ratio": 0.9889789694573953,
+   "H_deg": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "H_dcs": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "deg_status": {
+    "0.9": "no_points",
+    "0.95": "no_points"
+   },
+   "dcs_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   }
+  },
+  {
+   "op": "insert",
+   "R": 5,
+   "seed": null,
+   "n": 1000000,
+   "deg": 29.433278,
+   "ref_deg": 29.425641,
+   "ref_kind": "flat",
+   "family": "sorted",
+   "ref_efc": null,
+   "mdcs": 11121094785.0,
+   "cost": {
+    "0.9": 843.5022202531645,
+    "0.95": 1301.078801104971
+   },
+   "H_own": {
+    "0.9": 1.0101360984614876,
+    "0.95": 0.9947353331717891
+   },
+   "finished": true,
+   "file": "f2_deep1m_sequential_R5_insert.json",
+   "label": "Ins-flat",
+   "deg_ratio": 1.0002595355526835,
+   "H_deg": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "H_dcs": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "deg_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   },
+   "dcs_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   }
+  },
+  {
+   "op": "closure",
+   "R": 10,
+   "seed": null,
+   "n": 1000000,
+   "deg": 30.321119,
+   "ref_deg": 29.425641,
+   "ref_kind": "flat",
+   "family": "sorted",
+   "ref_efc": null,
+   "mdcs": 5380586293.0,
+   "cost": {
+    "0.9": 1584.0635063559328,
+    "0.95": 2438.5619740259713
+   },
+   "H_own": {
+    "0.9": 1.8969952794497136,
+    "0.95": 1.864394190138736
+   },
+   "finished": true,
+   "file": "f2_deep1m_sequential_R10_closure.json",
+   "label": "Closure",
+   "deg_ratio": 1.0304318944148065,
+   "H_deg": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "H_dcs": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "deg_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   },
+   "dcs_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   }
+  },
+  {
+   "op": "hnsw_insert",
+   "R": 10,
+   "seed": null,
+   "n": 1000000,
+   "deg": 19.795777,
+   "ref_deg": 19.794432,
+   "ref_kind": "hnsw",
+   "family": "sorted",
+   "ref_efc": 100,
+   "mdcs": 1905428384.0,
+   "cost": {
+    "0.9": 826.6894892367907,
+    "0.95": 1230.701141414141
+   },
+   "H_own": {
+    "0.9": 0.9797025301028097,
+    "0.95": 0.9738408450844267
+   },
+   "finished": true,
+   "file": "f2_deep1m_sequential_R10_hnsw_insert.json",
+   "label": "Ins-hnsw",
+   "deg_ratio": 1.0000679484008432,
+   "H_deg": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "H_dcs": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "deg_status": {
+    "0.9": "no_points",
+    "0.95": "no_points"
+   },
+   "dcs_status": {
+    "0.9": "no_points",
+    "0.95": "no_points"
+   }
+  },
+  {
+   "op": "hnsw_separate",
+   "R": 10,
+   "seed": null,
+   "n": 1000000,
+   "deg": 19.483978,
+   "ref_deg": 19.794432,
+   "ref_kind": "hnsw",
+   "family": "sorted",
+   "ref_efc": 100,
+   "mdcs": NaN,
+   "cost": {
+    "0.9": 3375.538,
+    "0.95": 4625.091507964602
+   },
+   "H_own": {
+    "0.9": 4.0003207517628665,
+    "0.95": 3.6597861748414404
+   },
+   "finished": true,
+   "file": "f2_deep1m_sequential_R10_hnsw_separate.json",
+   "label": "unmerged",
+   "deg_ratio": 0.9843160945461835,
+   "H_deg": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "H_dcs": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "deg_status": {
+    "0.9": "no_points",
+    "0.95": "no_points"
+   },
+   "dcs_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   }
+  },
+  {
+   "op": "insert",
+   "R": 10,
+   "seed": null,
+   "n": 1000000,
+   "deg": 29.428012,
+   "ref_deg": 29.425641,
+   "ref_kind": "flat",
+   "family": "sorted",
+   "ref_efc": null,
+   "mdcs": 12052669506.0,
+   "cost": {
+    "0.9": 853.6508818897639,
+    "0.95": 1283.3124670658674
+   },
+   "H_own": {
+    "0.9": 1.0222896283800258,
+    "0.95": 0.9811521434413746
+   },
+   "finished": true,
+   "file": "f2_deep1m_sequential_R10_insert.json",
+   "label": "Ins-flat",
+   "deg_ratio": 1.0000805759847338,
+   "H_deg": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "H_dcs": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "deg_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   },
+   "dcs_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   }
+  },
+  {
+   "op": "closure",
+   "R": 10,
+   "seed": 12,
+   "n": 1000000,
+   "deg": 30.319505,
+   "ref_deg": 29.425674,
+   "ref_kind": "flat",
+   "family": "sorted",
+   "ref_efc": null,
+   "mdcs": 5378972676.0,
+   "cost": {
+    "0.9": 1547.1577155555558,
+    "0.95": 2322.71468720379
+   },
+   "H_own": {
+    "0.9": 1.811600760155744,
+    "0.95": 1.801687901415224
+   },
+   "finished": true,
+   "file": "f2_deep1m_sequential_R10_s12_closure.json",
+   "label": "Closure",
+   "deg_ratio": 1.030375888756193,
+   "H_deg": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "H_dcs": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "deg_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   },
+   "dcs_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   }
+  },
+  {
+   "op": "hnsw_insert",
+   "R": 10,
+   "seed": 12,
+   "n": 1000000,
+   "deg": 19.788763,
+   "ref_deg": 19.793062,
+   "ref_kind": "hnsw",
+   "family": "sorted",
+   "ref_efc": 100,
+   "mdcs": 1906923546.0,
+   "cost": {
+    "0.9": 842.855597826087,
+    "0.95": 1251.2041344827585
+   },
+   "H_own": {
+    "0.9": 1.0101293631337818,
+    "0.95": 0.9882943706428015
+   },
+   "finished": true,
+   "file": "f2_deep1m_sequential_R10_s12_hnsw_insert.json",
+   "label": "Ins-hnsw",
+   "deg_ratio": 0.9997828026810607,
+   "H_deg": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "H_dcs": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "deg_status": {
+    "0.9": "no_points",
+    "0.95": "no_points"
+   },
+   "dcs_status": {
+    "0.9": "no_points",
+    "0.95": "no_points"
+   }
+  },
+  {
+   "op": "hnsw_separate",
+   "R": 10,
+   "seed": 12,
+   "n": 1000000,
+   "deg": 19.494442,
+   "ref_deg": 19.793062,
+   "ref_kind": "hnsw",
+   "family": "sorted",
+   "ref_efc": 100,
+   "mdcs": NaN,
+   "cost": {
+    "0.9": 3382.0623373493986,
+    "0.95": 4636.800719449224
+   },
+   "H_own": {
+    "0.9": 4.053269010393894,
+    "0.95": 3.6624911335659482
+   },
+   "finished": true,
+   "file": "f2_deep1m_sequential_R10_s12_hnsw_separate.json",
+   "label": "unmerged",
+   "deg_ratio": 0.9849128952357145,
+   "H_deg": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "H_dcs": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "deg_status": {
+    "0.9": "no_points",
+    "0.95": "no_points"
+   },
+   "dcs_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   }
+  },
+  {
+   "op": "insert",
+   "R": 10,
+   "seed": 12,
+   "n": 1000000,
+   "deg": 29.429099,
+   "ref_deg": 29.425674,
+   "ref_kind": "flat",
+   "family": "sorted",
+   "ref_efc": null,
+   "mdcs": 12024195730.0,
+   "cost": {
+    "0.9": 793.0794917257683,
+    "0.95": 1189.071844155842
+   },
+   "H_own": {
+    "0.9": 0.9286340982751231,
+    "0.95": 0.9223415890602259
+   },
+   "finished": true,
+   "file": "f2_deep1m_sequential_R10_s12_insert.json",
+   "label": "Ins-flat",
+   "deg_ratio": 1.0001163949549634,
+   "H_deg": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "H_dcs": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "deg_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   },
+   "dcs_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   }
+  },
+  {
+   "op": "closure",
+   "R": 10,
+   "seed": 13,
+   "n": 1000000,
+   "deg": 30.324536,
+   "ref_deg": 29.428732,
+   "ref_kind": "flat",
+   "family": "sorted",
+   "ref_efc": null,
+   "mdcs": 5379745746.0,
+   "cost": {
+    "0.9": 1615.2349311064718,
+    "0.95": 2455.8688214285708
+   },
+   "H_own": {
+    "0.9": 1.900475098264033,
+    "0.95": 1.8720410611467684
+   },
+   "finished": true,
+   "file": "f2_deep1m_sequential_R10_s13_closure.json",
+   "label": "Closure",
+   "deg_ratio": 1.0304397756586998,
+   "H_deg": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "H_dcs": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "deg_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   },
+   "dcs_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   }
+  },
+  {
+   "op": "hnsw_insert",
+   "R": 10,
+   "seed": 13,
+   "n": 1000000,
+   "deg": 19.791077,
+   "ref_deg": 19.796036,
+   "ref_kind": "hnsw",
+   "family": "sorted",
+   "ref_efc": 100,
+   "mdcs": 1906568629.0,
+   "cost": {
+    "0.9": 831.4087659963438,
+    "0.95": 1268.8696374501988
+   },
+   "H_own": {
+    "0.9": 1.003528116995099,
+    "0.95": 1.0104374245241605
+   },
+   "finished": true,
+   "file": "f2_deep1m_sequential_R10_s13_hnsw_insert.json",
+   "label": "Ins-hnsw",
+   "deg_ratio": 0.9997494953029991,
+   "H_deg": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "H_dcs": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "deg_status": {
+    "0.9": "no_points",
+    "0.95": "no_points"
+   },
+   "dcs_status": {
+    "0.9": "no_points",
+    "0.95": "no_points"
+   }
+  },
+  {
+   "op": "hnsw_separate",
+   "R": 10,
+   "seed": 13,
+   "n": 1000000,
+   "deg": 19.488982,
+   "ref_deg": 19.796036,
+   "ref_kind": "hnsw",
+   "family": "sorted",
+   "ref_efc": 100,
+   "mdcs": NaN,
+   "cost": {
+    "0.9": 3386.208,
+    "0.95": 4640.642747763863
+   },
+   "H_own": {
+    "0.9": 4.087225293952077,
+    "0.95": 3.6954774295096016
+   },
+   "finished": true,
+   "file": "f2_deep1m_sequential_R10_s13_hnsw_separate.json",
+   "label": "unmerged",
+   "deg_ratio": 0.9844891169120928,
+   "H_deg": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "H_dcs": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "deg_status": {
+    "0.9": "no_points",
+    "0.95": "no_points"
+   },
+   "dcs_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   }
+  },
+  {
+   "op": "insert",
+   "R": 10,
+   "seed": 13,
+   "n": 1000000,
+   "deg": 29.425519,
+   "ref_deg": 29.428732,
+   "ref_kind": "flat",
+   "family": "sorted",
+   "ref_efc": null,
+   "mdcs": 12030104156.0,
+   "cost": {
+    "0.9": 821.6219560439563,
+    "0.95": 1277.9835698324023
+   },
+   "H_own": {
+    "0.9": 0.9667151431518892,
+    "0.95": 0.9741716240387435
+   },
+   "finished": true,
+   "file": "f2_deep1m_sequential_R10_s13_insert.json",
+   "label": "Ins-flat",
+   "deg_ratio": 0.9998908209840642,
+   "H_deg": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "H_dcs": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "deg_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   },
+   "dcs_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   }
+  },
+  {
+   "op": "closure",
+   "R": 5,
+   "seed": 12,
+   "n": 1000000,
+   "deg": 29.900216,
+   "ref_deg": 29.425566,
+   "ref_kind": "flat",
+   "family": "sorted",
+   "ref_efc": null,
+   "mdcs": 3232713795.0,
+   "cost": {
+    "0.9": 1415.810605633803,
+    "0.95": 2104.4278
+   },
+   "H_own": {
+    "0.9": 1.6585823032657645,
+    "0.95": 1.63537669462019
+   },
+   "finished": true,
+   "file": "f2_deep1m_sequential_R5_s12_closure.json",
+   "label": "Closure",
+   "deg_ratio": 1.016130530845184,
+   "H_deg": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "H_dcs": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "deg_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   },
+   "dcs_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   }
+  },
+  {
+   "op": "hnsw_insert",
+   "R": 5,
+   "seed": 12,
+   "n": 1000000,
+   "deg": 19.785561,
+   "ref_deg": 19.796378,
+   "ref_kind": "hnsw",
+   "family": "sorted",
+   "ref_efc": 100,
+   "mdcs": 1770139061.0,
+   "cost": {
+    "0.9": 826.0473911290325,
+    "0.95": 1244.4218200692035
+   },
+   "H_own": {
+    "0.9": 0.9804907687069647,
+    "0.95": 0.9783304983840891
+   },
+   "finished": true,
+   "file": "f2_deep1m_sequential_R5_s12_hnsw_insert.json",
+   "label": "Ins-hnsw",
+   "deg_ratio": 0.9994535869137274,
+   "H_deg": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "H_dcs": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "deg_status": {
+    "0.9": "no_points",
+    "0.95": "no_points"
+   },
+   "dcs_status": {
+    "0.9": "no_points",
+    "0.95": "no_points"
+   }
+  },
+  {
+   "op": "hnsw_separate",
+   "R": 5,
+   "seed": 12,
+   "n": 1000000,
+   "deg": 19.587703,
+   "ref_deg": 19.796378,
+   "ref_kind": "hnsw",
+   "family": "sorted",
+   "ref_efc": 100,
+   "mdcs": NaN,
+   "cost": {
+    "0.9": 2303.1494897959187,
+    "0.95": 3109.5201489361693
+   },
+   "H_own": {
+    "0.9": 2.7337618131213373,
+    "0.95": 2.4446199415523857
+   },
+   "finished": true,
+   "file": "f2_deep1m_sequential_R5_s12_hnsw_separate.json",
+   "label": "unmerged",
+   "deg_ratio": 0.9894589303154345,
+   "H_deg": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "H_dcs": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "deg_status": {
+    "0.9": "no_points",
+    "0.95": "no_points"
+   },
+   "dcs_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   }
+  },
+  {
+   "op": "insert",
+   "R": 5,
+   "seed": 12,
+   "n": 1000000,
+   "deg": 29.429066,
+   "ref_deg": 29.425566,
+   "ref_kind": "flat",
+   "family": "sorted",
+   "ref_efc": null,
+   "mdcs": 11088950123.0,
+   "cost": {
+    "0.9": 794.8846142857144,
+    "0.95": 1264.0479540229878
+   },
+   "H_own": {
+    "0.9": 0.9311849686295655,
+    "0.95": 0.9823071929060848
+   },
+   "finished": true,
+   "file": "f2_deep1m_sequential_R5_s12_insert.json",
+   "label": "Ins-flat",
+   "deg_ratio": 1.0001189441861542,
+   "H_deg": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "H_dcs": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "deg_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   },
+   "dcs_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   }
+  },
+  {
+   "op": "closure",
+   "R": 5,
+   "seed": 13,
+   "n": 1000000,
+   "deg": 29.901969,
+   "ref_deg": 29.428725,
+   "ref_kind": "flat",
+   "family": "sorted",
+   "ref_efc": null,
+   "mdcs": 3232880134.0,
+   "cost": {
+    "0.9": 1375.2755096153844,
+    "0.95": 2059.5114838709674
+   },
+   "H_own": {
+    "0.9": 1.614996237432198,
+    "0.95": 1.569506992755589
+   },
+   "finished": true,
+   "file": "f2_deep1m_sequential_R5_s13_closure.json",
+   "label": "Closure",
+   "deg_ratio": 1.0160810228781574,
+   "H_deg": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "H_dcs": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "deg_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   },
+   "dcs_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   }
+  },
+  {
+   "op": "hnsw_insert",
+   "R": 5,
+   "seed": 13,
+   "n": 1000000,
+   "deg": 19.785224,
+   "ref_deg": 19.795971,
+   "ref_kind": "hnsw",
+   "family": "sorted",
+   "ref_efc": 100,
+   "mdcs": 1766085746.0,
+   "cost": {
+    "0.9": 828.0470478087651,
+    "0.95": 1261.0329928825615
+   },
+   "H_own": {
+    "0.9": 0.9920520047875668,
+    "0.95": 0.9937727250667385
+   },
+   "finished": true,
+   "file": "f2_deep1m_sequential_R5_s13_hnsw_insert.json",
+   "label": "Ins-hnsw",
+   "deg_ratio": 0.9994571117526894,
+   "H_deg": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "H_dcs": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "deg_status": {
+    "0.9": "no_points",
+    "0.95": "no_points"
+   },
+   "dcs_status": {
+    "0.9": "no_points",
+    "0.95": "no_points"
+   }
+  },
+  {
+   "op": "hnsw_separate",
+   "R": 5,
+   "seed": 13,
+   "n": 1000000,
+   "deg": 19.582554,
+   "ref_deg": 19.795971,
+   "ref_kind": "hnsw",
+   "family": "sorted",
+   "ref_efc": 100,
+   "mdcs": NaN,
+   "cost": {
+    "0.9": 2298.970551820729,
+    "0.95": 3119.3184749999987
+   },
+   "H_own": {
+    "0.9": 2.754310097375111,
+    "0.95": 2.4582176983060595
+   },
+   "finished": true,
+   "file": "f2_deep1m_sequential_R5_s13_hnsw_separate.json",
+   "label": "unmerged",
+   "deg_ratio": 0.9892191699007842,
+   "H_deg": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "H_dcs": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "deg_status": {
+    "0.9": "no_points",
+    "0.95": "no_points"
+   },
+   "dcs_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   }
+  },
+  {
+   "op": "insert",
+   "R": 5,
+   "seed": 13,
+   "n": 1000000,
+   "deg": 29.424522,
+   "ref_deg": 29.428725,
+   "ref_kind": "flat",
+   "family": "sorted",
+   "ref_efc": null,
+   "mdcs": 11098702465.0,
+   "cost": {
+    "0.9": 821.6070298507461,
+    "0.95": 1280.5901111111104
+   },
+   "H_own": {
+    "0.9": 0.9648192326407987,
+    "0.95": 0.9759086802783123
+   },
+   "finished": true,
+   "file": "f2_deep1m_sequential_R5_s13_insert.json",
+   "label": "Ins-flat",
+   "deg_ratio": 0.9998571803569472,
+   "H_deg": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "H_dcs": {
+    "0.9": NaN,
+    "0.95": NaN
+   },
+   "deg_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   },
+   "dcs_status": {
+    "0.9": "not_applicable",
+    "0.95": "not_applicable"
+   }
+  }
+ ]
+}
