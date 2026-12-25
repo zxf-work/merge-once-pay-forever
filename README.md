@@ -177,6 +177,7 @@ curl -L -O https://github.com/zxf-work/merge-once-pay-forever/releases/download/
 unzip per_query_traces.zip        # run at the repository root; files land in results/A/.../pq/
 curl -L -O https://github.com/zxf-work/merge-once-pay-forever/releases/download/traces-v1/per_query_traces_rnsm.zip
 unzip per_query_traces_rnsm.zip   # RNSM runs (700 files, 47 MB): results/A/cpu/rnsm{,_rerun}/pq/
+unzip per_query_traces_rnsm100m.zip   # RNSM at BigANN-100M: results/A/cluster/rnsm100m/pq/ (release asset to be added)
 python bench/driver/ci.py results/A/gpu/r1/e1/beam_sift1m_R10_b48_s12.json \
   results/A/gpu/r1/e1/beam_sift1m_R10_b48_s13.json --pq_dir results/A/gpu/r1/e1/pq
 ```

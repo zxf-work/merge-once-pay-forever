@@ -73,7 +73,8 @@ default_rng(S), default 11; echoed as order_seed in the JSON and, when S != 11, 
 HNSW-Merger leaves) and rkey (reference cache)); --seed_all S derives the Python-side seeds (hnsw_insert leaves 100+i,
 hnswlib reference 100) via histories.derive_seed. HNSW-Merger `builds`/`hm_merge` and FGIM `fgim_chain` draw their HNSW
 levels from seeds fixed inside their C++ (not settable from here). --per_query DIR: per-query npz per evaluated graph and
-round (<DIR>/<out stem>_s<S>_<op|ref>_r<r>_<merged|fresh_hnsw|fresh_fgim>.npz; row keys per_query_npz /
+round (<DIR>/<out stem>_s<S>_<op|ref-<ops>>_r<r>_<merged|fresh_hnsw|fresh_fgim>.npz, <ops> = the --operators list
+joined by '+'; row keys per_query_npz /
 fresh_per_query_npz); --time_curve: curve_time / cost_time and H_r_time; --qps_threads T: qps_at_recall. These three are
 added to rkey when set, so cached references always carry them.
 
@@ -374,6 +375,10 @@ def main(argv=None):
     stem = os.path.basename(a.out.rstrip('/'))
 
     def pq_path(who, r, kind):
+        # references carry the run's operator list: separate runs that share --out's stem and order seed (one job per
+        # operator) would otherwise write their reference traces to the same file
+        if who == 'ref':
+            who = 'ref-' + '+'.join(ops)
         return os.path.join(a.per_query, f'{stem}_s{a.order_seed}_{who}_r{r}_{kind}.npz') if a.per_query else None
     mb.set_num_threads(a.threads)
     os.makedirs(a.run_dir, exist_ok=True)
