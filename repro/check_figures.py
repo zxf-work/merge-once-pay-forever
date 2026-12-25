@@ -80,6 +80,9 @@ def ev(spec):
         return min(ev(s) for s in spec[1])
     if op == 'max':
         return max(ev(s) for s in spec[1])
+    if op == 'mean':
+        v = [ev(s) for s in spec[1]]
+        return sum(v) / len(v)
     if op == 'median':
         v = sorted(ev(s) for s in spec[1]); n = len(v)
         return v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2.0

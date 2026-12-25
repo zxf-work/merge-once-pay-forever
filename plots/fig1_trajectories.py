@@ -3,7 +3,8 @@ Flat operators: shared-medoid entry (H_r_medoid); HNSW family: own hierarchy (H_
 lifecycle_del format (operators.lucene_rule.rounds[].H_r). The 100M lifecycle runs evaluate rounds 2 and 5 only.
 BigANN-100M sequential R=5 has three order seeds for every operator (seed 11 = base file, seeds 12/13 in cluster/r1/):
 the line is seed 11 (the run every number in the text quotes) and the band is the min-max over the three seeds.
-The other five panels are single runs (hollow markers). Input files: runs/RUN_MAP.md."""
+The other five panels are single runs (hollow markers). MS MARCO (panel f): each run is divided by the mean of two
+rebuilds of the same live vectors, see series_msm. Input files: runs/RUN_MAP.md."""
 import os
 from matplotlib.lines import Line2D
 from matplotlib.ticker import NullFormatter
@@ -28,6 +29,31 @@ def series(path, op):
         rs = d['rounds']; pre = ['rounds']; key = key_of(op)
     return [(r['round'], r[key][T], ['get', rel, pre + [i, key, T]])
             for i, r in enumerate(rs) if r.get(key) and r[key].get(T) is not None]
+
+
+MSM = os.path.join(B, 'msmarco100m')
+
+
+def series_msm(op):
+    """[(round, H, spec)] on MS MARCO-100M: the run's cost over the mean cost of two rebuilds of the same live vectors.
+    hnswlib operators: two shuffled hnswlib rebuilds (ref_shuffled_msmarco100m_r<round>.json; its cost is their mean).
+    Flat operators: the flat rebuilds built by the Ins-flat and the Closure run (fresh_refs), common entry."""
+    path = f'{MSM}/big_msmarco100m_sequential_R5_{op}.json'; d = load(path); res = []
+    hnsw = op.startswith('hnsw'); key = 'cost' if hnsw else 'cost_medoid'
+    for i, r in enumerate(d['rounds']):
+        n = str(r['round'])
+        if n not in d['fresh_refs']:
+            continue
+        if hnsw:
+            ref = f'{MSM}/ref_shuffled_msmarco100m_r{n}.json'
+            den = load(ref)['cost'][T]; dspec = ['get', V.rel(ref), ['cost', T]]
+        else:
+            fs = [f'{MSM}/big_msmarco100m_sequential_R5_{o}.json' for o in ('insert', 'closure')]
+            vals = [load(f)['fresh_refs'][n][key][T] for f in fs]
+            den = sum(vals) / len(vals)
+            dspec = ['mean', [['get', V.rel(f), ['fresh_refs', n, key, T]] for f in fs]]
+        res.append((r['round'], r[key][T] / den, ['ratio', ['get', V.rel(path), ['rounds', i, key, T]], dspec]))
+    return res
 
 
 def big5(op):
@@ -59,7 +85,7 @@ for ax, (title, R, ops) in zip(axes, panels):
     tag = title.split(') ')[1]
     first = min(series(fs[0], op)[0][0] for op, fs in ops.items())   # first plotted round of this panel
     for op, files in ops.items():
-        runs = [series(f, op) for f in files]
+        runs = [series_msm(op)] if tag.startswith('MS MARCO') else [series(f, op) for f in files]
         seeded = len(runs) == 3
         xs = [x for x, _, _ in runs[0]]
         for run in runs[1:]:
